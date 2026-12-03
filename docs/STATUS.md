@@ -172,7 +172,16 @@ Bu belge projeye ara verirken bırakılan durumu özetler. Ayrıntılı kurallar
 - **Yıldızlar (2.2).** Üç yıldızlık yer hem kahraman kartta hem bölüm sonu sonuç kartında KURULU ama `HubFeatures.Stars` / `ResultCard.starsEnabled` ile gizli. Yıldız XP'si (`ProgressionTable.StarXp = 20`) ve "Üç Yıldızlı Bölüm" rozeti de tanımlı ama `XpSources.Stars` / `Badges` ile kapalı; 2.2'de tek satır açılır.
 - ~~**XP'nin kaynağı — KURAL.**~~ **2.1'de UYGULANDI:** XP `LevelRun.EarnedScore`'dan besleniyor, `HubFeatures.RankAndXp` açıldı.
 - **`totalScore` hâlâ ÖLÜ-KAYIT.** `SaveService.AddLevelScore` yazıyor, hiçbir ekran göstermiyor. XP ondan beslenmiyor. `docs/ECONOMY_PROPOSAL.md` kaldırılmasını ve yerini Araştırma Puanı'nın almasını öneriyor (bkz. `docs/STATS_INVENTORY.md`).
-- **L4–L7 denge verisi.** Ölçüm 13. turda alındı ve duruyor: Na ağırlığını yarıya indirmek L4'ü %13→%30, L6'yı %11→%20 çıkarıyor; Ca'yı yarıya indirmek L6'yı %11→%20 çıkarırken L5'i %30→%27 düşürüyor. Uygulanmadı; denge turu bu veriyle başlayabilir.
+- **L4–L7 dengesi — ANALİZ BİTTİ, uygulama bekliyor.** Tam teşhis ve
+  seçenek tabloları `docs/BALANCE_ANALYSIS.md` (araç:
+  `Tools/sim_balance.py`). Özet: kaybetmelerin **%100'ü tahta dolması**;
+  L3 → L4 adımı dört şeyi aynı anda değiştiriyor (başlangıç taşı 4→7,
+  hedef 1→2, derinlik 2→3, zincir taşı 6→12); L4–L6 aslında adil
+  (tohumların %57–70'i kazanılabiliyor, bot zayıf), **L7 gerçekten
+  doğmaya bağlı** (herhangi bir stratejiyle %12, beceri payı 0).
+  Önerilen tek kaldıraç: zincir dışı doğma ağırlığını bölüm bazında
+  zayıflatmak — L7'de iyi oyuncunun oranını %9 → %55 çıkarıyor,
+  içerik değişmiyor. **Uygulama ayrı bir dal ve onay turu ister.**
 
 **2.1'de ONAYLANAN (25 Kasım 2026):**
 - **Rütbe adları ve eşikleri** — `docs/DESIGN_TOKENS.md` 12.1 / 12.2.
@@ -247,7 +256,9 @@ oyuncuda ikisi şeritte alt alta görünüyor
 **Faz 6'ya ertelenenler:** İngilizce çeviri (sözlükte 184 anahtar, 165'i çevrilmedi) ve `docs/NEXT_3B.md`'deki görsel/temizlik notları.
 
 **Açık kalanlar:**
-- **L4–L7 dengesi** — 13. turda bilerek ele alınmadı. Simülatör ölçümü: Na ağırlığını yarıya indirmek L4 %13→%30, L6 %11→%20; Ca'yı yarıya indirmek L6 %11→%20 ama L5 %30→%27 (L5/L7 hedeflerinde CaO ve CaCO₃ var).
+- **L4–L7 dengesi** — analizi bitti (`docs/BALANCE_ANALYSIS.md`),
+  uygulanmadı. Öneri ve yeniden ayarlanacaklar (yıldız hamle sınırları,
+  rütbe süre tahminleri) o belgenin 5. bölümünde.
 - **Joker / revive silme hatası** — `DOKill` ile iptal olan `Destroy`.
 - **Entropi uyarısının yanlış metne yazılması.**
 - **İstatistiklerin anlamı** — "TEORİK BAŞARI" yalnızca ikinci şans quizi cevaplanınca değişiyor; "LABORATUVAR KAZASI" oyuncuya ne anlattığı tasarım kararı bekliyor.
