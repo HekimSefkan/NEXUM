@@ -24,6 +24,13 @@ Kullanim (proje kokunden):
     python Tools/sim_balance.py secenek [tohum]
     python Tools/sim_balance.py hepsi [tohum]
 
+REFERANS BOT (sim_core_loop.REFERANS_BOT)
+- Butun olcumler AYNI botu kullanir: melez dogus, duvara kadar kayma,
+  entropi cezasi ve KATALIZORUN BEDAVA JOKER HAKKI. Ucretli Joker ve
+  ipucu YOK (ikisi de ucuncu yildizi bozar).
+- Ayni bot sim_stars'ta da kullanilir; yoksa denge ve yildiz sinirlari
+  birbirinden kopuk olculur.
+
 MODEL SINIRLARI (rapora yazilir):
 - Yapay oyuncu sezgiseldir; bolumler ve senaryolar ARASI fark anlamlidir.
 - "Tohum" sabit bir bulmaca DEGIL, sabit bir rastgelelik akisidir: oyuncu
@@ -91,7 +98,7 @@ def gereken_kume(level, rmap_by_result):
 def oyna_teshis(level, recipes, rng, depth=2, max_moves=400, entropy_limit=5):
     """Bir oyun; (kazandi, hamle, sebep, doluluk_izi) dondurur."""
     rmap, rmap_by_result = recipe_haritalari(recipes)
-    game = sim.Game(level, rmap, rng, "hybrid", "full", entropy_limit)
+    game = sim.referans_game(level, rmap, rng, entropy_limit=entropy_limit)
     wanted = sim.needed_chain(level, rmap_by_result)
 
     doluluk = []
@@ -101,14 +108,19 @@ def oyna_teshis(level, recipes, rng, depth=2, max_moves=400, entropy_limit=5):
         if game.goals_met():
             return True, game.moves, "kazandi", doluluk
 
+        game.joker_adimi(wanted)
         best, _ = sim.search(game, wanted, depth)
         if best is None:
+            if game.use_joker(wanted, force=True):
+                continue
             # Hicbir yon tahtayi degistirmiyor: tahta kilitli.
             dolu = 16 - len(game.empty_indices())
             return False, game.moves, "tikandi_dolu" if dolu >= 16 else "tikandi", doluluk
 
         game.play(best)
         if not game.empty_indices() and not game.has_any_move():
+            if game.use_joker(wanted, force=True):
+                continue
             return game.goals_met(), game.moves, "tikandi_dolu", doluluk
 
     return game.goals_met(), game.moves, "hamle_tavani", doluluk
@@ -205,13 +217,14 @@ def oyna_strateji(level, recipes, rng, depth, gurultu, karar_rng=None,
     bir akis olurdu ve "bu tohum kazanilabilir mi" sorusu olculemezdi.
     """
     rmap, rmap_by_result = recipe_haritalari(recipes)
-    game = sim.Game(level, rmap, rng, "hybrid", "full", 5)
+    game = sim.referans_game(level, rmap, rng)
     wanted = sim.needed_chain(level, rmap_by_result)
 
     for _ in range(max_moves):
         if game.goals_met():
             return True, game.moves
 
+        game.joker_adimi(wanted)
         if gurultu <= 0:
             best, _ = sim.search(game, wanted, depth)
         else:
@@ -231,9 +244,13 @@ def oyna_strateji(level, recipes, rng, depth, gurultu, karar_rng=None,
                 game.produced = defaultdict(int, uretilen)
 
         if best is None:
+            if game.use_joker(wanted, force=True):
+                continue
             return False, game.moves
         game.play(best)
         if not game.empty_indices() and not game.has_any_move():
+            if game.use_joker(wanted, force=True):
+                continue
             return game.goals_met(), game.moves
 
     return game.goals_met(), game.moves
@@ -326,29 +343,36 @@ def oyna_undo(level, recipes, rng, depth, undo_hakki, max_moves=400):
     Oyundaki hak: GridManager.currentUndoLimit = 2 + bolumIndeksi / 2.
     """
     rmap, rmap_by_result = recipe_haritalari(recipes)
-    game = sim.Game(level, rmap, rng, "hybrid", "full", 5)
+    game = sim.referans_game(level, rmap, rng)
     wanted = sim.needed_chain(level, rmap_by_result)
 
-    gecmis = []          # (cells, produced, empty_shifts, moves_since_spawn, moves, rngstate, denenen)
+    # Anlik goruntu katalizor durumunu DA tutar: geri sarma bedava Joker
+    # hakkini geri vermeli, yoksa geri alan bot sonsuz hak uretir.
+    gecmis = []          # (cells, produced, empty_shifts, moves_since_spawn, moves, rngstate, denenen, katalizor)
     kalan_undo = undo_hakki
 
     for _ in range(max_moves):
         if game.goals_met():
             return True, game.moves, undo_hakki - kalan_undo
 
+        game.joker_adimi(wanted)
         best, _ = sim.search(game, wanted, depth)
 
         if best is None:
+            # Bedava hak once harcanir: undo hakkindan ucuz.
+            if game.use_joker(wanted, force=True):
+                continue
             if kalan_undo <= 0 or not gecmis:
                 return False, game.moves, undo_hakki - kalan_undo
 
             # geri sar
-            cells, uretilen, es, mss, mv, durum, denenen = gecmis.pop()
+            cells, uretilen, es, mss, mv, durum, denenen, kat = gecmis.pop()
             game.cells = cells[:]
             game.produced = defaultdict(int, uretilen)
             game.empty_shifts = es
             game.moves_since_spawn = mss
             game.moves = mv
+            game.free_jokers, game.catalyst_charge = kat
             rng.setstate(durum)
             kalan_undo -= 1
 
@@ -366,12 +390,13 @@ def oyna_undo(level, recipes, rng, depth, undo_hakki, max_moves=400):
             if alternatif is None:
                 continue
             denenen.add(alternatif)
-            gecmis.append((cells, uretilen, es, mss, mv, durum, denenen))
+            gecmis.append((cells, uretilen, es, mss, mv, durum, denenen, kat))
             game.play(alternatif)
             continue
 
         gecmis.append((game.cells[:], dict(game.produced), game.empty_shifts,
-                       game.moves_since_spawn, game.moves, rng.getstate(), {best}))
+                       game.moves_since_spawn, game.moves, rng.getstate(), {best},
+                       (game.free_jokers, game.catalyst_charge)))
         if len(gecmis) > 40:
             gecmis.pop(0)
 
@@ -400,7 +425,7 @@ def undo_bolumu(recipes, levels, tohum):
         undo_toplam = 0
         for t in range(tohum):
             rng = random.Random(TOHUM_TABANI + t)
-            w1, _ = sim.play_game(lv, recipes, rng, "hybrid", "full", depth=2)
+            w1, _ = sim.play_reference(lv, recipes, rng, depth=2)
             if w1:
                 yok += 1
 
@@ -476,7 +501,7 @@ def senaryo_olc(level, recipes, tohum, depth=2):
     hamleler = []
     for t in range(tohum):
         rng = random.Random(TOHUM_TABANI + t)
-        won, moves = sim.play_game(level, recipes, rng, "hybrid", "full", depth=depth)
+        won, moves = sim.play_reference(level, recipes, rng, depth=depth)
         if won:
             kazanan += 1
             hamleler.append(moves)
