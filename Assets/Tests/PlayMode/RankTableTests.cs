@@ -26,10 +26,16 @@ public class RankTableTests
     private const int Soru = 36;
 
     /// <summary>
-    /// Kazanan oyunda bölüm başına KAZANILAN puan (Tools/sim_xp.py, 80 oyun,
-    /// derinlik-2 bot). Tavan hesabı bu ölçümden türetilir.
+    /// Kazanan oyunda bölüm başına KAZANILAN puan (Tools/sim_xp.py, 400 oyun,
+    /// derinlik-2 REFERANS BOT). Tavan hesabı bu ölçümden türetilir.
+    ///
+    /// 3 Aralık 2026'da yeniden ölçüldü: denge turu L4–L7'yi kolaylaştırdı ve
+    /// sim_xp referans bota bağlandı (bedava Joker). Eski ölçüm 80 oyunla
+    /// { 58, 57, 81, 251, 215, 204, 430 } veriyordu; L7'nin 430'u yalnızca
+    /// 18 kazanan oyundan geliyordu. Bu dizi DEĞİŞİRSE Tools/sim_xp.py
+    /// yeniden koşturulup docs/DESIGN_TOKENS.md 12.2 güncellenir.
     /// </summary>
-    private static readonly int[] BolumPuani = { 58, 57, 81, 251, 215, 204, 430 };
+    private static readonly int[] BolumPuani = { 57, 56, 82, 281, 209, 298, 389 };
 
     private string yedek;
 
