@@ -254,6 +254,26 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
 - **Ekran görüntüleri:** *NEXUM → Ekran Görüntüsü Al (1080×1920)* (`Ctrl+Shift+S`) Play modunda Game view'ı `Tools/store/screenshots/` altına yazar (klasör git'te yok sayılır). Game view farklı çözünürlükteyse konsola uyarı düşer.
 - **Android yayın ayarları:** IL2CPP, **sadece ARM64** (`AndroidTargetArchitectures: 2`), **Target API 36** (`AndroidTargetSdkVersion: 36`, artık Automatic değil), Minimum API 22, paket adı `com.hekimsefkan.nexum`. Enum değerleri build sırasında çalışma anında doğrulandı (`mimari=ARM64 (2)`, `targetSdk=AndroidApiLevel36 (36)`). ARMv7 kaldırıldığı için APK'dan 13,37 MiB düştü. Keystore ve imza kullanıcıya ait; YAML ile dokunulmaz.
 
+- **Spawn ağırlıkları / zorluk dengesi (3 Aralık 2026, uygulandı):**
+  Zincir dışı (hedefe giden ağaçta kullanılmayan) elementlerin doğma
+  ağırlığı bölüm bazında zayıflatıldı: **L4 f=0,25 · L5 f=0,35 ·
+  L6 f=0,50 · L7 f=0,00**; L1–L3 değişmedi. Kazanma oranı (referans bot,
+  1200 tohum) %42/%39/%25/%6 → **%84/%70/%64/%27**. Analiz, seçenekler ve
+  ölçümler: `docs/BALANCE_ANALYSIS.md` (6. bölüm = uygulama).
+  - **Ağırlık 0 = havuzda DURUR ama doğmaz.** L7'nin Na/Cl/Fe/N girdileri
+    silinmedi (YAML blok silmek yasak), ağırlıkları 0 yazıldı:
+    `GetRandomElementForCurrentLevel`'in kümülatif döngüsü 0 ağırlıklı
+    girdiyi seçemez; `NexumValidation` ve `NexumRecipeCatalog` da
+    "ağırlık > 0" ile süzüyor. Bu yüzden `SpawnElement.spawnWeight`
+    niteliği `[Range(0, 100)]` — alt sınır 1 olsaydı Inspector sıfırları
+    sessizce 1'e çekerdi.
+  - **Ağırlık değişirse** `Tools/sim_balance.py` yeniden koşturulur,
+    `docs/BALANCE_ANALYSIS.md` 6. bölüm güncellenir, **yıldız hamle
+    sınırları yeniden kalibre edilir** (hamle dağılımı değişir) ve
+    `SpawnPoolTests` yeşil kalmalıdır.
+  - Ölçüm: `SpawnPoolTests` (negatif ağırlık yok, bölüm toplamı 0 değil,
+    0 ağırlıklı taş 4000 çekilişte doğmuyor, her hedef üretilebilir,
+    hiçbir tarif erişilemez değil).
 - **Çekirdek döngü (13. turda karara bağlandı ve uygulandı):**
   - **Kayma:** Taşlar duvara / önlerindeki engele kadar kayar. `Shift()` tek hücrelik taramayı hiçbir taş ilerlemeyene kadar tekrarlar (en fazla 24 tur güvenlik sınırı). **Aynı hamlede üretilen bileşik o hamlede ikinci kez birleşmez** (2048 kuralı; `mergedThisShift` kümesi). Kayan taşın animasyonu tek `DOLocalMove` ile oynatılır (hücre başına ayrı tween yok).
   - **Spawn (melez):** Birleşme olunca her zaman bir taş gelir. Birleşme olmayan hamlelerde `MergelessMovesPerSpawn = 2` — yani **2 boş hamlede bir taş**. Bu kural **her modda** çalışır. Entropi ceza taşı (5 boş hamle) bundan **bağımsızdır** ve yalnızca Normal + Sınav modunda; **serbest modda (`currentGameMode == 2`) ceza taşı gelmez ve basınç sayacı işlemez**.
@@ -378,10 +398,31 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
   - **Hamle sınırları ÖLÇÜMLE kalibre edilir** (`Tools/sim_stars.py`):
     kazanan oyunların %75'i, yükseltmesiz zeminde. Sınır değişecekse
     araç yeniden koşturulup `docs/DESIGN_TOKENS.md` 13.3 güncellenir.
-    **Tablo 25 Kasım 2026'da ONAYLANDI:** 8 · 11 · 15 · 33 · 29 · 28 · 37.
+    **Tablo 3 Aralık 2026'da yeniden kalibre edildi ve ONAY BEKLİYOR:**
+    8 · 11 · 16 · 37 · 30 · 38 · 43 (eski onaylı tablo
+    8 · 11 · 15 · 33 · 29 · 28 · 37 geçersiz — denge turu L4–L7'yi
+    kolaylaştırdı ve ölçüm referans bota geçti).
+    **Sınır değişse bile kazanılmış yıldız DÜŞMEZ:** maske `Record`
+    içinde OR ile birikir, hiçbir yol bit düşürmez
+    (`StarTests.SinirDegisse_KazanilmisYildizDusmez`).
     Yükseltmeler geldiğinde kalibrasyonun bozulmaması
     `docs/ECONOMY_PROPOSAL.md` §3.1'de şart olarak duruyor.
   - Ölçüm: `StarTests`, `StarWiringTests`, `StarFitTests`.
+- **Referans bot (`sim_core_loop.REFERANS_BOT`):** bütün ölçüm araçları
+  **aynı** botu kullanır — bugünkü kurallar (melez doğma, duvara kadar
+  kayma, entropi cezası) + **katalizörün BEDAVA Joker hakkı**; ücretli
+  Joker ve ipucu YOK (ikisi de ★3'ü bozar, yani bot kazandığı her oyunda
+  ★3'ü de alır). Parçalama hamle saymaz, doğuş tetiklemez, puan
+  harcamaz; şarj o hamledeki birleşme sayısı kadar artar ve artan şarj
+  taşınır (`GridManager.AddCatalystCharge`). Kurban sezgisi: zincir dışı
+  (+100) ve tahtada eşi olmayan (+50) taş, 13 hücre dolunca ya da tahta
+  kilitlenince. Giriş noktaları: `play_reference` (tam oyun) ve
+  `referans_game` (kendi döngüsünü yazan araçlar için).
+  **Yeni bir ölçüm aracı bu botu kullanmak zorundadır**; farklı bot
+  kullanan iki araç aynı oyunu farklı ölçer ve sınırlar birbirinden
+  kopuk çıkar (`sim_balance` + `sim_stars` + `sim_xp` üçü de bağlı).
+  Katalizör `sim_core_loop.Game` içinde **varsayılan KAPALI**, çünkü o
+  aracın kendi çıktısı önce/sonra karşılaştırması için sabit kalmalı.
 - **`Tools/sim_stars.py`:** yıldız hamle sınırlarını ölçer (bölüm başına
   N tohum, kazanan oyunların hamle dağılımı). `sim_core_loop` üzerine
   kurulu, onun çıktısını değiştirmez.
@@ -419,5 +460,5 @@ Açık kalanlar:
 - Joker / revive silme hatası (DOKill ile iptal olan Destroy)
 - Entropi uyarısının yanlış metne yazılması
 - TotalAccidents / flashcard / mentor ipucu özelliklerinin anlamı
-- **L4–L7 dengesi** — 13. turda bilerek ele alınmadı. Ölçüm var: Na ağırlığını yarıya indirmek L4'ü %13→%30, L6'yı %11→%20 çıkarıyor; Ca'yı yarıya indirmek L6'yı %11→%20 çıkarırken L5'i %30→%27 düşürüyor (L5/L7 hedeflerinde CaO ve CaCO₃ var). Uygulanmadı, denge turuna bırakıldı.
+- ~~**L4–L7 dengesi**~~ — **3 Aralık 2026'da kapandı.** Zincir dışı doğma ağırlıkları zayıflatıldı (L4 f=0,25 · L5 f=0,35 · L6 f=0,50 · L7 f=0); kazanma %84/%70/%64/%27. L7 için önerilen içerik değişikliği (tek hedef) UYGULANMADI. Ayrıntı: `docs/BALANCE_ANALYSIS.md` 6.
 - **Na₂ / Ca₂ tarifleri** — bilerek eklenmedi (karar).

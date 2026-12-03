@@ -1,12 +1,39 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 25 Kasım 2026 · **Dal:** `stars` (Faz 2 / Adım 2.2, PR açık — birleştirilmedi)
+**Tarih:** 3 Aralık 2026 · **Dal:** `balance-apply` (Faz 2 ara adım, PR açık — birleştirilmedi)
 
-> **FAZ 2 / 2.2 AÇIK PR.** Üç yıldız sistemi kuruldu: kurallar, hamle
+> **DENGE UYGULAMASI AÇIK PR.** L4–L7'nin zincir dışı doğma ağırlıkları
+> zayıflatıldı (**L4 f=0,25 · L5 f=0,35 · L6 f=0,50 · L7 f=0,00**;
+> L1–L3 değişmedi). Kazanma oranı %42/%39/%25/%6 → **%84/%70/%64/%27**
+> (referans bot, 1200 tohum). Yalnızca `spawnWeight` DEĞERLERİ yazıldı
+> (17 satır); tarif tablosu, hedef bileşikler, başlangıç taşı, puanlama
+> ve bedeller değişmedi.
+>
+> **ÖNCE ÖLÇÜM DÜZELTİLDİ:** bot katalizörün bedava Joker hakkını
+> kullanmıyordu. **Referans bot** (`sim_core_loop.REFERANS_BOT`)
+> kuruldu; `sim_balance`, `sim_stars` ve `sim_xp` üçü de onu kullanıyor.
+> Bu tek başına L4'ü %30 → %41 çıkardı, yani onaylanan f değerleri
+> hedef eğriyi 6–13 puan aşıyordu ve brifin kuralı gereği her bölümde
+> **bir basamak zayıf** f seçildi.
+>
+> **L7 karar kuralının (c) dalına düştü:** f=0 ile %26,9, eşik %35.
+> Kural (b) (f=0 + zincir ağırlığı ×1,5/×2) **matematiksel olarak
+> etkisiz** çıktı — f=0 sonrası havuz tamamen zincir olduğu için bütün
+> ağırlıkları sabitle çarpmak dağılımı değiştirmiyor (üç ölçüm birebir
+> %26,9). İçerik değişikliği (tek hedef, %42,6) UYGULANMADI; kullanıcı
+> **%27'yi kabul etti**. L7 artık şansa bağlı değil: beceri payı
+> 0 → +10, iyi oyuncunun tavanı %16 → %66.
+>
+> **HAMLE SINIRLARI YENİDEN KALİBRE EDİLDİ ve ONAY BEKLİYOR:**
+> 8 · 11 · 16 · 37 · 30 · 38 · 43 (eski onaylı tablo
+> 8 · 11 · 15 · 33 · 29 · 28 · 37). Kazanılmış yıldızlar silinmiyor
+> (maske OR ile birikir; `StarTests.SinirDegisse_KazanilmisYildizDusmez`).
+> Rütbe eşikleri değişmedi, süre tahminleri kısaldı
+> (`docs/DESIGN_TOKENS.md` 12.2).
+>
+> **FAZ 2 / 2.2 BİRLEŞTİ (PR #32).** Üç yıldız sistemi: kurallar, hamle
 > sınırları (ölçümle kalibre), kayıt sürüm 5, sonuç kartı · hub · bölüm
-> haritası. **Hamle sınırı tablosu KULLANICI ONAYI BEKLİYOR**
-> (`docs/DESIGN_TOKENS.md` 13.3). Zorluğa dokunulmadı; L4–L7 gözlemi
-> 13.5'te.
+> haritası.
 >
 > **FAZ 2 / 2.1 BİRLEŞTİ (PR #31).** XP, rütbe ve rozet sistemi; rütbe
 > adları/eşikleri, rozet listesi/görselleri ve Araştırma Puanı tasarımı
@@ -172,16 +199,12 @@ Bu belge projeye ara verirken bırakılan durumu özetler. Ayrıntılı kurallar
 - **Yıldızlar (2.2).** Üç yıldızlık yer hem kahraman kartta hem bölüm sonu sonuç kartında KURULU ama `HubFeatures.Stars` / `ResultCard.starsEnabled` ile gizli. Yıldız XP'si (`ProgressionTable.StarXp = 20`) ve "Üç Yıldızlı Bölüm" rozeti de tanımlı ama `XpSources.Stars` / `Badges` ile kapalı; 2.2'de tek satır açılır.
 - ~~**XP'nin kaynağı — KURAL.**~~ **2.1'de UYGULANDI:** XP `LevelRun.EarnedScore`'dan besleniyor, `HubFeatures.RankAndXp` açıldı.
 - **`totalScore` hâlâ ÖLÜ-KAYIT.** `SaveService.AddLevelScore` yazıyor, hiçbir ekran göstermiyor. XP ondan beslenmiyor. `docs/ECONOMY_PROPOSAL.md` kaldırılmasını ve yerini Araştırma Puanı'nın almasını öneriyor (bkz. `docs/STATS_INVENTORY.md`).
-- **L4–L7 dengesi — ANALİZ BİTTİ, uygulama bekliyor.** Tam teşhis ve
-  seçenek tabloları `docs/BALANCE_ANALYSIS.md` (araç:
-  `Tools/sim_balance.py`). Özet: kaybetmelerin **%100'ü tahta dolması**;
-  L3 → L4 adımı dört şeyi aynı anda değiştiriyor (başlangıç taşı 4→7,
-  hedef 1→2, derinlik 2→3, zincir taşı 6→12); L4–L6 aslında adil
-  (tohumların %57–70'i kazanılabiliyor, bot zayıf), **L7 gerçekten
-  doğmaya bağlı** (herhangi bir stratejiyle %12, beceri payı 0).
-  Önerilen tek kaldıraç: zincir dışı doğma ağırlığını bölüm bazında
-  zayıflatmak — L7'de iyi oyuncunun oranını %9 → %55 çıkarıyor,
-  içerik değişmiyor. **Uygulama ayrı bir dal ve onay turu ister.**
+- ~~**L4–L7 dengesi — ANALİZ BİTTİ, uygulama bekliyor.**~~
+  **3 Aralık 2026'da UYGULANDI** (`balance-apply`, PR açık). Teşhis
+  (kaybetmelerin %100'ü tahta dolması; L3 → L4 adımı dört şeyi aynı
+  anda değiştiriyor) ve seçenek tabloları `docs/BALANCE_ANALYSIS.md`
+  1–5'te; uygulama, referans bot ve L7 kararı 6'da. Kalan tek açık
+  madde: **hamle sınırı tablosu onay bekliyor** ve cihaz testi.
 
 **2.1'de ONAYLANAN (25 Kasım 2026):**
 - **Rütbe adları ve eşikleri** — `docs/DESIGN_TOKENS.md` 12.1 / 12.2.
@@ -256,9 +279,13 @@ oyuncuda ikisi şeritte alt alta görünüyor
 **Faz 6'ya ertelenenler:** İngilizce çeviri (sözlükte 184 anahtar, 165'i çevrilmedi) ve `docs/NEXT_3B.md`'deki görsel/temizlik notları.
 
 **Açık kalanlar:**
-- **L4–L7 dengesi** — analizi bitti (`docs/BALANCE_ANALYSIS.md`),
-  uygulanmadı. Öneri ve yeniden ayarlanacaklar (yıldız hamle sınırları,
-  rütbe süre tahminleri) o belgenin 5. bölümünde.
+- ~~**L4–L7 dengesi**~~ — **uygulandı** (`docs/BALANCE_ANALYSIS.md` 6).
+  Yeniden ayarlananlar bitti: yıldız hamle sınırları (ONAY BEKLİYOR),
+  rütbe süre tahminleri, bölüm çözülebilirliği kapısı.
+- **L7 %27'de kaldı** (hedef eğri %45 diyordu). Yalnızca spawn
+  ağırlığıyla ulaşılabilen tavan bu; %45 ancak hedef sayısını bire
+  indirerek gelir (%42,6) ve bu içerik değişikliği **bilinçli olarak
+  yapılmadı**. İleride istenirse ölçüm hazır: `BALANCE_ANALYSIS` 6.3.
 - **Joker / revive silme hatası** — `DOKill` ile iptal olan `Destroy`.
 - **Entropi uyarısının yanlış metne yazılması.**
 - **İstatistiklerin anlamı** — "TEORİK BAŞARI" yalnızca ikinci şans quizi cevaplanınca değişiyor; "LABORATUVAR KAZASI" oyuncuya ne anlattığı tasarım kararı bekliyor.

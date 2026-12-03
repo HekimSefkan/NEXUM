@@ -735,20 +735,32 @@ Eşikler uydurulmadı: `Tools/sim_xp.py` kazanılan puanı ölçtü,
 | 1 | Çırak | 0 | — | başlangıç | — |
 | 2 | Stajyer | 150 | +150 | evet | **ilk oturum** (L1 + L2) |
 | 3 | Laborant | 400 | +250 | evet | L1–L3 + ~8 tarif (~15 dk) |
-| 4 | Araştırmacı | 800 | +400 | evet | L1–L4 + ~15 tarif + birkaç soru (~1 sa) |
-| 5 | Kimyager | 1400 | +600 | evet | 7 bölüm + 21 tarif + ~20 soru |
+| 4 | Araştırmacı | 800 | +400 | evet | L1–L4 + ~15 tarif + birkaç soru (~30–40 dk) |
+| 5 | Kimyager | 1400 | +600 | evet | 7 bölüm + 21 tarif + ~20 soru (birkaç oturum) |
 | 6 | Baş Kimyager | 2400 | +1000 | **hayır** | Faz 3 (günlük bulmaca) sonrası |
 | 7 | Nobel Adayı | 4000 | +1600 | **hayır** | Faz 3–5 içerikleri sonrası |
 
-**Ölçülen değerler** (`RankTableTests`, bugünkü içerikle):
+**Ölçülen değerler** (`RankTableTests`, bugünkü içerikle;
+3 Aralık 2026 denge turundan sonra yeniden ölçüldü):
 
-- ilk oturum: L1 sonu **131 XP** (hâlâ Çırak), L2 sonu **232 XP** → Stajyer
-- bugünkü tavan: bölüm 677 + tarif 630 + quiz 432 = **1739 XP** → **5/7**
+- ilk oturum: L1 sonu **131 XP** (hâlâ Çırak), L2 sonu **231 XP** → Stajyer
+- bugünkü tavan: bölüm 691 + tarif 630 + quiz 432 = **1753 XP** → **5/7**
+  (eski ölçümde 1739; bölüm payı 677 → 691 çıktı çünkü kolaylaşan
+  L4–L7'de kazanan oyunun puanı arttı)
+- bu tavan **yıldız XP'sini SAYMIYOR** (2.2'de eklendi, `RankTableTests`
+  tavan hesabına girmedi): 21 yıldız × 20 = +420 ile tavan ~2176 olur,
+  **rütbe yine 5/7** (Baş Kimyager eşiği 2400)
 - aralıklar: 150 / 250 / 400 / 600 / 1000 / 1600 (oran ≈ 1,6; her aralık
   bir öncekinden büyük — test bunu zorunlu kılıyor)
 
+**Eşikler DEĞİŞMEDİ, süreler kısaldı.** Denge turu L4–L7'yi
+kolaylaştırdı (bot ölçümünde kazanma **%3–%37 → %27–%84**), yani aynı
+XP daha az denemeyle geliyor. **Tavan bundan etkilenmiyor**: bölüm
+XP'si "en iyi sonuç defteri" (`levelXpGranted`), yani bölümü daha sık
+bitirmek XP vermiyor — yalnızca daha İYİ bitirmek farkı veriyor.
+
 **Tahmini süreler tahmindir**, ölçüm değil: oyuncu hızına ve L4–L7
-kazanma oranına bağlı (bot ölçümünde %3–%37). Kesin olan, XP'nin
+kazanma oranına bağlı (bot ölçümünde %27–%84). Kesin olan, XP'nin
 nereden geldiği ve tavanın nerede olduğu.
 
 ## 12.3 XP miktarları
@@ -903,32 +915,60 @@ karma), birleşme puanı (sınav modunda ×2).
 > kullanma" kalıyor. Karşılığında oyuncu ipucu desteğinden tamamen
 > vazgeçiyor ve puan ×2 alıyor. **Bu bir gözlem; zorluğa dokunulmadı.**
 
-## 13.3 Hamle sınırları — ONAYLANDI (25 Kasım 2026)
+## 13.3 Hamle sınırları — ONAY BEKLİYOR (3 Aralık 2026 kalibrasyonu)
 
-> **Bu tablo artık bir KARAR, öneri değil.** Bir sınır değişecekse:
-> `StarRules.MoveLimits` düzenlenir, `Tools/sim_stars.py` yeniden
-> koşturulur, aşağıdaki iki tablo güncellenir ve `StarTests` yeşil
-> kalmalıdır (sınır tablosunun bölüm sayısı kadar ve pozitif olması
-> testle zorunlu). Yükseltmeler geldiğinde kalibrasyonun bozulmaması
-> `docs/ECONOMY_PROPOSAL.md` §3.1'de şart olarak duruyor.
+> **Bu tablo bir ÖNERİDİR, karar değil.** 25 Kasım 2026'da onaylanan
+> tablo (8 · 11 · 15 · 33 · 29 · 28 · 37) **geçersiz kaldı**: denge
+> turu L4–L7'yi kolaylaştırdı ve ölçüm hatası düzeltildi (bot artık
+> katalizörün bedava Joker hakkını kullanıyor, bkz.
+> `docs/BALANCE_ANALYSIS.md` 6.1). İkisi birlikte kazanan oyunların
+> hamle dağılımını değiştirdi, yani eski sınırlar artık başka bir
+> oyunu ölçüyor. Yeni tablo **kullanıcı onayı bekliyor**.
+> Bir sınır değişecekse: `StarRules.MoveLimits` düzenlenir,
+> `Tools/sim_stars.py` yeniden koşturulur, aşağıdaki iki tablo
+> güncellenir ve `StarTests` yeşil kalmalıdır (sınır tablosunun bölüm
+> sayısı kadar ve pozitif olması testle zorunlu). Yükseltmeler
+> geldiğinde kalibrasyonun bozulmaması `docs/ECONOMY_PROPOSAL.md`
+> §3.1'de şart olarak duruyor.
 
 Oyunda rastgele doğma var, yani tek bir "optimal hamle sayısı" yok.
 Sınır tek koşudan değil **dağılımdan** türetildi: `Tools/sim_stars.py`,
-bölüm başına **2000 tohum**, derinlik-2 bot, yükseltmesiz zemin.
+bölüm başına **2000 tohum**, derinlik-2 **referans bot**, yükseltmesiz
+zemin. Yöntem 25 Kasım ölçümüyle aynı; değişen yalnızca bot (bedava
+Joker) ve bölüm ağırlıkları.
 
 | bölüm | kazanma | kazanan örneklem | medyan | %75 | %90 | **SINIR** | ★2 oranı (kazananlarda) | ★2 (tüm denemeler) | ★3 oranı |
 |---|---|---|---|---|---|---|---|---|---|
 | L1 | 100% | 2000 | 5 | 8 | 12 | **8** | 77% | 77% | 100% |
-| L2 | 100% | 1995 | 7 | 11 | 16 | **11** | 77% | 77% | 100% |
-| L3 | 98% | 1970 | 8 | 15 | 23 | **15** | 76% | 74% | 98% |
-| L4 | 25% | 507 | 27 | 33 | 37 | **33** | 78% | 20% | 25% |
-| L5 | 28% | 556 | 22 | 29 | 32 | **29** | 79% | 22% | 28% |
-| L6 | 17% | 343 | 20 | 28 | 34 | **28** | 77% | 13% | 17% |
-| L7 | 3% | 60 | 31 | 37 | 41 | **37** | 75% | 2% | 3% |
+| L2 | 100% | 1997 | 7 | 11 | 16 | **11** | 77% | 77% | 100% |
+| L3 | 99% | 1987 | 8 | 16 | 24 | **16** | 77% | 76% | 99% |
+| L4 | 84% | 1681 | 28 | 37 | 47 | **37** | 76% | 64% | 84% |
+| L5 | 71% | 1426 | 22 | 30 | 36 | **30** | 78% | 56% | 71% |
+| L6 | 63% | 1260 | 27 | 38 | 48 | **38** | 75% | 47% | 63% |
+| L7 | 27% | 548 | 34 | 43 | 51 | **43** | 76% | 21% | 27% |
 
-**Kabul şartı karşılandı:** her bölümde ★2 ve ★3 oranı sıfırın üstünde,
-yani ikisi de ulaşılabilir. Örneklem her bölümde 60+ kazanan oyun;
-küçük örneklem uyarısı yok.
+**Eskiye göre ne değişti:**
+
+| bölüm | 25 Kasım | **3 Aralık** | fark | neden |
+|---|---|---|---|---|
+| L1 | 8 | 8 | 0 | — |
+| L2 | 11 | 11 | 0 | — |
+| L3 | 15 | **16** | +1 | havuzu DEĞİŞMEDİ; fark yalnızca referans bottan (L3'te oyun başına ~0,1 bedava Joker) |
+| L4 | 33 | **37** | +4 | f=0,25 ile kazanma %25 → %84; örneklem 507 → 1681, artık yavaş kazanışlar da dağılımda |
+| L5 | 29 | **30** | +1 | f=0,35, kazanma %26 → %71 |
+| L6 | 28 | **38** | +10 | f=0,50, kazanma %16 → %63; eski örneklem (343) şanslı hızlı oyunlara yatkındı |
+| L7 | 37 | **43** | +6 | f=0, kazanma %3 → %27; örneklem 60 → 548 |
+
+En büyük sapma L6 ve nedeni örneklem yanlılığı: %16 kazanma oranında
+dağılıma yalnızca **şanslı ve hızlı** oyunlar giriyordu (343 örnek,
+medyan 20). %63'te yavaş kazanışlar da sayılıyor (1260 örnek, medyan
+27). Yani eski 28 "L6'yı kazananların çoğu" değil "L6'yı şansla
+kazananların çoğu" demekti.
+
+**Kabul şartı karşılandı:** her bölümde ★2 ve ★3 oranı sıfırın
+üstünde, yani ikisi de ulaşılabilir. Örneklem her bölümde 548+
+kazanan oyun (önceki ölçümde en küçüğü 60'tı); küçük örneklem uyarısı
+yok.
 
 **Neden %75 ve neden yuvarlanmadı.** %75, "yetkin bir oyuncunun dört
 koşusundan üçü" demek: ★2 bir ödül olacak kadar zor, erişilemez olacak
@@ -938,45 +978,54 @@ kadar değil. Alternatifler ölçüldü:
 |---|---|---|---|---|
 | L1 | 5 | 6 | **8** | 12 |
 | L2 | 7 | 9 | **11** | 16 |
-| L3 | 8 | 10 | **15** | 23 |
-| L4 | 27 | 35 | **33** | 37 |
-| L5 | 22 | 29 | **29** | 32 |
-| L6 | 20 | 26 | **28** | 34 |
-| L7 | 31 | 40 | **37** | 41 |
+| L3 | 8 | 10 | **16** | 24 |
+| L4 | 28 | 36 | **37** | 47 |
+| L5 | 22 | 29 | **30** | 36 |
+| L6 | 27 | 35 | **38** | 48 |
+| L7 | 34 | 44 | **43** | 51 |
 
-Medyan×1,3 L4 ve L7'de %90'ı aşıyor (35 > 37'nin altı değil; 40 > 37),
-yani oralarda ★2 neredeyse otomatik olurdu. %90 ise ★2'yi "bitirdiysen
-aldın"a çevirirdi. Beşin katlarına **yuvarlanmadı**: L2'yi 11'den 15'e
-çıkarmak sınırı %90'ın üstüne taşıyıp ikinci yıldızı anlamsızlaştırıyor.
+Medyan×1,3 artık %75'in biraz altında kalıyor (L4 36 < 37, L6 35 < 38,
+L7 44 > 43) — yani iki ölçüt yakınsadı ve seçim L1–L3 dışında pratik
+olarak fark etmiyor. %90 ise hâlâ ★2'yi "bitirdiysen aldın"a
+çevirirdi (L4'te 47, medyanın 1,7 katı). Beşin katlarına
+**yuvarlanmadı**: L2'yi 11'den 15'e çıkarmak sınırı %90'ın üstüne
+taşıyıp ikinci yıldızı anlamsızlaştırıyor.
 
-**Botun gücü sınırı neredeyse hiç değiştirmiyor** (600 tohum, aynı
+**Botun gücü sınırı neredeyse hiç değiştirmiyor** (500 tohum, aynı
 tohum kümesi):
 
-| bölüm | d1 kazanma | d1 %75 | d2 kazanma | d2 %75 | fark |
-|---|---|---|---|---|---|
-| L1 | 100% | 8 | 100% | 8 | 0 |
-| L2 | 100% | 10 | 100% | 11 | +1 |
-| L3 | 96% | 17 | 98% | 16 | −1 |
-| L4 | 20% | 31 | 24% | 32 | +1 |
-| L5 | 22% | 29 | 27% | 28 | −1 |
-| L6 | 13% | 28 | 18% | 27 | −1 |
-| L7 | 2% | 35 | 2% | 38 | +3 |
+| bölüm | d1 %75 | d2 %75 | fark |
+|---|---|---|---|
+| L1 | 8 | 8 | 0 |
+| L2 | 11 | 11 | 0 |
+| L3 | 18 | 16 | −2 |
+| L4 | 37 | 37 | 0 |
+| L5 | 31 | 30 | −1 |
+| L6 | 37 | 39 | +2 |
+| L7 | 45 | 44 | −1 |
 
-Daha güçlü bot daha SIK kazanıyor ama aynı sayıda hamlede bitiriyor
-(fark ±1, yalnızca en küçük örneklemli L7'de 3). Yani sınır çözücü
-gücüne duyarsız; derinlik-2 yeterli bir temel.
+Fark ±2; sınır çözücü gücüne duyarsız, derinlik-2 yeterli bir temel.
 
 **Kalibrasyon YÜKSELTMESİZ zeminde yapıldı.** Araştırma Puanı
 yükseltmeleri (`docs/ECONOMY_PROPOSAL.md`) bölümleri kolaylaştıracak;
 sınırlar onlar yokken ölçüldü ve uygulama turunun bunu bozmaması
 gerekiyor (aynı belgenin §3'üne şart olarak yazıldı).
 
-**Botun sınırı, gizlenmiyor:** bot ipucu, Joker ve geri alma
-KULLANMAZ. ★3'ün koşulu zaten "yardımsız bitirme" olduğu için botun
-kazandığı her oyun ★3'ü de alır — yani **★3 oranı = kazanma oranı**.
-Bu kuralın tanımı, ölçümün kusuru değil. Buna karşılık gerçek oyuncu
-ipucu ve geri almayla L4–L7'de bottan çok daha sık kazanacak; ★3 ise
-tam da o yardımları kullanmamayı istediği için zor kalacak.
+**Botun sınırı, gizlenmiyor:** referans bot katalizörün **bedava**
+Joker hakkını kullanır (★3'ü bozmaz), ama ipucu, **ücretli** Joker ve
+geri alma KULLANMAZ. ★3'ün koşulu zaten "yardımsız bitirme" olduğu
+için botun kazandığı her oyun ★3'ü de alır — yani **★3 oranı =
+kazanma oranı**. Bu kuralın tanımı, ölçümün kusuru değil. Buna karşılık
+gerçek oyuncu ipucu ve geri almayla L4–L7'de bottan daha sık
+kazanacak; ★3 ise tam da o yardımları kullanmamayı istediği için zor
+kalacak.
+
+**Kazanılmış yıldızlar silinmiyor.** Sınır değişse bile kayıttaki
+maske olduğu gibi kalır: `StarService.Record` maskeyi OR ile biriktirir
+ve hiçbir yol bit **düşürmez**. Sınırın yükselmesi eski bir ★2'yi
+geçersiz kılmaz, düşmesi de geri almaz; yalnızca bundan sonraki
+oynanışlar yeni sınıra göre değerlendirilir. Ölçüm:
+`StarTests.SinirDegisse_KazanilmisYildizDusmez`.
 
 ## 13.4 Kayıt
 
@@ -996,10 +1045,18 @@ geçmişi ister ve ikisi de 2.2 öncesinde hiç kaydedilmedi. Son bölüm
 muhafazakâr sayılmaz — bitirmek de yalnızca açmak da aynı değeri
 bırakıyor (XP'nin geriye dönük hesabıyla aynı kural).
 
-## 13.5 L4–L7 denge gözlemi (yalnızca GÖZLEM, değişiklik yok)
+## 13.5 L4–L7 denge gözlemi → KAPANDI (3 Aralık 2026)
 
-Yıldız kalibrasyonu yan ürün olarak zorluk verisi üretti. **Bu turda
-hiçbir denge değeri değiştirilmedi**; aşağısı denge turu için veri.
+> **Bu gözlem ele alındı.** Teşhis, seçenekler ve uygulama:
+> `docs/BALANCE_ANALYSIS.md` (1–5 analiz, **6 uygulama**). Zincir dışı
+> doğma ağırlıkları L4 f=0,25 · L5 f=0,35 · L6 f=0,50 · L7 f=0 ile
+> zayıflatıldı; kazanma oranları %25/%26/%16/%3 → **%84/%70/%64/%27**.
+> Aşağıdaki dört madde o turun GİRDİSİYDİ; tarih kaydı olarak duruyor.
+> Dikkat: aşağıdaki oranlar katalizörün bedava Joker hakkını saymayan
+> eski botla ölçüldü (bkz. BALANCE_ANALYSIS 6.1).
+
+Yıldız kalibrasyonu yan ürün olarak zorluk verisi üretti. **O turda
+hiçbir denge değeri değiştirilmedi**; aşağısı denge turu için veriydi.
 
 1. **L3 ile L4 arasında uçurum var.** Kazanma oranı %98'den %25'e
    düşüyor — tek adımda 73 puan. Medyan hamle de 8'den 27'ye çıkıyor.
@@ -1014,6 +1071,7 @@ hiçbir denge değeri değiştirilmedi**; aşağısı denge turu için veri.
 4. 13. turun ölçümü duruyor ve bu veriyle uyumlu: Na ağırlığını yarıya
    indirmek L4'ü %13→%30, L6'yı %11→%20 çıkarıyordu.
 
-Denge turu başlarsa önerilen sıra: önce L3→L4 geçişi, sonra L7'nin
-hedef sayısı ya da spawn havuzu. Ölçüm aracı hazır:
+Denge turu bu sırayı izledi: L3→L4 geçişi ve L7 birlikte ele alındı,
+L7'nin **hedef sayısına dokunulmadı** (yalnızca spawn havuzu). Ölçüm
+araçları: `python Tools/sim_balance.py hepsi` ve
 `python Tools/sim_stars.py 2000 2`.
