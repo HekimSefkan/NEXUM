@@ -252,7 +252,13 @@ public static class CodeStrings
         [EncyclopediaSynthesis] = "Sentez: {0}",
         [EncyclopediaBasicElement] = "Temel element",
 
-        [ProfileDefaultName] = "Baş Kimyager",
+        // 2.3: eski varsayilan "Baş Kimyager" 6. rütbenin ADIYDI; adsız
+        // oyuncuda profil şeridinde ad ve rütbe alt alta aynı metni
+        // yazıyordu (docs/device-shots/ana-menu_1080x1920.png). "Gözlemci"
+        // kayıt ekranındaki "Gözlemci Kaydı (İsimsiz Ağ)" metniyle tutarlı.
+        // RankTableTests varsayılan adın hiçbir rütbe adıyla çakışmadığını
+        // ölçüyor.
+        [ProfileDefaultName] = "Gözlemci",
         [ProfileNoEmail] = "E-posta bağlanmadı",
         [ProfileInvalidEmail] = "<color=red>Kabul edilmeyen E-Posta formatı!</color>",
 

@@ -419,8 +419,8 @@ MonoBehaviour:
     turkish: 'Bu hafta: {0}'
     english: 'This week: {0}'
   - key: profile.default_name
-    turkish: "Ba\u015F Kimyager"
-    english: "Ba\u015F Kimyager"
+    turkish: "G\xF6zlemci"
+    english: "G\xF6zlemci"
   - key: profile.invalid_email
     turkish: "<color=red>Kabul edilmeyen E-Posta format\u0131!</color>"
     english: "<color=red>Kabul edilmeyen E-Posta format\u0131!</color>"
