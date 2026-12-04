@@ -36,8 +36,36 @@ Sınav modunda **×2**.
 | ara bileşik | `H₂ + O → H₂O`, `Cl₂ + Na → NaCl` | 30 |
 | hedef bileşik | `CaO + CO₂ → CaCO₃`, `NH₃ + O₂ → NO` | 50 |
 
+> ### ⚠ BU BELGENİN SAYILARI BAYATLADI (3 Aralık 2026)
+>
+> Denge turu L4–L7'nin doğma ağırlıklarını değiştirdi ve ölçüm referans
+> bota geçti (`docs/BALANCE_ANALYSIS.md` 6). Aşağıdaki **kazanılan puan,
+> kazanma oranı ve arz/liste aritmetiği o değişiklikten ÖNCEKİ ölçüme
+> dayanıyor**. Yeni ölçüm (`Tools/sim_xp.py` 400 oyun, referans bot):
+>
+> | | L1 | L2 | L3 | L4 | L5 | L6 | L7 | toplam |
+> |---|---|---|---|---|---|---|---|---|
+> | kazanılan puan (eski) | 58 | 57 | 81 | 251 | 215 | 204 | 430 | 1296 |
+> | **kazanılan puan (yeni)** | 57 | 56 | 82 | **281** | 209 | **298** | **389** | **1372** |
+> | kazanma oranı (eski) | %100 | %100 | %100 | %13 | %37 | %15 | %3 |
+> | **kazanma oranı (yeni)** | %100 | %100 | %99 | **%84** | **%74** | **%61** | **%28** |
+>
+> Toplam bütçe neredeyse aynı (1296 → 1372), ama **bölümler arası
+> dağılım ve özellikle KAZANMA ORANI değişti** — ve RP arzı "bölümü
+> bitirmek" üzerinden hesaplandığı için arz tarafı doğrudan etkilenir:
+> eskiden L4–L7 pratikte kapalıydı, şimdi değil. Yani §3'teki
+> **491 RP arz / 470 RP liste dengesi uygulama turunda YENİDEN
+> TÜRETİLMELİDİR**; "liste arza sığsın" kararı (onaylanmış) geçerli
+> kalıyor, sığdığı sayı geçerli değil.
+>
+> §1.3'teki asıl bulgu DEĞİŞMEDİ: L1–L3'te yardım bölümün tüm
+> kazancına eşit ya da üstünde (bütçe bağlayıcı), L4–L7'de bütçe rahat
+> ama hak sayısı bağlayıcı. Denge turu bu iki uçtan hiçbirine
+> dokunmadı; yalnızca L4–L7'nin bitirilebilirliğini artırdı.
+
 Bölüm başına **kazanılan** puan (ölçüm: `Tools/sim_xp.py`, 80 oyun,
-derinlik-2 bot, kazanan oyunların ortalaması):
+derinlik-2 bot, kazanan oyunların ortalaması — **bayat, yukarıdaki
+uyarıya bakın**):
 
 | | L1 | L2 | L3 | L4 | L5 | L6 | L7 | toplam |
 |---|---|---|---|---|---|---|---|---|
@@ -256,8 +284,11 @@ koyuyor. İkisi de **uygulama turunun kabul kriteridir**.
 **Şart 1 — Yıldız sınırları yükseltmesiz zeminde kalibre edildi;
 yükseltmeler ★3'ü önemsizleştirmemeli.**
 
-`docs/DESIGN_TOKENS.md` 13.3'teki hamle sınırları (8 / 11 / 15 / 33 /
-29 / 28 / 37) **yükseltme yokken** ölçüldü. Listedeki dört oynanış
+`docs/DESIGN_TOKENS.md` 13.3'teki hamle sınırları **yükseltme yokken**
+ölçüldü. (3 Aralık 2026'da yeniden kalibre edildiler ve **onay
+bekliyor**: 8 / 11 / 16 / 37 / 30 / 38 / 43; eski tablo 8 / 11 / 15 /
+33 / 29 / 28 / 37'ydi. Şartın kendisi değişmiyor — hangi sayı olursa
+olsun yükseltmeler o sınırları önemsizleştirmemeli.) Listedeki dört oynanış
 yükseltmesinin üçü doğrudan yıldız ölçütlerine dokunuyor:
 
 | yükseltme | ★2'ye etkisi | ★3'e etkisi |

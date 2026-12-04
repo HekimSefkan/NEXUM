@@ -25,6 +25,8 @@ SCENE = os.environ.get("NEXUM_SCENE") or os.path.join(ROOT, "Assets", "Scenes", 
 
 GRID = 4
 CELLS = GRID * GRID
+# GridManager.CatalystChargeLimit: kac sentezde bir bedava Joker hakki.
+CATALYST_CHARGE_LIMIT = 5
 
 
 # ---------------------------------------------------------------- sahne okuma
@@ -71,7 +73,8 @@ def read_scene():
 # ---------------------------------------------------------------- oyun modeli
 
 class Game:
-    def __init__(self, level, recipe_map, rng, spawn_mode, slide_mode, entropy_limit=5):
+    def __init__(self, level, recipe_map, rng, spawn_mode, slide_mode, entropy_limit=5,
+                 catalyst=False, joker_threshold=13):
         self.level = level
         self.rmap = recipe_map
         self.rng = rng
@@ -84,6 +87,14 @@ class Game:
         self.moves_since_spawn = 0
         self.moves = 0
         self.score = 0
+        # --- Katalizor (bedava Joker) ---------------------------------
+        # Varsayilan KAPALI: sim_core_loop'un kendi ciktisi degismesin.
+        # Referans bot acar (bkz. play_reference).
+        self.catalyst = catalyst
+        self.joker_threshold = joker_threshold
+        self.catalyst_charge = 0
+        self.free_jokers = 0
+        self.jokers_used = 0
         for _ in range(level["start"]):
             self.spawn()
 
@@ -204,6 +215,7 @@ class Game:
             self.produced[k] += v
 
         if merged > 0:
+            self.add_catalyst_charge(merged)
             self.spawn()
             self.empty_shifts = 0
             self.moves_since_spawn = 0
@@ -227,6 +239,86 @@ class Game:
                     self.spawn()
                     self.empty_shifts = 0
                     self.moves_since_spawn = 0
+        return True
+
+    # --- katalizor / bedava Joker
+    def add_catalyst_charge(self, syntheses):
+        """GridManager.AddCatalystCharge: sentez basina sarj, 5'te bir hak.
+
+        Artan sarj TASINIR (oyundaki while dongusu gibi), sifirlanmaz.
+        """
+        if not self.catalyst or syntheses <= 0:
+            return
+        self.catalyst_charge += syntheses
+        while self.catalyst_charge >= CATALYST_CHARGE_LIMIT:
+            self.catalyst_charge -= CATALYST_CHARGE_LIMIT
+            self.free_jokers += 1
+
+    def _esi_var(self, i):
+        """Tahtada bu tasla birlesebilecek BASKA bir tas var mi?
+
+        Komsuluk aranmaz: taslar kayiyor, uzaktaki es de bulusabilir. Ayni
+        elementten tarifler (N+N->N2) icin iki AYRI tas gerektigi j != i ile
+        saglanir.
+        """
+        v = self.cells[i]
+        for j in range(CELLS):
+            if j == i or self.cells[j] is None:
+                continue
+            if self.merge_result(v, self.cells[j]):
+                return True
+        return False
+
+    def joker_victim(self, wanted):
+        """Parcalanacak tasin indeksi; uygun aday yoksa None.
+
+        Sezgi (brifte istenen): ZINCIR DISI ve ESSIZ tas. Puan yuksek = daha
+        iyi kurban. Puani 0 olan aday (zincirde VE esi tahtada) harcanmaz.
+        """
+        en_iyi, en_iyi_puan = None, 0
+        for i in range(CELLS):
+            if self.cells[i] is None:
+                continue
+            puan = 0
+            if self.cells[i] not in wanted:
+                puan += 100          # hedefe giden agacta hic kullanilmiyor
+            if not self._esi_var(i):
+                puan += 50           # tahtada esi yok, biriken tas
+            if puan > en_iyi_puan:
+                en_iyi, en_iyi_puan = i, puan
+        return en_iyi
+
+    def joker_adimi(self, wanted):
+        """Tahta sikisinca bedava hakki kullanir (esik: joker_threshold).
+
+        Kural TEK yerde: play_game ve sim_balance'in kendi dongulerinin
+        hepsi bunu cagirir, yoksa araclar ayni botu farkli oynatir.
+        """
+        if not self.catalyst:
+            return False
+        if CELLS - len(self.empty_indices()) < self.joker_threshold:
+            return False
+        return self.use_joker(wanted)
+
+    def use_joker(self, wanted, force=False):
+        """Bedava Joker hakki varsa bir tasi parcalar.
+
+        Oyundaki TileInteraction gibi: hamle SAYMAZ, dogus TETIKLEMEZ, puan
+        harcamaz. force=True iken (tahta kilitli) aday puanina bakilmaz.
+        """
+        if not self.catalyst or self.free_jokers <= 0:
+            return False
+        i = self.joker_victim(wanted)
+        if i is None:
+            if not force:
+                return False
+            dolu = [k for k in range(CELLS) if self.cells[k] is not None]
+            if not dolu:
+                return False
+            i = dolu[0]
+        self.free_jokers -= 1
+        self.cells[i] = None
+        self.jokers_used += 1
         return True
 
 
@@ -307,7 +399,8 @@ def search(game, wanted, depth):
 
 
 def play_game(level, recipes, rng, spawn_mode, slide_mode,
-              max_moves=400, entropy_limit=5, depth=1):
+              max_moves=400, entropy_limit=5, depth=1,
+              catalyst=False, joker_threshold=13):
     rmap = {}
     rmap_by_result = defaultdict(list)
     for a, b, res, _ in recipes:
@@ -315,19 +408,60 @@ def play_game(level, recipes, rng, spawn_mode, slide_mode,
         rmap.setdefault(key, res)
         rmap_by_result[res].append((a, b, res))
 
-    game = Game(level, rmap, rng, spawn_mode, slide_mode, entropy_limit)
+    game = Game(level, rmap, rng, spawn_mode, slide_mode, entropy_limit,
+                catalyst=catalyst, joker_threshold=joker_threshold)
     wanted = needed_chain(level, rmap_by_result)
 
     for _ in range(max_moves):
         if game.goals_met():
             return True, game.moves
+        # Katalizor: tahta sikisinca bedava hakki kullan (insan oyuncu da
+        # gostergeyi dolu gorunce kullanir). Hamle saymaz.
+        game.joker_adimi(wanted)
         best, _ = search(game, wanted, depth)
         if best is None:
+            # Tahta kilitli: son care olarak bedava hakki harca.
+            if game.use_joker(wanted, force=True):
+                continue
             return False, game.moves          # hamle yok = oyun sonu
         game.play(best)
         if not game.empty_indices() and not game.has_any_move():
+            if game.use_joker(wanted, force=True):
+                continue
             return game.goals_met(), game.moves
     return game.goals_met(), game.moves
+
+
+# --- REFERANS BOT ---------------------------------------------------------
+# Denge olcumu (sim_balance) ve yildiz kalibrasyonu (sim_stars) AYNI botu
+# kullanir; yoksa iki arac ayni oyunu farkli olcer ve sinirlar tutarsiz olur.
+#
+# Yapilandirma: bugunku oyun kurallari (melez dogus, duvara kadar kayma,
+# entropi cezasi) + KATALIZORUN BEDAVA JOKER HAKKI. Ucretli Joker ve ipucu
+# YOK -- ikisi de ucuncu yildizi bozar, yani referans bot her kazandigi
+# oyunda ucuncu yildizi da alir.
+REFERANS_BOT = dict(spawn_mode="hybrid", slide_mode="full", entropy_limit=5,
+                    catalyst=True, joker_threshold=13)
+
+
+def referans_game(level, rmap, rng, **ek):
+    """Referans bot yapilandirmasiyla bir Game kurar.
+
+    sim_balance kendi oyun dongulerini yaziyor (doluluk izi, gurultu, geri
+    alma); tahtayi bu yardimciyla kurarak ayni yapilandirmayi paylasirlar.
+    """
+    ayar = dict(REFERANS_BOT)
+    ayar.update(ek)
+    return Game(level, rmap, rng, ayar["spawn_mode"], ayar["slide_mode"],
+                ayar["entropy_limit"], catalyst=ayar["catalyst"],
+                joker_threshold=ayar["joker_threshold"])
+
+
+def play_reference(level, recipes, rng, depth=2, **ek):
+    """Referans botla bir oyun oynar; (kazandi_mi, hamle) doner."""
+    ayar = dict(REFERANS_BOT)
+    ayar.update(ek)
+    return play_game(level, recipes, rng, depth=depth, **ayar)
 
 
 def run_scenario(levels, recipes, spawn_mode, slide_mode, runs,

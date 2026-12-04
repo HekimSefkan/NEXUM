@@ -17,7 +17,11 @@ public class LevelGoal
 public class SpawnElement
 {
     public GameObject elementPrefab;
-    [Range(1, 100)] public int spawnWeight; 
+    // 0 = havuzda DURUR ama hicbir zaman dogmaz. GetRandomElementForCurrentLevel'in
+    // kumulatif dongusu 0 agirlikli girdiyi secemez; NexumValidation ve
+    // NexumRecipeCatalog da "agirlik > 0" ile suzuyor. Alt sinir 1 kalirsa
+    // Inspector L7'nin sifirlarini sessizce 1'e cekip dengeyi bozar.
+    [Range(0, 100)] public int spawnWeight; 
 }
 
 // 3. Bölüm (Level) Genel Kuralları

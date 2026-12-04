@@ -10,10 +10,18 @@
 /// <b>Hamle sınırları ÖLÇÜMLE kalibre edildi</b> (<c>Tools/sim_stars.py</c>,
 /// bölüm başına 2000 tohum, derinlik-2 bot): kazanılan oyunların
 /// hamle dağılımının %75'i. Ayrıntı ve tablo: docs/DESIGN_TOKENS.md 13.
-/// <b>SINIRLAR ONAYLANDI (25 Kasım 2026)</b> — bkz. docs/DESIGN_TOKENS.md
-/// 13.3. Değiştirilecekse Tools/sim_stars.py yeniden koşturulur ve o
-/// tablo güncellenir; yükseltmeler geldiğinde kalibrasyonun bozulmaması
+/// <b>SINIRLAR ONAY BEKLİYOR (3 Aralık 2026 kalibrasyonu)</b> — bkz.
+/// docs/DESIGN_TOKENS.md 13.3. 25 Kasım 2026'da onaylanan tablo
+/// (8 · 11 · 15 · 33 · 29 · 28 · 37) geçersiz kaldı: denge turu L4–L7'yi
+/// kolaylaştırdı ve ölçüm hatası düzeltildi (bot artık katalizörün
+/// BEDAVA Joker hakkını kullanıyor — docs/BALANCE_ANALYSIS.md 6.1).
+/// Değiştirilecekse Tools/sim_stars.py yeniden koşturulur ve o tablo
+/// güncellenir; yükseltmeler geldiğinde kalibrasyonun bozulmaması
 /// docs/ECONOMY_PROPOSAL.md §3.1'de şart olarak duruyor.
+///
+/// <b>Sınır değişse bile kazanılmış yıldız DÜŞMEZ:</b> kayıttaki maske
+/// StarService.Record içinde OR ile birikir ve hiçbir yol bit düşürmez
+/// (ölçüm: StarTests.SinirDegisse_KazanilmisYildizDusmez).
 ///
 /// Bu sınıf oyun kurallarını BİLMEZ: mod, ipucu bedeli, Joker bedeli
 /// hep çağıranın işi. Buraya yalnızca "kaç hamle, yardım alındı mı,
@@ -47,7 +55,7 @@ public static class StarRules
     /// yükseltmeleri (Faz 2 sonrası) bölümleri kolaylaştıracak, ama
     /// sınırlar onlar yokken ölçüldü (docs/ECONOMY_PROPOSAL.md §3).
     /// </summary>
-    public static readonly int[] MoveLimits = { 8, 11, 15, 33, 29, 28, 37 };
+    public static readonly int[] MoveLimits = { 8, 11, 16, 37, 30, 38, 43 };
 
     /// <summary>
     /// Bölümün hamle sınırı; tabloda yoksa -1 (ikinci yıldız

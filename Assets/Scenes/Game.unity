@@ -9183,11 +9183,11 @@ MonoBehaviour:
     - elementPrefab: {fileID: 3634079177299486472, guid: 1e729ce8f726e3f429fe863283cdc9a4, type: 3}
       spawnWeight: 25
     - elementPrefab: {fileID: 3634079177299486472, guid: 8ba78bf2d4334b0419a90a5e45fec829, type: 3}
-      spawnWeight: 10
+      spawnWeight: 2
     - elementPrefab: {fileID: 3634079177299486472, guid: 9bc756b9524afec44ae66bd1fa8a4950, type: 3}
-      spawnWeight: 5
+      spawnWeight: 1
     - elementPrefab: {fileID: 3634079177299486472, guid: 930ab50179948a04ea8709f405f40427, type: 3}
-      spawnWeight: 10
+      spawnWeight: 2
     - elementPrefab: {fileID: 3634079177299486472, guid: dccbb0d8176b4df4e986c630b4b8d5f9, type: 3}
       spawnWeight: 15
     - elementPrefab: {fileID: 3634079177299486472, guid: 4c02afbfa76bca6418de11ca336bc0de, type: 3}
@@ -9213,19 +9213,19 @@ MonoBehaviour:
     startingTileCount: 8
     spawnPool:
     - elementPrefab: {fileID: 3634079177299486472, guid: 293d81e9e56243149b4c147559fe8972, type: 3}
-      spawnWeight: 10
+      spawnWeight: 4
     - elementPrefab: {fileID: 3634079177299486472, guid: 1e729ce8f726e3f429fe863283cdc9a4, type: 3}
       spawnWeight: 25
     - elementPrefab: {fileID: 3634079177299486472, guid: 8ba78bf2d4334b0419a90a5e45fec829, type: 3}
-      spawnWeight: 8
+      spawnWeight: 3
     - elementPrefab: {fileID: 3634079177299486472, guid: 9bc756b9524afec44ae66bd1fa8a4950, type: 3}
-      spawnWeight: 7
+      spawnWeight: 2
     - elementPrefab: {fileID: 3634079177299486472, guid: 930ab50179948a04ea8709f405f40427, type: 3}
       spawnWeight: 20
     - elementPrefab: {fileID: 3634079177299486472, guid: dccbb0d8176b4df4e986c630b4b8d5f9, type: 3}
-      spawnWeight: 8
+      spawnWeight: 3
     - elementPrefab: {fileID: 3634079177299486472, guid: 4c02afbfa76bca6418de11ca336bc0de, type: 3}
-      spawnWeight: 10
+      spawnWeight: 4
     - elementPrefab: {fileID: 3634079177299486472, guid: f76af75b4b333584384ebbff7325e064, type: 3}
       spawnWeight: 12
     levelGoals:
@@ -9252,17 +9252,17 @@ MonoBehaviour:
     - elementPrefab: {fileID: 3634079177299486472, guid: 1e729ce8f726e3f429fe863283cdc9a4, type: 3}
       spawnWeight: 22
     - elementPrefab: {fileID: 3634079177299486472, guid: 8ba78bf2d4334b0419a90a5e45fec829, type: 3}
-      spawnWeight: 8
+      spawnWeight: 4
     - elementPrefab: {fileID: 3634079177299486472, guid: 9bc756b9524afec44ae66bd1fa8a4950, type: 3}
-      spawnWeight: 8
+      spawnWeight: 4
     - elementPrefab: {fileID: 3634079177299486472, guid: 930ab50179948a04ea8709f405f40427, type: 3}
       spawnWeight: 18
     - elementPrefab: {fileID: 3634079177299486472, guid: dccbb0d8176b4df4e986c630b4b8d5f9, type: 3}
-      spawnWeight: 8
+      spawnWeight: 4
     - elementPrefab: {fileID: 3634079177299486472, guid: 4c02afbfa76bca6418de11ca336bc0de, type: 3}
-      spawnWeight: 8
+      spawnWeight: 4
     - elementPrefab: {fileID: 3634079177299486472, guid: f76af75b4b333584384ebbff7325e064, type: 3}
-      spawnWeight: 10
+      spawnWeight: 5
     levelGoals:
     - targetPrefab: {fileID: 3634079177299486472, guid: 6ba05932073334e45a4ae497421cbbca, type: 3}
       targetAmount: 1
@@ -9285,15 +9285,15 @@ MonoBehaviour:
     - elementPrefab: {fileID: 3634079177299486472, guid: 1e729ce8f726e3f429fe863283cdc9a4, type: 3}
       spawnWeight: 20
     - elementPrefab: {fileID: 3634079177299486472, guid: 8ba78bf2d4334b0419a90a5e45fec829, type: 3}
-      spawnWeight: 7
+      spawnWeight: 0
     - elementPrefab: {fileID: 3634079177299486472, guid: 9bc756b9524afec44ae66bd1fa8a4950, type: 3}
-      spawnWeight: 7
+      spawnWeight: 0
     - elementPrefab: {fileID: 3634079177299486472, guid: 930ab50179948a04ea8709f405f40427, type: 3}
       spawnWeight: 20
     - elementPrefab: {fileID: 3634079177299486472, guid: dccbb0d8176b4df4e986c630b4b8d5f9, type: 3}
-      spawnWeight: 8
+      spawnWeight: 0
     - elementPrefab: {fileID: 3634079177299486472, guid: 4c02afbfa76bca6418de11ca336bc0de, type: 3}
-      spawnWeight: 8
+      spawnWeight: 0
     - elementPrefab: {fileID: 3634079177299486472, guid: f76af75b4b333584384ebbff7325e064, type: 3}
       spawnWeight: 15
     levelGoals:

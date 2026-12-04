@@ -379,6 +379,52 @@ public class StarTests
         Assert.AreEqual(3, d.levelStars.Count, "indeks anlam taşıyor, girdi atılmamalı");
     }
 
+    /// <summary>
+    /// SINIR DEĞİŞSE BİLE KAZANILMIŞ YILDIZ DÜŞMEZ.
+    ///
+    /// 3 Aralık 2026 denge turu hamle sınırlarını yeniden kalibre etti
+    /// (L6 28 → 38 gibi). Sınır tablosu ileride yine değişecek; o
+    /// değişiklik oyuncunun kayıtlı yıldızına DOKUNMAMALI. Güvence
+    /// yapısal: StarService.Record maskeyi OR ile biriktirir ve hiçbir
+    /// yol bit düşürmez. Bu test o güvenceyi sınırı canlı canlı
+    /// daraltarak ölçer.
+    /// </summary>
+    [Test]
+    public void SinirDegisse_KazanilmisYildizDusmez()
+    {
+        const int bolum = 3;
+        int eskiSinir = StarRules.MoveLimits[bolum];
+        try
+        {
+            // 1) Oyuncu eski sınırın tam üstünde bitirdi (sınır DAHİL) → ★2.
+            int kazanilan = StarRules.Evaluate(bolum, eskiSinir, false, false, true);
+            Assert.IsTrue(StarRules.Has(kazanilan, StarRules.UnderMoveLimit),
+                "eski sınırda bitirmek ★2 vermeliydi (sınır dahil kuralı)");
+            StarService.Record(bolum, kazanilan, eskiSinir);
+
+            // 2) Kalibrasyon sınırı DARALTTI: aynı oynanış artık ★2 vermiyor.
+            StarRules.MoveLimits[bolum] = eskiSinir - 5;
+            int yeniden = StarRules.Evaluate(bolum, eskiSinir, false, false, true);
+            Assert.IsFalse(StarRules.Has(yeniden, StarRules.UnderMoveLimit),
+                "daraltılmış sınır bu oynanışa ★2 vermemeli");
+
+            // 3) Yine de kayıttaki ★2 yerinde: yeni oynanış onu düşürmüyor.
+            StarService.Record(bolum, yeniden, eskiSinir);
+
+            Debug.Log($"{Tag}_SINIR_DEGISTI: {eskiSinir} → {eskiSinir - 5} hamle, " +
+                      $"kayıt {Yaz(StarService.StarsFor(bolum))}");
+
+            Assert.IsTrue(StarRules.Has(StarService.StarsFor(bolum), StarRules.UnderMoveLimit),
+                "sınır daralınca kazanılmış ★2 silindi — maske OR ile birikmeli");
+            Assert.AreEqual(StarRules.Complete | StarRules.UnderMoveLimit | StarRules.NoHelp,
+                StarService.StarsFor(bolum), "maskedeki başka bitler de korunmalı");
+        }
+        finally
+        {
+            StarRules.MoveLimits[bolum] = eskiSinir;
+        }
+    }
+
     private static string Yaz(int mask)
     {
         return (StarRules.Has(mask, StarRules.Complete) ? "1" : "-")

@@ -16,9 +16,15 @@ YONTEM
 - Ardindan oranlar olculur: bolum basina ikinci ve ucuncu yildizi alma
   orani.
 
-BOTUN SINIRLARI (rapora yazilir, gizlenmez)
--------------------------------------------
-- Bot IPUCU, JOKER ve GERI ALMA KULLANMAZ. Ucuncu yildizin kosulu zaten
+REFERANS BOT (sim_core_loop.REFERANS_BOT)
+-----------------------------------------
+Denge olcumu (sim_balance) ile AYNI bot kullanilir; yoksa iki arac ayni
+oyunu farkli olcer ve hamle sinirlari dengeden kopuk cikar.
+- Bot KATALIZORUN BEDAVA JOKER HAKKINI KULLANIR. Bu hak ucuncu yildizi
+  BOZMAZ (StarRules: yalnizca UCRETLI Joker bozar), yani sinir gercek
+  oyuncunun elindeki araclarla olculur. Parcalama hamle SAYMAZ, dolayisi
+  ile ikinci yildizin hamle sinirini dogrudan sismiyor.
+- Bot IPUCU, UCRETLI JOKER ve GERI ALMA KULLANMAZ. Ucuncu yildizin kosulu
   "ipucusuz ve ucretli Jokersiz bitirme" oldugu icin, botun kazandigi her
   oyun ucuncu yildizi da alir: **ucuncu yildiz orani = kazanma orani**.
   Bu bir kisitlama degil, kosulun tanimi.
@@ -54,7 +60,7 @@ def bolum_olc(level, recipes, tohum_sayisi, depth, taban=9000):
     kazanan_hamleler = []
     for t in range(tohum_sayisi):
         rng = random.Random(taban + t)
-        won, moves = sim.play_game(level, recipes, rng, "hybrid", "full", depth=depth)
+        won, moves = sim.play_reference(level, recipes, rng, depth=depth)
         if won:
             kazanan_hamleler.append(moves)
     kazanan_hamleler.sort()
@@ -135,7 +141,8 @@ def main():
         print("Not: daha guclu cozucu daha AZ hamleyle bitirir, yani siniri")
         print("     daraltir. Sinir derinlik-2 ile kalibre edildi.")
 
-    print("Not: bot ipucu/Joker/geri alma KULLANMAZ; ucuncu yildiz orani")
+    print("Not: referans bot KATALIZORUN BEDAVA Joker hakkini kullanir;")
+    print("     ipucu, UCRETLI Joker ve geri alma KULLANMAZ -> ucuncu yildiz orani")
     print("     kazanma oranina esittir (kosulun tanimi geregi).")
     print("Not: yapay oyuncu sezgiseldir; bolumler arasi FARK anlamlidir.")
 

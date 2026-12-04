@@ -48,7 +48,7 @@ def oyna_puanli(level, recipes, rng, depth=2, max_moves=400,
             skor[key] = sc
         rmap_by_result[res].append((a, b, res))
 
-    game = sim.Game(level, rmap, rng, "hybrid", "full", entropy_limit)
+    game = sim.referans_game(level, rmap, rng, entropy_limit=entropy_limit)
     wanted = sim.needed_chain(level, rmap_by_result)
     kazanilan = 0
 
@@ -56,8 +56,11 @@ def oyna_puanli(level, recipes, rng, depth=2, max_moves=400,
         if game.goals_met():
             return True, game.moves, kazanilan
 
+        game.joker_adimi(wanted)
         best, _ = sim.search(game, wanted, depth)
         if best is None:
+            if game.use_joker(wanted, force=True):
+                continue
             return False, game.moves, kazanilan
 
         # Hamleyi puanlariyla uygula: shift'in urettigi `gained` sozlugu
@@ -74,6 +77,7 @@ def oyna_puanli(level, recipes, rng, depth=2, max_moves=400,
 
         # spawn / entropi kurallari: sim_core_loop.play ile ayni
         if merged > 0:
+            game.add_catalyst_charge(merged)
             game.spawn()
             game.empty_shifts = 0
             game.moves_since_spawn = 0
@@ -91,6 +95,8 @@ def oyna_puanli(level, recipes, rng, depth=2, max_moves=400,
 
         del once
         if not game.empty_indices() and not game.has_any_move():
+            if game.use_joker(wanted, force=True):
+                continue
             return game.goals_met(), game.moves, kazanilan
 
     return game.goals_met(), game.moves, kazanilan

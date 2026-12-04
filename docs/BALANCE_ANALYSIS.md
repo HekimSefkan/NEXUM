@@ -20,8 +20,13 @@ python Tools/sim_balance.py kalibre 400
   anlamlıdır, mutlak oran değil.
 - "Tohum" sabit bir bulmaca değil, sabit bir **rastgelelik akışıdır**:
   oyuncu farklı oynarsa doğan taşlar da değişir.
-- Bot ipucu ve Joker kullanmaz; geri alma yalnızca 3. bölümdeki özel
-  botta var.
+- **1–5. bölümlerin botu katalizörün bedava Joker hakkını
+  KULLANMIYOR** — bu bir ölçüm hatasıydı, 6.1'de düzeltildi ve
+  seçilen f değerlerini değiştirdi. O bölümlerdeki mutlak oranlar
+  olduğundan karamsardır; bölümler/senaryolar arası farklar geçerli.
+  **6. bölümden itibaren REFERANS BOT** kullanılır (bedava Joker var,
+  ücretli Joker ve ipucu yok). Geri alma yalnızca 1.6'daki özel botta
+  var.
 
 ---
 
@@ -339,3 +344,200 @@ Neden bu:
 Bu adım bir **uygulama turu** ister: spawn ağırlığı oyunun hissini
 değiştirir, yani CLAUDE.md'ye göre analiz + onay akışından geçer. Bu
 belge o analizdir; uygulama ayrı bir dalda yapılır.
+
+---
+
+# 6. Uygulama (ayrı tur, `balance-apply`)
+
+Bu bölüm 1–5'in uygulanmasını kaydeder. Analizde önerilen kaldıraç
+(**zincir dışı doğma ağırlığını bölüm bazında zayıflat**) kullanıcı
+tarafından onaylandı ve uygulandı; ama **ölçüm önce düzeltildi** ve bu
+seçilen değerleri değiştirdi.
+
+## 6.1 Ölçüm hatası: bot bedava Joker'i kullanmıyordu
+
+Analiz turunun botu katalizörün **bedava Joker hakkını** hiç
+kullanmıyordu. Oyuncunun elindeki bir aracı saymamak zorluğu
+olduğundan yüksek gösteriyor — yani 1–5'teki bütün mutlak oranlar
+gerçekten daha karamsar.
+
+**Referans bot** (`sim_core_loop.REFERANS_BOT`) bu turda kuruldu:
+bugünkü kurallar (melez doğma, duvara kadar kayma, entropi cezası) +
+**katalizörün bedava Joker hakkı**. Ücretli Joker ve ipucu YOK — ikisi
+de ★3'ü bozar, yani referans bot kazandığı her oyunda ★3'ü de alır.
+**Denge ölçümü ve yıldız kalibrasyonu artık aynı botu kullanıyor**
+(`sim_balance` ve `sim_stars` ikisi de `play_reference`); yoksa iki araç
+aynı oyunu farklı ölçer ve hamle sınırları dengeden kopuk çıkar.
+
+Modelin kaynağı oyunun kendisi:
+
+| oyun | model |
+|---|---|
+| `AddCatalystCharge(currentCombo)` — şarj o hamledeki birleşme sayısı kadar artar | aynı |
+| `CatalystChargeLimit = 5`, artan şarj **taşınır** (while döngüsü) | aynı |
+| `TileInteraction`: parçalama hamle saymaz, doğuş tetiklemez, puan harcamaz | aynı |
+| `LevelRun.NotePaidJoker()` yalnızca `!free` iken çağrılır | bedava hak ★3'ü bozmaz |
+
+**Hangi taş parçalanır:** zincir dışı (+100) ve tahtada eşi olmayan
+(+50) taş; puanı 0 olan aday (zincirde VE eşi tahtada) **harcanmaz**.
+Tahta kilitlendiğinde son çare olarak puana bakılmaz. **Ne zaman:**
+16 hücrenin 13'ü dolduğunda, ya da hiçbir yön tahtayı değiştirmediğinde.
+
+Etkisi (300 tohum, derinlik-2, bugünkü ağırlıklarla):
+
+| bölüm | katalizörsüz | REFERANS | fark | oyun başına joker |
+|---|---|---|---|---|
+| L1–L3 | 100 / 100 / 98% | 100 / 100 / 100% | 0 / 0 / +2 | 0,0 / 0,0 / 0,1 |
+| L4 | 30% | **41%** | **+12** | 2,3 |
+| L5 | 26% | **32%** | +5 | 1,7 |
+| L6 | 15% | **22%** | +7 | 2,5 |
+| L7 | 1% | **4%** | +3 | 2,2 |
+
+L1–L3 neredeyse etkilenmiyor: hızlı bitiyorlar, şarj dolmuyor ve tahta
+sıkışmıyor. Yani **katalizör, zaten zor olan bölümlerde çalışan bir
+kaldıraç** — tasarım olarak doğru yerde duruyor.
+
+Yeni temel (2000 tohum, 1.3'teki tabloyla aynı yöntem):
+
+| bölüm | 1.3 (katalizörsüz) | referans bot |
+|---|---|---|
+| L3 | 98% | 99% |
+| L4 | 25% | **42%** |
+| L5 | 26% | **39%** |
+| L6 | 16% | **25%** |
+| L7 | 3% | **6%** |
+
+Uçurum yerinde duruyor (L3 %99 → L4 %42), yani 1.4'teki teşhis
+geçerli; yalnızca başlangıç noktası yukarı kaydı.
+
+## 6.2 Seçilen f değerleri: onaylanandan tam bir basamak zayıf
+
+Onaylanan f'ler katalizörsüz ölçümden gelmişti. Referans botla yeniden
+ölçünce hepsi hedef eğriyi **6–13 puan aşıyor**. Brifin kuralı
+("hedef eğriden belirgin saparsa en yakın f'yi seç ve raporla")
+işletildi — 1200 tohum:
+
+| bölüm | hedef | f=0,00 | f=0,15 | f=0,25 | f=0,35 | f=0,50 | onaylanan | **seçilen** |
+|---|---|---|---|---|---|---|---|---|
+| L4 | 80% | 91% | 85% | **85%** | 73% | 67% | f=0 (+11) | **f=0,25 (+5)** |
+| L5 | 70% | 93% | 82% | 80% | **71%** | 61% | f=0,25 (+10) | **f=0,35 (+1)** |
+| L6 | 60% | 99% | 94% | 89% | 73% | **64%** | f=0,35 (+13) | **f=0,50 (+4)** |
+
+Üçü de onaylanandan **tam bir basamak zayıf**. Tek bir cümleyle:
+**katalizörün bedava Joker hakkı kabaca bir f basamağı değerinde.**
+
+L4'te f=0,15 ile f=0,25 **aynı havuzu** üretiyor (yuvarlama:
+Na 10→2, Cl 5→1, C 10→2 ikisinde de), bu yüzden aynı oranı veriyorlar;
+yuvarlak olanı yazıldı.
+
+## 6.3 L7: karar kuralı (c) dalına düştü
+
+Brif L7 için ölçüme bağlı bir kural verdi: (a) f=0 ≥ %35 ise uygula,
+(b) f=0 + zincir ağırlığı ×1,5 / ×2 ≥ %35 ise uygula, (c) hiçbiri
+%35'e ulaşmazsa dur ve sor. 1200 tohum:
+
+| senaryo | kazanma | medyan | eşik |
+|---|---|---|---|
+| bugün (f=1) | 5,5% | 39 | — |
+| **(a) f=0** | **26,9%** | 34 | geçmedi |
+| (b) f=0 + zincir ×1,5 | **26,9%** | 33 | geçmedi |
+| (b) f=0 + zincir ×2 | **26,9%** | 34 | geçmedi |
+| f=0,15 (karşılaştırma) | 21,9% | 34 | — |
+
+**(b) matematiksel olarak etkisizdir** ve bu bir ölçüm gürültüsü
+değil: f=0 zincir dışı türleri havuzdan çıkarınca havuzda **yalnızca
+zincir taşları** kalır; ağırlıkların hepsini aynı sabitle çarpmak
+dağılımı değiştirmez. Üç satırın birebir aynı çıkması bunun kanıtı.
+Kural (b) ancak f > 0 ile birlikte anlamlı olurdu.
+
+Yani (c): içerik değişikliği uygulanmadı, ölçümlerle kullanıcıya
+soruldu. Sunulan seçenekler:
+
+| seçenek | kazanma | beceri payı | iyi oyuncunun tavanı | bedeli |
+|---|---|---|---|---|
+| **f=0, %27'yi kabul et** | 26,9% | 0 → **+10** | %16 → **%66** | eşiğin altında |
+| f=0 + tek hedef H₂CO₃ | 42,6% | +12 | %84 | CaCO₃ hiçbir bölümün hedefi olmaz |
+| L7 dokunulmaz | 5,5% | 0 | %16 | L6 %64 → L7 %5,5 uçurumu |
+
+Hedef miktarını azaltmak **seçenek değil**: L7'nin iki hedefi de zaten
+1 adet (`f=0 + her hedef −1` aynı %26,9'u veriyor).
+
+**Kullanıcı kararı: f=0, %27 kabul edildi.** İçeriğe dokunulmadı
+(brif 4. bölüm hedef bileşikleri koruyor). L7 artık şansa bağlı
+değil: beceri payı 0 → +10, iyi oyuncunun ulaşabildiği oran %16 → %66.
+Son bölüm için %27 bilinçli bir tercihtir — hedef eğrideki %45 referans
+bot kurulmadan ve L7'nin tavanı bilinmeden yazılmıştı.
+
+## 6.4 Yazılan ağırlıklar
+
+`Assets/Scenes/Game.unity`, yalnızca var olan **17 adet
+`spawnWeight` satırının DEĞERİ**. Blok eklenmedi/silinmedi. Değerler
+elle yazılmadı: `sim_balance.havuz_zayiflat` üretti, yani ölçülen
+senaryo ile birebir aynı.
+
+| bölüm | f | eski havuz | yeni havuz |
+|---|---|---|---|
+| L1–L3 | — | — | **değişmedi** |
+| L4 | 0,25 | H20 O25 Na10 Cl5 C10 Fe15 N15 | H20 O25 **Na2 Cl1 C2** Fe15 N15 |
+| L5 | 0,35 | H10 O25 Na8 Cl7 C20 Fe8 N10 Ca12 | **H4** O25 **Na3 Cl2** C20 **Fe3 N4** Ca12 |
+| L6 | 0,50 | H18 O22 Na8 Cl8 C18 Fe8 N8 Ca10 | H18 O22 **Na4 Cl4** C18 **Fe4 N4 Ca5** |
+| L7 | 0,00 | H15 O20 Na7 Cl7 C20 Fe8 N8 Ca15 | H15 O20 **Na0 Cl0** C20 **Fe0 N0** Ca15 |
+
+**Neden 0 ağırlık, neden girdi silinmedi.** Simülatörde f=0 girdiyi
+listeden çıkarıyor; sahnede liste girdisi silmek YAML blok silmek
+demek ve yasak (CLAUDE.md). Ağırlığı 0 yazmak aynı davranışı veriyor:
+`GetRandomElementForCurrentLevel`'in kümülatif döngüsü
+(`cumulativeWeight += w; if (randomValue < cumulativeWeight)`) 0
+ağırlıklı girdiyi hiçbir zaman seçemez, `NexumValidation`'ın bölüm
+çözülebilirliği kapısı ve `NexumRecipeCatalog` da "ağırlık > 0" ile
+süzüyor. Ölçümle doğrulandı: **silinmiş girdi ile 0 ağırlıklı girdi
+dört bölümde de aynı kazanma oranını verdi** (600 tohum, fark 0,0).
+
+`LevelManager.SpawnElement.spawnWeight` niteliği `[Range(1, 100)]` →
+`[Range(0, 100)]`. Alt sınır 1 kalsaydı Inspector'da o alana dokunan
+ilk kişi L7'nin sıfırlarını **sessizce** 1'e çekerdi.
+
+## 6.5 Sonuç eğrisi
+
+Uygulanmış sahne üzerinde yeniden ölçüm (1200 tohum, referans bot):
+
+| bölüm | hedef | önce | **sonra** | tahta doldu | medyan hamle |
+|---|---|---|---|---|---|
+| L1 | 100% | 100% | 100% | 0% | 5 |
+| L2 | 98% | 100% | 100% | 0% | 7 |
+| L3 | 95% | 99% | 99% | 1% | 8 |
+| L4 | 80% | 42% | **84%** | 16% | 29 |
+| L5 | 70% | 39% | **70%** | 30% | 22 |
+| L6 | 60% | 25% | **64%** | 36% | 26 |
+| L7 | 45% | 6% | **27%** | 73% | 34 |
+
+L4–L6 hedefin ±4 puanı içinde; L7 kullanıcı kararıyla eşiğin altında.
+Eğri artık **monoton azalan** ve L3 → L4 uçurumu %99 → %84'e indi
+(önce %99 → %42).
+
+## 6.6 Yeniden ayarlananlar
+
+**Yıldız hamle sınırları yeniden kalibre edildi** — bölümler
+kolaylaştığı için kazanan oyunların hamle dağılımı değişti. Yeni tablo
+`docs/DESIGN_TOKENS.md` 13.3'te ve **ONAY BEKLİYOR**.
+
+**Rütbe eşikleri değişmedi**, tahmini ulaşma süreleri kısaldı
+(12.2'deki sütun güncellendi): aynı XP daha az denemeyle kazanılıyor.
+Tavan değişmiyor çünkü bölüm XP'si "en iyi sonuç defteri" — bölümü
+daha sık bitirmek daha fazla XP vermiyor.
+
+**`NexumValidation` bölüm çözülebilirliği kapısı** yeni havuzlarla OK
+(7 bölüm, 21 etkin tarif, 0 sorun, 0 uyarı).
+
+## 6.7 Dokunulmayanlar
+
+Tarif tablosu, hedef bileşikler, hedef miktarları, bölüm sırası,
+başlangıç taşı sayısı, puanlama, ipucu/geri al/Joker bedelleri,
+katalizör eşiği, L1–L3 ağırlıkları — hiçbiri değişmedi. Dosya
+silinmedi.
+
+**Koruma testleri** (`Assets/Tests/PlayMode/SpawnPoolTests.cs`):
+ağırlıklar negatif değil ve bölüm toplamı 0 değil; sahnede en az bir
+0 ağırlıklı girdi duruyor (L7 kararının silinmediğinin kanıtı);
+0 ağırlıklı taş 4000 çekilişte hiç doğmuyor; her bölümün her hedefi o
+bölümün havuzundan üretilebiliyor; hiçbir tarif erişilemez değil.
