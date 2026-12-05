@@ -1,6 +1,28 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 3 Aralık 2026 · **Dal:** `balance-apply` (Faz 2 ara adım, PR açık — birleştirilmedi)
+**Tarih:** 5 Aralık 2026 · **Dal:** `profile` (Faz 2 / 2.3, PR açık — birleştirilmedi)
+
+> **FAZ 2 / 2.3 — PROFİL PANELİ İLERLEME MERKEZİ OLDU (açık PR).**
+> Kimlik kartında rütbe + kesin XP + rütbeye göre metal çerçeve,
+> istatistiklerin altında paydası olan ikisine halka, dört kazanılabilir
+> rozetin duvarı, mentor bölümü ve "Mentoru Değiştir" seçici. Seri
+> takvimi (Faz 3) ve Laboratuvarım (2.4) **kurulu ama GİZLİ**.
+>
+> **RÜTBE TEK KAYNAK.** `RankDisplay` — ana menü şeridi, kimlik kartı ve
+> kutlama paneli üçü de onu çağırıyor. Ölçüm iki parçalı: aynı XP'de
+> aynı değer (16 nokta) **ve** `ProgressionService`'in rütbe
+> özelliklerini okuyan dosya sayısının BİR olması. İkincisi bu turda
+> gerçek bir ikinci okuyucu yakaladı (`RankUpPanel`).
+>
+> **RÜTBE → MALZEME EŞLEMESİ ONAY BEKLİYOR:** 2 bronz / 2 gümüş /
+> 2 altın / 1 altın+. Kanıt sayfası `docs/ui-kit/rank_frames.png`.
+>
+> **ADI DEĞİŞTİRİLEN YOK.** Varsayılan ad "Baş Kimyager" → "Gözlemci";
+> göç GEREKMİYOR, çünkü varsayılan ad kayda hiç yazılmıyor (sözlükten
+> okunuyor). Oyuncunun yazdığı bir ada dokunulmadı.
+>
+> **HAMLE SINIRLARI HÂLÂ ONAY BEKLİYOR** (2.2'den devir):
+> 8 · 11 · 16 · 37 · 30 · 38 · 43.
 
 > **DENGE UYGULAMASI AÇIK PR.** L4–L7'nin zincir dışı doğma ağırlıkları
 > zayıflatıldı (**L4 f=0,25 · L5 f=0,35 · L6 f=0,50 · L7 f=0,00**;
@@ -236,8 +258,10 @@ Bölüm" rozeti kazanılabilir oldu. Hamle sınırları 8 / 11 / 15 / 33 /
 
 **2.3'e devredilenler:** profil panelinin yeniden yapımı (rozet duvarı,
 kesin XP sayısı, **varsayılan oyuncu adının düzeltilmesi**).
+**HEPSİ 5 Aralık 2026'da KAPANDI** — aşağıdaki liste ne istendiğini ve
+ne yapıldığını birlikte tutuyor.
 
-**2.3 için açık maddeler (2.2'de kayda geçirildi):**
+**2.3 için açık maddeler (2.2'de kayda geçirildi) — KAPANDI:**
 
 1. **Varsayılan oyuncu adı** `CodeStrings.ProfileDefaultName`:
    "Baş Kimyager" → **"Gözlemci"**. Gerekçe: "Baş Kimyager" 6. rütbenin
@@ -271,6 +295,40 @@ Sonuncusu artık bir AÇIK MADDE, tasarım sorusu değil: rütbe merdiveni
 ise hâlâ aynı metni varsayılan oyuncu adı olarak kullanıyor; adsız
 oyuncuda ikisi şeritte alt alta görünüyor
 (`docs/device-shots/ana-menu_1080x1920.png`).
+
+**2.3'ün cevapları (5 Aralık 2026):**
+
+1. **Varsayılan ad** "Gözlemci" oldu. **Göç YAZILMADI ve bu bir eksik
+   değil:** varsayılan ad kayda hiçbir zaman yazılmıyor, adsız oyuncuda
+   ekran onu sözlükten okuyor (`CodeStrings.ProfileDefaultName`). Yani
+   "Baş Kimyager"i kaydında taşıyan tek oyuncu onu KENDİ YAZMIŞ
+   olandır — brifin "kendi seçtiği adı ASLA değiştirme" kuralı gereği
+   dokunulmadı. Göç kodu yazmak, ayırt edilemeyen iki durumu aynı
+   saymak olurdu.
+2. **Rozet düzeltmelerinin hepsi yapıldı:** "Tüm Tepkimeler" kendi
+   tepkime/ok glifini aldı; seri rozetleri Bunsen alevi; 7/30/100
+   bronz/gümüş/altın çerçeveyle ayrıştı; glifler tuvalin %78'ini
+   dolduracak şekilde ÖLÇÜLEREK büyütüldü; Türkçe harfler kanıt
+   sayfasında artık sözlükten okunuyor (ASCII kopya yok).
+   Glifler `Assets/Art/Icons/Badges` altına alındı ve
+   `NexumAtlasBuilder` listesine girdi (12.4'ün üç adımı tamam).
+3. **Görünürlük kuralı uygulandı:** kazanılabilir-kazanılmamış rozet
+   siluet (dokununca nasıl kazanılacağı yazıyor), özelliği olmayan
+   rozet TAMAMEN gizli. Bugün duvarda dört rozet var.
+   Ölçüm: `BadgeWallTests`.
+
+**2.3'te ayrıca bulunup düzeltilenler (brifte yoktu):**
+- **Kimlik kartında İKİNCİ bir yalan satırı vardı:** "Mentor: ..."
+  sahneye elle yazılmıştı ve gerçek mentoru göstermiyordu. Artık
+  kayıttan okunuyor.
+- **En üst rütbenin çerçevesi bir altındakinden SÖNÜK çıkıyordu:**
+  `gold_plus` kitin "selected" durumundan geliyordu, o durum kenarı
+  camgöbeğine karıştırıyor. Metal rollerinde üstünlük artık tonu
+  değiştirerek değil ışıklandırarak anlatılıyor; merdiven luminansla
+  ölçülüyor (`Tools/render_rank_proof.py` artmıyorsa hata verir).
+- **Pivot merkez tuzağı:** (0.5,1) anchor'da `y = -8` yazmak 150
+  birimlik çerçevenin üst yarısını hücrenin dışına taşırıyordu
+  (dokuz rozet yuvası + iki buton).
 
 **Faz 3'e devredilenler:** günlük bulmaca kartı ve gün serisi rozeti (kurulu, `HubFeatures.DailyPuzzle` / `Streak` ile gizli). Günlük bulmaca, `docs/ECONOMY_PROPOSAL.md`'ye göre Araştırma Puanı'nın tek YENİLENEBİLİR kaynağı olacak. **Kabul kriteri (2.1'de karara bağlandı):** günlük bulmaca turu RP ARZINI ve YENİ YÜKSELTME MADDELERİNİ birlikte getirir. Tek başına arz eklemek, %100 tamamlayan oyuncuda zaten susan para birimini daha hızlı biriktirmek demek olur (ECONOMY_PROPOSAL 2.4, madde 3).
 
