@@ -47,6 +47,7 @@ public static class ProfileBuilder
     private const string TrackPath = "Assets/Art/UI/progress_track_normal.png";
     private const string MaterialDir = "Assets/Art/UI";
     private const string SectionFramePath = "Assets/Art/UI/panel_md_normal.png";
+    private const string PanelFramePath = "Assets/Art/UI/panel_lg_normal.png";
     private const string ButtonFramePath = "Assets/Art/UI/btn_secondary_normal.png";
     private const string BadgeFramePath = "Assets/Art/UI/badge_frame_normal.png";
     private const string BadgeGlyphDir = "Assets/Art/Icons/Badges";
@@ -98,6 +99,18 @@ public static class ProfileBuilder
     private static readonly Vector2 BadgeFrameSize = new Vector2(150f, 150f);
     private static readonly Vector2 BadgeGlyphSize = new Vector2(96f, 96f);
 
+    // --- mentor seçici ----------------------------------------------------
+    // Izgara kayıt ekranının ölçüsünü tekrarlıyor: hücre 230, boşluk 20,
+    // 3 sütun -> 730x730. Panel SafeAreaRoot'un çocuğu (profil panelinin
+    // KARDEŞİ), çünkü profil kaydırılırken açılıyor ve kaydırmanın içinde
+    // kalsaydı içerikle birlikte kayardı.
+    private const string PickerPath = "Canvas/SafeAreaRoot/MentorPickerPanel";
+    private const int MentorCols = 3;
+    private const float MentorCell = 230f;
+    private const float MentorSpacing = 20f;
+    private static readonly Vector2 PickerFrame = new Vector2(880f, 1120f);
+    private const string RingSpritePathSelected = "Assets/Art/Figures/Tik.png";
+
     // --- seri takvimi (Faz 3; bugün gizli) --------------------------------
     private const int StreakCols = 10;
     private const float StreakCell = 72f;
@@ -109,6 +122,7 @@ public static class ProfileBuilder
     // XP çubuğu e-posta ile kimlik numarası arasındaki 283 birimlik
     // boşluğa giriyor; iki komşuyla arası 55 ve 68 birim.
     private const float AvatarY = 385f;
+    private const float CardMentorY = -25f;
     private const float XpBarY = -250f;
     private const float XpTextY = -310f;
 
@@ -181,6 +195,13 @@ public static class ProfileBuilder
         {
             b.RemoveComponent<LocalizedText>(cardMentor);
 
+            // Kutu 441 birimdi ve SABİT metne göre ölçülmüştü. Gerçek
+            // adların en uzunu ("Mentor: Rosalind Franklin") 36 puntoda
+            // 441'e sığmıyor, iki satıra kırılıyordu: ölçülen doluluk
+            // dikey %162 / yatay %111 (ProfileFitTests). 700'de %70.
+            b.SetFixed(cardMentor, UITokens.Center, new Vector2(700f, 50f),
+                       new Vector2(0f, CardMentorY));
+
             // Yazı tipine ve puntosuna DOKUNULMUYOR (elle yapılmış olan
             // korunur); yalnızca yanlış ad temizlenir.
             b.Apply(cardMentor, cardMentor.GetComponent<TextMeshProUGUI>(), tmp =>
@@ -245,8 +266,10 @@ public static class ProfileBuilder
         GameObject badgeHint;
         RozetDuvari(b, theme, out slots, out badgeHint);
 
-        GameObject mentorName, mentorPortrait;
-        MentorBolumu(b, theme, out mentorName, out mentorPortrait);
+        GameObject mentorName, mentorPortrait, mentorButton;
+        MentorBolumu(b, theme, out mentorName, out mentorPortrait, out mentorButton);
+
+        MentorPicker picker = MentorSecici(b, theme, mentorButton);
 
         GameObject streak, streakEmpty;
         SeriTakvimi(b, theme, out streak, out streakEmpty);
@@ -255,7 +278,7 @@ public static class ProfileBuilder
 
         // --- denetleyici
         GameObject panel = b.FindObject(PanelPath);
-        b.EnsureComponent<ProfileView>(panel, v =>
+        ProfileView gorunum = b.EnsureComponent<ProfileView>(panel, v =>
         {
             v.rankText = Tmp(rank);
             v.xpFill = fill != null ? fill.GetComponent<Image>() : null;
@@ -283,6 +306,13 @@ public static class ProfileBuilder
             v.streakEmptyState = streakEmpty;
             v.labSection = lab;
         });
+
+        // Seçici profili tazeliyor; bağ ProfileView kurulduktan SONRA,
+        // çünkü ikisi de aynı koşuda doğuyor.
+        if (picker != null && gorunum != null)
+        {
+            b.Apply(picker.gameObject, picker, p => p.view = gorunum);
+        }
 
         Debug.Log($"{Tag}: kimlik kartı -> rütbe + XP çubuğu ({XpBarSize.x:F0}x" +
                   $"{XpBarSize.y:F0}) + kesin XP + {FrameSize.x:F0} malzeme çerçevesi");
@@ -535,10 +565,12 @@ public static class ProfileBuilder
     /// ekranının kendi tablosunu gösteriyor (aynı sahnede duruyor).
     /// </summary>
     private static void MentorBolumu(UIBuilder b, NexumTheme theme,
-                                     out GameObject ad, out GameObject portre)
+                                     out GameObject ad, out GameObject portre,
+                                     out GameObject degistirButonu)
     {
         ad = null;
         portre = null;
+        degistirButonu = null;
 
         GameObject bolum = Bolum(b, theme, "MentorSection", 360f,
                                  CodeStrings.ProfileMentorTitle);
@@ -561,12 +593,7 @@ public static class ProfileBuilder
         Yazi(b, theme, ad, theme.typography.subtitle, theme.palette.textPrimary,
              TextAlignmentOptions.Left);
 
-        // "Mentoru Değiştir": buton KURULU ve 144 dokunma sınırının
-        // üstünde. Hedefi 2.3'te bağlanmadı — mentor seçicisi bugün kayıt
-        // ekranının AKIŞININ İÇİNDE duruyor (RegistrationPanel'in çocuğu)
-        // ve oradan açmak kaydı yeniden başlatırdı. Seçiciyi paylaşılan
-        // bir panele çıkarmak kayıt ekranının yeniden tasarımı demek;
-        // bu yüzden ayrı bir adım (docs/STATUS.md 2.3).
+        // "Mentoru Değiştir" -> MentorPicker.Open (aşağıda bağlanıyor).
         GameObject degistir = b.Ensure(yol, "ChangeMentorButton");
         b.SetFixed(degistir, UITokens.Center, new Vector2(400f, 144f), new Vector2(120f, -96f));
         b.EnsureComponent<Image>(degistir, i =>
@@ -585,6 +612,202 @@ public static class ProfileBuilder
         Yazi(b, theme, etiket, theme.typography.label, theme.palette.textPrimary,
              TextAlignmentOptions.Center);
         Yerellestir(b, etiket, CodeStrings.ProfileMentorChange);
+
+        degistirButonu = degistir;
+    }
+
+    // ------------------------------------------------------- mentor seçici
+
+    /// <summary>
+    /// MENTOR SEÇİCİ PANELİ. Kayıt ekranının ızgarası ÇOCUĞU olduğu
+    /// panelin akışına bağlı; o yüzden ızgara burada ayrı kuruluyor ama
+    /// <b>veri kayıt ekranının tablosundan</b> geliyor
+    /// (<c>MentorPicker.source</c>) — kopyalanmış mentor listesi yok.
+    ///
+    /// Panel <c>SafeAreaRoot</c>'un çocuğu, profil panelinin KARDEŞİ:
+    /// kaydırmanın içinde olsaydı içerikle birlikte kayardı.
+    /// </summary>
+    private static MentorPicker MentorSecici(UIBuilder b, NexumTheme theme, GameObject acanButon)
+    {
+        GameObject panel = b.Ensure("Canvas/SafeAreaRoot", "MentorPickerPanel");
+        if (panel == null) return null;
+
+        b.SetStretch(panel, UITokens.Zero, UITokens.One);
+
+        // Tam ekran perde: arkadaki panele dokunuşu YUTAR ve kapatır.
+        b.EnsureComponent<Image>(panel, i =>
+        {
+            i.sprite = null;
+            i.color = PerdeRengi(theme);
+            i.raycastTarget = true;
+        });
+        Button perde = b.EnsureComponent<Button>(panel, btn =>
+        {
+            btn.transition = Selectable.Transition.None;
+        });
+
+        GameObject cerceve = b.Ensure(PickerPath, "Frame");
+        b.SetFixed(cerceve, UITokens.Center, PickerFrame, Vector2.zero);
+        b.EnsureComponent<Image>(cerceve, i =>
+        {
+            i.sprite = LoadSprite(PanelFramePath);
+            i.type = Image.Type.Sliced;
+            i.fillCenter = true;
+            i.color = Color.white;
+            i.raycastTarget = true;   // çerçeveye dokunmak paneli kapatmaz
+        });
+
+        GameObject baslik = b.Ensure(PickerPath + "/Frame", "TitleText");
+        b.SetFixed(baslik, new Vector2(0.5f, 1f), new Vector2(PickerFrame.x - 80f, 70f),
+                   new Vector2(0f, -70f));
+        Yazi(b, theme, baslik, theme.typography.subtitle, theme.palette.primaryBright,
+             TextAlignmentOptions.Center);
+        Yerellestir(b, baslik, CodeStrings.ProfileMentorChange);
+
+        GameObject secili = b.Ensure(PickerPath + "/Frame", "SelectedNameText");
+        b.SetFixed(secili, new Vector2(0.5f, 1f), new Vector2(PickerFrame.x - 80f, 56f),
+                   new Vector2(0f, -140f));
+        Yazi(b, theme, secili, theme.typography.label, theme.palette.textSecondary,
+             TextAlignmentOptions.Center);
+
+        float izgaraW = MentorCols * MentorCell + (MentorCols - 1) * MentorSpacing;
+        GameObject izgara = b.Ensure(PickerPath + "/Frame", "MentorGrid");
+        b.SetFixed(izgara, new Vector2(0.5f, 1f), new Vector2(izgaraW, izgaraW),
+                   new Vector2(0f, -(190f + izgaraW * 0.5f)));
+        b.EnsureComponent<GridLayoutGroup>(izgara, g =>
+        {
+            g.cellSize = new Vector2(MentorCell, MentorCell);
+            g.spacing = new Vector2(MentorSpacing, MentorSpacing);
+            g.padding = new RectOffset(0, 0, 0, 0);
+            g.childAlignment = TextAnchor.UpperCenter;
+            g.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            g.constraintCount = MentorCols;
+        });
+
+        // Yuva sayısı kayıt ekranının TABLOSUNDAN; elle yazılmıyor.
+        RegistrationManager kayit = Object.FindObjectOfType<RegistrationManager>(true);
+        int mentorSayisi = kayit != null && kayit.avatarSprites != null
+            ? kayit.avatarSprites.Length : 0;
+        if (mentorSayisi == 0)
+        {
+            b.Error("mentor tablosu okunamadı: RegistrationManager.avatarSprites boş");
+            return null;
+        }
+
+        MentorPicker.Slot[] yuvalar = new MentorPicker.Slot[mentorSayisi];
+        for (int i = 0; i < mentorSayisi; i++)
+        {
+            yuvalar[i] = MentorYuvasi(b, kayit, i);
+        }
+
+        GameObject kapat = b.Ensure(PickerPath + "/Frame", "CloseButton");
+        b.SetFixed(kapat, new Vector2(0.5f, 0f), new Vector2(360f, 144f), new Vector2(0f, 60f));
+        b.EnsureComponent<Image>(kapat, i =>
+        {
+            i.sprite = LoadSprite(ButtonFramePath);
+            i.type = Image.Type.Sliced;
+            i.fillCenter = true;
+            i.color = Color.white;
+            i.raycastTarget = true;
+        });
+        Button kapatBtn = b.EnsureComponent<Button>(kapat,
+            btn => btn.transition = Selectable.Transition.ColorTint);
+
+        GameObject kapatEtiket = b.Ensure(PickerPath + "/Frame/CloseButton", "Label");
+        b.SetFixed(kapatEtiket, UITokens.Center, new Vector2(320f, 56f), Vector2.zero);
+        Yazi(b, theme, kapatEtiket, theme.typography.label, theme.palette.textPrimary,
+             TextAlignmentOptions.Center);
+        Yerellestir(b, kapatEtiket, CodeStrings.ProfileMentorKeep);
+
+        MentorPicker picker = b.EnsureComponent<MentorPicker>(panel, p =>
+        {
+            p.panel = panel;
+            p.source = kayit;
+            p.profile = Object.FindObjectOfType<ProfileManager>(true);
+            p.slots = yuvalar;
+            p.selectedNameText = Tmp(secili);
+        });
+
+        if (picker != null)
+        {
+            b.Apply(panel, perde, btn => Bagla(btn, picker, picker.Close));
+            if (kapatBtn != null) b.Apply(kapat, kapatBtn, btn => Bagla(btn, picker, picker.Close));
+            if (acanButon != null)
+            {
+                Button ac = acanButon.GetComponent<Button>();
+                if (ac != null) b.Apply(acanButon, ac, btn => Bagla(btn, picker, picker.Open));
+            }
+        }
+
+        // Panel KAPALI kaydedilir: çalışma zamanında Awake de kapatıyor,
+        // ama sahnenin kayıtlı hâli ile çalışma zamanı ayrışmasın.
+        if (panel.activeSelf) panel.SetActive(false);
+
+        return picker;
+    }
+
+    private static MentorPicker.Slot MentorYuvasi(UIBuilder b, RegistrationManager kayit, int index)
+    {
+        string izgaraYolu = PickerPath + "/Frame/MentorGrid";
+        string ad = "Mentor" + index;
+
+        GameObject yuva = b.Ensure(izgaraYolu, ad);
+        if (yuva == null) return null;
+
+        Image portre = b.EnsureComponent<Image>(yuva, i =>
+        {
+            i.sprite = kayit.avatarSprites != null && index < kayit.avatarSprites.Length
+                ? kayit.avatarSprites[index] : null;
+            i.type = Image.Type.Simple;
+            i.color = Color.white;
+            i.preserveAspect = true;
+            i.raycastTarget = true;
+        });
+        Button button = b.EnsureComponent<Button>(yuva,
+            btn => btn.transition = Selectable.Transition.ColorTint);
+
+        // Onay halkası kayıt ekranındakinin AYNI görseli (Tik.png):
+        // "seçili" için ikinci bir dil açılmadı.
+        GameObject halka = b.Ensure(izgaraYolu + "/" + ad, "HighlightRing");
+        b.SetFixed(halka, UITokens.Center, new Vector2(MentorCell + 20f, MentorCell + 20f),
+                   Vector2.zero);
+        b.EnsureComponent<Image>(halka, i =>
+        {
+            i.sprite = LoadSprite(RingSpritePathSelected);
+            i.type = Image.Type.Simple;
+            i.color = Color.white;
+            i.preserveAspect = true;
+            i.raycastTarget = false;
+        });
+        if (halka.activeSelf) halka.SetActive(false);
+
+        return new MentorPicker.Slot
+        {
+            root = yuva,
+            portrait = portre,
+            highlight = halka,
+            button = button,
+        };
+    }
+
+    /// <summary>Perde: sabit alfalı düz renk (kutlama panelindeki ile aynı dil).</summary>
+    private static Color PerdeRengi(NexumTheme theme)
+    {
+        Color c = theme.palette.scrim;
+        c.a = 0.82f;
+        return c;
+    }
+
+    /// <summary>Kalıcı OnClick: zaten varsa tekrar eklenmez (idempotans).</summary>
+    private static void Bagla(Button button, Object target, UnityEngine.Events.UnityAction action)
+    {
+        for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+        {
+            if (button.onClick.GetPersistentTarget(i) == target &&
+                button.onClick.GetPersistentMethodName(i) == action.Method.Name) return;
+        }
+
+        UnityEditor.Events.UnityEventTools.AddPersistentListener(button.onClick, action);
     }
 
     /// <summary>

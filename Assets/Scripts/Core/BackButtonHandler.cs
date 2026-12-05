@@ -164,6 +164,13 @@ namespace Nexum.Core
             if (menu.IsSwitching) return true;
 
             // İç içe paneller: önce en üstteki kapanır
+            MentorPicker picker = Object.FindObjectOfType<MentorPicker>(true);
+            if (picker != null && picker.IsOpen)
+            {
+                picker.Close();
+                return true;
+            }
+
             ProfileManager profile = Object.FindObjectOfType<ProfileManager>();
             if (profile != null && IsOpen(profile.emailUpdatePanel))
             {

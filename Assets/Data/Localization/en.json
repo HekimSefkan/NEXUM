@@ -503,6 +503,10 @@
             "value": "Mentoru Değiştir"
         },
         {
+            "key": "profile.mentor_keep",
+            "value": "Vazgeç"
+        },
+        {
             "key": "profile.mentor_line",
             "value": "Mentor: {0}"
         },
@@ -1004,6 +1008,7 @@
         "profile.invalid_email",
         "profile.lab_title",
         "profile.mentor_change",
+        "profile.mentor_keep",
         "profile.mentor_line",
         "profile.mentor_title",
         "profile.no_email",

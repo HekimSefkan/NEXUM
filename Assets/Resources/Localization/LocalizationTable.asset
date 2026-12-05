@@ -448,6 +448,9 @@ MonoBehaviour:
   - key: profile.mentor_change
     turkish: "Mentoru De\u011Fi\u015Ftir"
     english: "Mentoru De\u011Fi\u015Ftir"
+  - key: profile.mentor_keep
+    turkish: "Vazge\xE7"
+    english: "Vazge\xE7"
   - key: profile.mentor_line
     turkish: 'Mentor: {0}'
     english: 'Mentor: {0}'

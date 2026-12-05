@@ -125,6 +125,9 @@ public static class CodeStrings
     /// </summary>
     public const string ProfileMentorLine = "profile.mentor_line";
 
+    /// <summary>Mentor seçiciyi değiştirmeden kapatma.</summary>
+    public const string ProfileMentorKeep = "profile.mentor_keep";
+
     /// <summary>Seri takvimi başlığı (Faz 3; bugün gizli).</summary>
     public const string ProfileStreakTitle = "profile.streak_title";
 
@@ -317,6 +320,7 @@ public static class CodeStrings
         [ProfileMentorLine] = "Mentor: {0}",
         [ProfileMentorTitle] = "MENTOR",
         [ProfileMentorChange] = "Mentoru Değiştir",
+        [ProfileMentorKeep] = "Vazgeç",
         [ProfileStreakTitle] = "SON 30 GÜN",
         [ProfileStreakEmpty] = "Seri henüz başlamadı",
         [ProfileLabTitle] = "LABORATUVARIM",

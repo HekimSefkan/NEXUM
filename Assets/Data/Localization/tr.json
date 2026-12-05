@@ -503,6 +503,10 @@
             "value": "Mentoru Değiştir"
         },
         {
+            "key": "profile.mentor_keep",
+            "value": "Vazgeç"
+        },
+        {
             "key": "profile.mentor_line",
             "value": "Mentor: {0}"
         },

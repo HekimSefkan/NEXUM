@@ -1289,6 +1289,106 @@
             "builder": "RecipeBook"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/CloseButton",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/CloseButton/Label",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor0",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor0/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor1",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor1/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor2",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor2/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor3",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor3/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor4",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor4/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor5",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor5/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor6",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor6/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor7",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor7/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor8",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor8/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/SelectedNameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/TitleText",
+            "builder": "Profile"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/BackgroundTreatment",
             "builder": "Background"
         },
