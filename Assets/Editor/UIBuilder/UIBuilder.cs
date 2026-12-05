@@ -241,6 +241,44 @@ public class UIBuilder
         if (!dryRun) UnityEngine.Object.DestroyImmediate(existing.gameObject);
     }
 
+    /// <summary>
+    /// Kurucunun KENDİ kaydındaki bir objeden BİLEŞEN kaldırır.
+    ///
+    /// Gerekçe: devralınan bir etiketin metni artık script yazıyorsa
+    /// üstündeki <c>LocalizedText</c>'in yeri yoktur. Anahtarı boşaltmak
+    /// yetmez — <c>NexumValidation</c> boş anahtarı FAIL sayıyor (haklı:
+    /// boş anahtar "bu etiket çevrilmeyi bekliyor ama kimse doldurmuyor"
+    /// demek). Bileşen kalkar, ölçüm temiz kalır.
+    ///
+    /// Sahiplik kuralı burada da geçerli: kayıtta olmayan (elle yapılmış)
+    /// bir objeden bileşen kaldırılmaz, HATA verir. Bileşen zaten yoksa
+    /// "dokunulmayan" sayılır — ikinci koşuda sahne değişmez.
+    /// </summary>
+    public void RemoveComponent<T>(GameObject go) where T : Component
+    {
+        if (go == null) return;
+
+        string objectPath = HierarchyPath(go.transform);
+        string label = $"{objectPath} - {typeof(T).Name}";
+
+        T component = go.GetComponent<T>();
+        if (component == null)
+        {
+            untouched.Add(label + " (zaten yok)");
+            return;
+        }
+
+        if (!IsManaged(objectPath))
+        {
+            Error($"bileşen kaldırılamaz: {objectPath} kurucu kaydında yok " +
+                  "(elle yapılmış olabilir)");
+            return;
+        }
+
+        updated.Add(label + " (KALDIRILDI)");
+        if (!dryRun) UnityEngine.Object.DestroyImmediate(component);
+    }
+
     /// <summary>Objeyi başka bir ebeveynin altına taşır (zaten oradaysa dokunmaz).</summary>
     public void Reparent(GameObject go, GameObject newParent)
     {
