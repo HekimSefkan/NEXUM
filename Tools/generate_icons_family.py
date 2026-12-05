@@ -318,24 +318,92 @@ def g_kalkan(d, S, kal, c):
 
 
 def g_alev(d, S, kal, c):
-    """Alev: gun serisi rozetleri (Faz 3). Bunsen bekinin dili.
+    """Bunsen beki: boru + bilezik + alev dili. Seri rozetleri (Faz 3).
 
-    Iki deneme elendi: simetrik ucgen elmas/ok gibi okundu, yarim daire +
-    kenar cizgisi ise kalin cizgide ic ice iki hat gibi gorundu. Govde tek
-    KAPALI yol: asimetrik damla, sag omuz disa tasiyor.
+    2.1'de govde TEK KAPALI YOL bir damlaydi ve kanit sayfasinda da
+    "damla gibi okunuyor" diye isaretlendi (docs/STATUS.md 2.3 madde 2).
+    Iki sey degisti:
+
+      1. ALTINA BEK KONDU. Alevi alev yapan sey bicimi degil, altindaki
+         bek: boru + bilezik + taban. Damlanin altinda bek olmaz.
+      2. DIL DARALDI VE UZADI. Ilk denemede dil hala genis ve yuvarlakti
+         (yari genislik 0.130, yukseklik/genislik orani 1,4) — bu oran
+         bir damlanin orani. Simdi yari genislik 0.090 ve oran 2,2;
+         tepe de saga kaciriliyor, cunku simetrik tepe mum alevi degil
+         balon okutuyor.
+
+    Simetrik ucgen denendi ve elendi (elmas/ok gibi okunuyordu); 2.1'deki
+    eleme gecerli.
     """
     cx = S * 0.5
+
+    # --- bek: boru (iki dikey cizgi) + bilezik + taban
+    bg = S * 0.052                    # boru yari genisligi
+    bust = S * 0.625                  # boru agzi
+    balt = S * 0.775                  # taban
+    d.line([(cx - bg, bust), (cx - bg, balt)], fill=c, width=kal)
+    d.line([(cx + bg, bust), (cx + bg, balt)], fill=c, width=kal)
+    # taban alevden GENIS: siluet "ayakli bek" desin, yoksa ince dil tek
+    # basina mum ya da piyon okuyor (ilk olcumde %36 genislik).
+    d.line([(cx - bg * 3.2, balt), (cx + bg * 3.2, balt)], fill=c, width=kal)
+    # bilezik: boruyu alevden ayiran yatay cizgi
+    d.line([(cx - bg * 1.9, bust), (cx + bg * 1.9, bust)], fill=c, width=kal)
+
+    # --- alev dili: bek agzindan yukselen KAPALI yol
     noktalar = [
-        (cx, S * 0.300),                 # uc
-        (cx + S * 0.072, S * 0.400),
-        (cx + S * 0.138, S * 0.498),     # sag omuz
-        (cx + S * 0.118, S * 0.600),
-        (cx, S * 0.658),                 # taban
-        (cx - S * 0.118, S * 0.600),
-        (cx - S * 0.132, S * 0.488),     # sol omuz
-        (cx - S * 0.058, S * 0.382),
+        (cx + S * 0.016, S * 0.205),     # uc (hafif saga kacik)
+        (cx + S * 0.066, S * 0.310),
+        (cx + S * 0.105, S * 0.425),     # sag omuz
+        (cx + S * 0.086, S * 0.545),
+        (cx + bg, bust),                 # bek agzi, sag
+        (cx - bg, bust),                 # bek agzi, sol
+        (cx - S * 0.086, S * 0.545),
+        (cx - S * 0.100, S * 0.415),     # sol omuz
+        (cx - S * 0.034, S * 0.290),
     ]
     d.line(noktalar + [noktalar[0]], fill=c, width=kal, joint="curve")
+
+
+def g_tepkime(d, S, kal, c):
+    """Tepkime: iki atomlu molekul -> bilesik. "Tum Tepkimeler" rozeti.
+
+    2.1'de bu rozet "Ansiklopedi Kurdu" ile AYNI defter glifini
+    kullaniyordu ve ikisi yan yana ayirt edilemiyordu
+    (docs/STATUS.md 2.3 madde 2). Defter ansiklopediye kaldi; tepkime
+    kendi glifini aldi.
+
+    Neden duz bir ok DEGIL: duz ok simge ailesinde zaten var
+    (icon_forward) ve "ileri" demek. Iki molekul arasindaki ok "A'dan B
+    olustu" diyor — tarif defterinin kendi dili (ReactionText
+    "A + B -> C").
+
+    Neden SOLDA IKI, SAGDA BIR kure: ilk deneme iki esit kure + oktu ve
+    yatay bir seride sikisiyordu (kapsama %76 x %27, yani kare rozette
+    ince bir cizgi gibi duruyordu). Girdinin iki atomu dikeyde ayrilinca
+    glif yukseklik kazandi ve "birlesme" anlami da gorsellesti.
+    """
+    cx, cy = S * 0.5, S * 0.5
+
+    # --- sol: iki atomlu molekul (bagli iki kure, dikeyde ayrik)
+    rk = S * 0.085
+    sx = cx - S * 0.225
+    uy, ay = cy - S * 0.115, cy + S * 0.115
+    d.line([(sx, uy), (sx, ay)], fill=c, width=kal)           # bag
+    for y in (uy, ay):
+        d.ellipse([sx - rk, y - rk, sx + rk, y + rk], outline=c, width=kal)
+
+    # --- sag: bilesik (tek, daha buyuk kure)
+    rb = S * 0.125
+    bx = cx + S * 0.215
+    d.ellipse([bx - rb, cy - rb, bx + rb, cy + rb], outline=c, width=kal)
+
+    # --- ok: iki molekulun arasinda kalir, ucu bilesige bakar
+    sol = sx + rk + kal * 0.9
+    sag = bx - rb - kal * 0.9
+    d.line([(sol, cy), (sag, cy)], fill=c, width=kal)
+    uc = (sag - sol) * 0.42
+    d.line([(sag, cy), (sag - uc, cy - uc * 0.80)], fill=c, width=kal)
+    d.line([(sag, cy), (sag - uc, cy + uc * 0.80)], fill=c, width=kal)
 
 
 def g_takvim(d, S, kal, c):
@@ -352,6 +420,7 @@ def g_takvim(d, S, kal, c):
 BADGE_GLYPHS = {
     "flask": g_balon,
     "book": g_kitap,
+    "reaction": g_tepkime,
     "shield": g_kalkan,
     "flame": g_alev,
     "calendar": g_takvim,
@@ -362,6 +431,40 @@ BADGE_GLYPHS = {
 # 384 kaynak hem kuculterek cizdirir hem import kuralini (1,5 kat)
 # kisitlamaz.
 BADGE_SIZES = [384]
+
+# GLIF OLCEGI (2.3) — TEK CARPAN DEGIL, GLIF BASINA OLCUM.
+#
+# Simge ailesinde glif yaricapi 0.175*S'tir, cunku orada glifin KENDI panosu
+# var (yuvarlak metal cerceve + izgara) ve glif o panonun icinde durmak
+# zorunda. Rozette cerceve AYRI bir sprite, yani tuval bastan sona glife
+# ait; 0.175 orani orada gereksiz bir ic pay birakiyordu ve glif cercevenin
+# kucuk bir lekesi gibi duruyordu (docs/STATUS.md 2.3 madde 2).
+#
+# ILK DENEME TEK CARPANDI (1.70) ve yetmedi: cizim alanini buyutmek her
+# glifi ayni oranda buyutur, ama gliflerin KENDI doluluklari cok farkli.
+# Olculdu — kitap tuvalin %50'sini, alev %89'unu kullaniyordu; yan yana
+# duran iki rozetten biri otekinin yarisi kadar gorunuyordu. "Glifler
+# buyutulsun" maddesi tek bir carpanla kapanmiyor.
+#
+# SIMDIKI KURAL: her glif, EN BUYUK KENARI tuvalin BADGE_FILL'i kadar
+# olacak sekilde buyutulur. Olcek elle yazilmaz, olculur: glif bir kez
+# cizilir, sinir kutusu okunur, olcek ondan hesaplanir ve glif o olcekle
+# yeniden cizilir. Sonuc, dokuz rozetin ekranda AYNI agirlikta durmasi.
+#
+# Buyutme SEKLI DEGISTIRMEZ: ayni glif, S*olcek kenarli bir tuvale cizilip
+# ORTASI kirpilir. Yeniden ornekleme yok; cizgi kalinligi da sekille
+# birlikte buyudugu icin (kal = B*0.052) kalem/sekil orani simge ailesiyle
+# AYNI kalir.
+#
+# BADGE_FILL neden 0.78: madalya cercevesinin ic alani kenarliktan sonra
+# tuvalin ~%80'i. 0.78 glifi o alana oturtuyor ve hicbiri kenara degmiyor
+# (uretec her glif icin kapsamayi basar, degen glif HATADIR).
+BADGE_FILL = 0.78
+
+# Olcum dongusunun ust siniri. Tek gecis yeter (olcek dogrusal), ikinci
+# gecis yalnizca cizgi kalinliginin bbox'a kattigi payi duzeltir.
+BADGE_FIT_PASSES = 2
+
 BADGE_OUT = os.path.join(ROOT, "Tools", "ui-kit", "badges")
 
 # Rozet durumu IKI tane: kazanilmis (parlak glif) ve kilitli (sonuk glif).
@@ -369,27 +472,99 @@ BADGE_OUT = os.path.join(ROOT, "Tools", "ui-kit", "badges")
 BADGE_STATES = ("normal", "disabled")
 
 
-def badge_glyph(size, ad, durum):
-    """Cercevesiz glif: saydam zemin, simge ailesiyle ayni cizgi kalinligi."""
-    st = STATES[durum]
+def _ciz(B, ad, durum):
+    """Glifi B kenarli saydam bir tuvale cizer."""
+    img = Image.new("RGBA", (B, B), CLEAR)
+    kal = max(2, int(B * 0.052))
+    BADGE_GLYPHS[ad](ImageDraw.Draw(img), B, kal, PAL[STATES[durum]["glyph"]] + (255,))
+    return img
+
+
+def _bbox_orani(img):
+    """Glifin sinir kutusunun tuvale orani (genislik, yukseklik)."""
+    kutu = img.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+    if kutu is None:
+        return 0.0, 0.0
+    w, h = img.size
+    return (kutu[2] - kutu[0]) / float(w), (kutu[3] - kutu[1]) / float(h)
+
+
+def badge_glyph(size, ad, durum, dolum=None):
+    """Cercevesiz glif: saydam zemin, simge ailesiyle ayni kalem/sekil orani.
+
+    OLCEK OLCULUR, YAZILMAZ: glif once 1:1 cizilip sinir kutusu okunur,
+    sonra "en buyuk kenar tuvalin `dolum` kadari olsun" diyen olcekle
+    yeniden cizilir. Boylece dokuz glif ekranda ayni agirlikta durur.
+
+    BUYUTME YONTEMI: glif S*olcek kenarli bir tuvale, S*olcek olcusuyle
+    cizilir; sonra tuvalin ORTASINDAN S x S kirpilir. Araya yeniden
+    ornekleme girmiyor (kirpma piksel kopyasidir) ve cizgi kalinligi
+    olcekle buyudugu icin kalem/sekil orani bozulmaz.
+    """
+    if dolum is None:
+        dolum = BADGE_FILL
+
     S = size * SS
-    img = Image.new("RGBA", (S, S), CLEAR)
-    kal = max(2, int(S * 0.052))
-    BADGE_GLYPHS[ad](ImageDraw.Draw(img), S, kal, PAL[st["glyph"]] + (255,))
-    return img.resize((size, size), Image.LANCZOS)
+
+    # 1:1 olcum -> olcek. Cizgi kalinligi bbox'a pay kattigi icin olcum
+    # BADGE_FIT_PASSES kez yinelenir; ikinci gecis farki kapatiyor.
+    olcek = 1.0
+    for _ in range(BADGE_FIT_PASSES):
+        gx, gy = _bbox_orani(_ciz(int(round(S * olcek)), ad, durum))
+        enbuyuk = max(gx, gy)
+        if enbuyuk <= 0:
+            raise SystemExit("bos glif: %s" % ad)
+        # Tuval olcek kati buyuduyunde glifin SON tuvaldeki orani
+        # (bbox orani x olcek) olur; hedef dolum.
+        olcek *= dolum / (enbuyuk * olcek)
+
+    B = int(round(S * olcek))
+    buyuk = _ciz(B, ad, durum)
+
+    pay = (B - S) // 2
+    if pay < 0:
+        raise SystemExit("glif tuvali kuculdu: %s (olcek %.2f)" % (ad, olcek))
+    img = buyuk.crop((pay, pay, pay + S, pay + S))
+    return img.resize((size, size), Image.LANCZOS), olcek
+
+
+def _kapsama(img):
+    """Glifin tuvali ne kadar kullandigi: (genislik%, yukseklik%, kenara degdi mi)."""
+    kutu = img.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+    if kutu is None:
+        return 0.0, 0.0, False
+    w, h = img.size
+    degdi = kutu[0] <= 0 or kutu[1] <= 0 or kutu[2] >= w or kutu[3] >= h
+    return (kutu[2] - kutu[0]) / float(w), (kutu[3] - kutu[1]) / float(h), degdi
 
 
 def uret_rozetler():
     os.makedirs(BADGE_OUT, exist_ok=True)
     kayit = {}
+    tasan = []
     for ad in BADGE_GLYPHS:
         for durum in BADGE_STATES:
             for boy in BADGE_SIZES:
                 dosya = "badge_%s_%s_%d.png" % (ad, durum, boy)
-                badge_glyph(boy, ad, durum).save(os.path.join(BADGE_OUT, dosya))
+                img, olcek = badge_glyph(boy, ad, durum)
+                img.save(os.path.join(BADGE_OUT, dosya))
                 kayit[dosya] = {"tip": "sabit", "boyut": [boy, boy],
-                                "glif": ad, "durum": durum, "border": [0, 0, 0, 0]}
-    print("rozet glifleri: %d sprite -> %s" % (len(kayit), BADGE_OUT))
+                                "glif": ad, "durum": durum, "olcek": round(olcek, 3),
+                                "border": [0, 0, 0, 0]}
+                if durum == "normal":
+                    gx, gy, degdi = _kapsama(img)
+                    print("  rozet glifi %-10s olcek x%.2f  kapsama %%%.0f x %%%.0f%s"
+                          % (ad, olcek, gx * 100, gy * 100,
+                             "  KENARA DEGDI" if degdi else ""))
+                    if degdi:
+                        tasan.append(ad)
+
+    if tasan:
+        raise SystemExit("rozet glifi tuvale sigmadi (BADGE_FILL dusurulmeli): %s"
+                         % ", ".join(sorted(set(tasan))))
+
+    print("rozet glifleri: %d sprite -> %s (hedef dolum %%%.0f, glif basina olculdu)"
+          % (len(kayit), BADGE_OUT, BADGE_FILL * 100))
     return kayit
 
 
