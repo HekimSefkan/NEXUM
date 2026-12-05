@@ -61,6 +61,25 @@ public class NexumTheme : ScriptableObject
         [Tooltip("Modal perdesi: tam ekran karartma katmanının rengi. " +
                  "Alfası kullanım yerinde verilir; rol yalnızca TONU tanımlar.")]
         public Color scrim = Hex("#050A12");
+
+        // ---------------------------------------------------- malzemeler (2.3)
+        // Rütbe çerçevesi ve rozet kademesi (7/30/100 gün) "aynı madalya,
+        // farklı malzeme" demek istiyor. ALTIN için yeni rol AÇILMADI: altın
+        // zaten `warning` (#FFD700) ve 7.2'de ikincil eylem rengi olarak
+        // seçilmişti. Eklenen iki rol bronz ve gümüş.
+        //
+        // Değerler ÖLÇÜLDÜ, beğenilerek seçilmedi: üçü panelBackground
+        // üzerinde artan bir parlaklık merdiveni kuruyor (bağıl luminans
+        // 0,32 / 0,44 / 0,70; kontrast 4,50 / 5,93 / 9,09) ve ikisi arasındaki
+        // en küçük ayrım 1,32:1. Renk TEK BAŞINA kademeyi anlatmaz — rozetin
+        // altındaki ad ("7 Gün Seri" / "30 Gün Seri" / "100 Gün Seri") ikinci
+        // sinyaldir (taş dilindeki "renk tek başına asla" kuralı).
+
+        [Tooltip("Bronz malzeme: ilk rütbe basamakları ve 7 günlük seri rozeti.")]
+        public Color metalBronze = Hex("#D08A45");
+
+        [Tooltip("Gümüş malzeme: orta rütbe basamakları ve 30 günlük seri rozeti.")]
+        public Color metalSilver = Hex("#A8B2BC");
     }
 
     // ===================================================== TİPOGRAFİ
@@ -214,6 +233,7 @@ public class NexumTheme : ScriptableObject
                 palette.textPrimary, palette.textSecondary, palette.textMuted,
                 palette.textOnLight, palette.scrim,
                 palette.panelBackground, palette.cardBackground,
+                palette.metalBronze, palette.metalSilver,
             };
         }
     }

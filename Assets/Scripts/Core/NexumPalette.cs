@@ -39,6 +39,19 @@ public static class NexumPalette
     /// <summary>Modal perdesi (tam ekran karartma). Alfa kullanım yerinde.</summary>
     public static readonly Color Scrim = Hex(0x050A12);
 
+    /// <summary>Bronz malzeme (2.3): ilk rütbeler, 7 günlük seri rozeti.</summary>
+    public static readonly Color MetalBronze = Hex(0xD08A45);
+
+    /// <summary>Gümüş malzeme (2.3): orta rütbeler, 30 günlük seri rozeti.</summary>
+    public static readonly Color MetalSilver = Hex(0xA8B2BC);
+
+    /// <summary>
+    /// Altın malzeme (2.3). YENİ ROL DEĞİL: altın zaten <see cref="Warning"/>.
+    /// Ad burada yalnızca okunurluk için var — ikinci bir değer tutulmuyor,
+    /// yoksa iki altın sessizce ayrışabilirdi.
+    /// </summary>
+    public static Color MetalGold { get { return Warning; } }
+
     /// <summary>Test için: rol adı → renk.</summary>
     public static Color ByRole(string role)
     {
@@ -57,6 +70,8 @@ public static class NexumPalette
             case "panelBackground": return PanelBackground;
             case "cardBackground": return CardBackground;
             case "scrim": return Scrim;
+            case "metalBronze": return MetalBronze;
+            case "metalSilver": return MetalSilver;
             default: return Color.magenta;
         }
     }
@@ -67,5 +82,6 @@ public static class NexumPalette
         "primary", "primaryBright", "secondary", "danger", "success", "warning",
         "textPrimary", "textSecondary", "textMuted", "textOnLight",
         "panelBackground", "cardBackground", "scrim",
+        "metalBronze", "metalSilver",
     };
 }
