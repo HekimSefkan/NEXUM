@@ -216,8 +216,23 @@ def frame(w, h, variant, state, role="primary", fill_role=None, ghost=False):
 
     edge_role = ROLE_EDGE.get(role, "primary")
     edge_col = PAL[edge_role] if state != "disabled" else PAL["textSecondary"]
+
+    # MALZEME rollerinde (rutbe cerceveleri) "selected" = PARLATILMIS metal.
+    # Camgobegine karistirmak altini soluk sari-yesile cekiyordu ve en ust
+    # rutbenin cercevesi (gold_plus) bir altindakinden DAHA SONUK
+    # goruluyordu (2.3 kanit sayfasinda olculdu). Ustunluk TON
+    # DEGISTIREREK degil, AYNI tonu daha cok isiklandirarak anlatilir:
+    # kenar azicik beyazlatilir, dis parilti guclendirilir. Bu roller
+    # YALNIZCA MATERIALS tarafindan kullaniliyor; baska sprite etkilenmez.
+    metal = role in ("bronze", "silver", "gold")
+    parilti_carpani = 1.0
+
     if state in ("pressed", "selected"):
-        edge_col = mix(edge_col, PAL["primaryBright"], 0.45)
+        if metal:
+            edge_col = mix(edge_col, (255, 255, 255), 0.14)
+            parilti_carpani = 2.0
+        else:
+            edge_col = mix(edge_col, PAL["primaryBright"], 0.45)
 
     # --- dis parilti: yalnizca GOVDENIN DISINDA. Govdenin uzerine de dusseydi
     # hayalet (ghost) buton dolu gorunurdu.
@@ -225,7 +240,7 @@ def frame(w, h, variant, state, role="primary", fill_role=None, ghost=False):
         g = glow(govde, v["glow_radius"] * SS, v["glow"])
         g = Image.composite(Image.new("L", (W, H), 0), g, govde)
         kat = Image.new("RGBA", (W, H), edge_col + (0,))
-        kat.putalpha(g.point(lambda x: int(x * 0.55)))
+        kat.putalpha(g.point(lambda x: min(255, int(x * 0.55 * parilti_carpani))))
         img = Image.alpha_composite(img, kat)
 
     # --- zemin: duz dolgu DEGIL, dikey gradyanli metal plaka.
