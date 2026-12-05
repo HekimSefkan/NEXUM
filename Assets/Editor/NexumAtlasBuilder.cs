@@ -59,6 +59,32 @@ public static class NexumAtlasBuilder
         "Assets/Art/Figures/ProfilPanel_KeşfedilenBileşik.png",
         "Assets/Art/Figures/ProfilPanel_LaboratuvarKazasi.png",
         "Assets/Art/Figures/ProfilPanel_TeorikBasarı.png",
+
+        // 2.3 profil paneli: rozet duvarı aynı anda dokuz rozet çiziyor,
+        // kimlik kartı bir malzeme çerçevesi, istatistikler iki halka.
+        // Hepsi tek panelde ve aynı karede görünüyor — atlas draw call
+        // kazandırır. (docs/DESIGN_TOKENS.md 12.4'ün 2. maddesi.)
+        "Assets/Art/UI/badge_frame_normal.png",
+        "Assets/Art/UI/metal_frame_bronze.png",
+        "Assets/Art/UI/metal_frame_silver.png",
+        "Assets/Art/UI/metal_frame_gold.png",
+        "Assets/Art/UI/metal_frame_gold_plus.png",
+        "Assets/Art/UI/progress_track_normal.png",
+        "Assets/Art/UI/progress_fill_selected.png",
+        "Assets/Art/Icons/Badges/badge_book_disabled.png",
+        "Assets/Art/Icons/Badges/badge_book_normal.png",
+        "Assets/Art/Icons/Badges/badge_calendar_disabled.png",
+        "Assets/Art/Icons/Badges/badge_calendar_normal.png",
+        "Assets/Art/Icons/Badges/badge_flame_disabled.png",
+        "Assets/Art/Icons/Badges/badge_flame_normal.png",
+        "Assets/Art/Icons/Badges/badge_flask_disabled.png",
+        "Assets/Art/Icons/Badges/badge_flask_normal.png",
+        "Assets/Art/Icons/Badges/badge_reaction_disabled.png",
+        "Assets/Art/Icons/Badges/badge_reaction_normal.png",
+        "Assets/Art/Icons/Badges/badge_shield_disabled.png",
+        "Assets/Art/Icons/Badges/badge_shield_normal.png",
+        "Assets/Art/Icons/Badges/badge_star_full_disabled.png",
+        "Assets/Art/Icons/Badges/badge_star_full_normal.png",
     };
 
     // Oyun ekranının HUD parçaları ve taş görselleri
@@ -108,6 +134,7 @@ public static class NexumAtlasBuilder
         atlas.SetIncludeInBuild(true);
 
         List<Object> packed = new List<Object>();
+        int sikistirmaKapatilan = 0;
         foreach (string spritePath in spritePaths)
         {
             Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
@@ -117,6 +144,21 @@ public static class NexumAtlasBuilder
                 continue;
             }
             packed.Add(sprite);
+
+            // ÇİFT SIKIŞTIRMA KAPISI. Atlas'a giren dokunun KENDİ importer
+            // sıkıştırması kapalı olmalı: atlas zaten sıkıştırılıyor, kaynak
+            // da sıkıştırılırsa görüntü iki kez bozuluyor. Kural CLAUDE.md'de
+            // yazılıydı ve validator uyarıyordu, ama ayar ELLE veriliyordu —
+            // 2.3'te listeye 21 sprite eklenince 21 uyarı birden çıktı.
+            // Artık kuralı listeyi tutan araç uyguluyor: atlas'a koyduğu her
+            // dokuyu Uncompressed yapar (idempotent; zaten öyleyse dokunmaz).
+            TextureImporter ti = AssetImporter.GetAtPath(spritePath) as TextureImporter;
+            if (ti != null && ti.textureCompression != TextureImporterCompression.Uncompressed)
+            {
+                ti.textureCompression = TextureImporterCompression.Uncompressed;
+                ti.SaveAndReimport();
+                sikistirmaKapatilan++;
+            }
         }
 
         atlas.Add(packed.ToArray());
@@ -161,6 +203,8 @@ public static class NexumAtlasBuilder
 
         Debug.Log(string.Format("{0}: {1} -> {2} sprite ({3})", Tag, name, packed.Count,
             string.Join(", ", packed.Select(o => o.name).Take(40))));
+        Debug.Log(string.Format("{0}: {1} -> importer sikistirmasi kapatilan {2} doku",
+            Tag, name, sikistirmaKapatilan));
         return packed.Count;
     }
 }
