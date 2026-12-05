@@ -98,6 +98,15 @@ public static class ProgressionService
         get { return ProgressionTable.Ranks[RankIndex].nameKey; }
     }
 
+    /// <summary>
+    /// Bulunulan rütbenin çerçeve malzemesi (2.3): kimlik kartındaki
+    /// çerçeve ve rütbe kutlaması aynı tablodan okur.
+    /// </summary>
+    public static string RankMaterial
+    {
+        get { return ProgressionTable.Ranks[RankIndex].material; }
+    }
+
     /// <summary>Bulunulan rütbenin eşiği.</summary>
     public static int RankThreshold
     {

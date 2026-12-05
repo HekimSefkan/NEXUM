@@ -48,6 +48,18 @@ public static class ProgressionTable
 
     // ===================================================== RÜTBELER
 
+    // --- Çerçeve malzemeleri (2.3) ---------------------------------------
+    // Değerler SPRITE ADI DEĞİL, malzeme adı: bu derleme hiçbir Unity
+    // tipine bağlı değil (asmdef kuralı) ve aynı ad rozet kademesinde de
+    // kullanılıyor. Ada karşılık gelen sprite'ı UI katmanı seçer.
+
+    public const string MaterialBronze = "bronze";
+    public const string MaterialSilver = "silver";
+    public const string MaterialGold = "gold";
+
+    /// <summary>Altının vurgulanmış hâli: kitin kendi "selected" durumu.</summary>
+    public const string MaterialGoldPlus = "gold_plus";
+
     public struct Rank
     {
         /// <summary>Sözlük anahtarı (CodeStrings). Metin burada DURMAZ.</summary>
@@ -56,10 +68,14 @@ public static class ProgressionTable
         /// <summary>Bu rütbeye geçiş için gereken toplam XP.</summary>
         public readonly int threshold;
 
-        public Rank(string nameKey, int threshold)
+        /// <summary>Kimlik kartındaki çerçevenin malzemesi (2.3).</summary>
+        public readonly string material;
+
+        public Rank(string nameKey, int threshold, string material)
         {
             this.nameKey = nameKey;
             this.threshold = threshold;
+            this.material = material;
         }
     }
 
@@ -78,16 +94,28 @@ public static class ProgressionTable
     /// Değiştirilecekse Tools/sim_xp.py yeniden koşturulur ve o tablo
     /// güncellenir; RankTableTests aralıkların büyümesini ve ilk atlamanın
     /// ilk oturumda gelmesini zorunlu kılıyor.
+    ///
+    /// <b>MALZEME EŞLEMESİ (2.3) — ONAY BEKLİYOR.</b> İki basamak bronz,
+    /// iki basamak gümüş, iki basamak altın, son basamak altın+. Oran
+    /// beğeniyle değil ÖLÇÜMLE seçildi: bugünkü içeriğin XP tavanı 5.
+    /// rütbe (Kimyager, 1400 — <c>RankTableTests</c>). 3/3/1 bölünmesinde
+    /// altın yalnızca 7. basamakta başlar, yani bugün oyunun tamamını
+    /// bitiren oyuncu bile altını HİÇ görmez ve merdivenin üst ucu ölü
+    /// kalır. 2/2/2 bölünmesinde altın tam da ulaşılabilir son basamakta
+    /// başlıyor; malzeme değişimleri de 400 (Laborant) ve 1400
+    /// (Kimyager) gibi gerçek dönüm noktalarına denk geliyor.
+    /// <c>RankTableTests</c> bunu ölçüyor: ulaşılabilir tavan altın
+    /// olmalı. Eşleme değişecekse o test de güncellenir.
     /// </summary>
     public static readonly Rank[] Ranks =
     {
-        new Rank(CodeStrings.Rank0, 0),
-        new Rank(CodeStrings.Rank1, 150),
-        new Rank(CodeStrings.Rank2, 400),
-        new Rank(CodeStrings.Rank3, 800),
-        new Rank(CodeStrings.Rank4, 1400),
-        new Rank(CodeStrings.Rank5, 2400),
-        new Rank(CodeStrings.Rank6, 4000),
+        new Rank(CodeStrings.Rank0, 0, MaterialBronze),
+        new Rank(CodeStrings.Rank1, 150, MaterialBronze),
+        new Rank(CodeStrings.Rank2, 400, MaterialSilver),
+        new Rank(CodeStrings.Rank3, 800, MaterialSilver),
+        new Rank(CodeStrings.Rank4, 1400, MaterialGold),
+        new Rank(CodeStrings.Rank5, 2400, MaterialGold),
+        new Rank(CodeStrings.Rank6, 4000, MaterialGoldPlus),
     };
 
     /// <summary>XP'ye karşılık gelen rütbe indeksi (0 = Çırak).</summary>

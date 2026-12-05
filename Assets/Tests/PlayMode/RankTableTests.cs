@@ -127,19 +127,30 @@ public class RankTableTests
     /// BUGÜNKÜ TAVAN: 7 bölüm (ölçülen puanlarla), 21 tarif, 36 soru.
     /// Sonuç log'a yazılır ve tabloyla karşılaştırılır.
     /// </summary>
+    /// <summary>
+    /// Bugünkü içeriğin tamamını bitiren oyuncunun XP'si. İki ölçüm
+    /// (tavan rütbesi ve tavan malzemesi) AYNI hesaptan okunur; ayrı ayrı
+    /// yazılsaydı biri güncellenip öteki eskiyebilirdi.
+    /// </summary>
+    private int TavanXp(out int bolumXp, out int tarifXp, out int quizXp)
+    {
+        bolumXp = 0;
+        for (int i = 0; i < Bolum; i++) bolumXp += ProgressionService.AwardLevelComplete(i, BolumPuani[i]);
+
+        tarifXp = 0;
+        for (int i = 0; i < Tarif; i++) tarifXp += ProgressionService.AwardRecipeDiscovery("t" + i);
+
+        quizXp = 0;
+        for (int i = 0; i < Soru; i++) quizXp += ProgressionService.AwardQuizCorrect("s" + i, Soru);
+
+        return ProgressionService.Xp;
+    }
+
     [Test]
     public void BugunkuIcerigin_UlasilabilirEnYuksekRutbesi()
     {
-        int bolumXp = 0;
-        for (int i = 0; i < Bolum; i++) bolumXp += ProgressionService.AwardLevelComplete(i, BolumPuani[i]);
-
-        int tarifXp = 0;
-        for (int i = 0; i < Tarif; i++) tarifXp += ProgressionService.AwardRecipeDiscovery("t" + i);
-
-        int quizXp = 0;
-        for (int i = 0; i < Soru; i++) quizXp += ProgressionService.AwardQuizCorrect("s" + i, Soru);
-
-        int toplam = ProgressionService.Xp;
+        int bolumXp, tarifXp, quizXp;
+        int toplam = TavanXp(out bolumXp, out tarifXp, out quizXp);
         int rutbe = ProgressionService.RankIndex;
 
         Debug.Log($"{Tag}_TAVAN: bolum {bolumXp} + tarif {tarifXp} + quiz {quizXp} = {toplam} XP");
@@ -159,6 +170,71 @@ public class RankTableTests
             "bugünkü içerik son rütbeyi veriyor: Faz 3-5 için yer kalmamış");
         Assert.GreaterOrEqual(rutbe, 3,
             "her şeyi bitiren oyuncu 4. rütbeye bile ulaşamıyor: eşikler çok yüksek");
+    }
+
+    /// <summary>
+    /// RÜTBE -> ÇERÇEVE MALZEMESİ (2.3, ONAY BEKLİYOR).
+    ///
+    /// Üç ölçüm:
+    ///  1. Her rütbenin malzemesi TANIMLI dört addan biri — yazım hatası
+    ///     <c>RankDisplay</c>'de sessizce eski çerçeveyi bırakmaz, ama
+    ///     burada da yakalanır.
+    ///  2. Malzeme GERİ GİTMEZ: bronz -> gümüş -> altın -> altın+ sırası
+    ///     bozulmaz ve <c>gold_plus</c> yalnızca son rütbede.
+    ///  3. <b>Bugünkü içerikle ALTIN'A ULAŞILIR.</b> Eşlemenin ölçülen
+    ///     gerekçesi bu: tavan 5. rütbe olduğu için 3/3/1 bölüşüm altını
+    ///     erişilemez kılardı — oyuncu hiç göremeyeceği bir malzeme için
+    ///     oynardı.
+    /// </summary>
+    [Test]
+    public void MalzemeMerdiveni_SiraliVeAltinaUlasilir()
+    {
+        string[] sira =
+        {
+            ProgressionTable.MaterialBronze,
+            ProgressionTable.MaterialSilver,
+            ProgressionTable.MaterialGold,
+            ProgressionTable.MaterialGoldPlus,
+        };
+
+        int oncekiKademe = 0;
+        for (int i = 0; i < ProgressionTable.Ranks.Length; i++)
+        {
+            string malzeme = ProgressionTable.Ranks[i].material;
+            int kademe = System.Array.IndexOf(sira, malzeme);
+
+            Assert.GreaterOrEqual(kademe, 0,
+                $"{i + 1}. rütbenin malzemesi tanımlı değil: \"{malzeme}\"");
+            Assert.GreaterOrEqual(kademe, oncekiKademe,
+                $"{i + 1}. rütbede malzeme geri gitti: {malzeme}");
+            oncekiKademe = kademe;
+
+            bool son = i == ProgressionTable.Ranks.Length - 1;
+            if (!son)
+            {
+                Assert.AreNotEqual(ProgressionTable.MaterialGoldPlus, malzeme,
+                    "gold_plus yalnızca son rütbenin vurgusu olmalı");
+            }
+
+            Debug.Log($"{Tag}_MALZEME: {i + 1}. {ProgressionTable.Ranks[i].nameKey,-18} " +
+                      $"esik {ProgressionTable.Ranks[i].threshold,5} -> {malzeme}");
+        }
+
+        Assert.AreEqual(ProgressionTable.MaterialGoldPlus,
+            ProgressionTable.Ranks[ProgressionTable.Ranks.Length - 1].material,
+            "son rütbenin ayrı vurgusu yok");
+
+        int b, t, q;
+        TavanXp(out b, out t, out q);
+        string tavanMalzeme = ProgressionService.RankMaterial;
+        int tavanKademe = System.Array.IndexOf(sira, tavanMalzeme);
+
+        Debug.Log($"{Tag}_MALZEME: bugunku tavan {ProgressionService.Xp} XP -> " +
+                  $"{ProgressionService.RankIndex + 1}. rutbe, malzeme {tavanMalzeme}");
+
+        Assert.GreaterOrEqual(tavanKademe, System.Array.IndexOf(sira, ProgressionTable.MaterialGold),
+            "bugünkü içerikle altın çerçeveye ulaşılamıyor: eşleme oyuncuya " +
+            "hiç göremeyeceği bir malzeme gösteriyor");
     }
 
     [Test]
