@@ -74,7 +74,10 @@ public static class Badges
     public static readonly Badge[] All =
     {
         new Badge(FirstSynthesis, CodeStrings.BadgeFirstSynthesis, true, "flask", "2.1"),
-        new Badge(AllReactions, CodeStrings.BadgeAllReactions, true, "book", "2.1"),
+        // Glif 2.1'de "book" idi: Ansiklopedi Kurdu ile AYNI görsel, yani
+        // iki rozet duvarda ayırt edilemiyordu (docs/STATUS.md 2.3).
+        // Artık kendi tepkime glifi var (A + B -> C).
+        new Badge(AllReactions, CodeStrings.BadgeAllReactions, true, "reaction", "2.1"),
         new Badge(FlawlessLevel, CodeStrings.BadgeFlawlessLevel, true, "shield", "2.1"),
         new Badge(ThreeStars, CodeStrings.BadgeThreeStars, true, "star_full", "2.2"),
         new Badge(Streak7, CodeStrings.BadgeStreak7, false, "flame", "Faz 3"),
