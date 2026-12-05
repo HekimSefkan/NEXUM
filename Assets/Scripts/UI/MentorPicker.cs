@@ -63,10 +63,11 @@ public class MentorPicker : MonoBehaviour
 
     public bool IsOpen { get { return panel != null && panel.activeSelf; } }
 
-    private void Awake()
-    {
-        if (panel != null && panel.activeSelf) panel.SetActive(false);
-    }
+    // Awake YOK ve bu bilerek: panel sahnede KAPALI kaydediliyor
+    // (ProfileBuilder), yani "başlarken kapat" diye bir koda gerek yok.
+    // Böyle bir Awake eklenirse Open() İŞLEMEZ — kapalı başlayan obje
+    // SetActive(true) anında Awake'i çalıştırır ve panel kendi kendini
+    // hemen kapatır (2.3'te ölçüldü: MentorPickerTests "seçici açılmadı").
 
     /// <summary>Paneli açar ve ızgarayı kayıttan doldurur.</summary>
     public void Open()

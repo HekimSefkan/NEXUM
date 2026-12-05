@@ -511,7 +511,10 @@ public static class ProfileBuilder
         // madalyayı. Eşleme tabloda DEĞİL burada, çünkü bu bir görsel
         // karar; Badges tablosu hiçbir Unity tipine bağlı değil.
         GameObject cerceve = b.Ensure(izgaraYolu + "/" + ad, "Frame");
-        b.SetFixed(cerceve, new Vector2(0.5f, 1f), BadgeFrameSize, new Vector2(0f, -8f));
+        // Pivot MERKEZ: (0.5,1) anchor'da y = -(8 + yarım yükseklik), yoksa
+        // çerçevenin üst yarısı hücrenin DIŞINA taşar (ProfileFitTests).
+        b.SetFixed(cerceve, new Vector2(0.5f, 1f), BadgeFrameSize,
+                   new Vector2(0f, -(8f + BadgeFrameSize.y * 0.5f)));
         Image frame = b.EnsureComponent<Image>(cerceve, i =>
         {
             i.sprite = RozetCercevesi(badge.key);
@@ -701,7 +704,7 @@ public static class ProfileBuilder
         }
 
         GameObject kapat = b.Ensure(PickerPath + "/Frame", "CloseButton");
-        b.SetFixed(kapat, new Vector2(0.5f, 0f), new Vector2(360f, 144f), new Vector2(0f, 60f));
+        b.SetFixed(kapat, new Vector2(0.5f, 0f), new Vector2(360f, 144f), new Vector2(0f, 90f));
         b.EnsureComponent<Image>(kapat, i =>
         {
             i.sprite = LoadSprite(ButtonFramePath);
@@ -877,7 +880,7 @@ public static class ProfileBuilder
 
         GameObject button = b.Ensure(ContentPath + "/LabSection", "LabButton");
         b.SetFixed(button, new Vector2(0.5f, 0f), new Vector2(400f, 144f),
-                   new Vector2(0f, 20f));
+                   new Vector2(0f, 92f));
         b.EnsureComponent<Image>(button, i =>
         {
             i.sprite = LoadSprite(ButtonFramePath);
