@@ -27,12 +27,32 @@ public class AtlasCoversAllDisplayedTextTests
 {
     private const string Tag = "NEXUM_ATLASCOVER";
 
-    private static readonly string[] Atlaslar =
+    /// <summary>
+    /// Denetlenecek atlaslar ELLE YAZILMAZ: yüklü sahnedeki her
+    /// <see cref="TMP_Text"/> bileşeninin GERÇEKTE kullandığı font
+    /// toplanır.
+    ///
+    /// ESKİDEN üç Oxanium asset'i sabit yazılıydı ve bu test yanlış güven
+    /// veriyordu: 2d-1'de "Orbitron metin rollerinden çekilir" kararı
+    /// verildiği için liste Oxanium varsayıyordu, ama tema rolleri
+    /// Orbitron'a bağlı kaldı. Test yeşildi — çünkü ekranda Orbitron
+    /// kullanan on iki bileşenin fontuna hiç BAKMIYORDU. Cihazda
+    /// "TARİF DEFTERİ" ve "DENEYİ BAŞLAT" metinlerinin Türkçe harfleri
+    /// LiberationSans fallback'inden çiziliyordu.
+    ///
+    /// Aileyi ayrıca NexumValidation'ın font kapısı sınırlıyor (Oxanium
+    /// dışı = FAIL); bu test ise o fontun ATLASINDA karakterin olup
+    /// olmadığını ölçer. İkisi ayrı soru: kapı "hangi aile", test
+    /// "o ailenin atlasında bu karakter var mı".
+    /// </summary>
+    private static void FontlariTopla(Dictionary<TMP_FontAsset, string> hedef)
     {
-        "Assets/Fonts/Oxanium-Regular SDF.asset",
-        "Assets/Fonts/Oxanium-Medium SDF.asset",
-        "Assets/Fonts/Oxanium-SemiBold SDF.asset",
-    };
+        foreach (TMP_Text t in Object.FindObjectsOfType<TMP_Text>(true))
+        {
+            if (t.font == null) continue;
+            if (!hedef.ContainsKey(t.font)) hedef[t.font] = t.name;
+        }
+    }
 
     [UnityTest]
     public IEnumerator EkrandakiHerKarakterAtlastaVar()
@@ -50,12 +70,15 @@ public class AtlasCoversAllDisplayedTextTests
         // sirayla yuklenip birlesim aliniyor (Editor tarafi ikisini acar).
         SortedSet<char> kume = new SortedSet<char>();
         Dictionary<char, string> nerede = new Dictionary<char, string>();
+        Dictionary<TMP_FontAsset, string> fontlar = new Dictionary<TMP_FontAsset, string>();
 
         foreach (string sahne in new[] { "MainMenu", "Game" })
         {
             UnityEngine.SceneManagement.SceneManager.LoadScene(sahne);
             yield return null;
             yield return new WaitForSeconds(0.5f);
+
+            FontlariTopla(fontlar);
 
             object[] args = { null };
             string parca = (string)topla.Invoke(null, args);
@@ -73,17 +96,37 @@ public class AtlasCoversAllDisplayedTextTests
         List<string> eksikler = new List<string>();
         List<string> altSimge = new List<string>();
 
-        foreach (string yol in Atlaslar)
+        // Prefab'lar: çalışma zamanında doğan bileşenler (taş, ansiklopedi
+        // kartı, beher) yüklü sahnede YOK, yani üstteki tarama onları
+        // kaçırır. Asset olarak okunuyorlar.
+        foreach (string guid in UnityEditor.AssetDatabase.FindAssets(
+                     "t:Prefab", new[] { "Assets/Prefabs" }))
         {
-            var font = UnityEditor.AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(yol);
-            Assert.IsNotNull(font, "atlas yok: " + yol);
+            string yol = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+            GameObject pf = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(yol);
+            if (pf == null) continue;
 
+            foreach (TMP_Text t in pf.GetComponentsInChildren<TMP_Text>(true))
+            {
+                if (t.font != null && !fontlar.ContainsKey(t.font))
+                    fontlar[t.font] = System.IO.Path.GetFileName(yol) + "/" + t.name;
+            }
+        }
+
+        Assert.IsNotEmpty(fontlar, "sahnelerde TMP bileşeni bulunamadı");
+        Debug.Log($"{Tag}: kullanılan font {fontlar.Count} -> " +
+                  string.Join(", ", fontlar.Select(x => $"{x.Key.name} (ör. {x.Value})")));
+
+        foreach (var kayit in fontlar)
+        {
+            TMP_FontAsset font = kayit.Key;
             HashSet<uint> mevcut = new HashSet<uint>(font.characterTable.Select(c => c.unicode));
-            string ad = System.IO.Path.GetFileNameWithoutExtension(yol);
+            string ad = font.name;
 
             Debug.Log($"{Tag}: {ad} {font.characterTable.Count} karakter, " +
                       $"mod {font.atlasPopulationMode}, atlas " +
-                      $"{(font.atlasTextures.Length > 0 ? font.atlasTextures[0].width : 0)}px");
+                      $"{(font.atlasTextures.Length > 0 ? font.atlasTextures[0].width : 0)}px " +
+                      $"(ör. bileşen: {kayit.Value})");
 
             Assert.AreEqual(AtlasPopulationMode.Static, font.atlasPopulationMode,
                 ad + " statik olmalı; dinamik atlas çalışma zamanında büyür ve " +

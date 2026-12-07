@@ -147,6 +147,7 @@ public static class NexumValidation
         }
 
         CheckProjectSettings(problems);
+        CheckFontRoles(problems);
         CheckSaveServiceOwnership(problems);
         CheckLocalization(problems, warnings);
         CheckThemeTokens(warnings);
@@ -173,6 +174,24 @@ public static class NexumValidation
             Debug.Log($"{ResultTag}: FAIL {string.Join(" | ", problems)}");
             EditorApplication.Exit(1);
         }
+    }
+
+    /// <summary>
+    /// OXANIUM DIŞI FONT YOK (2.3 eki) — tema rolleri tarafı. Bileşen
+    /// tarafı <see cref="CheckGameObject"/> içinde, tek sahne geçişinde.
+    /// Gerekçe ve ölçülmüş kanıt: <see cref="NexumFontGate"/>.
+    /// </summary>
+    private static void CheckFontRoles(List<string> problems)
+    {
+        List<string> dokum = new List<string>();
+        List<string> sorunlar = new List<string>();
+
+        NexumFontGate.DenetleRoller(sorunlar, dokum);
+
+        foreach (string satir in dokum) Debug.Log($"{NexumFontGate.Tag}_SATIR: {satir}");
+        Debug.Log($"{NexumFontGate.Tag}: tema rolü sorunu {sorunlar.Count}");
+
+        foreach (string s in sorunlar) problems.Add("Font kapısı -> " + s);
     }
 
     /// <summary>
@@ -272,6 +291,13 @@ public static class NexumValidation
 
         if (PrefabUtility.IsOutermostPrefabInstanceRoot(go) && PrefabUtility.IsPrefabAssetMissing(go))
             problems.Add($"Prefab asset'i eksik (missing prefab) -> {where}");
+
+        // OXANIUM DIŞI FONT YOK (2.3 eki). Tek geçişte, sahne ve prefab
+        // ayrımı olmadan. Gerekçe ve ölçülmüş kanıt: NexumFontGate.
+        foreach (TMP_Text tmp in go.GetComponents<TMP_Text>())
+        {
+            NexumFontGate.DenetleBilesen(where, tmp, problems);
+        }
 
         foreach (Component component in go.GetComponents<Component>())
         {
