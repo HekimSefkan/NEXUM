@@ -280,10 +280,16 @@ public static class DevPanel
         private static void Baslik()
         {
             GUILayout.Label("GELİŞTİRİCİ PANELİ — yayın sürümünde yok");
+            // Malzeme (bronz/gümüş/altın) BİLEREK yazılmıyor:
+            // ProgressionService'in malzeme özelliğinin tek okuyucusu
+            // RankDisplay olmak zorunda (RankSingleSourceTests) — bu
+            // yorumda adı bile yazılmıyor, tarama metin üzerinden
+            // çalışıyor. Panelin bilgi satırı
+            // o kuralı delmeye değmez; çerçeve zaten kimlik kartında
+            // görünüyor, panel de rütbe NUMARASINI söylüyor.
             GUILayout.Label($"XP {ProgressionService.Xp}   " +
                             $"rütbe {ProgressionService.RankIndex + 1}/" +
-                            $"{ProgressionTable.Ranks.Length} " +
-                            $"({ProgressionService.RankMaterial})   " +
+                            $"{ProgressionTable.Ranks.Length}   " +
                             $"yıldız {StarService.TotalStars}   " +
                             $"rozet {Badges.EarnedCount}/{Badges.AvailableCount}");
             Cizgi();
