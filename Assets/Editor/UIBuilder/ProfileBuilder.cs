@@ -495,7 +495,15 @@ public static class ProfileBuilder
         GameObject yuva = b.Ensure(izgaraYolu, ad);
         if (yuva == null) return null;
 
-        // Izgara hücreyi kendisi sürüyor; yuvanın kendi rect'i yazılmaz.
+        // AÇIK BOYUT, LAYOUT'A BIRAKILMIYOR. GridLayoutGroup yalnızca AKTİF
+        // çocuğu sürüyor; gizli rozetler (özelliği henüz olmayanlar)
+        // sürülmediği için serileşmiş 100×100 varsayılanıyla kalıyordu ve
+        // dokunma hedefi ölçümü onları 144'ün altında buluyordu (2.3'te
+        // bütün süit koşulunca Badge4–Badge8 düştü). Hücre boyutu burada
+        // açıkça yazılıyor: aktif yuvada layout aynı değeri yazar, gizli
+        // yuvada değer doğru kalır.
+        b.SetFixed(yuva, UITokens.Center, BadgeCell);
+
         b.EnsureComponent<Image>(yuva, i =>
         {
             i.sprite = null;
@@ -637,17 +645,21 @@ public static class ProfileBuilder
 
         b.SetStretch(panel, UITokens.Zero, UITokens.One);
 
-        // Tam ekran perde: arkadaki panele dokunuşu YUTAR ve kapatır.
+        // Tam ekran perde: arkadaki panele dokunuşu YUTAR (kapatmaz).
         b.EnsureComponent<Image>(panel, i =>
         {
             i.sprite = null;
             i.color = PerdeRengi(theme);
             i.raycastTarget = true;
         });
-        Button perde = b.EnsureComponent<Button>(panel, btn =>
-        {
-            btn.transition = Selectable.Transition.None;
-        });
+        // PERDEDE BUTON YOK. "Dışarı dokununca kapansın" cazipti ama tam
+        // ekran bir Selectable, ızgaradaki dokuz mentor yuvasının dokunma
+        // alanıyla KESİŞİYOR ve "hiçbir iki dokunma alanı kesişemez"
+        // kuralını çiğniyor (2.3'te ölçüldü: TouchTargetTests dokuz
+        // kesişim bildirdi). Kuralı gevşetmek yerine kapanış iki açık yola
+        // bırakıldı: "Vazgeç" butonu ve geri tuşu. Perde yine de raycast'i
+        // YUTUYOR — arkadaki profil paneline dokunulmuyor.
+        b.RemoveComponent<Button>(panel);
 
         GameObject cerceve = b.Ensure(PickerPath, "Frame");
         b.SetFixed(cerceve, UITokens.Center, PickerFrame, Vector2.zero);
@@ -670,7 +682,10 @@ public static class ProfileBuilder
         GameObject secili = b.Ensure(PickerPath + "/Frame", "SelectedNameText");
         b.SetFixed(secili, new Vector2(0.5f, 1f), new Vector2(PickerFrame.x - 80f, 56f),
                    new Vector2(0f, -140f));
-        Yazi(b, theme, secili, theme.typography.label, theme.palette.textSecondary,
+        // textSecondary DEĞİL: perde üstündeki panel yüzeyi #4D505B ve
+        // #ADB5BD orada 3,87:1 veriyor (sınır 4,5 — 2.3'te ContrastTests
+        // ölçtü). textPrimary aynı ailede ama okunuyor.
+        Yazi(b, theme, secili, theme.typography.label, theme.palette.textPrimary,
              TextAlignmentOptions.Center);
 
         float izgaraW = MentorCols * MentorCell + (MentorCols - 1) * MentorSpacing;
@@ -733,7 +748,6 @@ public static class ProfileBuilder
 
         if (picker != null)
         {
-            b.Apply(panel, perde, btn => Bagla(btn, picker, picker.Close));
             if (kapatBtn != null) b.Apply(kapat, kapatBtn, btn => Bagla(btn, picker, picker.Close));
             if (acanButon != null)
             {
