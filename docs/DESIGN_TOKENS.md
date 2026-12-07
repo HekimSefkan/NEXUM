@@ -90,12 +90,17 @@
 
 | Rol | Punto | Font | Ne zaman |
 |---|---|---|---|
-| `display` | 80 | Orbitron-Bold | Taş ve bileşik etiketi |
-| `title` | 50 | Orbitron-SemiBold | Bölüm başlığı |
+| `display` | 80 | Oxanium-SemiBold | Taş ve bileşik etiketi |
+| `title` | 50 | Oxanium-SemiBold | Bölüm başlığı |
 | `subtitle` | 40 | Oxanium-SemiBold | Alt başlık, giriş alanı |
 | `body` | 36 | Oxanium-Regular | Paragraf, açıklama |
 | `label` | 30 | Oxanium-Medium | Buton metni, küçük etiket |
-| `value` | 60 | Orbitron-Bold | Sayısal değer, bileşik adı |
+| `value` | 60 | Oxanium-SemiBold | Sayısal değer, bileşik adı |
+
+> **Font sütunu 7 Aralık 2026'da düzeltildi** (2.3 eki). `display`,
+> `title` ve `value` Orbitron yazıyordu ve tema asset'i de Orbitron'a
+> bağlıydı — §6.3'teki "Orbitron metin rollerinden çekilir" kararına
+> rağmen. Ayrıntı ve kalıcı kapı: **14.10**.
 
 > Senin istediğin beş rolün (başlık / alt başlık / gövde / etiket / değer) üstüne
 > **display** eklendi: 80 punto tek başına en çok kullanılan boyut (28 bileşen,
@@ -401,6 +406,14 @@ Oxanium SDF atlasları **Türkçe + İngilizce tam Latin** karakter kümesiyle
 yeniden üretilecek (en az: ASCII + `ÇĞİÖŞÜçğıöşü` + `×–—’…`), atlas **Static**
 kalacak. Ardından dinamik fallback devreye girmemeli; bu, atlas dosyasının
 git'te sürekli değişmesini de bitirir.
+
+> **Sonuç (7 Aralık 2026 / 2.3 eki).** Atlas tarafı 2d-2'de YAPILDI:
+> üç Oxanium SDF asset'i bugün 123 karakter taşıyor ve 12 Türkçe harfin
+> hepsi içinde (Orbitron'un üçü 96 karakter, Türkçe harflerin HİÇBİRİ
+> yok). **Rol tarafı yapılmadı:** tema asset'i Orbitron'a bağlı kaldı,
+> `NexumThemeBuilder.Bind` yalnızca boş rolü yazdığı için tablo
+> değişse bile asset değişmiyordu. Bu yüzden "dinamik fallback devreye
+> girmemeli" hedefi de tutmadı. Düzeltme ve kalıcı kapı: **14.10**.
 
 > **Lisans:** Oxanium ve Orbitron Google Fonts üzerinden **SIL OFL 1.1**,
 > Liberation ailesi de OFL ile dağıtılıyor; üçü de ticari kullanıma açık.
@@ -1311,3 +1324,116 @@ yuvada layout aynı değeri yazdığı için bir şey değişmez; gizli yuvada
 değer doğru kalır. Gizli obje dokunulamaz olduğu için bu bir hata
 değil, ama ölçümün "100×100 bir dokunma hedefi var" demesi de doğru
 değildi — ölçüyü susturmak yerine veriyi doğru yapmak seçildi.
+
+---
+
+## 14.10 Orbitron metin rollerinden çekildi — ve bu artık KAPI
+
+**Karar 2d-1'de verildi** (§6.3: "Orbitron metin rollerinden çekilir"),
+**uygulaması 7 Aralık 2026'da bitti.** Arada 94 bileşen Oxanium'a taşındı
+(`5628982`), ama **tema asset'i Orbitron'a bağlı kaldı** — çünkü
+`NexumThemeBuilder.Bind` yalnızca **boş** rolü yazıyordu. Sonrasındaki
+her kurucu commit'i Orbitron'u temadan geri getirdi:
+
+| Commit | Ne kurdu | Geri gelen bileşen |
+|---|---|---|
+| `b324385` | 1.6b sonuç kartı | `ResultCard/TitleText`, iki `Value` |
+| `7059fef` | ansiklopedi kartı oyun sahnesine | `ElementDetailPanel/NameText` |
+| `d494453` | tarif defteri erişimi | `RecipeBookPanel/TitleText` (×2) |
+| `776bfb8` | 1.7 ana menü hub'ı | `PlayButton/Label` |
+| `c0f16b3` | 2.1 rütbe kutlaması | `RankUpPanel/Card/TitleText` (×2), `OrdinalText` (×2) |
+
+**Sapma kapısı bunu yakalamadı ve yakalayamazdı:** kurucu ile sahne
+*anlaşıyordu* (ikisi de Orbitron), anlaşmayan taraf **karardı**. Kapı
+"kurucu depodaki sahneyi aynen üretiyor mu" diye sorar; "ürettiği şey
+doğru mu" diye sormaz.
+
+### Ölçülmüş kanıt — fallback önbelleği
+
+`LiberationSans SDF - Fallback.asset` **dinamik** atlasının önbelleğinde
+tam olarak altı karakter duruyordu: **U+011E U+011F U+0130 U+0131
+U+015E U+015F** (`Ğ ğ İ ı Ş ş`). Zincir şudur: Orbitron bileşeni →
+Orbitron'da harf yok → TMP varsayılanı `LiberationSans SDF` (250
+karakter, `Ç Ö Ü` var ama `İ Ğ Ş` yok) → onun dinamik fallback'i. Yani
+önbellekteki o altı karakter, Orbitron bileşenlerinin ekranda başka bir
+fontla çizildiğinin kanıtıdır. (`Ü` bir basamak önce, LiberationSans'ın
+statik atlasında bulunuyordu.) Depoda bu dosyanın sürekli değişmesinin
+sebebi de buydu.
+
+Ekranda bugün bozuk olan dört metin: **"TARİF DEFTERİ"** (iki sahne),
+**"DENEYİ BAŞLAT"** (ana menü ana butonu), **"TEBRİKLER!"** (bölüm sonu),
+**"RÜTBE ATLADIN"** (kutlama). Harf kaybolmuyor — Liberation Sans'ın
+harfi geliyor, yani tek kelimede iki farklı genişlik ve x-yüksekliği.
+
+### Eşleme (ağırlık korur)
+
+Oxanium'da **Bold yok**; en kalın ağırlık SemiBold olduğu için Bold ve
+SemiBold aynı yere düşer.
+
+| Eski | Yeni | Rol |
+|---|---|---|
+| Orbitron-Bold | Oxanium-SemiBold | `display`, `value` |
+| Orbitron-SemiBold | Oxanium-SemiBold | `title` |
+
+### Kapı
+
+1. **`NexumFontGate`** (`NexumValidation.Run` çağırır, ihlal **FAIL**):
+   tema rollerinin fontu **ve** sahnelerdeki + `Assets/Prefabs`
+   altındaki her `TMP_Text` bileşeninin fontu Oxanium ailesinden olmak
+   zorunda. İkisi ayrı denetlenir — rol doğru olup bileşen elle
+   çevrilmiş olabilir.
+2. **`NexumThemeBuilder.Bind` artık tabloyu tek kaynak sayıyor:** bağ
+   farklıysa üstüne yazar. "Yalnızca boşsa yaz" davranışı bu hatanın
+   taşıyıcısıydı.
+3. **`AtlasCoversAllDisplayedTextTests` artık bileşenin GERÇEK fontunu
+   okuyor.** Atlas listesi elle yazılmıyor; yüklü sahnedeki her
+   `TMP_Text`'in fontu + prefab'ların fontları toplanıyor. Eski hâli üç
+   Oxanium asset'ini sabit yazdığı için Orbitron'u hiç görmüyordu, yani
+   test yanlış güven veriyordu.
+
+Negatif kontrol (temiz ağaçta, ikisi de tek tek):
+`RecipeBookPanel/TitleText` Orbitron'a çevrildi → kapı o objeyi adıyla
+söyleyerek FAIL verdi, atlas testi 16 eksik karakter saydı. `FontTitle`
+sabiti Orbitron yapıldı → kapı "tema rolü 'title'" diye FAIL verdi.
+Her ikisi geri alındı, `git status` temiz.
+
+**Yeni bir aile eklenecekse** `NexumFontGate.IzinliAile`'ye yazılmadan
+önce ölçülür: `ş Ş ğ Ğ İ ı ç Ç ö Ö ü Ü` **hem TTF'te hem statik SDF
+atlasında** olmalı. Orbitron asset'leri depoda KALIYOR (logo ve kanıt
+sayfası başlıkları Python tarafında onları çiziyor); oyunda hiçbir
+bileşen onlara bağlı değil, yani build'e girmiyorlar.
+
+---
+
+## 14.11 Geliştirici paneli — bilerek kural dışı, ama yayında yok
+
+`Assets/Scripts/Dev/DevPanel.cs` (2.3 eki) oyunun tasarım kurallarının
+üçüne uymuyor ve bu **bilinçli**: panel oyuncuya hiç görünmez.
+
+| Kural | Panelde | Neden muaf |
+|---|---|---|
+| Tüm metinler `Loc` üzerinden (tr + en) | Türkçe literal | Geliştirici metni; çeviri ve sığma kuralı oyuncu metni için var |
+| Görseller kit üretecinden, renkler paletten | Unity IMGUI | Sıfır asset: atlasa sprite, build'e dosya girmez |
+| Dokunma hedefi 144 birim, `TouchArea` | IMGUI düğmeleri | Panel sahne ağacında değil, testler onu taramıyor |
+
+Karşılığında üç sert kısıt:
+
+1. **Dosyanın tamamı `#if UNITY_EDITOR || DEVELOPMENT_BUILD` içinde** ve
+   bu `NexumTestGates` ile ölçülüyor (player derlemesinin tanımlı
+   sembolleri + üyelerin hâlâ bir `#if` içinde durduğu). Negatif
+   kontrol: koruma kaldırıldı → validator dokuz üyeyi tek tek sayarak
+   FAIL verdi; geri alındı.
+2. **Sahneye obje koymaz.** `RuntimeInitializeOnLoadMethod` + gizli
+   kalıcı obje. Gerekçe teknik: kayıtlı sahnedeki bir obje, scripti
+   derlenmeyen yayın sürümünde **missing script** olurdu (validator da
+   FAIL verirdi). `DevPanelTests.SahnedeKayitliIzBirakmiyor` ölçüyor.
+3. **Çiftlik defterlerini ve ömür boyu sayaçları DELMEZ.** Yalnızca
+   `xp`, `unlockedLevel`/`maxLevelUnlocked`, `levelStars[i]` ve `badges`
+   yazılır; `levelXpGranted` / `quizXpAwarded` / `quizXpPaid` ve
+   `totalSynthesis` / `totalAccidents` / `quizCorrect` / `quizAttempts` /
+   `discoveredRecipes` ellenmez. Negatif kontrol: `XpYaz`
+   `ProgressionService.AwardLevelComplete`'i çağıracak şekilde
+   bozulduğunda **yalnızca** `XpYazmak_CiftlikDefterineDokunmuyor` düştü.
+
+Yazma metotları arayüzden ayrı `public static` duruyor — IMGUI'nin içine
+gömülü bir yazma, "deftere dokunmuyor" iddiasını kanıtlanamaz bırakırdı.

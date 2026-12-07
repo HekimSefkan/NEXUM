@@ -66,7 +66,11 @@ Play'e yüklenecek paket **imzalı olmak zorundadır** ve imzalama şifreleri de
 3. *File → Build Settings*
    - Platform: **Android** (gerekiyorsa *Switch Platform*).
    - **Build App Bundle (Google Play)** kutusunu **işaretle**.
-   - *Development Build* **işaretli olmamalı**.
+   - *Development Build* **işaretli olmamalı**. Bu işaret
+     `DEVELOPMENT_BUILD` sembolünü tanımlar ve **geliştirici panelini**
+     (`Assets/Scripts/Dev/DevPanel.cs`) pakete sokar — kaydı elle
+     ayarlayan bir ekran oyuncunun elinde bulunmamalı. İşaret açık
+     kalmışsa `NexumValidation.Run` FAIL verir (`NEXUM_TESTKAPISI`).
 4. **Build** düğmesine bas, çıktıyı `Builds` klasörüne **`NEXUM_v1.0.aab`** adıyla kaydet.
 5. Cihazda denemek için aynı ekranda *Build App Bundle* kutusunu kaldırıp bir de `Builds/NEXUM_v1.0.apk` al (bu APK yalnızca kendi cihazında test içindir).
 6. Doğrula:

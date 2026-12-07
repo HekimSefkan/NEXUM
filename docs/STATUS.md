@@ -26,6 +26,27 @@
 > **HAMLE SINIRLARI HÂLÂ ONAY BEKLİYOR** (2.2'den devir):
 > 8 · 11 · 16 · 37 · 30 · 38 · 43.
 
+> **PR #35 EKİ (7 Aralık 2026) — ORBITRON ÇEKİLDİ + GELİŞTİRİCİ PANELİ.**
+>
+> **Orbitron metin rollerinden gitti.** 2d-1'in kararı belgede kalmıştı:
+> tema asset'i Orbitron'a bağlıydı, çünkü `NexumThemeBuilder.Bind`
+> yalnızca **boş** rolü yazıyordu. Beş kurucu commit'i Orbitron'u geri
+> getirmiş, sapma kapısı yakalamamıştı (kurucu ile sahne anlaşıyordu,
+> anlaşmayan taraf karardı). Ekranda bozuk olan dört metin:
+> "TARİF DEFTERİ", "DENEYİ BAŞLAT", "TEBRİKLER!", "RÜTBE ATLADIN" —
+> Türkçe harfleri LiberationSans fallback'i çiziyordu. Kanıt:
+> dinamik fallback atlasının önbelleğinde tam olarak `Ğ ğ İ ı Ş ş`
+> duruyordu. 12 bileşen Oxanium-SemiBold oldu; **kalıcı kapı**
+> `NexumFontGate` (tema rolü + her TMP bileşeni, ihlal FAIL) ve atlas
+> testi artık bileşenin GERÇEK fontunu okuyor.
+> Ayrıntı: `docs/DESIGN_TOKENS.md` **14.10**.
+>
+> **Geliştirici paneli** cihaz testi için kuruldu: XP, açık bölüm,
+> bölüm başına yıldız, rozet ve "kaydı sıfırla". Yayın sürümünde YOK
+> (`NexumTestGates` ölçüyor), sahneye obje KOYMAZ, çiftlik defterlerini
+> ve ömür boyu sayaçları DELMEZ. Kullanımı aşağıda, §4/6.
+> Ayrıntı: `docs/DESIGN_TOKENS.md` **14.11**.
+
 > **DENGE UYGULAMASI AÇIK PR.** L4–L7'nin zincir dışı doğma ağırlıkları
 > zayıflatıldı (**L4 f=0,25 · L5 f=0,35 · L6 f=0,50 · L7 f=0,00**;
 > L1–L3 değişmedi). Kazanma oranı %42/%39/%25/%6 → **%84/%70/%64/%27**
@@ -375,4 +396,27 @@ oyuncuda ikisi şeritte alt alta görünüyor
    ```
    Beklenen: `NEXUM_VALIDATION: OK` + 0 uyarı, PlayMode **192/192** (2.1 ölçümü). PlayMode testi `ProjectSettings.asset` içindeki `runInBackground` değerini 1 yapar; commit etmeden `git restore` ile geri alınır.
 4. **Dal ve PR akışı:** `main`'den yeni bir dal aç (`git switch -c <konu>`), her adımı ayrı commit et, push edip PR aç. Cihazda görsel doğrulama gerektiren değişiklikler kullanıcı test etmeden birleştirilmez; belge/ayar değişiklikleri validator + testler temizse birleştirilebilir. `main`'e doğrudan commit, force push ve geçmiş yeniden yazma yok.
-5. **Ölçmeden düzeltme yok:** yerleşim sorunlarında `Assets/Tests/PlayMode/LayoutProbeTests.cs` çalışma zamanı dikdörtgenlerini referans birimiyle loglar; sahnedeki kayıtlı değerler TMP ve layout grupları yüzünden yanıltabilir.
+6. **Geliştirici paneli (cihazda ilerlemeyi ayarlamak için).**
+   Yalnızca **Development Build** işaretiyle alınan pakette ve
+   editörde vardır; yayın paketinde derlenmez.
+   - **Açılış:** logoya **3 saniye içinde 5 kez** dokun (hem ana menüde
+     hem oyunda; logo iki sahnede de `Logo` adında). Beşinci dokunuşta
+     panel açılır, tekrar beş kez dokunmak kapatır. Yavaş dokunmak
+     açmaz — pencere dolunca sayma baştan başlar.
+   - **Ne ayarlanır:** XP (kutudan, ±100 ile ya da yedi rütbe eşiğinden
+     tek dokunuşla), kaç bölüm açık, bölüm başına üç yıldızın her biri
+     (bit bit, kaldırmak da dahil), dört kazanılabilir rozet, rütbe
+     kutlamasının tekrar gösterilmesi.
+   - **Ne ayarlanmaz ve NEDEN:** `available = false` rozetler (Faz 3/4)
+     — oyunun üretemeyeceği bir kayıt doğardı. Ömür boyu sayaçlar
+     (sentez, kaza, quiz) ve çiftlik defterleri — panel XP'yi doğrudan
+     yazar, kazanma yollarını taklit etmez. Yani panelle 4000 XP'ye
+     çıkmak, aynı bölümü tekrar bitirince XP kazandırmaz.
+   - **"KAYDI SIFIRLA"** iki adımlı onayla `SaveService.ResetAll()`
+     çağırır: profil, ilerleme, yıldız, rozet ve ayarların hepsi gider.
+   - Paket almak için Build Settings → **Development Build** açılır;
+     **yayın paketi bu işaret KAPALI alınır**
+     (`docs/RELEASE_CHECKLIST.md`). İşaret açık kalırsa validator FAIL
+     verir.
+
+7. **Ölçmeden düzeltme yok:** yerleşim sorunlarında `Assets/Tests/PlayMode/LayoutProbeTests.cs` çalışma zamanı dikdörtgenlerini referans birimiyle loglar; sahnedeki kayıtlı değerler TMP ve layout grupları yüzünden yanıltabilir.
