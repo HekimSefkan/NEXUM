@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -45,20 +45,42 @@ public static class NexumTestGates
 
     private struct Kapi
     {
-        public string dosya;     // kaynak dosya (kapının bulunduğu)
-        public string[] uyeler;  // dosyada #if içinde durması gereken üyeler
+        public string dosya;       // kaynak dosya (kapının bulunduğu)
+        public string[] uyeler;    // dosyada #if içinde durması gereken üyeler
+        public string[] semboller; // player derlemesinde OLMAMASI gereken semboller
 
         public Kapi(string dosya, params string[] uyeler)
         {
             this.dosya = dosya;
             this.uyeler = uyeler;
+            this.semboller = null;   // KapiSembolleri kullanılır
         }
+
+        public Kapi(string dosya, string[] semboller, params string[] uyeler)
+        {
+            this.dosya = dosya;
+            this.uyeler = uyeler;
+            this.semboller = semboller;
+        }
+
+        public string[] Semboller { get { return semboller ?? KapiSembolleri; } }
     }
 
     private static readonly Kapi[] Kapilar =
     {
         new Kapi("Assets/Scripts/Save/SaveService.cs", "ExportRaw", "ImportRaw"),
         new Kapi("Assets/Scripts/UI/ResultShare.cs", "ForceFailureForTests"),
+
+        // GELİŞTİRİCİ PANELİ (2.3 eki). Kaydı elle ayarlayan bir ekran
+        // oyuncunun elindeki pakette BULUNMAMALI. İki sembolle korunuyor:
+        // UNITY_EDITOR ve DEVELOPMENT_BUILD. İkincisi "Development Build"
+        // işaretiyle tanımlanır; yayın paketi o işaret KAPALI alınır
+        // (docs/RELEASE_CHECKLIST.md). İşaret açık kalmışsa bu kapı FAIL
+        // verir — zaten yayını bloklayan bir hatadır.
+        new Kapi("Assets/Scripts/Dev/DevPanel.cs",
+                 new[] { "UNITY_EDITOR", "DEVELOPMENT_BUILD" },
+                 "Install", "Acik", "XpYaz", "BolumAc", "YildizMaskesi",
+                 "RozetAyarla", "KaydiSifirla", "DokunusuIsle", "HareketiSifirla"),
     };
 
     [MenuItem("NEXUM/Test Kapılarını Denetle")]
@@ -100,7 +122,7 @@ public static class NexumTestGates
             }
 
             string[] tanimli = sahip.defines ?? new string[0];
-            string[] acikOlanlar = KapiSembolleri.Where(tanimli.Contains).ToArray();
+            string[] acikOlanlar = kapi.Semboller.Where(tanimli.Contains).ToArray();
 
             dokum.Add($"{kapi.dosya} -> {sahip.name}: kapı sembolü " +
                       (acikOlanlar.Length == 0 ? "YOK (iyi)" : string.Join(", ", acikOlanlar)));
