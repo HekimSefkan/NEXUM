@@ -1275,6 +1275,19 @@ Panel `SafeAreaRoot`'un çocuğu (profil panelinin kardeşi): kaydırmanın
 içinde olsaydı içerikle birlikte kayardı. Geri tuşu zincirine eklendi —
 seçici açıkken geri önce onu kapatıyor, profili değil.
 
+**Perdede buton YOK — ve bu ölçümle verilmiş bir karar.** "Dışarı
+dokununca kapansın" doğal istek ama tam ekran bir `Selectable`,
+ızgaradaki dokuz mentor yuvasının dokunma alanıyla **kesişiyor**;
+"hiçbir iki `TouchArea` kesişemez" kuralı tam da bunun için var
+(uGUI raycast'i ebeveyn rect'ine kırpılmaz). `TouchTargetTests` dokuz
+kesişim bildirdi. Kuralı gevşetmek yerine buton kaldırıldı: perde
+raycast'i yutmaya devam ediyor (arkadaki profile dokunulmuyor),
+kapanış **"Vazgeç" ve geri tuşu** olmak üzere iki açık yolda.
+
+**Seçili mentor adı `textPrimary`.** Perde üstündeki panel yüzeyi
+#4D505B; `textSecondary` (#ADB5BD) orada **3,87:1** veriyor, sınır 4,5
+(`ContrastTests`). Rol değişti, yeni renk açılmadı.
+
 ## 14.8 Bugün GİZLİ kurulan iki bölüm
 
 - **Seri takvimi** (son 30 gün, Faz 3): `HubFeatures.Streak`. Boş durumu
@@ -1285,3 +1298,16 @@ seçici açıkken geri önce onu kapatıyor, profili değil.
 
 İkisi de düzende **yer kaplamıyor** (hub kuralı); ölçüm
 `ProfileScrollTests.GizliBolumler_YukseklikEklemiyor`.
+
+## 14.9 Gizli bir ızgara çocuğunun boyutu LAYOUT'A bırakılmaz
+
+`GridLayoutGroup` yalnızca **aktif** çocuğu sürer. Rozet duvarında beş
+rozet gizli (özellikleri henüz yok) ve onların rect'i hiç sürülmediği
+için serileşmiş **100×100** varsayılanında kalıyordu; dokunma hedefi
+ölçümü onları 144'ün altında buldu (`TouchTargetTests`, Badge4–Badge8).
+
+Kural: **ızgara çocuğunun hücre boyutu kurucuda açıkça yazılır.** Aktif
+yuvada layout aynı değeri yazdığı için bir şey değişmez; gizli yuvada
+değer doğru kalır. Gizli obje dokunulamaz olduğu için bu bir hata
+değil, ama ölçümün "100×100 bir dokunma hedefi var" demesi de doğru
+değildi — ölçüyü susturmak yerine veriyi doğru yapmak seçildi.
