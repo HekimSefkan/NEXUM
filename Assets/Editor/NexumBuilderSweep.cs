@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -51,6 +51,50 @@ public static class NexumBuilderSweep
 
         foreach (string s in sapanlar) Debug.LogError($"{Tag}_SAPMA: {s}");
         Debug.Log(sapanlar.Count == 0 ? $"{Tag}: OK" : $"{Tag}: FAIL");
+    }
+
+    /// <summary>
+    /// BÜTÜN KURUCULARI GERÇEKTEN KOŞTURUR (dry-run değil).
+    ///
+    /// Ne zaman gerekir: temada ya da <c>UITokens</c>'da kurucuların
+    /// OKUDUĞU bir değer değiştiğinde. O değer tek yerde durur ama
+    /// sahnedeki onlarca bileşene yazılmıştır; tek tek kurucu çağırmak
+    /// hangisinin etkilendiğini tahmin etmek demektir. 2.3 ekinde tema
+    /// rollerinin fontu Orbitron'dan Oxanium'a geçerken bu kullanıldı.
+    ///
+    /// Tehlikeli değil ÇÜNKÜ sapma kapısı yeşil: her kurucu depodaki
+    /// sahneyi aynen üretiyorsa, hepsini koşturmak yalnızca değişen
+    /// değerin sonucunu yazar. Kapı kırmızıyken bunu çalıştırmak ilgisiz
+    /// değişiklikleri de yanında getirir — önce kapıyı yeşile al.
+    ///
+    /// Menüden: NEXUM → Tüm Kurucuları Çalıştır
+    /// Batch mode: -executeMethod NexumBuilderSweep.Kur
+    /// </summary>
+    [MenuItem("NEXUM/Tüm Kurucuları Çalıştır")]
+    public static void Kur()
+    {
+        List<MethodInfo> kurucular = Kurucular();
+        int patlayan = 0;
+
+        foreach (MethodInfo m in kurucular)
+        {
+            try
+            {
+                m.Invoke(null, new object[] { false });   // gerçek koşu
+                Debug.Log($"{Tag}_KUR: {m.DeclaringType.Name} koştu");
+            }
+            catch (Exception e)
+            {
+                patlayan++;
+                Exception ic = e.InnerException ?? e;
+                Debug.LogError($"{Tag}_KUR: {m.DeclaringType.Name} patladı -> " +
+                               $"{ic.GetType().Name}: {ic.Message}");
+            }
+        }
+
+        AssetDatabase.SaveAssets();
+        Debug.Log($"{Tag}_KUR: {kurucular.Count} kurucu, patlayan {patlayan}");
+        Debug.Log(patlayan == 0 ? $"{Tag}_KUR: OK" : $"{Tag}_KUR: FAIL");
     }
 
     /// <summary>

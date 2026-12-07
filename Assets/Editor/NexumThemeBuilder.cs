@@ -19,13 +19,28 @@ public static class NexumThemeBuilder
 {
     private const string Tag = "NEXUM_THEME";
 
-    // Hangi rol hangi font ailesini kullanıyor (sahnedeki kullanımdan çıkarıldı)
-    private const string FontDisplay = "Orbitron-Bold SDF";
-    private const string FontTitle = "Orbitron-SemiBold SDF";
+    // ======================================================== ROL -> FONT
+    // TEK AİLE: OXANIUM. Orbitron metin rollerinden ÇEKİLDİ (2d-1'de
+    // kararlaştı, 2.3 ekinde uygulandı): Orbitron'un TTF'inde `ş Ş ğ Ğ İ`
+    // KARAKTERLERİ YOK, yani atlası yeniden üretmek çözmez. Orbitron'a
+    // bağlı bir başlıkta "TARİF DEFTERİ" / "DENEYİ BAŞLAT" / "TEBRİKLER!"
+    // metinlerinin Türkçe harfleri TMP'nin dinamik fallback'inden
+    // (LiberationSans) çiziliyordu — tek kelimede iki font.
+    //
+    // AĞIRLIK KORUNUR, aile değişir. Oxanium'da Bold yok; en kalın
+    // ağırlık SemiBold olduğu için Bold ve SemiBold aynı yere düşer:
+    //   Orbitron-Bold     -> Oxanium-SemiBold   (display, value)
+    //   Orbitron-SemiBold -> Oxanium-SemiBold   (title)
+    //
+    // KALICI KAPI: NexumValidation "Oxanium dışı font" kuralı. Bu
+    // sabitlerden birine Orbitron yazmak FAIL'dir; rolü tek tek düzeltmek
+    // yetmez, kural hem tema rolünü hem sahnedeki bileşeni denetler.
+    private const string FontDisplay = "Oxanium-SemiBold SDF";
+    private const string FontTitle = "Oxanium-SemiBold SDF";
     private const string FontSubtitle = "Oxanium-SemiBold SDF";
     private const string FontBody = "Oxanium-Regular SDF";
     private const string FontLabel = "Oxanium-Medium SDF";
-    private const string FontValue = "Orbitron-Bold SDF";
+    private const string FontValue = "Oxanium-SemiBold SDF";
 
     [MenuItem("NEXUM/Tema Asset'ini Kur")]
     public static void Run()
@@ -62,9 +77,18 @@ public static class NexumThemeBuilder
         Debug.Log($"{Tag}: OK");
     }
 
+    /// <summary>
+    /// Rolün fontunu tablodaki değere getirir; zaten öyleyse 0 döner.
+    ///
+    /// ESKİDEN "yalnızca boşsa yaz" idi ve bu sessiz bir tuzaktı: tablo
+    /// değişse bile asset'te duran eski bağ olduğu gibi kalıyordu, yani
+    /// kurucu kaynak olmaktan çıkıyordu (2d-1'in "Orbitron çekilir"
+    /// kararı tam bu yüzden asset'e hiç ulaşmadı). Artık tablo tek
+    /// kaynak: bağ farklıysa ÜSTÜNE yazılır.
+    /// </summary>
     private static int Bind(NexumTheme.TypeStyle style, string fontName)
     {
-        if (style.font != null) return 0;
+        if (style.font != null && style.font.name == fontName) return 0;
 
         string guid = AssetDatabase.FindAssets($"t:TMP_FontAsset {fontName}").FirstOrDefault();
         if (guid == null)
@@ -73,7 +97,13 @@ public static class NexumThemeBuilder
             return 0;
         }
 
-        style.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(AssetDatabase.GUIDToAssetPath(guid));
-        return style.font != null ? 1 : 0;
+        TMP_FontAsset yeni = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+            AssetDatabase.GUIDToAssetPath(guid));
+        if (yeni == null) return 0;
+
+        string eski = style.font != null ? style.font.name : "(yok)";
+        style.font = yeni;
+        Debug.Log($"{Tag}: {style.role} fontu {eski} -> {yeni.name}");
+        return 1;
     }
 }
