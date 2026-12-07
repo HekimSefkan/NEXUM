@@ -95,7 +95,8 @@ public static class ProgressionTable
     /// güncellenir; RankTableTests aralıkların büyümesini ve ilk atlamanın
     /// ilk oturumda gelmesini zorunlu kılıyor.
     ///
-    /// <b>MALZEME EŞLEMESİ (2.3) — ONAY BEKLİYOR.</b> İki basamak bronz,
+    /// <b>MALZEME EŞLEMESİ (2.3) — 7 Aralık 2026'da ONAYLANDI.</b>
+    /// İki basamak bronz,
     /// iki basamak gümüş, iki basamak altın, son basamak altın+. Oran
     /// beğeniyle değil ÖLÇÜMLE seçildi: bugünkü içeriğin XP tavanı 5.
     /// rütbe (Kimyager, 1400 — <c>RankTableTests</c>). 3/3/1 bölünmesinde

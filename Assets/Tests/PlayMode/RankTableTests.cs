@@ -173,7 +173,7 @@ public class RankTableTests
     }
 
     /// <summary>
-    /// RÜTBE -> ÇERÇEVE MALZEMESİ (2.3, ONAY BEKLİYOR).
+    /// RÜTBE -> ÇERÇEVE MALZEMESİ (2.3, 7 Aralık 2026'da ONAYLANDI).
     ///
     /// Üç ölçüm:
     ///  1. Her rütbenin malzemesi TANIMLI dört addan biri — yazım hatası

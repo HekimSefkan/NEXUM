@@ -1,6 +1,6 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 5 Aralık 2026 · **Dal:** `profile` (Faz 2 / 2.3, PR açık — birleştirilmedi)
+**Tarih:** 7 Aralık 2026 · **Dal:** `profile` (Faz 2 / 2.3, PR #35 açık — birleştirilmedi)
 
 > **FAZ 2 / 2.3 — PROFİL PANELİ İLERLEME MERKEZİ OLDU (açık PR).**
 > Kimlik kartında rütbe + kesin XP + rütbeye göre metal çerçeve,
@@ -14,8 +14,10 @@
 > özelliklerini okuyan dosya sayısının BİR olması. İkincisi bu turda
 > gerçek bir ikinci okuyucu yakaladı (`RankUpPanel`).
 >
-> **RÜTBE → MALZEME EŞLEMESİ ONAY BEKLİYOR:** 2 bronz / 2 gümüş /
-> 2 altın / 1 altın+. Kanıt sayfası `docs/ui-kit/rank_frames.png`.
+> **RÜTBE → MALZEME EŞLEMESİ 7 ARALIK 2026'DA ONAYLANDI:** 2 bronz /
+> 2 gümüş / 2 altın / 1 altın+. Kanıt sayfası
+> `docs/ui-kit/rank_frames.png`. Değişecekse eşleme tek yerde
+> (`ProgressionTable.Ranks`) ve `RankTableTests` merdiveni ölçüyor.
 >
 > **ADI DEĞİŞTİRİLEN YOK.** Varsayılan ad "Baş Kimyager" → "Gözlemci";
 > göç GEREKMİYOR, çünkü varsayılan ad kayda hiç yazılmıyor (sözlükten

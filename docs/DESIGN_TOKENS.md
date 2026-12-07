@@ -1078,7 +1078,7 @@ araçları: `python Tools/sim_balance.py hepsi` ve
 
 # 14. Profil paneli — ilerleme merkezi (Faz 2 / 2.3)
 
-## 14.1 Rütbe → çerçeve malzemesi — ONAY BEKLİYOR (5 Aralık 2026)
+## 14.1 Rütbe → çerçeve malzemesi — ONAYLANDI (7 Aralık 2026)
 
 Kimlik kartındaki avatarın arkasına rütbeye göre değişen bir metal
 çerçeve kondu. Yedi rütbe, dört malzeme:

@@ -6,9 +6,9 @@ haliyle. Cerceve = kit malzeme cercevesi (metal_frame_*, 9-slice),
 icinde avatar. Yeni bir gorsel dili ACILMADI.
 
 ================================================================
-ESLEME ONAY BEKLIYOR (5 Aralik 2026)
+ESLEME ONAYLANDI (7 Aralik 2026)
 ================================================================
-2 bronz / 2 gumus / 2 altin / 1 altin+. Gerekce ol culur, secilmez:
+2 bronz / 2 gumus / 2 altin / 1 altin+. Gerekce olculur, secilmez:
 bugunku icerigin tamamini bitiren oyuncu 5. rutbede (Kimyager) kaliyor
 (RankTableTests tavan olcumu). 3/3/1 bolusumde altin 7. rutbeye duser
 ve HICBIR oyuncu altin cerceveyi goremezdi. Ayrinti:
@@ -167,8 +167,8 @@ def main():
         (altbaslik, "Kimlik kartindaki avatarin arkasindaki malzeme rutbeden "
                     "gelir. Cerceveler kit uretecinden (metal_frame_*, 9-slice).",
          "textSecondary"),
-        (altbaslik, "Esleme ONAY BEKLIYOR: 2 bronz / 2 gumus / 2 altin / 1 altin+. "
-                    "Bugunku icerigin tavani 5. rutbe, yani altin ULASILABILIR.",
+        (altbaslik, "Esleme ONAYLANDI (7 Aralik 2026): 2 bronz / 2 gumus / 2 altin / "
+                    "1 altin+. Bugunku icerigin tavani 5. rutbe, yani altin ULASILABILIR.",
          "textSecondary"),
         (altbaslik, "Tablo koddan okundu (ProgressionTable.Ranks + tr.json); "
                     "bu sayfada elle yazilmis ad, esik ya da malzeme yok.",
