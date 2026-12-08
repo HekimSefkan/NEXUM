@@ -192,6 +192,14 @@ namespace Nexum.Core
                 return true;
             }
 
+            // Laboratuvarım PROFİLDEN açılıyor: geri tuşu da profile döner,
+            // ana menüye değil. Panelin kendi geri butonuyla aynı yer.
+            if (menu.IsMyLabOpen)
+            {
+                menu.OpenProfile();
+                return true;
+            }
+
             if (!menu.IsAtMainMenuRoot)
             {
                 menu.BackToMainMenu();

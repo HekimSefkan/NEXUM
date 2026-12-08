@@ -884,7 +884,13 @@ public static class ProfileBuilder
         if (bolum.activeSelf != HubFeatures.Streak) bolum.SetActive(HubFeatures.Streak);
     }
 
-    /// <summary>LABORATUVARIM girişi (2.4) — kurulu, bugün GİZLİ.</summary>
+    /// <summary>
+    /// LABORATUVARIM girişi (2.4) — 8 Aralık 2026'da AÇILDI.
+    ///
+    /// Buton vitrini açar: <c>MainMenuManager.OpenMyLab</c>, yani PANEL
+    /// DEĞİŞİR, sahne yüklenmez. Vitrin paneli ayrı bir kurucunun işi
+    /// (<c>MyLabBuilder</c>); burada yalnızca giriş duruyor.
+    /// </summary>
     private static GameObject Laboratuvarim(UIBuilder b, NexumTheme theme)
     {
         // Boy 260: başlık -69'da bitiyor, buton (144) alttan 20 payla
@@ -903,7 +909,20 @@ public static class ProfileBuilder
             i.color = Color.white;
             i.raycastTarget = true;
         });
-        b.EnsureComponent<Button>(button, btn => btn.transition = Selectable.Transition.ColorTint);
+        Button btnLab = b.EnsureComponent<Button>(button, btn => btn.transition = Selectable.Transition.ColorTint);
+
+        // Etiket: buton koyu çerçeveli, beyaz metin ("Mentoru Değiştir" ile aynı aile)
+        GameObject etiket = b.Ensure(ContentPath + "/LabSection/LabButton", "Label");
+        b.SetFixed(etiket, UITokens.Center, new Vector2(360f, 56f), Vector2.zero);
+        Yazi(b, theme, etiket, theme.typography.label, theme.palette.textPrimary,
+             TextAlignmentOptions.Center);
+        Yerellestir(b, etiket, CodeStrings.LabOpenButton);
+
+        MainMenuManager menu = Object.FindObjectOfType<MainMenuManager>(true);
+        if (menu != null && btnLab != null)
+        {
+            b.Apply(button, btnLab, btn => Bagla(btn, menu, menu.OpenMyLab));
+        }
 
         if (bolum.activeSelf != HubFeatures.Lab) bolum.SetActive(HubFeatures.Lab);
         return bolum;

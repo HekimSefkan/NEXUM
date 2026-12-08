@@ -40,7 +40,7 @@ public static class HubFeatures
 
     // --- Faz 2 / 2.4 ------------------------------------------------------
 
-    /// <summary>"Laboratuvarım" girişi (profil panelinde). 2.4'te açılır.</summary>
+    /// <summary>"Laboratuvarım" vitrini (profil panelinden açılır). 2.4'te AÇILDI.</summary>
     public static bool Lab { get; set; }
 
     // --- Faz 5 ------------------------------------------------------------
@@ -75,7 +75,7 @@ public static class HubFeatures
         RankAndXp = true;           // 2.1 UYGULANDI
         DailyPuzzle = false;        // Faz 3
         Streak = false;             // Faz 3
-        Lab = false;                // 2.4
+        Lab = true;                 // 2.4 UYGULANDI
         BoilingPoint = false;       // Faz 5
         EndlessLab = false;         // Faz 5
         WeeklyExperiment = false;   // Faz 5

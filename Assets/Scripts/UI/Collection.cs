@@ -55,6 +55,22 @@ public static class Collection
     /// </summary>
     public static List<Slot> Slots()
     {
+        return Build(true);
+    }
+
+    /// <summary>
+    /// Yalnızca YERLEŞİM: aynı liste, aynı sıra, ama <c>produced</c> hep
+    /// false ve kayda HİÇ dokunulmaz. Kurucu (Editor) bunu kullanır —
+    /// sahnedeki yuvaları kurmak için oyuncunun ilerlemesi gerekmiyor ve
+    /// batch mode'da kayıt katmanını uyandırmanın anlamı yok.
+    /// </summary>
+    public static List<Slot> Layout()
+    {
+        return Build(false);
+    }
+
+    private static List<Slot> Build(bool kayitOku)
+    {
         List<Slot> sonuc = new List<Slot>();
 
         RecipeCatalog catalog = RecipeCatalog.Load();
@@ -75,7 +91,7 @@ public static class Collection
                 data = t.data,
                 level = TileLevels.Level(t.name),
                 unstable = t.unstable,
-                produced = Produced(catalog, t.name),
+                produced = kayitOku && Produced(catalog, t.name),
             });
         }
 
@@ -102,9 +118,15 @@ public static class Collection
     /// </summary>
     public static List<KeyValuePair<int, List<Slot>>> Shelves()
     {
+        return Shelves(Layout());
+    }
+
+    /// <summary>Verilen yuva listesini seviyeye göre raflara böler.</summary>
+    public static List<KeyValuePair<int, List<Slot>>> Shelves(List<Slot> yuvalar)
+    {
         List<KeyValuePair<int, List<Slot>>> raflar = new List<KeyValuePair<int, List<Slot>>>();
 
-        foreach (Slot s in Slots())
+        foreach (Slot s in yuvalar)
         {
             if (raflar.Count == 0 || raflar[raflar.Count - 1].Key != s.level)
             {
@@ -119,7 +141,7 @@ public static class Collection
     /// <summary>Koleksiyondaki bileşik sayısı (katalogdan).</summary>
     public static int TotalCount
     {
-        get { return Slots().Count; }
+        get { return Layout().Count; }
     }
 
     /// <summary>Üretilmiş bileşik sayısı.</summary>
@@ -155,6 +177,19 @@ public static class Collection
             if (e.productName == tileName && RecipeBook.IsDiscovered(e.key)) return true;
         }
         return false;
+    }
+
+    /// <summary>
+    /// Bu bileşik kararsız ara ürün mü? Cevap katalogdaki TEK bayraktan
+    /// gelir; ansiklopedi kartı da vitrin de aynı yerden sorar.
+    /// </summary>
+    public static bool IsUnstable(ElementData data)
+    {
+        RecipeCatalog catalog = RecipeCatalog.Load();
+        if (catalog == null || data == null) return false;
+
+        RecipeCatalog.TileInfo t = catalog.FindTileByData(data);
+        return t != null && t.unstable;
     }
 
     /// <summary>Taş adından yuva (test ve tanı için); yoksa null.</summary>
