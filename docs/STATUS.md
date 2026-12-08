@@ -23,8 +23,8 @@
 > göç GEREKMİYOR, çünkü varsayılan ad kayda hiç yazılmıyor (sözlükten
 > okunuyor). Oyuncunun yazdığı bir ada dokunulmadı.
 >
-> **HAMLE SINIRLARI HÂLÂ ONAY BEKLİYOR** (2.2'den devir):
-> 8 · 11 · 16 · 37 · 30 · 38 · 43.
+> **HAMLE SINIRLARI 8 ARALIK 2026'DA ONAYLANDI** (2.2'den devredilen
+> son madde): 8 · 11 · 16 · 37 · 30 · 38 · 43.
 
 > **PR #35 EKİ (7 Aralık 2026) — ORBITRON ÇEKİLDİ + GELİŞTİRİCİ PANELİ.**
 >
@@ -54,6 +54,12 @@
 > (17 satır); tarif tablosu, hedef bileşikler, başlangıç taşı, puanlama
 > ve bedeller değişmedi.
 >
+> **L4 f=0,25'te KALIYOR (8 Aralık 2026 kararı).** f=0 L4'ü %91'e
+> çıkarıyor, yani L4 → L5 adımı 21 puan oluyor ve L4 L3'ten ayrışmıyor.
+> Ayrıca zincir dışı taş tamamen ölü yük değil: katalizörün bedava
+> Joker'i seyrek kalan yalnız taşı temizliyor.
+> Bkz. `docs/BALANCE_ANALYSIS.md` 6.8.
+>
 > **ÖNCE ÖLÇÜM DÜZELTİLDİ:** bot katalizörün bedava Joker hakkını
 > kullanmıyordu. **Referans bot** (`sim_core_loop.REFERANS_BOT`)
 > kuruldu; `sim_balance`, `sim_stars` ve `sim_xp` üçü de onu kullanıyor.
@@ -69,8 +75,8 @@
 > **%27'yi kabul etti**. L7 artık şansa bağlı değil: beceri payı
 > 0 → +10, iyi oyuncunun tavanı %16 → %66.
 >
-> **HAMLE SINIRLARI YENİDEN KALİBRE EDİLDİ ve ONAY BEKLİYOR:**
-> 8 · 11 · 16 · 37 · 30 · 38 · 43 (eski onaylı tablo
+> **HAMLE SINIRLARI YENİDEN KALİBRE EDİLDİ ve 8 ARALIK 2026'DA
+> ONAYLANDI:** 8 · 11 · 16 · 37 · 30 · 38 · 43 (eski onaylı tablo
 > 8 · 11 · 15 · 33 · 29 · 28 · 37). Kazanılmış yıldızlar silinmiyor
 > (maske OR ile birikir; `StarTests.SinirDegisse_KazanilmisYildizDusmez`).
 > Rütbe eşikleri değişmedi, süre tahminleri kısaldı
@@ -249,7 +255,9 @@ Bu belge projeye ara verirken bırakılan durumu özetler. Ayrıntılı kurallar
   (kaybetmelerin %100'ü tahta dolması; L3 → L4 adımı dört şeyi aynı
   anda değiştiriyor) ve seçenek tabloları `docs/BALANCE_ANALYSIS.md`
   1–5'te; uygulama, referans bot ve L7 kararı 6'da. Kalan tek açık
-  madde: **hamle sınırı tablosu onay bekliyor** ve cihaz testi.
+  madde: cihaz testi. Hamle sınırı tablosu 8 Aralık 2026'da
+  ONAYLANDI ve **L4 f=0,25'te KALIYOR** (aynı gün);
+  bkz. `docs/BALANCE_ANALYSIS.md` 6.8.
 
 **2.1'de ONAYLANAN (25 Kasım 2026):**
 - **Rütbe adları ve eşikleri** — `docs/DESIGN_TOKENS.md` 12.1 / 12.2.
@@ -361,8 +369,8 @@ oyuncuda ikisi şeritte alt alta görünüyor
 
 **Açık kalanlar:**
 - ~~**L4–L7 dengesi**~~ — **uygulandı** (`docs/BALANCE_ANALYSIS.md` 6).
-  Yeniden ayarlananlar bitti: yıldız hamle sınırları (ONAY BEKLİYOR),
-  rütbe süre tahminleri, bölüm çözülebilirliği kapısı.
+  Yeniden ayarlananlar bitti: yıldız hamle sınırları (8 Aralık 2026'da
+  ONAYLANDI), rütbe süre tahminleri, bölüm çözülebilirliği kapısı.
 - **L7 %27'de kaldı** (hedef eğri %45 diyordu). Yalnızca spawn
   ağırlığıyla ulaşılabilen tavan bu; %45 ancak hedef sayısını bire
   indirerek gelir (%42,6) ve bu içerik değişikliği **bilinçli olarak

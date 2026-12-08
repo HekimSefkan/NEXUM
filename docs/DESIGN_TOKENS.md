@@ -928,15 +928,16 @@ karma), birleşme puanı (sınav modunda ×2).
 > kullanma" kalıyor. Karşılığında oyuncu ipucu desteğinden tamamen
 > vazgeçiyor ve puan ×2 alıyor. **Bu bir gözlem; zorluğa dokunulmadı.**
 
-## 13.3 Hamle sınırları — ONAY BEKLİYOR (3 Aralık 2026 kalibrasyonu)
+## 13.3 Hamle sınırları — ONAYLANDI (8 Aralık 2026)
 
-> **Bu tablo bir ÖNERİDİR, karar değil.** 25 Kasım 2026'da onaylanan
-> tablo (8 · 11 · 15 · 33 · 29 · 28 · 37) **geçersiz kaldı**: denge
-> turu L4–L7'yi kolaylaştırdı ve ölçüm hatası düzeltildi (bot artık
+> **Tablo 8 Aralık 2026'da ONAYLANDI:** 8 · 11 · 16 · 37 · 30 · 38 · 43
+> (3 Aralık 2026 kalibrasyonu). 25 Kasım 2026'da onaylanan tablo
+> (8 · 11 · 15 · 33 · 29 · 28 · 37) **geçersiz kaldı**: denge turu
+> L4–L7'yi kolaylaştırdı ve ölçüm hatası düzeltildi (bot artık
 > katalizörün bedava Joker hakkını kullanıyor, bkz.
 > `docs/BALANCE_ANALYSIS.md` 6.1). İkisi birlikte kazanan oyunların
-> hamle dağılımını değiştirdi, yani eski sınırlar artık başka bir
-> oyunu ölçüyor. Yeni tablo **kullanıcı onayı bekliyor**.
+> hamle dağılımını değiştirdi, yani eski sınırlar başka bir oyunu
+> ölçüyordu.
 > Bir sınır değişecekse: `StarRules.MoveLimits` düzenlenir,
 > `Tools/sim_stars.py` yeniden koşturulur, aşağıdaki iki tablo
 > güncellenir ve `StarTests` yeşil kalmalıdır (sınır tablosunun bölüm
