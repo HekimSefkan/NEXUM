@@ -1438,3 +1438,124 @@ Karşılığında üç sert kısıt:
 
 Yazma metotları arayüzden ayrı `public static` duruyor — IMGUI'nin içine
 gömülü bir yazma, "deftere dokunmuyor" iddiasını kanıtlanamaz bırakırdı.
+
+---
+
+# 15. Laboratuvarım — koleksiyon vitrini (Faz 2 / 2.4)
+
+## 15.1 Liste ELLE YAZILMAZ: içerik katalogdan türetilir
+
+Vitrinde duran bileşikler `Assets/Scripts/UI/Collection.cs` içinde
+**türetilir**, tanımlanmaz: koleksiyon = `RecipeCatalog`'da bir tarifin
+ÜRÜNÜ olan her taş. Temel elementler (H, O, C, N, Na, Cl, Fe, Ca)
+listede yoktur — üretilmiyorlar, doğuyorlar; "temel mi" sorusunun
+cevabı da tahmin edilmez, `TileLevels` tarif grafiğinden söyler.
+
+Bugün 18 bileşik, 4 raf. **Hiçbir yerde 18 yazılı değil**: sayaç da
+("18 / 18 bileşik üretildi"), halka da, raf sayısı da katalogdan gelir.
+Tarif tablosu bir bileşik eklediğinde vitrin kendiliğinden büyür; sabit
+liste olsaydı yeni bileşik SESSİZCE görünmezdi.
+
+Ölçüm: `CollectionTests.Liste_KatalogdanTuretiliyor_TemelElementYok`.
+Negatif kontrol: `Collection.Build` son bileşiği düşürdü → test düştü.
+
+## 15.2 "Üretildi" İKİNCİ KEZ KAYDEDİLMEZ
+
+Tek kayıt tarif defterinin keşif kümesidir (`SaveData.discoveredRecipes`).
+Bir bileşiği üreten tariflerden **herhangi biri** keşfedilmişse o bileşik
+üretilmiş sayılır ("hepsi" yanlış olurdu: CO₂'nin iki üreticisi var).
+
+Ayrı bir `producedCompounds` alanı olsaydı geri alma, göç ve kombo
+yollarında vitrin ile defter sessizce ayrışabilirdi; kayıt alanlarını
+tarayan bir test bunu **kapı** yapıyor
+(`CollectionTests.Kayitta_IkinciBirUretimKaydiYok`). Mevcut oyuncuda
+defterin geriye dönük doldurması ne verdiyse vitrin onu gösterir —
+**yeni veri uydurulmaz**.
+
+## 15.3 Kararsız ara ürünler: NH · C₂ · Fe₂
+
+Bu üç taş gerçekte şişede saklanamaz. Karar (8 Aralık 2026): vitrinden
+**çıkarılmıyorlar** — oyuncu onları gerçekten üretti — ama **mühürlü
+ampul** olarak duruyorlar, altlarında "KARARSIZ ARA ÜRÜN" etiketi var ve
+ansiklopedi kartlarının açıklamasına tek cümlelik not ekleniyor
+(`lab.unstable_note`, tr + en). **Başka taş eklenmez, çıkarılmaz.**
+
+Bayrak **tek yerde**: `RecipeCatalog.TileInfo.unstable`
+(`NexumRecipeCatalog.KararsizAraUrunler` yazıyor). Vitrin de ansiklopedi
+de aynı alana bakar; ikinci bir liste tutulmaz.
+
+Ayrımın görsel taşıyıcısı **metal kapak**: şişenin gümüş kapağı var,
+ampulün yok — camı eriyip kapanmış. Yeni görsel dil açılmadı, kit
+üretecinin kendi malzemeleri kullanıldı.
+
+## 15.4 Sıvı rengi = SEVİYE rengi, tek kaynaktan
+
+Şişe ve ampul **düz beyaz** çizilir (`lab_*_liquid.png`), renk çalışma
+zamanında `TileLevelPalette.Of(seviye)` ile verilir. Böylece dört
+seviye için dört sprite ailesi üretilmedi ve renk taşla aynı yerden
+geliyor — seviye paleti değişirse vitrin kendiliğinden takip eder.
+
+`Assets/Scripts/Core/TileLevelPalette.cs` bu turda **tek kaynak** oldu:
+tablo Python üretecinden koda taşındı, `generate_ui_kit.py` artık rolleri
+o dosyadan okuyor. Taşımanın hiçbir şeyi değiştirmediği 171 kit
+sprite'ının **bit birebir aynı** yeniden üretilmesiyle gösterildi.
+
+## 15.5 Üretilmemiş bileşiğin FORMÜLÜ GÖSTERİLMEZ
+
+Üretilmemiş yuva **siluet**tir ve formülü yazılmaz; "kararsız" etiketi de
+görünmez. Gerekçe: vitrin "ne üretebilirim" sorusunu cevaplarsa keşfi
+bozar — tarif defterindeki `? + ? → ?` ile aynı dil. Dolu yuvaya
+dokunmak **ansiklopedi kartını** açar (ikinci bir kart yazılmadı), boş
+yuva dokunulamaz.
+
+Ölçüm: `MyLabPanelTests.UretilmemisBilesik_SiluetVeFormulYok`.
+
+## 15.6 Formül görselin İÇİNE basılmaz
+
+Formül bir TMP etiketidir (alt simgeler `<sub>`), plakanın üzerinde
+durur ve plakanın ölçüleri `Tools/ui-kit/manifest.json` → `vitrin.plaka`
+üzerinden geliyor: çizim ile kurucu **aynı sayıyı** kullanır.
+
+Plaka **opak** ve `TILE_CORE` renginde çizilir; böylece formülün
+kontrastı sıvının renginden bağımsızdır (sıvı dört seviye rengine
+boyanıyor).
+
+**Satır başına üç yuva.** Dördüncü sütun yuvayı 180 birime indirir,
+orada plaka 96 birime düşer ve en uzun formül (H₂CO₃) %85 sığma
+sınırını aşar. Üçte plaka 128 birim.
+
+## 15.7 Ölçümle değişen iki sayı
+
+| Ne | Önce | Sonra | Neden |
+|---|---|---|---|
+| Etiket şeridi (`TagHeight`) | 64 | **88** | "KARARSIZ ARA ÜRÜN" 240 birimlik yuvada iki satıra düşüyor ve 67 birim istiyor; 64'te doluluk %105 (sınır %85). Metni küçültmek yerine şerit yükseltildi → %76 |
+| Kart açıklaması + not | — | **%82** | Ansiklopedi kartı kaydırılamaz (539×660, punto 40); notla birlikte en kötü hâl İngilizce C₂ kartında %82 |
+
+Ölçüm: `LabFitTests` (216 vitrin metni + 144 kart metni, dört canvas
+boyutu × iki dil). Negatif kontroller: şerit 64'e döndü → fit testi
+düştü; not uzun bir metinle değiştirildi → kart testi düştü.
+
+## 15.8 Panel ERİŞİMİ ve geri tuşu
+
+Vitrine **profilden** giriliyor ("VİTRİNİ AÇ"). Panel bugün yalnızca
+`MainMenu` sahnesine kurulu ve bu bir **parametre**:
+`MyLabBuilder.Scenes`. Oyun içinden bir giriş eklenirse panel Game
+sahnesine de kurulur — "paneli aç" **asla sahne yüklemesi olarak
+yazılmaz** (`MyLabPanelTests.PanelAcmak_SahneYuklemiyor` bunu kapı
+yapıyor; 2d-3c/1'de defter tam bu yüzden oyunu terk ettiriyordu).
+
+Geri tuşu vitrinden **profile** döner, ana menü köküne değil: oyuncuyu
+geldiği yerden koparmamak için. Zincir `BackButtonHandler.HandleBackPress`
+içinde, ölçümü `BackButtonTests.VitrindenGeri_ProfileDoner`.
+
+## 15.9 Kurucu paneli KURULUŞTAN ÖNCE kapatır
+
+`MyLabBuilder` panel objesini oluşturur oluşturmaz `SetActive(false)`
+yapar, içeriği ondan sonra kurar. Gerekçe ölçümle bulundu: panel açık
+kalırsa `AspectRatioFitter` ve `LayoutGroup`'lar kurucunun yazdığı
+rect'leri kuruluş sırasında ezer ve sahne **sürülen** değerlerle
+kaydedilir (`Backdrop` sizeDelta y = 2629; kurucu 0 yazıyor). Sonuç:
+ikinci koşu temiz görünse bile **ilk koşu depodaki sahneyi aynen
+üretmez** ve `NexumValidation` kurucu sapması olarak FAIL verir.
+
+**Yeni bir panel kurucusu yazılırken aynı sıra geçerlidir.**

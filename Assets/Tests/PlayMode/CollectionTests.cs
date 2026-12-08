@@ -289,7 +289,12 @@ public class CollectionTests
                     string m = Loc.Get(a);
                     Debug.Log($"{Tag}_METIN: [{dil}] {a} -> \"{m}\"");
                     Assert.IsFalse(string.IsNullOrWhiteSpace(m), $"{dil}: {a} boş");
-                    Assert.AreNotEqual(a, m, $"{dil}: {a} ham anahtar olarak dönüyor");
+
+                    // SÖZLÜKTE KARŞILIĞI OLMAYAN ANAHTAR ham dönmez, KÖŞELİ
+                    // PARANTEZ içinde döner ("[lab.unstable_note]"): anahtara
+                    // eşitliğe bakmak bu hâli KAÇIRIR. Gerçek bir metin kendi
+                    // anahtarını İÇERMEZ.
+                    Assert.IsFalse(m.Contains(a), $"{dil}: {a} sözlükte yok (metin: \"{m}\")");
                 }
             }
         }

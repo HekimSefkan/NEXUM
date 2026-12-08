@@ -384,6 +384,34 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
   `baseHintCost` / `currentUndoLimit` / `CatalystChargeLimit` /
   `startingTileCount` değerlerine bağlayacağı için oyun hissini
   değiştirir: kendi analiz + onay turunu ister.
+- **Laboratuvarım / koleksiyon vitrini (2.4):** içerik
+  `Assets/Scripts/UI/Collection.cs` içinde **türetilir, yazılmaz** —
+  koleksiyon = `RecipeCatalog`'da bir tarifin ÜRÜNÜ olan her taş (temel
+  elementler yok, cevabı `TileLevels` verir). Dört kesin kural:
+  1. **"Üretildi" İKİNCİ KEZ KAYDEDİLMEZ.** Tek kayıt tarif defterinin
+     keşif kümesi (`SaveData.discoveredRecipes`); bir bileşiği üreten
+     tariflerden HERHANGİ BİRİ keşfedilmişse üretilmiş sayılır.
+     `SaveData`'ya "üretilen bileşikler" alanı eklemek YASAK ve kapı
+     `CollectionTests.Kayitta_IkinciBirUretimKaydiYok`.
+  2. **Kararsız ara ürünler NH · C₂ · Fe₂** (8 Aralık 2026 kararı,
+     başka taş eklenmez/çıkarılmaz) vitrinde KALIR ama mühürlü ampul +
+     "KARARSIZ ARA ÜRÜN" etiketiyle; bayrak TEK yerde
+     (`RecipeCatalog.TileInfo.unstable`, `NexumRecipeCatalog` yazar).
+     Yeni bir kararsız ürün eklenirse o listeye yazılır, ikinci bir
+     tablo tutulmaz.
+  3. **Üretilmemiş bileşiğin FORMÜLÜ GÖSTERİLMEZ** (siluet yuva);
+     keşfi bozmamak için, defterdeki `? + ? → ?` ile aynı dil.
+  4. **Sıvı rengi = seviye rengi**, tek kaynak
+     `Assets/Scripts/Core/TileLevelPalette.cs` — sprite düz beyaz
+     çizilir, renk çalışma zamanında verilir; `generate_ui_kit.py`
+     rolleri o dosyadan okur, yani seviye paleti iki yerde durmaz.
+  Panel bugün yalnızca `MainMenu`'ye kurulu ve bu bir parametre
+  (`MyLabBuilder.Scenes`); oyun içinden giriş eklenirse Game sahnesine
+  de kurulur. **Kurucu panel objesini kuruluştan ÖNCE kapatır** (açık
+  panelde ARF/LayoutGroup kurucunun rect'lerini ezip sahneye yazıyor ve
+  ilk koşu depodaki sahneyi üretmiyor). Ölçüm: `CollectionTests`,
+  `MyLabPanelTests`, `LabFitTests`, `BackButtonTests`. Ayrıntı:
+  `docs/DESIGN_TOKENS.md` 15.
 - **Üç yıldız (2.2):** kurallar `StarRules`, muhasebe `StarService`.
   - **Yıldızlar BİT MASKESİ, sayı DEĞİL.** ★2 kaçıp ★3 kazanılabilir;
     sayı tutmak hangi yıldızın alındığını kaybeder ve ekranda yanlış

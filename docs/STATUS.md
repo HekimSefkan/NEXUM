@@ -1,12 +1,12 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 7 Aralık 2026 · **Dal:** `profile` (Faz 2 / 2.3, PR #35 açık — birleştirilmedi)
+**Tarih:** 8 Aralık 2026 · **Dal:** `my-lab` (Faz 2 / 2.4)
 
-> **FAZ 2 / 2.3 — PROFİL PANELİ İLERLEME MERKEZİ OLDU (açık PR).**
+> **FAZ 2 / 2.3 — PROFİL PANELİ İLERLEME MERKEZİ OLDU (PR #35 birleşti).**
 > Kimlik kartında rütbe + kesin XP + rütbeye göre metal çerçeve,
 > istatistiklerin altında paydası olan ikisine halka, dört kazanılabilir
 > rozetin duvarı, mentor bölümü ve "Mentoru Değiştir" seçici. Seri
-> takvimi (Faz 3) ve Laboratuvarım (2.4) **kurulu ama GİZLİ**.
+> takvimi (Faz 3) **kurulu ama GİZLİ**; Laboratuvarım 2.4'te AÇILDI.
 >
 > **RÜTBE TEK KAYNAK.** `RankDisplay` — ana menü şeridi, kimlik kartı ve
 > kutlama paneli üçü de onu çağırıyor. Ölçüm iki parçalı: aynı XP'de
@@ -25,6 +25,37 @@
 >
 > **HAMLE SINIRLARI 8 ARALIK 2026'DA ONAYLANDI** (2.2'den devredilen
 > son madde): 8 · 11 · 16 · 37 · 30 · 38 · 43.
+
+> **FAZ 2 / 2.4 — LABORATUVARIM AÇILDI (koleksiyon vitrini).**
+> Profilde "VİTRİNİ AÇ"; raflarda oyuncunun ÜRETTİĞİ 18 bileşik, dört
+> seviye rafı, üstte "{n} / 18 bileşik üretildi" sayacı ve halka.
+> Dolu şişeye dokunmak ansiklopedi kartını açar, geri tuşu profile
+> döner. `HubFeatures.Lab` artık açık.
+>
+> **İÇERİK TEK KAYNAK.** Liste elle yazılmaz: koleksiyon
+> `RecipeCatalog`'un ÜRÜNLERİ (temel elementler yok), "üretildi" bilgisi
+> ise tarif defterinin keşif kaydı — **ikinci bir kayıt alanı yok** ve
+> kayıt alanlarını tarayan bir test bunu kapı yapıyor. Mevcut oyuncuda
+> defterin geriye dönük doldurması ne verdiyse vitrin onu gösterir.
+>
+> **KARARSIZ ARA ÜRÜNLER: NH · C₂ · Fe₂** (8 Aralık 2026 kararı,
+> başka taş eklenmez/çıkarılmaz). Vitrinde KALIYORLAR — oyuncu onları
+> gerçekten üretti — ama mühürlü **ampul** olarak, altlarında
+> "KARARSIZ ARA ÜRÜN" etiketiyle; ansiklopedi kartlarının açıklamasına
+> tek cümlelik not ekleniyor (tr + en). Bayrak tek yerde:
+> `RecipeCatalog.TileInfo.unstable`.
+>
+> **ÜRETİLMEMİŞ BİLEŞİĞİN FORMÜLÜ GÖSTERİLMEZ** (siluet yuva) —
+> defterdeki `? + ? → ?` ile aynı dil, keşif bozulmasın.
+>
+> **SIVI RENGİ = SEVİYE RENGİ**, tek kaynaktan
+> (`Core/TileLevelPalette.cs`; tablo Python üretecinden koda taşındı,
+> `generate_ui_kit.py` artık rolleri oradan okuyor — taşımanın hiçbir
+> şeyi değiştirmediği 171 sprite'ın bit birebir aynı üretilmesiyle
+> gösterildi). Görseller kit üretecinden, Metal kiti dilinde; yeni
+> görsel dil açılmadı.
+>
+> Ayrıntı: `docs/DESIGN_TOKENS.md` **15**.
 
 > **PR #35 EKİ (7 Aralık 2026) — ORBITRON ÇEKİLDİ + GELİŞTİRİCİ PANELİ.**
 >
@@ -47,7 +78,7 @@
 > ve ömür boyu sayaçları DELMEZ. Kullanımı aşağıda, §4/6.
 > Ayrıntı: `docs/DESIGN_TOKENS.md` **14.11**.
 
-> **DENGE UYGULAMASI AÇIK PR.** L4–L7'nin zincir dışı doğma ağırlıkları
+> **DENGE UYGULAMASI BİRLEŞTİ (PR #34).** L4–L7'nin zincir dışı doğma ağırlıkları
 > zayıflatıldı (**L4 f=0,25 · L5 f=0,35 · L6 f=0,50 · L7 f=0,00**;
 > L1–L3 değişmedi). Kazanma oranı %42/%39/%25/%6 → **%84/%70/%64/%27**
 > (referans bot, 1200 tohum). Yalnızca `spawnWeight` DEĞERLERİ yazıldı
