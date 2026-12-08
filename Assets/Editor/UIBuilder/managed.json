@@ -1397,6 +1397,10 @@
             "builder": "MyLab"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/BackButton/TouchArea",
+            "builder": "MyLab"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Backdrop",
             "builder": "MyLab"
         },

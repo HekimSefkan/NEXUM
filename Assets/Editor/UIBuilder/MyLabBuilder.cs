@@ -81,7 +81,25 @@ public static class MyLabBuilder
     private const int Columns = 3;
 
     private static readonly Vector2 SlotGraphic = new Vector2(240f, 320f);
-    private const float BoardHeight = 40f;
+    /// <summary>
+    /// Raf tahtasının yüksekliği. SABİT YAZILMAZ: tahta 9-slice ve yatayda
+    /// 800 birime geriliyor; kutu kenarlık toplamının altında kalırsa
+    /// Sliced çizim DİKEYDE ÇÖKER (`SlicedCollapseTests`; 40 birimde orta
+    /// alan −6 çıkıyordu). Değer çizimin kendi yüksekliğinden
+    /// (manifest `vitrin.raf`) gelir, ama sprite'ın gerçek kenarlığının
+    /// altına da düşemez — kenarlık kit üretecinin köşe yarıçapından
+    /// geliyor ve o değişirse tahta kendiliğinden büyür.
+    /// </summary>
+    private static float BoardHeight
+    {
+        get
+        {
+            Sprite raf = LoadSprite(ShelfPath);
+            float kenarlik = raf != null ? raf.border.y + raf.border.w : 0f;
+            float cizim = RafYuksekligi();
+            return Mathf.Max(cizim, kenarlik + 4f);
+        }
+    }
 
     /// <summary>
     /// "KARARSIZ ARA ÜRÜN" şeridi. 88, ÖLÇÜMLE: etiket 240 birimlik yuvada
@@ -287,6 +305,29 @@ public static class MyLabBuilder
             image.color = NexumIconBinder.SimgeTinti;
             image.preserveAspect = true;
         });
+
+        // DOKUNMA ALANI: simge 120 birim ve GRAFIK BUYUTULMEZ; altina
+        // saydam bir TouchArea cocugu konur (defterin geri tusuyla ayni).
+        // Alan BURADA kuruluyor, NexumTouchTargets'a BIRAKILMIYOR: o arac
+        // butun sahneyi tariyor ve edit mode'da layout kosmadigi icin
+        // calisma zamaninda zaten yeterli olan baska panellerin
+        // butonlarina da (MentorGrid) gereksiz alan ekliyor. Olculer
+        // aracin uretecegiyle BIREBIR ayni (UITokens.TouchMin, merkez
+        // anchor, saydam raycast), yani arac kosarsa "zaten yeterli"
+        // der ve sahne ileri geri gitmez.
+        GameObject touch = b.Ensure(PanelPath + "/BackButton", "TouchArea");
+        b.SetFixed(touch, UITokens.Center,
+                   new Vector2(UITokens.TouchMin, UITokens.TouchMin), Vector2.zero);
+        b.EnsureComponent<Image>(touch, image =>
+        {
+            image.sprite = null;
+            image.color = new Color(1f, 1f, 1f, 0f);
+            image.raycastTarget = true;
+        });
+        if (touch != null && touch.transform.GetSiblingIndex() != 0)
+        {
+            touch.transform.SetSiblingIndex(0);     // grafigin ALTINDA kalsin
+        }
         b.EnsureComponent<Button>(back, button => button.transition = Selectable.Transition.ColorTint);
 
         // --- denetleyici
@@ -393,8 +434,11 @@ public static class MyLabBuilder
         GameObject slot = b.Ensure(rowPath, ad);
         if (slot == null) return;
 
+        // PIVOT MERKEZ (UIBuilder.SetFixed boyle kuruyor): konum objenin
+        // MERKEZINI soyluyor, ust kenarini degil. Yuva satirin tamamini
+        // kaplayacaksa merkezi yarim boy asagidadir.
         b.SetFixed(slot, new Vector2(0.5f, 1f), new Vector2(SlotGraphic.x, SlotHeight),
-                   new Vector2(x, 0f));
+                   new Vector2(x, -SlotHeight * 0.5f));
         b.EnsureComponent<Image>(slot, image =>
         {
             // Saydam ama raycast acik: dokunma hedefi TUM yuva.
@@ -408,8 +452,12 @@ public static class MyLabBuilder
         string slotPath = rowPath + "/" + ad;
         bool ampul = yuva.unstable;
 
+        // Grafikler yuvanin UST bandini kapliyor; pivot merkez oldugu icin
+        // konum yariboy asagida.
+        Vector2 grafikMerkezi = new Vector2(0f, -SlotGraphic.y * 0.5f);
+
         GameObject empty = b.Ensure(slotPath, "Empty");
-        b.SetFixed(empty, new Vector2(0.5f, 1f), SlotGraphic, Vector2.zero);
+        b.SetFixed(empty, new Vector2(0.5f, 1f), SlotGraphic, grafikMerkezi);
         b.EnsureComponent<Image>(empty, image =>
         {
             image.sprite = LoadSprite(EmptyPath);
@@ -420,7 +468,7 @@ public static class MyLabBuilder
         });
 
         GameObject liquid = b.Ensure(slotPath, "Liquid");
-        b.SetFixed(liquid, new Vector2(0.5f, 1f), SlotGraphic, Vector2.zero);
+        b.SetFixed(liquid, new Vector2(0.5f, 1f), SlotGraphic, grafikMerkezi);
         b.EnsureComponent<Image>(liquid, image =>
         {
             image.sprite = LoadSprite(ampul ? AmpouleLiquidPath : BottleLiquidPath);
@@ -433,7 +481,7 @@ public static class MyLabBuilder
         });
 
         GameObject glass = b.Ensure(slotPath, "Glass");
-        b.SetFixed(glass, new Vector2(0.5f, 1f), SlotGraphic, Vector2.zero);
+        b.SetFixed(glass, new Vector2(0.5f, 1f), SlotGraphic, grafikMerkezi);
         b.EnsureComponent<Image>(glass, image =>
         {
             image.sprite = LoadSprite(ampul ? AmpouleGlassPath : BottleGlassPath);
@@ -472,6 +520,20 @@ public static class MyLabBuilder
     /// AYNI sayiyi kullansin diye; burada elle yazilsaydi plaka kayinca
     /// etiket yerinde kalirdi.
     /// </summary>
+    /// <summary>Tahtanın çizim yüksekliği (manifest `vitrin.raf`).</summary>
+    private static float RafYuksekligi()
+    {
+        if (!File.Exists(ManifestPath)) return 48f;
+
+        string metin = File.ReadAllText(ManifestPath);
+        int i = metin.IndexOf("\"raf\"", metin.IndexOf("\"vitrin\""));
+        if (i < 0) return 48f;
+
+        MatchCollection say = Regex.Matches(metin.Substring(i, Mathf.Min(120, metin.Length - i)),
+                                            @"-?\d+(\.\d+)?");
+        return say.Count >= 2 ? float.Parse(say[1].Value, CultureInfo.InvariantCulture) : 48f;
+    }
+
     private static Dictionary<string, Rect> PlakalariOku()
     {
         if (!File.Exists(ManifestPath)) return null;
