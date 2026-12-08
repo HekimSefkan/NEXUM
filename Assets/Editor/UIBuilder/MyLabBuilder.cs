@@ -82,7 +82,15 @@ public static class MyLabBuilder
 
     private static readonly Vector2 SlotGraphic = new Vector2(240f, 320f);
     private const float BoardHeight = 40f;
-    private const float TagHeight = 64f;
+
+    /// <summary>
+    /// "KARARSIZ ARA ÜRÜN" şeridi. 88, ÖLÇÜMLE: etiket 240 birimlik yuvada
+    /// iki satıra düşüyor ve 67 birim istiyor; 64'lük şeritte doluluk %105
+    /// çıkıp %85 kuralını aşıyordu (LabFitTests). Metni küçültmek ya da tek
+    /// satıra sığdırmak yerine ŞERİT YÜKSELTİLDİ (CLAUDE.md: listelerde
+    /// alan taşırmak yerine satır yüksekliği artırılır) — 67/88 = %76.
+    /// </summary>
+    private const float TagHeight = 88f;
 
     /// <summary>Yuva kutusu: grafik + raf tahtası + etiket şeridi.</summary>
     private static float SlotHeight { get { return SlotGraphic.y + BoardHeight + TagHeight + 8f; } }
