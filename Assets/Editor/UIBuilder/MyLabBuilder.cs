@@ -138,6 +138,13 @@ public static class MyLabBuilder
         if (panel == null) { b.End(); return; }
         b.SetStretch(panel, UITokens.Zero, UITokens.One);
 
+        // Panel kurulmaya BASLAMADAN kapatilir. Acik kalirsa AspectRatioFitter
+        // ve LayoutGroup'lar kurucunun yazdigi rect'leri kurulus sirasinda
+        // ezer ve sahne o surulen degerlerle kaydedilir: ILK kosu depodaki
+        // sahneyi aynen uretmez (Backdrop sizeDelta y=2629 olarak kaydedildi,
+        // kurucu 0 yaziyor -> kalici sapma). Kapali objede surucu kosmaz.
+        if (!dryRun && panel.activeSelf) panel.SetActive(false);
+
         // --- zemin: projedeki TEK arka plan (BackgroundBuilder tek kaynak)
         GameObject backdrop = b.Ensure(PanelPath, "Backdrop");
         b.SetStretch(backdrop, UITokens.Zero, UITokens.One);
@@ -306,8 +313,6 @@ public static class MyLabBuilder
             if (menu != null && backButton != null) Wire(backButton, menu, menu.OpenProfile);
             BaglaPanel(menu, "myLabPanel", panel);
         }
-
-        if (!dryRun && panel.activeSelf) panel.SetActive(false);
 
         b.End();
     }

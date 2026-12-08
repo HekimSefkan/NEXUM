@@ -227,6 +227,26 @@ MonoBehaviour:
   - key: hud.tip_button
     turkish: "\u0130PUCU"
     english: HINT
+  - key: lab.counter
+    turkish: "{0} / {1} bile\u015Fik \xFCretildi"
+    english: '{0} / {1} compounds made'
+  - key: lab.open_button
+    turkish: "V\u0130TR\u0130N\u0130 A\xC7"
+    english: OPEN SHOWCASE
+  - key: lab.ring_value
+    turkish: '{0}/{1}'
+    english: '{0}/{1}'
+  - key: lab.shelf_level
+    turkish: "{0}. SEV\u0130YE"
+    english: LEVEL {0}
+  - key: lab.unstable_note
+    turkish: "Karars\u0131z ara \xFCr\xFCn: ger\xE7ekte yaln\u0131zca \xE7ok k\u0131sa
+      s\xFCre var olabilir, \u015Fi\u015Fede saklanamaz."
+    english: 'Unstable intermediate: in reality it exists only for a very short time
+      and cannot be kept in a bottle.'
+  - key: lab.unstable_tag
+    turkish: "KARARSIZ ARA \xDCR\xDCN"
+    english: UNSTABLE INTERMEDIATE
   - key: mainmenu.addemailbutton.text_tmp
     turkish: Ekle
     english: Ekle
@@ -444,7 +464,7 @@ MonoBehaviour:
     english: "<color=red>Kabul edilmeyen E-Posta format\u0131!</color>"
   - key: profile.lab_title
     turkish: LABORATUVARIM
-    english: LABORATUVARIM
+    english: MY LAB
   - key: profile.mentor_change
     turkish: "Mentoru De\u011Fi\u015Ftir"
     english: "Mentoru De\u011Fi\u015Ftir"

@@ -1389,6 +1389,522 @@
             "builder": "Profile"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/BackButton",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Backdrop",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Backdrop/BackgroundTreatment",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Backdrop/BackgroundTreatment/Darken",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Backdrop/BackgroundTreatment/Grid",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Backdrop/BackgroundTreatment/PanelStrip",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Backdrop/BackgroundTreatment/Vignette",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/CounterText",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Logo",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/ProgressRing",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/ProgressRingTrack",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/RingValueText",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/LevelHeader2",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/LevelHeader3",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/LevelHeader4",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Board",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_CO",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_CO/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_CO/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_CO/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_CO/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_H2",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_H2/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_H2/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_H2/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_H2/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_O2",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_O2/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_O2/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_O2/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_0/Slot_Tile_O2/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Board",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_Fe2",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_Fe2/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_Fe2/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_Fe2/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_Fe2/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_Fe2/UnstableTag",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NH",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NH/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NH/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NH/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NH/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NH/UnstableTag",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NaCl",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NaCl/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NaCl/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NaCl/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_1/Slot_Tile_NaCl/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Board",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_CaO",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_CaO/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_CaO/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_CaO/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_CaO/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_Cl2",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_Cl2/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_Cl2/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_Cl2/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_Cl2/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_N2",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_N2/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_N2/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_N2/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_2/Slot_Tile_N2/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_3",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_3/Board",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_3/Slot_Tile_C2",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_3/Slot_Tile_C2/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_3/Slot_Tile_C2/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_3/Slot_Tile_C2/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_3/Slot_Tile_C2/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf2_3/Slot_Tile_C2/UnstableTag",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Board",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_CO2",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_CO2/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_CO2/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_CO2/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_CO2/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_H2O",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_H2O/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_H2O/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_H2O/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_H2O/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_O3",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_O3/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_O3/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_O3/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_0/Slot_Tile_O3/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_1",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_1/Board",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_1/Slot_Tile_NH3",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_1/Slot_Tile_NH3/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_1/Slot_Tile_NH3/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_1/Slot_Tile_NH3/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf3_1/Slot_Tile_NH3/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Board",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_CaCO3",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_CaCO3/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_CaCO3/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_CaCO3/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_CaCO3/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_Fe2O3",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_Fe2O3/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_Fe2O3/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_Fe2O3/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_Fe2O3/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_H2CO3",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_H2CO3/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_H2CO3/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_H2CO3/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_0/Slot_Tile_H2CO3/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_1",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_1/Board",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_1/Slot_Tile_NO",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_1/Slot_Tile_NO/Empty",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_1/Slot_Tile_NO/Formula",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_1/Slot_Tile_NO/Glass",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/Shelf4_1/Slot_Tile_NO/Liquid",
+            "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/TitleText",
+            "builder": "MyLab"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/BackgroundTreatment",
             "builder": "Background"
         },
@@ -1606,6 +2122,10 @@
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/LabSection/LabButton",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/LabSection/LabButton/Label",
             "builder": "Profile"
         },
         {

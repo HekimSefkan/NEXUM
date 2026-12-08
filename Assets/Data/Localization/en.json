@@ -259,6 +259,30 @@
             "value": "HINT"
         },
         {
+            "key": "lab.counter",
+            "value": "{0} / {1} compounds made"
+        },
+        {
+            "key": "lab.open_button",
+            "value": "OPEN SHOWCASE"
+        },
+        {
+            "key": "lab.ring_value",
+            "value": "{0}/{1}"
+        },
+        {
+            "key": "lab.shelf_level",
+            "value": "LEVEL {0}"
+        },
+        {
+            "key": "lab.unstable_note",
+            "value": "Unstable intermediate: in reality it exists only for a very short time and cannot be kept in a bottle."
+        },
+        {
+            "key": "lab.unstable_tag",
+            "value": "UNSTABLE INTERMEDIATE"
+        },
+        {
             "key": "mainmenu.addemailbutton.text_tmp",
             "value": "Ekle"
         },
@@ -496,7 +520,7 @@
         },
         {
             "key": "profile.lab_title",
-            "value": "LABORATUVARIM"
+            "value": "MY LAB"
         },
         {
             "key": "profile.mentor_change",
@@ -1006,7 +1030,6 @@
         "profile.badges_title",
         "profile.default_name",
         "profile.invalid_email",
-        "profile.lab_title",
         "profile.mentor_change",
         "profile.mentor_keep",
         "profile.mentor_line",
