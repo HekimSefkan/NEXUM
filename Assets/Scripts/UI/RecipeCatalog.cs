@@ -43,6 +43,20 @@ public class RecipeCatalog : ScriptableObject
         public string name;            // Tile_H2O
         public string symbol;          // H<sub>2</sub>O
         public ElementData data;
+
+        /// <summary>
+        /// KARARSIZ ARA ÜRÜN: oyunda tutulabilen bir taş, gerçek hayatta
+        /// yalnızca çok kısa süre var olabilen bir tür (NH, C<sub>2</sub>,
+        /// Fe<sub>2</sub>). Vitrinde mühürlü ampul görünümüne ve kendi
+        /// etiketine düşer.
+        ///
+        /// TEK BAYRAK: "hangi taşlar kararsız" sorusunun cevabı
+        /// <c>NexumRecipeCatalog.KararsizAraUrunler</c> tablosunda yazılı ve
+        /// buraya pişirilir. Panel ikinci bir liste tutmaz — tutsaydı tarif
+        /// tablosu değişince ikisi sessizce ayrışırdı.
+        /// </summary>
+        [Tooltip("Kararsız ara ürün (gerçek hayatta şişede saklanamaz).")]
+        public bool unstable;
     }
 
     [System.Serializable]

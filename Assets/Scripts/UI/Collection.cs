@@ -1,0 +1,169 @@
+using System.Collections.Generic;
+
+/// <summary>
+/// LABORATUVARIM (2.4) — koleksiyonun İÇERİĞİ. Tek kaynak: tarif kataloğu.
+///
+/// <b>Liste elle yazılmaz.</b> Koleksiyon = oyuncunun ÜRETEBİLDİĞİ bileşikler,
+/// yani <c>RecipeCatalog</c> içindeki bir tarifin ÜRÜNÜ olan her taş. Temel
+/// elementler (H, O, C, N, Na, Cl, Fe, Ca) listede yoktur: üretilmiyorlar,
+/// doğuyorlar. "Temel mi" sorusunun cevabı da burada tahmin edilmez,
+/// <see cref="TileLevels"/>'ten gelir (tarif grafiğinden türetilir).
+///
+/// <b>"Üretildi" bilgisi İKİNCİ KEZ KAYDEDİLMEZ.</b> Kayıt tarif defterinin
+/// keşif kümesidir (<see cref="RecipeBook"/>): bir bileşiği üreten
+/// tariflerden HERHANGİ BİRİ keşfedilmişse o bileşik üretilmiş sayılır.
+/// Böylece vitrin, defter ve ansiklopedi aynı kayda bakar; ayrı bir
+/// "producedCompounds" alanı olsaydı geri alma, göç ve kombo yollarında
+/// üçü sessizce ayrışabilirdi. Mevcut oyuncuda defterin geriye dönük
+/// doldurması (<c>RecipeBook.RunBackfillOnce</c>) ne verdiyse vitrin onu
+/// gösterir — yeni veri uydurulmaz.
+///
+/// Ölçüm: <c>Assets/Tests/PlayMode/CollectionTests.cs</c>.
+/// </summary>
+public static class Collection
+{
+    /// <summary>Vitrindeki tek yuva.</summary>
+    public class Slot
+    {
+        /// <summary>Taş adı (Tile_H2O) — kalıcı kimlik.</summary>
+        public string tileName;
+
+        /// <summary>Formül (TMP alt simgeli: H&lt;sub&gt;2&lt;/sub&gt;O).</summary>
+        public string symbol;
+
+        /// <summary>Ansiklopedi kartının verisi; null olabilir.</summary>
+        public ElementData data;
+
+        /// <summary>Üretim derinliğinden türetilen seviye (1..n).</summary>
+        public int level;
+
+        /// <summary>Kararsız ara ürün mü? (katalogdaki tek bayrak)</summary>
+        public bool unstable;
+
+        /// <summary>Oyuncu bunu üretti mi? (tarif defterinin keşif kaydı)</summary>
+        public bool produced;
+    }
+
+    /// <summary>
+    /// Vitrinin tamamı, raf sırasıyla: önce seviye (artan), seviye içinde
+    /// katalog sırası. Katalog sırası tarif tablosunun sırasıdır, yani
+    /// oyuncunun karşılaşma sırasına yakın; alfabetik dizmek NH ile NH₃'ü
+    /// ayırıp aynı zinciri bölüyordu.
+    ///
+    /// Her çağrıda yeniden hesaplanır (18 yuva): önbellek tutmak, keşif
+    /// olayından sonra bayat liste göstermek demekti.
+    /// </summary>
+    public static List<Slot> Slots()
+    {
+        List<Slot> sonuc = new List<Slot>();
+
+        RecipeCatalog catalog = RecipeCatalog.Load();
+        if (catalog == null) return sonuc;
+
+        // Üretilebilir taşlar: bir tarifin ürünü olanlar.
+        HashSet<string> urun = new HashSet<string>();
+        foreach (RecipeCatalog.Entry e in catalog.entries) urun.Add(e.productName);
+
+        foreach (RecipeCatalog.TileInfo t in catalog.tiles)
+        {
+            if (!urun.Contains(t.name)) continue;      // temel element
+
+            sonuc.Add(new Slot
+            {
+                tileName = t.name,
+                symbol = t.symbol,
+                data = t.data,
+                level = TileLevels.Level(t.name),
+                unstable = t.unstable,
+                produced = Produced(catalog, t.name),
+            });
+        }
+
+        // KARARLI SIRALAMA. List.Sort kararsızdır: eşit seviyedeki yuvalar
+        // için 0 döndürmek katalog sırasını koruma GARANTİSİ vermez ve
+        // raflar koşudan koşuya yer değiştirebilirdi. Sıra numarası
+        // ikincil ölçüt olarak veriliyor.
+        List<int> sira = new List<int>();
+        for (int i = 0; i < sonuc.Count; i++) sira.Add(i);
+
+        sira.Sort((x, y) => sonuc[x].level != sonuc[y].level
+            ? sonuc[x].level.CompareTo(sonuc[y].level)
+            : x.CompareTo(y));
+
+        List<Slot> dizili = new List<Slot>(sonuc.Count);
+        foreach (int i in sira) dizili.Add(sonuc[i]);
+        return dizili;
+    }
+
+    /// <summary>
+    /// Vitrinin rafları: seviye → o seviyenin yuvaları, seviye sırasıyla.
+    /// Raf sayısı sabit yazılmaz; tarif tablosu bir seviye ekler ya da
+    /// kaldırırsa raf sayısı kendiliğinden değişir.
+    /// </summary>
+    public static List<KeyValuePair<int, List<Slot>>> Shelves()
+    {
+        List<KeyValuePair<int, List<Slot>>> raflar = new List<KeyValuePair<int, List<Slot>>>();
+
+        foreach (Slot s in Slots())
+        {
+            if (raflar.Count == 0 || raflar[raflar.Count - 1].Key != s.level)
+            {
+                raflar.Add(new KeyValuePair<int, List<Slot>>(s.level, new List<Slot>()));
+            }
+            raflar[raflar.Count - 1].Value.Add(s);
+        }
+
+        return raflar;
+    }
+
+    /// <summary>Koleksiyondaki bileşik sayısı (katalogdan).</summary>
+    public static int TotalCount
+    {
+        get { return Slots().Count; }
+    }
+
+    /// <summary>Üretilmiş bileşik sayısı.</summary>
+    public static int ProducedCount
+    {
+        get
+        {
+            int n = 0;
+            foreach (Slot s in Slots())
+            {
+                if (s.produced) n++;
+            }
+            return n;
+        }
+    }
+
+    /// <summary>
+    /// Bileşik üretilmiş mi? Onu üreten tariflerden HERHANGİ BİRİ
+    /// keşfedilmişse evet. "Hepsi" denmesi yanlış olurdu: CO₂'nin iki
+    /// üreticisi var, oyuncu birini yapmışsa bileşiği gerçekten üretmiştir.
+    /// </summary>
+    public static bool Produced(string tileName)
+    {
+        return Produced(RecipeCatalog.Load(), tileName);
+    }
+
+    private static bool Produced(RecipeCatalog catalog, string tileName)
+    {
+        if (catalog == null || string.IsNullOrEmpty(tileName)) return false;
+
+        foreach (RecipeCatalog.Entry e in catalog.entries)
+        {
+            if (e.productName == tileName && RecipeBook.IsDiscovered(e.key)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Taş adından yuva (test ve tanı için); yoksa null.</summary>
+    public static Slot Find(string tileName)
+    {
+        foreach (Slot s in Slots())
+        {
+            if (s.tileName == tileName) return s;
+        }
+        return null;
+    }
+}
