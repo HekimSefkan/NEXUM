@@ -30,6 +30,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "Tools", "ui-kit")
 THEME = os.path.join(ROOT, "Assets", "Data", "Theme", "NexumTheme.asset")
+THEME_CS = os.path.join(ROOT, "Assets", "Scripts", "Theme", "NexumTheme.cs")
 
 SS = 4          # superornekleme carpani
 CLEAR = (0, 0, 0, 0)
@@ -38,15 +39,31 @@ CLEAR = (0, 0, 0, 0)
 # ---------------------------------------------------------------- palet
 
 def load_palette():
-    """NexumTheme.asset icindeki renk rollerini okur (tek kaynak)."""
+    """Palet asset'ten okunur; asset'te OLMAYAN rol icin kod varsayilani.
+
+    Bir rol koda sonradan eklendiginde (ornek: textMuted, scrim, 2.3'te
+    metalBronze / metalSilver) Unity alani varsayilaniyla dolduruyor ama
+    YAML'da satir OLUSMUYOR. Yalnizca YAML'a bakan ureteç o rol yokmus
+    gibi davranir ve patlar. Kurali generate_icons_family.py zaten
+    uyguluyordu; tek kaynak olsun diye burasi da ayni yoldan okur.
+    """
     s = open(THEME, encoding="utf-8").read()
     pal = {}
     blok = s[s.find("palette:"):s.find("typography:")]
     for m in re.finditer(r"(\w+): \{r: ([\d.e-]+), g: ([\d.e-]+), b: ([\d.e-]+), a: ([\d.e-]+)\}", blok):
         pal[m.group(1)] = tuple(int(round(float(x) * 255)) for x in m.groups()[1:4])
+
+    kod = open(THEME_CS, encoding="utf-8").read()
+    for m in re.finditer(r'public Color (\w+) = Hex\("#([0-9A-Fa-f]{6})"\)', kod):
+        ad, hx = m.group(1), m.group(2)
+        if ad in pal:
+            continue
+        pal[ad] = tuple(int(hx[i:i + 2], 16) for i in (0, 2, 4))
+        print("palet: %s asset'te yok, kod varsayilani #%s kullanildi" % (ad, hx.upper()))
+
     eksik = {"primary", "primaryBright", "secondary", "danger", "success", "warning",
              "textPrimary", "textSecondary", "textOnLight", "panelBackground",
-             "cardBackground"} - set(pal)
+             "cardBackground", "metalBronze", "metalSilver"} - set(pal)
     if eksik:
         raise SystemExit("NexumTheme paletinde eksik rol: %s" % ", ".join(sorted(eksik)))
     return pal
@@ -163,8 +180,16 @@ STATES = {
 # Rol -> kenarlik rengini degistiren bilesenler
 # Her sey camgobegi olmasin: BIRINCIL eylem camgobegi (primary), IKINCIL
 # eylem ALTIN (warning) — hiyerarsi renkten de okunur. Ucu de paletten.
+#
+# 2.3: RUTBE/KADEME MALZEMELERI. Bronz ve gumus palete YENI ROL olarak
+# eklendi (NexumTheme + NexumPalette, PaletteTests ikisini bagliyor);
+# ALTIN icin yeni rol ACILMADI, cunku altin zaten "warning" (#FFD700) ve
+# 7.2'de ikincil eylem rengi olarak secilmisti.
 ROLE_EDGE = {
     "primary": "primary",
+    "bronze": "metalBronze",
+    "silver": "metalSilver",
+    "gold": "warning",
     "secondary": "warning",
     "ghost": "textSecondary",
     "destructive": "danger",
@@ -191,8 +216,23 @@ def frame(w, h, variant, state, role="primary", fill_role=None, ghost=False):
 
     edge_role = ROLE_EDGE.get(role, "primary")
     edge_col = PAL[edge_role] if state != "disabled" else PAL["textSecondary"]
+
+    # MALZEME rollerinde (rutbe cerceveleri) "selected" = PARLATILMIS metal.
+    # Camgobegine karistirmak altini soluk sari-yesile cekiyordu ve en ust
+    # rutbenin cercevesi (gold_plus) bir altindakinden DAHA SONUK
+    # goruluyordu (2.3 kanit sayfasinda olculdu). Ustunluk TON
+    # DEGISTIREREK degil, AYNI tonu daha cok isiklandirarak anlatilir:
+    # kenar azicik beyazlatilir, dis parilti guclendirilir. Bu roller
+    # YALNIZCA MATERIALS tarafindan kullaniliyor; baska sprite etkilenmez.
+    metal = role in ("bronze", "silver", "gold")
+    parilti_carpani = 1.0
+
     if state in ("pressed", "selected"):
-        edge_col = mix(edge_col, PAL["primaryBright"], 0.45)
+        if metal:
+            edge_col = mix(edge_col, (255, 255, 255), 0.14)
+            parilti_carpani = 2.0
+        else:
+            edge_col = mix(edge_col, PAL["primaryBright"], 0.45)
 
     # --- dis parilti: yalnizca GOVDENIN DISINDA. Govdenin uzerine de dusseydi
     # hayalet (ghost) buton dolu gorunurdu.
@@ -200,7 +240,7 @@ def frame(w, h, variant, state, role="primary", fill_role=None, ghost=False):
         g = glow(govde, v["glow_radius"] * SS, v["glow"])
         g = Image.composite(Image.new("L", (W, H), 0), g, govde)
         kat = Image.new("RGBA", (W, H), edge_col + (0,))
-        kat.putalpha(g.point(lambda x: int(x * 0.55)))
+        kat.putalpha(g.point(lambda x: min(255, int(x * 0.55 * parilti_carpani))))
         img = Image.alpha_composite(img, kat)
 
     # --- zemin: duz dolgu DEGIL, dikey gradyanli metal plaka.
@@ -480,6 +520,27 @@ COMPONENTS = [
     ("avatar_frame",    "frame", 200, 200, dict(role="primary", fill_role="cardBackground")),
     ("input_field",     "frame", 400, 88,  dict(role="ghost", fill_role="cardBackground")),
 ]
+
+# --------------------------------------------------- malzeme cerceveleri (2.3)
+# TEK AILE, IKI KULLANIM: kimlik kartindaki rutbe cercevesi ve rozet
+# duvarindaki 7/30/100 gun kademesi. Ikisi de "ayni madalya, farkli
+# malzeme" demek istiyor; iki ayri sprite ailesi acmak ayni seyi iki
+# dilde anlatmak olurdu.
+#
+# 9-slice oldugu icin tek olcu (200) iki kullanimi da karsilar: rozet
+# cercevesi 160, avatar cercevesi 200+ birimde ciziliyor.
+#
+# Nobel Adayi icin DORDUNCU BIR MALZEME ACILMADI: altinin kitin kendi
+# "selected" durumu (hale + %10 parlaklik) ile vurgulanmis hali.
+MATERIALS = [
+    ("metal_frame_bronze",    "bronze", "normal"),
+    ("metal_frame_silver",    "silver", "normal"),
+    ("metal_frame_gold",      "gold",   "normal"),
+    ("metal_frame_gold_plus", "gold",   "selected"),
+]
+
+MATERIAL_SIZE = 200
+
 
 ICONS = [
     ("icon_button", "icon", 96),
@@ -876,6 +937,18 @@ def uret():
             img.save(os.path.join(klasor, dosya))
             kayit["sprites"][dosya] = {"tip": "sabit", "boyut": [140, 140], "border": [0, 0, 0, 0]}
 
+        # --- malzeme cerceveleri (rutbe + rozet kademesi)
+        for ad, rol, durum in MATERIALS:
+            img = frame(MATERIAL_SIZE, MATERIAL_SIZE, vk, durum,
+                        role=rol, fill_role="panelBackground")
+            dosya = ad + ".png"
+            img.save(os.path.join(klasor, dosya))
+            mpay = border_payi(vk, MATERIAL_SIZE, MATERIAL_SIZE)
+            kayit["sprites"][dosya] = {
+                "tip": "9slice", "boyut": [MATERIAL_SIZE, MATERIAL_SIZE],
+                "border": [mpay] * 4, "malzeme": rol, "durum": durum,
+            }
+
         img = ring(256, vk)
         img.save(os.path.join(klasor, "ring_progress.png"))
         kayit["sprites"]["ring_progress.png"] = {"tip": "sabit", "boyut": [256, 256], "border": [0, 0, 0, 0]}
@@ -902,7 +975,19 @@ def uret():
     uret_taslar(manifest)
 
     os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
+    yol = os.path.join(OUT, "manifest.json")
+
+    # VAR OLAN ANAHTARLAR KORUNUR. generate_icons_family.py manifest'e
+    # "simgeler" ve "rozetler" bolumlerini EKLIYOR; burasi dosyayi bastan
+    # yazsa o iki bolum sessizce dusuyordu (yalnizca "once kit, sonra
+    # simgeler" sirasinda dogru sonuc veriyordu).
+    if os.path.exists(yol):
+        eski = json.load(open(yol, encoding="utf-8"))
+        for k, v in eski.items():
+            if k not in manifest:
+                manifest[k] = v
+
+    with open(yol, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     print("manifest: %s" % os.path.join(OUT, "manifest.json"))
     return manifest

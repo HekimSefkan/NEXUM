@@ -1,0 +1,440 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// GELİŞTİRİCİ PANELİ (2.3 eki) — cihazda ilerlemeyi elle ayarlamak için.
+///
+/// <b>Neden var.</b> XP, rütbe, yıldız ve rozet ekranlarını cihazda görmek
+/// için oyunu baştan oynamak gerekiyordu: Nobel Adayı rütbesi 4000 XP, yani
+/// bugünkü içeriğin tamamı. "Rozet duvarı dolu hâlde nasıl duruyor" sorusu
+/// bir saatlik oyun demekti. Panel kaydı ayarlar, oyunu oynar gibi yapmaz.
+///
+/// <b>YAYINDA YOK.</b> Dosyanın tamamı
+/// <c>#if UNITY_EDITOR || DEVELOPMENT_BUILD</c> içinde. Yayın paketi
+/// Development Build KAPALI alındığı için ikisi de tanımsızdır ve sınıf
+/// derlenmez. Bu iddia APK açmadan ölçülüyor: <see cref="NexumTestGates"/>
+/// player derlemesinin tanımlı sembollerini okuyor, <c>NexumValidation.Run</c>
+/// de onu çağırıyor — sembol açıkken FAIL.
+///
+/// <b>SAHNEYE EKLENMEZ.</b> <c>BackButtonHandler</c> / <c>AppBootstrap</c>
+/// kalıbı: <c>RuntimeInitializeOnLoadMethod</c> ile gizli kalıcı bir obje
+/// kurulur ve arayüz IMGUI ile çizilir. Gerekçe teknik: sahneye obje
+/// koymak ya da bir kurucu yazmak, scripti derlenmeyen yayın sürümünde
+/// <b>missing script</b> taşıyan bir sahne bırakırdı (validator da FAIL
+/// verirdi). Kayıtlı sahnede panelden hiçbir iz yok.
+///
+/// <b>AÇILIŞ: logoya 5 kez dokunma</b> (3 saniye içinde). Logo iki sahnede
+/// de <c>Logo</c> adında; dokunuş onun rect'inin içinde sayılır, yani oyun
+/// içi bir butona basmak sayacı ilerletmez. Sayaç pencere dolunca sıfırlanır.
+///
+/// <b>ÇİFTLİK VE ÖMÜR BOYU SAYAÇLARI DELMEZ.</b> Panel YALNIZCA şu alanları
+/// yazar: <c>xp</c>, <c>unlockedLevel</c> / <c>maxLevelUnlocked</c>,
+/// <c>levelStars[i]</c>, <c>badges</c>. Dokunmadıkları ve NEDEN:
+///   - <c>levelXpGranted</c> / <c>quizXpAwarded</c> / <c>quizXpPaid</c>:
+///     çiftlik defterleri. Panel XP'yi doğrudan yazdığı için defterler
+///     olduğu gibi kalır — yani panelle 4000 XP'ye çıkmak, aynı bölümü
+///     tekrar bitirince XP kazanılmasını SAĞLAMAZ.
+///   - <c>totalSynthesis</c> / <c>totalAccidents</c> / <c>quizCorrect</c> /
+///     <c>quizAttempts</c> / <c>discoveredRecipes</c>: ömür boyu sayaçlar,
+///     yalnızca kesinleşmiş eylemle artar (CLAUDE.md kuralı).
+///   - Rozet verme <see cref="Badges.TryEarn"/> üzerinden: <c>available</c>
+///     bayrağı kapalı rozet panelden de kazanılamaz, yoksa oyunun
+///     üretemeyeceği bir kayıt doğardı.
+/// "Kaydı sıfırla" <see cref="SaveService.ResetAll"/> çağırır — paneldeki
+/// tek yıkıcı düğme, iki adımlı onayla.
+///
+/// Kullanım notu: <c>docs/STATUS.md</c>.
+/// </summary>
+public static class DevPanel
+{
+    public const string Tag = "NEXUM_DEVPANEL";
+
+    /// <summary>Paneli açan dokunuş sayısı ve penceresi.</summary>
+    private const int GerekenDokunus = 5;
+    private const float DokunusPenceresi = 3f;
+
+    /// <summary>IMGUI mantıksal genişliği; ölçek ekran genişliğinden gelir.</summary>
+    private const float MantiksalGenislik = 540f;
+
+    public static bool Acik { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    public static void Install()
+    {
+        GameObject host = new GameObject("DevPanel")
+        {
+            hideFlags = HideFlags.HideAndDontSave
+        };
+        host.AddComponent<Runner>();
+        Object.DontDestroyOnLoad(host);
+        Debug.Log($"{Tag}: kuruldu (logoya {GerekenDokunus} kez dokun)");
+    }
+
+    public static void Ac()
+    {
+        Acik = true;
+        Debug.Log($"{Tag}: açıldı");
+    }
+
+    public static void Kapat()
+    {
+        Acik = false;
+        SaveService.Flush();
+    }
+
+    // ============================================ KAYIT YAZMA (TEK NOKTA)
+    // Arayüzden AYRI duruyorlar ki ölçülebilsinler: PlayMode testi IMGUI
+    // çizmeden bunları çağırıp "hangi alanlar değişti" sorusunu sorabiliyor
+    // (DevPanelTests). Arayüzün içine gömülü bir yazma, "çiftlik defterine
+    // dokunmuyor" iddiasını kanıtlanamaz bırakırdı.
+
+    /// <summary>
+    /// XP'yi DOĞRUDAN yazar. Çiftlik defterlerine (<c>levelXpGranted</c>,
+    /// <c>quizXpAwarded</c>, <c>quizXpPaid</c>) DOKUNMAZ: kazanma yolları
+    /// taklit edilmez, yalnızca sayı ayarlanır. Bu yüzden panelle 4000 XP'ye
+    /// çıkmak, aynı bölümü tekrar bitirince XP kazandırmaz.
+    /// </summary>
+    public static void XpYaz(int xp)
+    {
+        SaveService.Data.xp = Mathf.Max(0, xp);
+        Yaz();
+        Debug.Log($"{Tag}: xp={SaveService.Data.xp} rütbe={ProgressionService.RankIndex + 1}");
+    }
+
+    /// <summary>Kaç bölüm açık olacak (1..bölüm sayısı).</summary>
+    public static void BolumAc(int acikSayisi)
+    {
+        SaveService.Data.maxLevelUnlocked = acikSayisi;
+        SaveService.Data.unlockedLevel = acikSayisi - 1;
+        Yaz();
+
+        // Sınıra kırpma TEK YERDE: StatsIntegrity. Panel kendi kırpma
+        // kuralını yazmaz, yoksa aynı kuralın iki kaynağı olur.
+        int onarilan = StatsIntegrity.Repair();
+        if (onarilan > 0) SaveService.Flush();
+
+        Debug.Log($"{Tag}: açık bölüm={SaveService.Data.maxLevelUnlocked} " +
+                  $"(onarılan {onarilan})");
+    }
+
+    /// <summary>
+    /// Bölümün yıldız maskesini yazar. <c>StarService.Record</c> maskeyi
+    /// yalnızca OR ile biriktirir (kazanılmış yıldız düşmez) — panelin bit
+    /// KALDIRABİLMESİ gerektiği için listeye doğrudan yazılır.
+    /// </summary>
+    public static void YildizMaskesi(int bolum, int maske)
+    {
+        if (bolum < 0) return;
+
+        List<int> liste = SaveService.Data.levelStars;
+        while (liste.Count <= bolum) liste.Add(0);
+        liste[bolum] = StarRules.Sanitize(maske);
+        Yaz();
+        Debug.Log($"{Tag}: bölüm {bolum + 1} yıldız maskesi={liste[bolum]}");
+    }
+
+    /// <summary>
+    /// Rozeti verir / geri alır. VERME <see cref="Badges.TryEarn"/>
+    /// üzerinden: <c>available</c> bayrağı kapalı rozet panelden de
+    /// kazanılamaz, yoksa oyunun üretemeyeceği bir kayıt doğardı.
+    /// </summary>
+    public static void RozetAyarla(string anahtar, bool kazanildi)
+    {
+        if (string.IsNullOrEmpty(anahtar)) return;
+
+        if (kazanildi) Badges.TryEarn(anahtar);
+        else SaveService.Data.badges.Remove(anahtar);
+
+        Yaz();
+        Debug.Log($"{Tag}: rozet {anahtar} -> {Badges.IsEarned(anahtar)}");
+    }
+
+    /// <summary>Rütbe kutlaması bir daha gösterilsin.</summary>
+    public static void KutlamayiSifirla()
+    {
+        SaveService.Data.rankCelebrated = 0;
+        Yaz();
+    }
+
+    /// <summary>Paneldeki tek yıkıcı işlem; arayüzde iki adımlı onay var.</summary>
+    public static void KaydiSifirla()
+    {
+        SaveService.ResetAll();
+        SaveService.Flush();
+        Debug.Log($"{Tag}: kayıt sıfırlandı");
+    }
+
+    // ================================================== AÇILIŞ HAREKETİ
+    // Sayma mantığı Input'tan AYRI duruyor ki ölçülebilsin: testin dokunuş
+    // taklidi etmesi gerekmiyor, sayaca zaman verip sonucu okuyor
+    // (DevPanelTests). "Beş kez dokun" gibi bir hareket ölçülmezse, pencere
+    // ya da eşik bir refactor'da sessizce kayar ve panel cihazda açılmaz —
+    // açılmadığı da hiçbir yerde görünmez.
+
+    private static int dokunus;
+    private static float ilkDokunus;
+
+    /// <summary>
+    /// Logonun İÇİNDE bir dokunuş oldu. Eşiğe ulaşıldıysa true döner ve
+    /// sayaç sıfırlanır. Pencere dolmuşsa sayma baştan başlar.
+    /// </summary>
+    public static bool DokunusuIsle(float simdi)
+    {
+        if (dokunus > 0 && simdi - ilkDokunus > DokunusPenceresi) dokunus = 0;
+        if (dokunus == 0) ilkDokunus = simdi;
+
+        dokunus++;
+        if (dokunus < GerekenDokunus) return false;
+
+        dokunus = 0;
+        return true;
+    }
+
+    /// <summary>Sayacı sıfırlar (test kurulumu ve sahne geçişi).</summary>
+    public static void HareketiSifirla()
+    {
+        dokunus = 0;
+        ilkDokunus = 0f;
+    }
+
+    /// <summary>Tek yazma noktası: kayıt diske iner.</summary>
+    private static void Yaz()
+    {
+        SaveService.MarkDirty();
+        SaveService.Flush();
+    }
+
+    // ==================================================== DOKUNUŞ VE ÇİZİM
+
+    private class Runner : MonoBehaviour
+    {
+        private RectTransform logo;
+
+        // panel durumu
+        private Vector2 kaydirma;
+        private string xpKutusu = "";
+        private bool sifirlamaOnayi;
+
+        private void Update()
+        {
+            if (!Input.GetMouseButtonDown(0)) return;
+
+            if (logo == null) logo = LogoyuBul();
+            if (logo == null) return;
+
+            if (!RectTransformUtility.RectangleContainsScreenPoint(
+                    logo, Input.mousePosition, LogoKamerasi(logo))) return;
+
+            if (!DokunusuIsle(Time.unscaledTime)) return;
+
+            if (Acik) Kapat(); else Ac();
+        }
+
+        /// <summary>Logo iki sahnede de <c>Logo</c> adında; sahne değişince yeniden bulunur.</summary>
+        private static RectTransform LogoyuBul()
+        {
+            GameObject go = GameObject.Find("Logo");
+            return go != null ? go.transform as RectTransform : null;
+        }
+
+        /// <summary>Overlay canvas'ta kamera NULL geçilmeli; değilse canvas'ın kamerası.</summary>
+        private static Camera LogoKamerasi(RectTransform rect)
+        {
+            Canvas canvas = rect.GetComponentInParent<Canvas>();
+            if (canvas == null) return null;
+            return canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        }
+
+        private void OnGUI()
+        {
+            if (!Acik) return;
+
+            float olcek = Screen.width / MantiksalGenislik;
+            Matrix4x4 eski = GUI.matrix;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(olcek, olcek, 1f));
+
+            float h = Screen.height / olcek;
+            GUI.Box(new Rect(0f, 0f, MantiksalGenislik, h), "");
+            GUILayout.BeginArea(new Rect(8f, 8f, MantiksalGenislik - 16f, h - 16f));
+            kaydirma = GUILayout.BeginScrollView(kaydirma);
+
+            Baslik();
+            XpBolumu();
+            BolumBolumu();
+            YildizBolumu();
+            RozetBolumu();
+            SifirlaBolumu();
+
+            GUILayout.Space(12f);
+            if (GUILayout.Button("KAPAT", GUILayout.Height(40f))) Kapat();
+            GUILayout.Space(24f);
+
+            GUILayout.EndScrollView();
+            GUILayout.EndArea();
+            GUI.matrix = eski;
+        }
+
+        // ---------------------------------------------------------------- bölümler
+
+        private static void Baslik()
+        {
+            GUILayout.Label("GELİŞTİRİCİ PANELİ — yayın sürümünde yok");
+            // Malzeme (bronz/gümüş/altın) BİLEREK yazılmıyor:
+            // ProgressionService'in malzeme özelliğinin tek okuyucusu
+            // RankDisplay olmak zorunda (RankSingleSourceTests) — bu
+            // yorumda adı bile yazılmıyor, tarama metin üzerinden
+            // çalışıyor. Panelin bilgi satırı
+            // o kuralı delmeye değmez; çerçeve zaten kimlik kartında
+            // görünüyor, panel de rütbe NUMARASINI söylüyor.
+            GUILayout.Label($"XP {ProgressionService.Xp}   " +
+                            $"rütbe {ProgressionService.RankIndex + 1}/" +
+                            $"{ProgressionTable.Ranks.Length}   " +
+                            $"yıldız {StarService.TotalStars}   " +
+                            $"rozet {Badges.EarnedCount}/{Badges.AvailableCount}");
+            Cizgi();
+        }
+
+        private void XpBolumu()
+        {
+            GUILayout.Label("XP VE RÜTBE");
+
+            GUILayout.BeginHorizontal();
+            xpKutusu = GUILayout.TextField(xpKutusu, GUILayout.Width(120f));
+            if (GUILayout.Button("yaz", GUILayout.Width(60f)))
+            {
+                int n;
+                if (int.TryParse(xpKutusu, out n)) DevPanel.XpYaz(n);
+            }
+            if (GUILayout.Button("-100", GUILayout.Width(70f)))
+                DevPanel.XpYaz(ProgressionService.Xp - 100);
+            if (GUILayout.Button("+100", GUILayout.Width(70f)))
+                DevPanel.XpYaz(ProgressionService.Xp + 100);
+            GUILayout.EndHorizontal();
+
+            // Rütbe eşikleri: tabloya göre, elle yazılmış sayı yok.
+            GUILayout.BeginHorizontal();
+            for (int i = 0; i < ProgressionTable.Ranks.Length; i++)
+            {
+                ProgressionTable.Rank r = ProgressionTable.Ranks[i];
+                if (GUILayout.Button($"R{i + 1}\n{r.threshold}", GUILayout.Height(44f)))
+                    DevPanel.XpYaz(r.threshold);
+            }
+            GUILayout.EndHorizontal();
+
+            GUILayout.Label($"kutlama bekliyor: {ProgressionService.CelebrationPending} " +
+                            $"(kutlanan {ProgressionService.CelebratedRank + 1})");
+            if (GUILayout.Button("kutlamayı tekrar göster (rankCelebrated = 0)"))
+                DevPanel.KutlamayiSifirla();
+            Cizgi();
+        }
+
+        private static void BolumBolumu()
+        {
+            int bolumSayisi = StatsIntegrity.LevelCount();
+            GUILayout.Label($"AÇIK BÖLÜM (oyunda {bolumSayisi} bölüm var)");
+
+            GUILayout.BeginHorizontal();
+            for (int i = 0; i < bolumSayisi; i++)
+            {
+                bool secili = SaveService.Data.maxLevelUnlocked >= i + 1;
+                if (GUILayout.Button((i + 1) + (secili ? "*" : ""), GUILayout.Height(40f)))
+                    DevPanel.BolumAc(i + 1);
+            }
+            GUILayout.EndHorizontal();
+
+            GUILayout.Label($"unlockedLevel={SaveService.Data.unlockedLevel}  " +
+                            $"maxLevelUnlocked={SaveService.Data.maxLevelUnlocked}");
+            Cizgi();
+        }
+
+        private static void YildizBolumu()
+        {
+            int bolumSayisi = StatsIntegrity.LevelCount();
+            GUILayout.Label("YILDIZLAR (bit maskesi: 1 bitir · 2 hamle sınırı · 3 yardımsız)");
+
+            for (int i = 0; i < bolumSayisi; i++)
+            {
+                int maske = StarService.StarsFor(i);
+
+                GUILayout.BeginHorizontal();
+                GUILayout.Label($"B{i + 1}", GUILayout.Width(40f));
+
+                for (int yuva = 0; yuva < StarRules.Count; yuva++)
+                {
+                    int bit = StarRules.StarAt(yuva);
+                    bool vardi = StarRules.Has(maske, bit);
+                    bool var = GUILayout.Toggle(vardi, (yuva + 1).ToString(),
+                                                GUILayout.Width(44f));
+                    if (var != vardi) DevPanel.YildizMaskesi(i, var ? (maske | bit) : (maske & ~bit));
+                }
+
+                GUILayout.Label($"= {StarRules.CountOf(maske)}  " +
+                                $"sınır {StarRules.MoveLimit(i)} hamle");
+                GUILayout.EndHorizontal();
+            }
+            Cizgi();
+        }
+
+        private static void RozetBolumu()
+        {
+            GUILayout.Label("ROZETLER");
+
+            foreach (Badges.Badge b in Badges.All)
+            {
+                bool kazanildi = Badges.IsEarned(b.key);
+
+                GUILayout.BeginHorizontal();
+                if (!b.available)
+                {
+                    // available=false olan rozet PANELDEN DE verilemez:
+                    // oyunun üretemeyeceği bir kayıt doğardı (BadgeTable
+                    // kuralı). Yalnızca gösterilir.
+                    GUILayout.Label($"[{b.phase}] {b.key} — verisi yok");
+                    GUILayout.EndHorizontal();
+                    continue;
+                }
+
+                bool yeni = GUILayout.Toggle(kazanildi, b.key);
+                GUILayout.EndHorizontal();
+
+                if (yeni == kazanildi) continue;
+
+                DevPanel.RozetAyarla(b.key, yeni);
+            }
+            Cizgi();
+        }
+
+        private void SifirlaBolumu()
+        {
+            GUILayout.Label("KAYIT");
+
+            if (!sifirlamaOnayi)
+            {
+                if (GUILayout.Button("KAYDI SIFIRLA...", GUILayout.Height(44f)))
+                    sifirlamaOnayi = true;
+                return;
+            }
+
+            GUILayout.Label("Her şey silinir: profil, ilerleme, yıldız, rozet, ayar.");
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("EVET, SİL", GUILayout.Height(44f)))
+            {
+                sifirlamaOnayi = false;
+                DevPanel.KaydiSifirla();
+            }
+            if (GUILayout.Button("vazgeç", GUILayout.Height(44f))) sifirlamaOnayi = false;
+            GUILayout.EndHorizontal();
+        }
+
+        // ---------------------------------------------------------------- yardımcı
+
+        private static void Cizgi()
+        {
+            GUILayout.Space(6f);
+            GUILayout.Box("", GUILayout.Height(2f));
+            GUILayout.Space(6f);
+        }
+    }
+}
+#endif

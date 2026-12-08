@@ -92,10 +92,10 @@ public class RankUpPanel : MonoBehaviour
     {
         if (!ProgressionService.CelebrationPending) return false;
 
-        if (rankNameText != null)
-        {
-            rankNameText.text = Loc.Get(ProgressionService.RankNameKey);
-        }
+        // Rütbe adı BURADA yazılmıyor: RankDisplay tek kaynak. Üç ekran
+        // (şerit, kimlik kartı, kutlama) aynı nüshadan geçiyor; biri
+        // değişip ötekiler eskide kalamıyor (RankSingleSourceTests).
+        RankDisplay.Apply(new RankDisplay.Slots { rankText = rankNameText });
 
         if (xpTotalText != null)
         {
@@ -121,7 +121,8 @@ public class RankUpPanel : MonoBehaviour
         }
 
         Debug.Log($"NEXUM_XP: kutlama acildi -> rutbe {ProgressionService.RankIndex} " +
-                  $"({ProgressionService.RankNameKey}), XP {ProgressionService.Xp}");
+                  $"(\"{(rankNameText != null ? rankNameText.text : "")}\"), " +
+                  $"XP {ProgressionService.Xp}");
         return true;
     }
 

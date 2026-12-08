@@ -31,6 +31,18 @@ MonoBehaviour:
   - key: badge.flawless_level
     turkish: "Kazas\u0131z B\xF6l\xFCm"
     english: "Kazas\u0131z B\xF6l\xFCm"
+  - key: badge.how.all_reactions
+    turkish: "21 tepkimenin hepsini ke\u015Ffet"
+    english: "21 tepkimenin hepsini ke\u015Ffet"
+  - key: badge.how.first_synthesis
+    turkish: "\u0130lk birle\u015Ftirmeni yap"
+    english: "\u0130lk birle\u015Ftirmeni yap"
+  - key: badge.how.flawless_level
+    turkish: "Bir b\xF6l\xFCm\xFC kaza yapmadan bitir"
+    english: "Bir b\xF6l\xFCm\xFC kaza yapmadan bitir"
+  - key: badge.how.three_stars
+    turkish: "Bir b\xF6l\xFCmde \xFC\xE7 y\u0131ld\u0131z\u0131 da al"
+    english: "Bir b\xF6l\xFCmde \xFC\xE7 y\u0131ld\u0131z\u0131 da al"
   - key: badge.streak_100
     turkish: "100 G\xFCn Seri"
     english: "100 G\xFCn Seri"
@@ -418,15 +430,48 @@ MonoBehaviour:
   - key: menu.weekly_experiment_this
     turkish: 'Bu hafta: {0}'
     english: 'This week: {0}'
+  - key: profile.badge_count
+    turkish: '{0} / {1} rozet'
+    english: '{0} / {1} rozet'
+  - key: profile.badges_title
+    turkish: ROZETLER
+    english: ROZETLER
   - key: profile.default_name
-    turkish: "Ba\u015F Kimyager"
-    english: "Ba\u015F Kimyager"
+    turkish: "G\xF6zlemci"
+    english: "G\xF6zlemci"
   - key: profile.invalid_email
     turkish: "<color=red>Kabul edilmeyen E-Posta format\u0131!</color>"
     english: "<color=red>Kabul edilmeyen E-Posta format\u0131!</color>"
+  - key: profile.lab_title
+    turkish: LABORATUVARIM
+    english: LABORATUVARIM
+  - key: profile.mentor_change
+    turkish: "Mentoru De\u011Fi\u015Ftir"
+    english: "Mentoru De\u011Fi\u015Ftir"
+  - key: profile.mentor_keep
+    turkish: "Vazge\xE7"
+    english: "Vazge\xE7"
+  - key: profile.mentor_line
+    turkish: 'Mentor: {0}'
+    english: 'Mentor: {0}'
+  - key: profile.mentor_title
+    turkish: MENTOR
+    english: MENTOR
   - key: profile.no_email
     turkish: "E-posta ba\u011Flanmad\u0131"
     english: "E-posta ba\u011Flanmad\u0131"
+  - key: profile.ratio
+    turkish: '{0} / {1}'
+    english: '{0} / {1}'
+  - key: profile.streak_empty
+    turkish: "Seri hen\xFCz ba\u015Flamad\u0131"
+    english: "Seri hen\xFCz ba\u015Flamad\u0131"
+  - key: profile.streak_title
+    turkish: "SON 30 G\xDCN"
+    english: "SON 30 G\xDCN"
+  - key: profile.xp_progress
+    turkish: '{0} / {1} XP'
+    english: '{0} / {1} XP'
   - key: quiz.continue_hint
     turkish: "Devam etmek i\xE7in ekrana dokun"
     english: "Devam etmek i\xE7in ekrana dokun"

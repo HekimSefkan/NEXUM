@@ -69,6 +69,17 @@ public static class NexumDeviceShot
 
         // 2.2: bölüm haritası yıldızları doldurulsun mu?
         public bool haritaYildiz;
+
+        // 2.3: profil paneli senaryosu.
+        //   0 yok, 1 YENİ oyuncu (boş durumlar), 2 İLERLEMİŞ oyuncu
+        public int profil;
+
+        // 2.3: profil kaydırmasının oranı (0 en üst, 1 en dip). Rozet
+        // duvarı viewport'un altında kaldığı için ayrı bir görüntü gerekli.
+        public float profilKaydirma;
+
+        // 2.3: mentor seçici profilin ÜSTÜNDE açılır.
+        public bool mentorSecici;
     }
 
     public static readonly Ekran[] Ekranlar =
@@ -240,6 +251,38 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, sonucKarti = 1, kutlama = true },
 
+        // --- 2.3 profil paneli: iki oyuncu hâli + rozet duvarı + mentor seçici
+        new Ekran { ad = "profil-yeni", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ProfilePanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel" },
+                    profil = 1 },
+
+        new Ekran { ad = "profil-ilerlemis", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ProfilePanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel" },
+                    profil = 2 },
+
+        new Ekran { ad = "profil-rozetler", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ProfilePanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel" },
+                    profil = 2, profilKaydirma = 1f },
+
+        new Ekran { ad = "mentor-secici", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/MentorPickerPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    profil = 2, mentorSecici = true },
+
         new Ekran { ad = "duraklat-bilgi-kapali", scene = "Assets/Scenes/Game.unity",
                     ac = new[] { "PausePanel" },
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel",
@@ -274,11 +317,17 @@ public static class NexumDeviceShot
                 if (e.sonucKarti > 0) SonucKartiniDoldur(e.sonucKarti == 1, e.yildiz);
                 if (e.haritaYildiz) HaritaYildizlariniDoldur();
                 if (e.hub > 0) HubuDoldur(e.hub == 2);
+                if (e.profil > 0) ProfiliDoldur(e);
                 if (e.kutlama) KutlamayiDoldur();
                 BilgiKartiniAyarla(canvasGo.transform, e.bilgiKartlariKapali);
 
                 string yol = $"{OutDir}/{e.ad}_{boy.x}x{boy.y}.png";
-                if (Cek(canvasGo, boy, yol)) alinan++;
+                Ekran ekran = e;
+                Transform kok = canvasGo.transform;
+                System.Action son = ekran.profilKaydirma > 0f
+                    ? (System.Action)(() => ProfiliKaydir(kok, ekran.profilKaydirma))
+                    : null;
+                if (Cek(canvasGo, boy, yol, son)) alinan++;
             }
         }
 
@@ -514,6 +563,114 @@ public static class NexumDeviceShot
         // Kayıt geri yüklenir AMA şerit ekranda dolu kalır: Apply bir daha
         // çağrılmıyor, yani metin ve çubuk render anına kadar duruyor.
         SaveService.ImportRaw(yedek);
+    }
+
+    /// <summary>
+    /// PROFİL PANELİ (2.3): iki oyuncu hâli, rozet duvarı ve mentor seçici.
+    ///
+    /// Panel değerlerini ÇALIŞMA ZAMANINDA dolduruyor; edit mode'da kart
+    /// boş, halkalar sıfır, rozetlerin hepsi kilitli görünürdü — yani
+    /// görüntü hiçbir şey anlatmazdı. Hub ile AYNI yöntem: kayıt dışarı
+    /// alınır, temsilî değerler yazılır, panelin KENDİ kodu çağrılır
+    /// (<c>ProfileManager.LoadProfileData</c> + <c>ProfileView.Apply</c>),
+    /// sonra kayıt geri yüklenir. Ekranda kalan şey gerçek kod yolundan
+    /// çıkmış olur.
+    ///
+    /// İKİ HÂL ayrı çekiliyor çünkü boş durumlar da bir tasarım kararı:
+    /// yeni oyuncuda XP çubuğu boş, halkalar 0, rozetlerin tamamı siluet.
+    /// </summary>
+    public static void ProfiliDoldur(Ekran e)
+    {
+        ProfileManager profile = Object.FindObjectOfType<ProfileManager>(true);
+        ProfileView view = Object.FindObjectOfType<ProfileView>(true);
+        if (view == null) { Debug.LogError($"{Tag}: ProfileView yok"); return; }
+
+        string yedek = SaveService.ExportRaw();
+        try
+        {
+            SaveService.ImportRaw(null);
+            SaveData d = SaveService.Data;
+            d.xpBackfillDone = 1;
+            d.starBackfillDone = 1;
+            d.recipeBackfillDone = 1;
+            d.rankCelebrated = ProgressionTable.Ranks.Length - 1;
+
+            if (e.profil == 1)
+            {
+                // YENİ OYUNCU: hiçbir şey kazanılmamış. Ad bile yok —
+                // kart varsayılan adı gösterir.
+                d.avatarIndex = 0;
+            }
+            else
+            {
+                // İLERLEMİŞ OYUNCU: 5. rütbenin (Kimyager) ortası, yani
+                // ALTIN çerçeve; bugünkü içeriğin tavanı da orası.
+                d.playerName = "Zeynep";
+                d.avatarIndex = 3;
+                d.xp = 1750;
+                d.unlockedLevel = 5;
+                d.maxLevelUnlocked = 5;
+                d.quizAttempts = 18;
+                d.quizCorrect = 14;
+                d.totalSynthesis = 212;
+
+                foreach (Badges.Badge b in Badges.All)
+                {
+                    if (!b.available) continue;
+                    if (b.key == Badges.AllReactions) continue;   // biri eksik kalsın
+                    if (!d.badges.Contains(b.key)) d.badges.Add(b.key);
+                }
+            }
+
+            if (profile != null) profile.LoadProfileData();
+            view.Apply();
+
+            Debug.Log($"{Tag}_PROFIL: senaryo={e.profil} XP={ProgressionService.Xp} " +
+                      $"rutbe={ProgressionService.RankIndex} malzeme={ProgressionService.RankMaterial} " +
+                      $"rozet={Badges.EarnedCount}/{Badges.AvailableCount}");
+
+            if (e.mentorSecici)
+            {
+                MentorPicker picker = Object.FindObjectOfType<MentorPicker>(true);
+                if (picker == null) Debug.LogError($"{Tag}: MentorPicker yok");
+                else picker.Open();
+            }
+        }
+        finally
+        {
+            SaveService.ImportRaw(yedek);
+        }
+
+        // Kaydırma BURADA yapılmaz: canvas hâlâ batch mode'un 640×480'i,
+        // viewport ölçüsü cihazdakinden farklı. Cek() hedef boyuta
+        // geçtikten sonra çağırıyor.
+    }
+
+    /// <summary>
+    /// Rozet duvarı viewport'un ALTINDA kalıyor (içerik ~4100 birim).
+    /// Kaydırma elle yazılıyor çünkü edit mode'da ScrollRect'in kendi
+    /// sürüklemesi yok; <c>ContentSizeFitter</c> süren rect'te
+    /// <c>ForceRebuildLayoutImmediate</c> YASAK olduğu için yalnızca
+    /// <c>anchoredPosition</c> yazılır.
+    /// </summary>
+    private static void ProfiliKaydir(Transform canvas, float oran)
+    {
+        ScrollRect scroll = canvas.GetComponentsInChildren<ScrollRect>(true)
+            .FirstOrDefault(sr => sr.transform.parent != null &&
+                                  sr.transform.parent.name == "ProfilePanel");
+        if (scroll == null || scroll.content == null || scroll.viewport == null)
+        {
+            Debug.LogError($"{Tag}: ProfilePanel ScrollRect bulunamadi");
+            return;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        float pay = Mathf.Max(0f, scroll.content.rect.height - scroll.viewport.rect.height);
+        scroll.content.anchoredPosition =
+            new Vector2(scroll.content.anchoredPosition.x, pay * Mathf.Clamp01(oran));
+
+        Debug.Log($"{Tag}_PROFIL_KAYDIRMA: oran={oran:F2} icerik={scroll.content.rect.height:F0} " +
+                  $"viewport={scroll.viewport.rect.height:F0} y={scroll.content.anchoredPosition.y:F0}");
     }
 
     /// <summary>
@@ -799,7 +956,16 @@ public static class NexumDeviceShot
     /// Canvas'ı geçici olarak bir kameraya bağlar, hedef boyutta
     /// RenderTexture'a çizdirir ve PNG yazar.
     /// </summary>
-    private static bool Cek(GameObject canvasGo, Vector2Int boy, string yol)
+    /// <param name="sonHazirlik">
+    /// Canvas HEDEF BOYUTA geçtikten sonra, render'dan hemen önce
+    /// çalışır. Kaydırma gibi viewport ölçüsüne bağlı işler buraya
+    /// girer: Run döngüsünde canvas hâlâ batch mode'un 640×480'i
+    /// olduğu için orada ölçülen viewport cihazdakinden farklı
+    /// (2.3'te ölçüldü: profil viewport'u 4532, içerik 4110 — yani
+    /// kaydırma payı 0 çıkıyordu ve rozet görüntüsü kaymıyordu).
+    /// </param>
+    private static bool Cek(GameObject canvasGo, Vector2Int boy, string yol,
+                            System.Action sonHazirlik = null)
     {
         Canvas canvas = canvasGo.GetComponent<Canvas>();
         CanvasScaler scaler = canvasGo.GetComponent<CanvasScaler>();
@@ -837,6 +1003,12 @@ public static class NexumDeviceShot
         Canvas.ForceUpdateCanvases();
         foreach (TMP_Text t in canvasGo.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
         Canvas.ForceUpdateCanvases();
+
+        if (sonHazirlik != null)
+        {
+            sonHazirlik();
+            Canvas.ForceUpdateCanvases();
+        }
 
         kamera.Render();
 

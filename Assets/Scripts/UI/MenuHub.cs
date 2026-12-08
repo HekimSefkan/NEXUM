@@ -231,15 +231,20 @@ public class MenuHub : MonoBehaviour
     /// daraltmak denendi ve 9-dilim ÇÖKTÜ: sprite'ın kenarlığı 17+17, yani
     /// 34 birimden dar her dolgu bozuluyor (<c>SlicedCollapseTests</c>).
     /// Filled'da sprite kendi ölçüsünde çizilip kırpılıyor.
+    ///
+    /// <b>HESAP BURADA DEĞİL.</b> 2.3'te kimlik kartı da rütbeyi
+    /// gösterdiği için yazma işi <see cref="RankDisplay"/>'e taşındı; iki
+    /// ekran aynı nüshayı kullanıyor. Şerit yalnızca hangi alanları
+    /// doldurduğunu söylüyor — kesin XP ve malzeme çerçevesi burada yok,
+    /// o ikisi kartın işi.
     /// </summary>
     private void ApplyRank()
     {
-        if (rankText != null)
+        RankDisplay.Apply(new RankDisplay.Slots
         {
-            rankText.text = Loc.Get(ProgressionService.RankNameKey);
-        }
-
-        if (xpFill != null) xpFill.fillAmount = ProgressionService.RankProgress01;
+            rankText = rankText,
+            xpFill = xpFill,
+        });
     }
 
     /// <summary>

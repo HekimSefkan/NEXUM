@@ -1289,6 +1289,106 @@
             "builder": "RecipeBook"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/CloseButton",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/CloseButton/Label",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor0",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor0/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor1",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor1/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor2",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor2/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor3",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor3/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor4",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor4/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor5",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor5/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor6",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor6/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor7",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor7/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor8",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/MentorGrid/Mentor8/HighlightRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/SelectedNameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MentorPickerPanel/Frame/TitleText",
+            "builder": "Profile"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/BackgroundTreatment",
             "builder": "Background"
         },
@@ -1307,6 +1407,402 @@
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/BackgroundTreatment/Vignette",
             "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge0",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge0/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge0/Frame/Glyph",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge0/NameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge1",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge1/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge1/Frame/Glyph",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge1/NameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge2",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge2/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge2/Frame/Glyph",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge2/NameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge3",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge3/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge3/Frame/Glyph",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge3/NameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge4",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge4/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge4/Frame/Glyph",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge4/NameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge5",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge5/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge5/Frame/Glyph",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge5/NameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge6",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge6/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge6/Frame/Glyph",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge6/NameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge7",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge7/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge7/Frame/Glyph",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge7/NameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge8",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge8/Frame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge8/Frame/Glyph",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeGrid/Badge8/NameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/BadgeHintText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/HeaderText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/SectionFrame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/ProfileMentorText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/ProfileUnvanText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/RankFrame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/XpBar",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/XpBar/Fill",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/XpText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/LabSection",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/LabSection/HeaderText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/LabSection/LabButton",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/LabSection/SectionFrame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/MentorSection",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/MentorSection/ChangeMentorButton",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/MentorSection/ChangeMentorButton/Label",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/MentorSection/HeaderText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/MentorSection/MentorNameText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/MentorSection/MentorPortrait",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/MentorSection/SectionFrame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StatsSection/StatsGrid/StatCard_Bilesik/ProgressRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StatsSection/StatsGrid/StatCard_Bilesik/ProgressRingTrack",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StatsSection/StatsGrid/StatCard_Bilesik/RingValueText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StatsSection/StatsGrid/StatCard_Teori/ProgressRing",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StatsSection/StatsGrid/StatCard_Teori/ProgressRingTrack",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StatsSection/StatsGrid/StatCard_Teori/RingValueText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/HeaderText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/SectionFrame",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakEmptyText",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day0",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day1",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day10",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day11",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day12",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day13",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day14",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day15",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day16",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day17",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day18",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day19",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day2",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day20",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day21",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day22",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day23",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day24",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day25",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day26",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day27",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day28",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day29",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day3",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day4",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day5",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day6",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day7",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day8",
+            "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakGrid/Day9",
+            "builder": "Profile"
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/RecipeBookPanel",

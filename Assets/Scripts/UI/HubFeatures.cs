@@ -35,8 +35,13 @@ public static class HubFeatures
     /// <summary>Günlük bulmaca kartı.</summary>
     public static bool DailyPuzzle { get; set; }
 
-    /// <summary>Gün serisi rozeti (profil şeridi).</summary>
+    /// <summary>Gün serisi rozeti (profil şeridi) ve profildeki seri takvimi.</summary>
     public static bool Streak { get; set; }
+
+    // --- Faz 2 / 2.4 ------------------------------------------------------
+
+    /// <summary>"Laboratuvarım" girişi (profil panelinde). 2.4'te açılır.</summary>
+    public static bool Lab { get; set; }
 
     // --- Faz 5 ------------------------------------------------------------
 
@@ -70,6 +75,7 @@ public static class HubFeatures
         RankAndXp = true;           // 2.1 UYGULANDI
         DailyPuzzle = false;        // Faz 3
         Streak = false;             // Faz 3
+        Lab = false;                // 2.4
         BoilingPoint = false;       // Faz 5
         EndlessLab = false;         // Faz 5
         WeeklyExperiment = false;   // Faz 5
@@ -87,6 +93,7 @@ public static class HubFeatures
         RankAndXp = true;
         DailyPuzzle = true;
         Streak = true;
+        Lab = true;
         BoilingPoint = true;
         EndlessLab = true;
         WeeklyExperiment = true;

@@ -27,6 +27,22 @@
             "value": "Kazasız Bölüm"
         },
         {
+            "key": "badge.how.all_reactions",
+            "value": "21 tepkimenin hepsini keşfet"
+        },
+        {
+            "key": "badge.how.first_synthesis",
+            "value": "İlk birleştirmeni yap"
+        },
+        {
+            "key": "badge.how.flawless_level",
+            "value": "Bir bölümü kaza yapmadan bitir"
+        },
+        {
+            "key": "badge.how.three_stars",
+            "value": "Bir bölümde üç yıldızı da al"
+        },
+        {
             "key": "badge.streak_100",
             "value": "100 Gün Seri"
         },
@@ -463,16 +479,60 @@
             "value": "Bu hafta: {0}"
         },
         {
+            "key": "profile.badge_count",
+            "value": "{0} / {1} rozet"
+        },
+        {
+            "key": "profile.badges_title",
+            "value": "ROZETLER"
+        },
+        {
             "key": "profile.default_name",
-            "value": "Baş Kimyager"
+            "value": "Gözlemci"
         },
         {
             "key": "profile.invalid_email",
             "value": "<color=red>Kabul edilmeyen E-Posta formatı!</color>"
         },
         {
+            "key": "profile.lab_title",
+            "value": "LABORATUVARIM"
+        },
+        {
+            "key": "profile.mentor_change",
+            "value": "Mentoru Değiştir"
+        },
+        {
+            "key": "profile.mentor_keep",
+            "value": "Vazgeç"
+        },
+        {
+            "key": "profile.mentor_line",
+            "value": "Mentor: {0}"
+        },
+        {
+            "key": "profile.mentor_title",
+            "value": "MENTOR"
+        },
+        {
             "key": "profile.no_email",
             "value": "E-posta bağlanmadı"
+        },
+        {
+            "key": "profile.ratio",
+            "value": "{0} / {1}"
+        },
+        {
+            "key": "profile.streak_empty",
+            "value": "Seri henüz başlamadı"
+        },
+        {
+            "key": "profile.streak_title",
+            "value": "SON 30 GÜN"
+        },
+        {
+            "key": "profile.xp_progress",
+            "value": "{0} / {1} XP"
         },
         {
             "key": "quiz.continue_hint",

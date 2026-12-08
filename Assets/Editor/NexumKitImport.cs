@@ -78,7 +78,24 @@ public static class NexumKitImport
         "bg_vignette", "bg_grid",
         "compound_ring_normal", "compound_ring_selected",
         "mask_circle",
+
+        // 2.3 — rutbe cercevesi ve rozet kademesi. DORDU DE KULLANILIYOR:
+        // yedi rutbe uc malzemeye + Nobel'e dagiliyor (ProgressionTable),
+        // yani "kullanilmayan sprite build'e girmez" kurali saglaniyor.
+        "metal_frame_bronze", "metal_frame_silver",
+        "metal_frame_gold", "metal_frame_gold_plus",
     };
+
+    /// <summary>
+    /// Rozet glifleri (2.3). Cerceve AYRI bir sprite (badge_frame_normal /
+    /// metal_frame_*); buradakiler cercevesiz gliflerdir.
+    ///
+    /// Import kurali: rozet 160 birimde ciziliyor, 1440 genislikte 213
+    /// piksel, x1,5 = 320 -> 512. Kaynak 384 oldugu icin ayar kaynagi
+    /// KISITLAMIYOR (validator uyarmaz).
+    /// </summary>
+    private const string BadgeDir = "Assets/Art/Icons/Badges";
+    private const int BadgeMaxSize = 512;
 
     [MenuItem("NEXUM/Kit Sprite'larını İçeri Al")]
     public static void Run()
@@ -126,6 +143,20 @@ public static class NexumKitImport
             string hedef = TileDir + "/" + ad + ".png";
             if (Kopyala(kaynak, hedef)) kopyalanan++;
             if (Ayarla(hedef, TileMaxSize, Vector4.zero)) ayarlanan++; else dokunulmayan++;
+        }
+
+        // --- rozet glifleri: tek çözünürlük (384), kazanılmış + kilitli
+        string badgeSrc = Path.Combine(KitRoot, "badges");
+        if (Directory.Exists(badgeSrc))
+        {
+            Directory.CreateDirectory(BadgeDir);
+            foreach (string kaynak in Directory.GetFiles(badgeSrc, "*_384.png"))
+            {
+                string ad = Path.GetFileNameWithoutExtension(kaynak).Replace("_384", "");
+                string hedef = BadgeDir + "/" + ad + ".png";
+                if (Kopyala(kaynak, hedef)) kopyalanan++;
+                if (Ayarla(hedef, BadgeMaxSize, Vector4.zero)) ayarlanan++; else dokunulmayan++;
+            }
         }
 
         // --- simge ailesi: tek çözünürlük (192), sabit kare, 9-slice değil

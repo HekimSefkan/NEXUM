@@ -21,17 +21,21 @@ MonoBehaviour:
     warning: {r: 1, g: 0.84313726, b: 0, a: 1}
     textPrimary: {r: 1, g: 1, b: 1, a: 1}
     textSecondary: {r: 0.6784314, g: 0.70980394, b: 0.7411765, a: 1}
+    textMuted: {r: 0.31764707, g: 0.34901962, b: 0.38039216, a: 1}
     textOnLight: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
     panelBackground: {r: 0.18039216, g: 0.19607843, b: 0.2509804, a: 1}
     cardBackground: {r: 0.043137256, g: 0.16470589, b: 0.23921569, a: 1}
+    scrim: {r: 0.019607844, g: 0.039215688, b: 0.07058824, a: 1}
+    metalBronze: {r: 0.8156863, g: 0.5411765, b: 0.27058825, a: 1}
+    metalSilver: {r: 0.65882355, g: 0.69803923, b: 0.7372549, a: 1}
   typography:
     display:
       role: display
-      font: {fileID: 11400000, guid: f31a8af083f46ba4991878009e0265bc, type: 2}
+      font: {fileID: 11400000, guid: 82a1da446e025854794f28e8eb38a12d, type: 2}
       size: 80
     title:
       role: title
-      font: {fileID: 11400000, guid: e205ae1895b3bb14fb2e62579e9f65c6, type: 2}
+      font: {fileID: 11400000, guid: 82a1da446e025854794f28e8eb38a12d, type: 2}
       size: 50
     subtitle:
       role: subtitle
@@ -47,7 +51,7 @@ MonoBehaviour:
       size: 30
     value:
       role: value
-      font: {fileID: 11400000, guid: f31a8af083f46ba4991878009e0265bc, type: 2}
+      font: {fileID: 11400000, guid: 82a1da446e025854794f28e8eb38a12d, type: 2}
       size: 60
   spacing:
     xs: 8
@@ -65,6 +69,7 @@ MonoBehaviour:
     durationShort: 0.15
     durationMedium: 0.3
     durationLong: 0.5
+    durationFade: 0.35
     easeAppear: 3
     easeMove: 1
     easeDisappear: 4

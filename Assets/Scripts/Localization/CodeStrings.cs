@@ -93,6 +93,50 @@ public static class CodeStrings
     public const string ProfileNoEmail = "profile.no_email";
     public const string ProfileInvalidEmail = "profile.invalid_email";
 
+    // --- Profil paneli (Faz 2 / 2.3) -------------------------------------
+
+    /// <summary>Kimlik kartındaki kesin XP: "1736 / 2400 XP".</summary>
+    public const string ProfileXpProgress = "profile.xp_progress";
+
+    /// <summary>İlerleme halkasının altındaki oran: "4 / 7".</summary>
+    public const string ProfileRatio = "profile.ratio";
+
+    public const string ProfileBadgesTitle = "profile.badges_title";
+
+    /// <summary>Rozet ızgarasının altındaki sayaç: "3 / 4 rozet".</summary>
+    public const string ProfileBadgeCount = "profile.badge_count";
+
+    // Kilitli (siluet) rozete dokununca NASIL kazanılacağı yazar. Metin
+    // rozet başına: "kilitli" demek bilgi vermez.
+    public const string BadgeHowFirstSynthesis = "badge.how.first_synthesis";
+    public const string BadgeHowAllReactions = "badge.how.all_reactions";
+    public const string BadgeHowFlawlessLevel = "badge.how.flawless_level";
+    public const string BadgeHowThreeStars = "badge.how.three_stars";
+
+    public const string ProfileMentorTitle = "profile.mentor_title";
+    public const string ProfileMentorChange = "profile.mentor_change";
+
+    /// <summary>
+    /// Kimlik kartındaki mentor satırı: "Mentor: Marie Curie".
+    ///
+    /// Satır sahnede SABİT yazılıydı ("Mentor: Marie Curie"), yani hangi
+    /// mentor seçilirse seçilsin aynı adı gösteriyordu. Artık kalıp:
+    /// adı <see cref="ProfileView"/> kayıttan yazıyor.
+    /// </summary>
+    public const string ProfileMentorLine = "profile.mentor_line";
+
+    /// <summary>Mentor seçiciyi değiştirmeden kapatma.</summary>
+    public const string ProfileMentorKeep = "profile.mentor_keep";
+
+    /// <summary>Seri takvimi başlığı (Faz 3; bugün gizli).</summary>
+    public const string ProfileStreakTitle = "profile.streak_title";
+
+    /// <summary>Seri takviminin BOŞ durumu (Faz 3; bugün gizli).</summary>
+    public const string ProfileStreakEmpty = "profile.streak_empty";
+
+    /// <summary>Laboratuvarım girişi (2.4; bugün gizli).</summary>
+    public const string ProfileLabTitle = "profile.lab_title";
+
     // --- Kayıt ------------------------------------------------------------
     public const string RegNoMentorChosen = "registration.no_mentor_chosen";
     public const string RegNameRequired = "registration.name_required";
@@ -252,9 +296,34 @@ public static class CodeStrings
         [EncyclopediaSynthesis] = "Sentez: {0}",
         [EncyclopediaBasicElement] = "Temel element",
 
-        [ProfileDefaultName] = "Baş Kimyager",
+        // 2.3: eski varsayilan "Baş Kimyager" 6. rütbenin ADIYDI; adsız
+        // oyuncuda profil şeridinde ad ve rütbe alt alta aynı metni
+        // yazıyordu (docs/device-shots/ana-menu_1080x1920.png). "Gözlemci"
+        // kayıt ekranındaki "Gözlemci Kaydı (İsimsiz Ağ)" metniyle tutarlı.
+        // RankTableTests varsayılan adın hiçbir rütbe adıyla çakışmadığını
+        // ölçüyor.
+        [ProfileDefaultName] = "Gözlemci",
         [ProfileNoEmail] = "E-posta bağlanmadı",
         [ProfileInvalidEmail] = "<color=red>Kabul edilmeyen E-Posta formatı!</color>",
+
+        // 2.3 — profil paneli
+        [ProfileXpProgress] = "{0} / {1} XP",
+        [ProfileRatio] = "{0} / {1}",
+        [ProfileBadgesTitle] = "ROZETLER",
+        [ProfileBadgeCount] = "{0} / {1} rozet",
+
+        [BadgeHowFirstSynthesis] = "İlk birleştirmeni yap",
+        [BadgeHowAllReactions] = "21 tepkimenin hepsini keşfet",
+        [BadgeHowFlawlessLevel] = "Bir bölümü kaza yapmadan bitir",
+        [BadgeHowThreeStars] = "Bir bölümde üç yıldızı da al",
+
+        [ProfileMentorLine] = "Mentor: {0}",
+        [ProfileMentorTitle] = "MENTOR",
+        [ProfileMentorChange] = "Mentoru Değiştir",
+        [ProfileMentorKeep] = "Vazgeç",
+        [ProfileStreakTitle] = "SON 30 GÜN",
+        [ProfileStreakEmpty] = "Seri henüz başlamadı",
+        [ProfileLabTitle] = "LABORATUVARIM",
 
         [RegNoMentorChosen] = "<color=#ADB5BD>Mentor seçilmedi...</color>",
         [RegNameRequired] = "Kimyager adını yazmalısın",

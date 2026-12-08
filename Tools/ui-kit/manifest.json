@@ -1291,6 +1291,66 @@
             0
           ]
         },
+        "metal_frame_bronze.png": {
+          "tip": "9slice",
+          "boyut": [
+            200,
+            200
+          ],
+          "border": [
+            28,
+            28,
+            28,
+            28
+          ],
+          "malzeme": "bronze",
+          "durum": "normal"
+        },
+        "metal_frame_silver.png": {
+          "tip": "9slice",
+          "boyut": [
+            200,
+            200
+          ],
+          "border": [
+            28,
+            28,
+            28,
+            28
+          ],
+          "malzeme": "silver",
+          "durum": "normal"
+        },
+        "metal_frame_gold.png": {
+          "tip": "9slice",
+          "boyut": [
+            200,
+            200
+          ],
+          "border": [
+            28,
+            28,
+            28,
+            28
+          ],
+          "malzeme": "gold",
+          "durum": "normal"
+        },
+        "metal_frame_gold_plus.png": {
+          "tip": "9slice",
+          "boyut": [
+            200,
+            200
+          ],
+          "border": [
+            28,
+            28,
+            28,
+            28
+          ],
+          "malzeme": "gold",
+          "durum": "selected"
+        },
         "ring_progress.png": {
           "tip": "sabit",
           "boyut": [
@@ -4946,6 +5006,7 @@
         ],
         "glif": "flask",
         "durum": "normal",
+        "olcek": 1.827,
         "border": [
           0,
           0,
@@ -4961,6 +5022,7 @@
         ],
         "glif": "flask",
         "durum": "disabled",
+        "olcek": 1.827,
         "border": [
           0,
           0,
@@ -4976,6 +5038,7 @@
         ],
         "glif": "book",
         "durum": "normal",
+        "olcek": 2.226,
         "border": [
           0,
           0,
@@ -4991,6 +5054,39 @@
         ],
         "glif": "book",
         "durum": "disabled",
+        "olcek": 2.226,
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "badge_reaction_normal_384.png": {
+        "tip": "sabit",
+        "boyut": [
+          384,
+          384
+        ],
+        "glif": "reaction",
+        "durum": "normal",
+        "olcek": 1.199,
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "badge_reaction_disabled_384.png": {
+        "tip": "sabit",
+        "boyut": [
+          384,
+          384
+        ],
+        "glif": "reaction",
+        "durum": "disabled",
+        "olcek": 1.199,
         "border": [
           0,
           0,
@@ -5006,6 +5102,7 @@
         ],
         "glif": "shield",
         "durum": "normal",
+        "olcek": 2.036,
         "border": [
           0,
           0,
@@ -5021,6 +5118,7 @@
         ],
         "glif": "shield",
         "durum": "disabled",
+        "olcek": 2.036,
         "border": [
           0,
           0,
@@ -5036,6 +5134,7 @@
         ],
         "glif": "flame",
         "durum": "normal",
+        "olcek": 1.281,
         "border": [
           0,
           0,
@@ -5051,6 +5150,7 @@
         ],
         "glif": "flame",
         "durum": "disabled",
+        "olcek": 1.281,
         "border": [
           0,
           0,
@@ -5066,6 +5166,7 @@
         ],
         "glif": "calendar",
         "durum": "normal",
+        "olcek": 2.326,
         "border": [
           0,
           0,
@@ -5081,6 +5182,7 @@
         ],
         "glif": "calendar",
         "durum": "disabled",
+        "olcek": 2.326,
         "border": [
           0,
           0,
@@ -5096,6 +5198,7 @@
         ],
         "glif": "star_full",
         "durum": "normal",
+        "olcek": 2.34,
         "border": [
           0,
           0,
@@ -5111,6 +5214,7 @@
         ],
         "glif": "star_full",
         "durum": "disabled",
+        "olcek": 2.34,
         "border": [
           0,
           0,
