@@ -1351,6 +1351,90 @@
           "malzeme": "gold",
           "durum": "selected"
         },
+        "lab_bottle_glass.png": {
+          "tip": "sabit",
+          "boyut": [
+            360,
+            480
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "tur": "bottle"
+        },
+        "lab_bottle_liquid.png": {
+          "tip": "sabit",
+          "boyut": [
+            360,
+            480
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "tur": "bottle",
+          "not": "DUZ BEYAZ; rengini calisma zamaninda TileLevelPalette verir"
+        },
+        "lab_ampoule_glass.png": {
+          "tip": "sabit",
+          "boyut": [
+            360,
+            480
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "tur": "ampoule"
+        },
+        "lab_ampoule_liquid.png": {
+          "tip": "sabit",
+          "boyut": [
+            360,
+            480
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "tur": "ampoule",
+          "not": "DUZ BEYAZ; rengini calisma zamaninda TileLevelPalette verir"
+        },
+        "lab_slot_empty.png": {
+          "tip": "sabit",
+          "boyut": [
+            360,
+            480
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "lab_shelf.png": {
+          "tip": "9slice",
+          "boyut": [
+            420,
+            48
+          ],
+          "border": [
+            23,
+            23,
+            23,
+            23
+          ]
+        },
         "ring_progress.png": {
           "tip": "sabit",
           "boyut": [
@@ -1420,6 +1504,49 @@
     }
   },
   "not": "border = [sol, alt, sag, ust] (Unity spriteBorder sirasi)",
+  "vitrin": {
+    "aciklama": "Laboratuvarim vitrini (2.4): raf, sise, ampul, bos yuva. Sivi AYRI sprite ve duz beyaz; rengini calisma zamaninda TileLevelPalette verir. Sise ve ampul ayni kutuda, plakanin DIKEY yeri ayni.",
+    "yuva": [
+      240,
+      320
+    ],
+    "kaynak": [
+      360,
+      480
+    ],
+    "plaka": {
+      "bottle": [
+        56,
+        184,
+        188,
+        258
+      ],
+      "ampoule": [
+        76,
+        164,
+        188,
+        258
+      ]
+    },
+    "govde": {
+      "bottle": [
+        40,
+        200,
+        108,
+        310
+      ],
+      "ampoule": [
+        64,
+        176,
+        116,
+        310
+      ]
+    },
+    "raf": [
+      420,
+      48
+    ]
+  },
   "taslar": {
     "aciklama": "Iki katmanli: dis metal tutucu + ic duz numune alani. IC ALAN DORT SEVIYEDE DE AYNI olcude ve ayni renkte; seviye merdiveni metnin olmadigi CERCEVEDE tasiniyor (centik sayisi 0/1/2/3, kalinlik, malzeme, luminans). Renk tek basina ayirt edici degil: gri tonlamada da ayrisir.",
     "ic_alan_orani": 0.8,

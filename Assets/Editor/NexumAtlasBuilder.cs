@@ -85,6 +85,17 @@ public static class NexumAtlasBuilder
         "Assets/Art/Icons/Badges/badge_shield_normal.png",
         "Assets/Art/Icons/Badges/badge_star_full_disabled.png",
         "Assets/Art/Icons/Badges/badge_star_full_normal.png",
+
+        // 2.4 Laboratuvarım vitrini: tek ekranda 18 yuva çiziliyor ve her
+        // yuva 1-2 sprite kullanıyor (siluet, ya da sıvı + cam). Atlassız
+        // bu panel tek başına onlarca draw call demek. Şişe/ampul
+        // kaynakları 360×480; atlas 2048'e sığdığı koşuda doğrulandı.
+        "Assets/Art/UI/lab_shelf.png",
+        "Assets/Art/UI/lab_slot_empty.png",
+        "Assets/Art/UI/lab_bottle_glass.png",
+        "Assets/Art/UI/lab_bottle_liquid.png",
+        "Assets/Art/UI/lab_ampoule_glass.png",
+        "Assets/Art/UI/lab_ampoule_liquid.png",
     };
 
     // Oyun ekranının HUD parçaları ve taş görselleri
