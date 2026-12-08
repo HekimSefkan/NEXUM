@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "Tools", "ui-kit")
 THEME = os.path.join(ROOT, "Assets", "Data", "Theme", "NexumTheme.asset")
 THEME_CS = os.path.join(ROOT, "Assets", "Scripts", "Theme", "NexumTheme.cs")
+TILE_LEVEL_CS = os.path.join(ROOT, "Assets", "Scripts", "Core", "TileLevelPalette.cs")
 
 SS = 4          # superornekleme carpani
 CLEAR = (0, 0, 0, 0)
@@ -70,6 +71,31 @@ def load_palette():
 
 
 PAL = load_palette()
+
+
+def load_tile_level_roles():
+    """Seviye -> palet rolu: TEK KAYNAK TileLevelPalette.cs.
+
+    Merdivenin rengi onceden BU DOSYADA yaziliydi. Vitrin (2.4) ayni rengi
+    calisma zamaninda istedigi icin tablo C# tarafina tasindi; burada
+    ayristirilir. Rol adi paletle eslesmiyorsa sessizce gecilmez.
+    """
+    s = open(TILE_LEVEL_CS, encoding="utf-8").read()
+    m = re.search(r"string\[\]\s+Roles\s*=\s*\{(.*?)\};", s, re.S)
+    if not m:
+        raise SystemExit("TileLevelPalette.cs icinde Roles dizisi bulunamadi")
+
+    roller = re.findall(r'"(\w+)"', m.group(1))
+    if not roller:
+        raise SystemExit("TileLevelPalette.cs Roles dizisi bos")
+
+    eksik = [r for r in roller if r not in PAL]
+    if eksik:
+        raise SystemExit("TileLevelPalette.cs rolu paletle eslesmiyor: %s"
+                         % ", ".join(eksik))
+
+    print("seviye renkleri TileLevelPalette.cs'ten: %s" % ", ".join(roller))
+    return dict((i + 1, r) for i, r in enumerate(roller))
 
 
 def rgba(name, alpha=1.0):
@@ -631,12 +657,24 @@ TILE_CORE_L = 0.105                                       # ic alan (sabit)
 TILE_EMPTY_L = 0.005                                      # bos hucre kuyusu
 TILE_WHITE_MAX_L = 0.183                                  # beyaz 4,5:1 tavani
 
+# Seviye -> palet rolu BURADA YAZILI DEGIL. 2.4'te laboratuvar vitrinindeki
+# sisenin sivisi ayni rengi tasiyor, yani renk calisma zamaninda da gerekli;
+# tablo Assets/Scripts/Core/TileLevelPalette.cs'e tasindi ve buradan OKUNUYOR
+# (ayni yon NexumTheme.cs icin zaten gecerliydi). Degerler degismedi.
+TILE_LEVEL_ROLES = load_tile_level_roles()
+
 TILE_LEVELS = {
-    1: dict(notch=0, border=7,  sheen=0.10, hue="textSecondary", material="mat"),
-    2: dict(notch=1, border=8,  sheen=0.22, hue="primary",       material="fircalanmis"),
-    3: dict(notch=2, border=9,  sheen=0.34, hue="secondary",     material="fircalanmis"),
-    4: dict(notch=3, border=11, sheen=0.48, hue="warning",       material="parlak"),
+    1: dict(notch=0, border=7,  sheen=0.10, hue=TILE_LEVEL_ROLES.get(1), material="mat"),
+    2: dict(notch=1, border=8,  sheen=0.22, hue=TILE_LEVEL_ROLES.get(2), material="fircalanmis"),
+    3: dict(notch=2, border=9,  sheen=0.34, hue=TILE_LEVEL_ROLES.get(3), material="fircalanmis"),
+    4: dict(notch=3, border=11, sheen=0.48, hue=TILE_LEVEL_ROLES.get(4), material="parlak"),
 }
+
+# Tablonun iki yani ayni seviyelerden olusmali: C# tarafina besinci bir rol
+# eklenip uretec guncellenmezse .get(5) hic sorulmaz ve sapma SESSIZ kalirdi.
+if sorted(TILE_LEVEL_ROLES) != sorted(TILE_LEVELS):
+    raise SystemExit("TileLevelPalette.cs %d seviye tanimliyor, uretec %d bekliyor"
+                     % (len(TILE_LEVEL_ROLES), len(TILE_LEVELS)))
 
 TILE_CORE = hedefe_cek(PAL["cardBackground"], TILE_CORE_L)
 TILE_EMPTY = hedefe_cek(PAL["cardBackground"], TILE_EMPTY_L)
@@ -987,7 +1025,9 @@ def uret():
             if k not in manifest:
                 manifest[k] = v
 
-    with open(yol, "w", encoding="utf-8") as f:
+    # LF ile yazilir (depo kurali, .gitattributes). Varsayilan metin modu
+    # Windows'ta CRLF yaziyor ve manifest her koshuda "degismis" gorunuyordu.
+    with open(yol, "w", encoding="utf-8", newline=chr(10)) as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     print("manifest: %s" % os.path.join(OUT, "manifest.json"))
     return manifest
