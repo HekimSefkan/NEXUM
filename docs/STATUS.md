@@ -102,6 +102,17 @@
 > `HaritayiKaydir` artık düzeni işaretleyip canvas'ı güncelliyor.
 > Ayrıntı: `docs/DESIGN_TOKENS.md` **16.18 / 16.19**.
 >
+> **ÜÇÜNCÜ HATA: HARİTA HİÇ ÇİZİLMİYORDU.** Kaydırma alanının maskesi
+> alfa 0 bir grafikle kurulmuştu; `Mask` stencil'i o grafiği çizerek
+> yazdığı ve shader alfası ~0 pikseli attığı için **kaydırma içindeki
+> her şey görünmezdi** — oyunda da. Düğümler, fasıl başlıkları, hiçbiri
+> ekrana gelmiyordu; bütün rect'ler yerli yerindeydi, sığma ölçümleri
+> yeşildi. Alfa 1 oldu (diğer dört panelde zaten öyle). Kapı **render
+> tabanlı**: `LevelMapFitTests.HaritaDugumu_EkranaCiziliyor` aynı kareyi
+> düğüm açık/kapalı çekip karşılaştırır (negatif kontrol:
+> `açık #142331 / kapalı #142331 fark=0,000`).
+> Ayrıntı: `docs/DESIGN_TOKENS.md` **16.20**.
+>
 > **Geliştirici panelinde dört hazır durum:** YENİ · ORTA · BİTMİŞ ·
 > ★★★. Hamle sayıları sınırdan türetiliyor; XP defterlerine ve ömür
 > boyu sayaçlara dokunmuyor. `NexumDeviceShot` render'ları da bu

@@ -365,7 +365,83 @@ public class LevelMapFitTests
         Assert.IsEmpty(sorunlar, "kart yerleşimi: " + string.Join(" | ", sorunlar.Take(8)));
     }
 
+    /// <summary>
+    /// Harita düğümü GERÇEKTEN ÇİZİLİYOR mu? Yerleşim ölçümü rect'e bakar,
+    /// pikselin çizilip çizilmediğine bakmaz: kaydırma alanının maskesi
+    /// (<c>Mask</c>) alfası 0 bir grafikle kurulursa stencil'e hiçbir şey
+    /// yazılmaz ve kaydırma içindeki HER ŞEY görünmez olur — rect'ler yerli
+    /// yerinde, ekran bomboş (2.5'te böyleydi, cihaz render'ı gösterdi).
+    ///
+    /// Ölçüm kendi kendini ayarlıyor: aynı kare düğüm AÇIKken ve KAPALIyken
+    /// çekilip karşılaştırılıyor. Düğümü kapatmak kareyi değiştirmiyorsa
+    /// düğüm zaten çizilmiyordu.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator HaritaDugumu_EkranaCiziliyor()
+    {
+        GameObject canvasGo = GameObject.Find("Canvas");
+        Assert.IsNotNull(canvasGo, "Canvas yok");
+
+        Transform dugum = ((Component)panel).GetComponentsInChildren<Transform>(true)
+            .FirstOrDefault(t => t.name == "Level1");
+        Assert.IsNotNull(dugum, "haritada Level1 düğümü yok");
+
+        PixelProbe.Session oturum = PixelProbe.Begin(canvasGo, new Vector2Int(540, 960), false);
+        yield return null;
+        yield return null;
+
+        PixelProbe.Render(oturum);
+        if (PixelProbe.IsBlank(oturum))
+        {
+            PixelProbe.End(oturum);
+            Assert.Fail("BOŞ KARE — süit -nographics ile koşuyor olabilir");
+            yield break;
+        }
+
+        RectInt? sinir = PixelProbe.Bounds(oturum, (RectTransform)dugum);
+        Assert.IsTrue(sinir.HasValue, "düğüm karenin dışında kaldı");
+
+        Color acik = Ortalama(oturum.frame, sinir.Value);
+
+        dugum.gameObject.SetActive(false);
+        yield return null;
+        PixelProbe.Render(oturum);
+        Color kapali = Ortalama(oturum.frame, sinir.Value);
+
+        dugum.gameObject.SetActive(true);
+        PixelProbe.End(oturum);
+        yield return null;
+
+        float fark = Mathf.Abs(acik.r - kapali.r) + Mathf.Abs(acik.g - kapali.g)
+                     + Mathf.Abs(acik.b - kapali.b);
+
+        Debug.Log($"{Tag}_CIZIM: düğüm açık {PixelProbe.Hex(acik)} / kapalı " +
+                  $"{PixelProbe.Hex(kapali)} fark={fark:F3}");
+
+        Assert.Greater(fark, 0.02f,
+                       "düğüm ekrana ÇİZİLMİYOR: açıkken ve kapalıyken kare aynı " +
+                       $"({PixelProbe.Hex(acik)})");
+    }
+
     // ------------------------------------------------------------ yardımcı
+
+    private static Color Ortalama(Texture2D kare, RectInt r)
+    {
+        float kr = 0f, kg = 0f, kb = 0f;
+        int n = 0;
+        int adimX = Mathf.Max(1, r.width / 16);
+        int adimY = Mathf.Max(1, r.height / 16);
+
+        for (int y = r.yMin; y < r.yMax; y += adimY)
+        {
+            for (int x = r.xMin; x < r.xMax; x += adimX)
+            {
+                Color c = kare.GetPixel(x, y);
+                kr += c.r; kg += c.g; kb += c.b; n++;
+            }
+        }
+        return n == 0 ? Color.black : new Color(kr / n, kg / n, kb / n);
+    }
 
     private static string Yol(Transform kok, Transform t)
     {

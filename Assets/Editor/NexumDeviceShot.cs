@@ -368,8 +368,14 @@ public static class NexumDeviceShot
         Directory.CreateDirectory(OutDir);
         int alinan = 0;
 
+        // Tek ekranı yeniden çekmek için süzgeç (ad parçası):
+        // NEXUM_SHOT=bolum-haritasi ... -executeMethod NexumDeviceShot.Run
+        string suzgec = System.Environment.GetEnvironmentVariable("NEXUM_SHOT");
+
         foreach (Ekran e in Ekranlar)
         {
+            if (!string.IsNullOrEmpty(suzgec) && !e.ad.Contains(suzgec)) continue;
+
             foreach (Vector2Int boy in Boyutlar)
             {
                 Scene scene = EditorSceneManager.OpenScene(e.scene, OpenSceneMode.Single);
@@ -977,8 +983,24 @@ public static class NexumDeviceShot
 
         haritaPanel.ScrollToLevel(haritaKaymaHedefi);
 
+        RectTransform ic = haritaPanel.content;
+        string tani = "icerik yok";
+        if (ic != null)
+        {
+            Transform ilk = ic.childCount > 0 ? ic.GetChild(0) : null;
+            RectTransform ilkR = ilk as RectTransform;
+            Graphic g = ilk != null ? ilk.GetComponentInChildren<Graphic>(true) : null;
+            tani = $"icerik={ic.rect.width:F0}x{ic.rect.height:F0} " +
+                   $"cocuk={ic.childCount} " +
+                   $"ilk={(ilk != null ? ilk.name : "-")}@" +
+                   $"{(ilkR != null ? ilkR.anchoredPosition.y.ToString("F0") : "-")} " +
+                   $"grafik={(g != null ? g.name : "-")} " +
+                   $"cull={(g != null && g.canvasRenderer != null ? g.canvasRenderer.cull.ToString() : "-")} " +
+                   $"alfa={(g != null && g.canvasRenderer != null ? g.canvasRenderer.GetAlpha().ToString("F2") : "-")}";
+        }
+
         Debug.Log($"{Tag}_KAYDIRMA: harita hedef={haritaKaymaHedefi + 1} " +
-                  $"y={haritaPanel.ScrollY:F0}");
+                  $"y={haritaPanel.ScrollY:F0} {tani}");
     }
 
     /// <summary>

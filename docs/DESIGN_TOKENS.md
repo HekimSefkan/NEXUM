@@ -1985,3 +1985,33 @@ duruyordu, kaydırma da onları ekranın dışına taşıyordu.
 `LayoutRebuilder.MarkLayoutForRebuild` + `Canvas.ForceUpdateCanvases`
 çağırıyor. `ForceRebuildLayoutImmediate` **kullanılmadı**: içeriğin boyutunu
 `ContentSizeFitter` sürüyor (proje kuralı).
+
+### 16.20 Maske grafiğinin alfası (gerçek hata: harita HİÇ çizilmiyordu)
+
+Harita kaydırma alanının `Viewport` maskesi **alfa 0** bir `Image` ile
+kurulmuştu. `Mask` stencil'i **maske grafiğini çizerek** yazar ve UI
+shader'ı alfası ~0 olan pikseli **atar**: stencil boş kalır, stencil
+testini hiçbir çocuk geçemez, yani **kaydırma içindeki her şey
+görünmez** olur. Rect'ler yerli yerinde, sığma ölçümleri yeşil, ekran
+bomboş — haritada tek bir düğüm bile yoktu, oyunda da.
+
+Doğrusu diğer panellerdeki gibi **alfa 1** (grafik zaten çizilmiyor:
+`showMaskGraphic = false`, iş yalnızca stencil yazmak).
+
+| Panel | Maske grafiği alfası |
+|---|---|
+| ProfilePanel · EncyclopediaPanel | 1 · 0,78 |
+| RecipeBookPanel · MyLabPanel | 1 · 1 |
+| LevelMap (2.5, hatalı) | **0** |
+
+**Yerleşim ölçümü bunu göremez:** rect nerede olduğunu söyler, pikselin
+çizilip çizilmediğini söylemez. Kapı bu yüzden **render tabanlı**:
+`LevelMapFitTests.HaritaDugumu_EkranaCiziliyor` aynı kareyi düğüm
+AÇIKken ve KAPALIyken çekip karşılaştırır — düğümü kapatmak kareyi
+değiştirmiyorsa düğüm zaten çizilmiyordu. Ölçüm kendi kendini ayarlar,
+beklenen renk teste sabit yazılmaz. Negatif kontrol (düzeltmeden önce):
+`açık #142331 / kapalı #142331 fark=0,000`.
+
+> Üç hatanın üçünü de **cihaz render'ı** buldu (16.18 · 16.19 · 16.20);
+> 2.5'in sayısal ölçümleri üçüne de yeşil diyordu. Görsel etkisi olan
+> adımda render'ın PR'a eklenmesi kuralının bedeli burada ödendi.

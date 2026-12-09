@@ -208,10 +208,16 @@ public static class LevelMapBuilder
 
         GameObject viewport = b.Ensure(ScrollPath, "Viewport");
         b.SetStretch(viewport, UITokens.Zero, UITokens.One);
+        // MASKE GRAFİĞİNİN ALFASI 1 OLMAK ZORUNDA. Mask stencil'e maske
+        // grafiğini çizerek yazıyor ve shader alfası ~0 olan pikseli ATIYOR;
+        // alfa 0 verilirse stencil boş kalır ve kaydırma içindeki HER ŞEY
+        // görünmez olur (rect'ler yerli yerinde, ekran bomboş). Grafiğin
+        // kendisi zaten çizilmiyor: showMaskGraphic = false.
+        // Ölçüm: LevelMapFitTests.HaritaDugumu_EkranaCiziliyor.
         b.EnsureComponent<Image>(viewport, image =>
         {
             image.sprite = null;
-            image.color = new Color(1f, 1f, 1f, 0f);
+            image.color = Color.white;
             image.raycastTarget = true;
         });
         b.EnsureComponent<Mask>(viewport, mask => mask.showMaskGraphic = false);
