@@ -32,7 +32,7 @@ public class MenuHubTests
     {
         // Kahraman kart artık haritayı AÇMIYOR, sıradaki bölümü başlatıyor
         // (kullanıcı onayı, PR #30 eki). Harita Bölüm Seçimi kartında.
-        { "PlayButton",         new[] { "StartNextLevel" } },
+        { "PlayButton",         new[] { "HeroTap" } },
         { "HowToPlayButton",    new[] { "OpenHowToPlay" } },
         { "EncyclopediaButton", new[] { "OpenEncyclopedia" } },
         { "RecipeBookButton",   new[] { "OpenRecipeBook" } },
@@ -256,6 +256,15 @@ public class MenuHubTests
     /// Kartın YAZDIĞI bölüm ile AÇTIĞI bölüm aynı olmalı. İkisi ayrı
     /// hesaplansaydı sessizce ayrışırlardı: oyuncu "Bölüm 4" okur, Bölüm 3
     /// açılır ve bunu kimse fark etmez.
+    ///
+    /// <b>2.5: "sıradaki bölüm" artık AÇIK AMA BİTİRİLMEMİŞ ilk bölüm</b>
+    /// (<c>LevelProgress.NextLevelIndex</c>, harita da aynı kaynağı
+    /// kullanıyor). Açık olmak tek başına yetmiyor, çünkü oyuncu açtığı
+    /// bölümü bitirmemiş de olabilir. Bu yüzden test artık kaydı
+    /// GERÇEKÇİ kuruyor: 4. bölüm açıksa ilk üçü bitirilmiş demektir.
+    /// Hepsi bitmişse kart en az yıldızlı bölüme yönlendiriyor; burada
+    /// her bölüm yalnız ★1 olduğu için o bölüm 1. bölümdür (zengin hâli
+    /// <c>LevelMapTests</c> ölçüyor).
     /// </summary>
     [UnityTest]
     public IEnumerator KahramanKartYazdigiBolumuAciyor()
@@ -271,6 +280,15 @@ public class MenuHubTests
             SaveService.Data.unlockedLevel = unlocked;
             SaveService.Data.selectedLevel = -1;
 
+            // Açık bölümün ALTINDAKİLER bitirilmiş sayılır (gerçek oyunda
+            // bölüm ancak bitirilince bir sonraki açılıyor).
+            SaveService.Data.levelStars.Clear();
+            for (int i = 0; i < Mathf.Min(unlocked, bolumSayisi); i++)
+            {
+                SaveService.Data.levelStars.Add(StarRules.Complete);
+            }
+            SaveService.SaveNow();
+
             Reflect.Call(hub, "Apply");
             yield return null;
 
@@ -281,7 +299,11 @@ public class MenuHubTests
             // selectedLevel'a yazdığı değer ölçülür.
             SaveService.Data.selectedLevel = indeks;
 
-            int beklenen = Mathf.Clamp(unlocked, 0, bolumSayisi - 1);
+            // Hepsi bitmişse kart en az yıldızlı bölümü gösterir; burada
+            // her bölüm eşit (★1) olduğu için en küçük numara kazanır.
+            int beklenen = unlocked >= bolumSayisi
+                ? 0
+                : Mathf.Clamp(unlocked, 0, bolumSayisi - 1);
             dokum.Add($"unlockedLevel={unlocked} -> \"{yazan}\" indeks={indeks}");
 
             Assert.AreEqual(beklenen, indeks,
@@ -293,6 +315,7 @@ public class MenuHubTests
         foreach (string s in dokum) Debug.Log($"{Tag}_KAHRAMAN: {s}");
 
         // Hiç oynamamış oyuncu: Bölüm 1
+        SaveService.Data.levelStars.Clear();
         SaveService.Data.unlockedLevel = 0;
         Reflect.Call(hub, "Apply");
         yield return null;

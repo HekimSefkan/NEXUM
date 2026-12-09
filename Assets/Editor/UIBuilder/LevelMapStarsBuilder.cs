@@ -9,19 +9,20 @@ using UnityEngine.UI;
 /// kurar ve <see cref="LevelNodeStars"/> bileşenini bağlar.
 ///
 /// <b>Kapsülün İÇİNE değil ALTINA.</b> Kapsül 400x150 ve içinde bölüm
-/// numarası var; yıldızı içeri koymak numarayla yarışırdı. Düğümler
-/// dikeyde en az 239 birim arayla duruyor (ölçüldü: L1 -711, L2 -468,
-/// ... L7 654), yani kapsüller arasında 89 birimlik boşluk var;
-/// 36 birimlik yıldız satırı oraya rahat sığıyor. Üstelik komşu
-/// düğümler YATAYDA da ayrık (x = -250 / +250 dönüşümlü), yani
-/// çakışma iki eksende birden imkânsız.
+/// hedefi yazıyor; yıldızı içeri koymak metinle yarışırdı. 2.5'te her
+/// kapsül kendi satırında duruyor (330 birim) ve satırın içinde yıldız
+/// satırına da en iyi hamle satırına da yer ayrılmış durumda.
 ///
 /// <b>Yıldızlar raycast YAKALAMAZ.</b> Kapsülün dokunma alanının
 /// dışındalar ve <c>raycastTarget = false</c>; ne butonu çalarlar ne
 /// de dokunma hedefi taramasına girerler.
 ///
-/// Haritanın yeniden tasarımı 2.5'in işi; burada düğümlerin yeri,
-/// rengi ve kapsül görselleri DEĞİŞMEDİ.
+/// <b>Düğümün YOLU buradan sorulmuyor, <see cref="LevelMapBuilder"/>'dan
+/// soruluyor.</b> 2.5'te kapsüller <c>MapBG</c> altından kaydırma
+/// içeriğine taşındı; yolu iki kurucu ayrı ayrı yazsaydı taşıma biri
+/// için kırılır ve bu kurucu yıldızları bulamadığını ancak koşarken
+/// söylerdi. Bölüm SAYISI da elle yazılmıyor (<see cref="LevelProgress"/>
+/// -> tarif kataloğu).
 ///
 /// Menüden: NEXUM → Bölüm Haritası Yıldızlarını Kur
 /// Batch:   -executeMethod LevelMapStarsBuilder.Run
@@ -31,19 +32,12 @@ public static class LevelMapStarsBuilder
     private const string Tag = "NEXUM_MAPSTARS";
 
     private const string ScenePath = "Assets/Scenes/MainMenu.unity";
-    private const string MapPath = "Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG";
 
     private const string StarEmptyPath = "Assets/Art/UI/star_empty_normal.png";
     private const string StarFullPath = "Assets/Art/UI/star_full_normal.png";
 
-    /// <summary>Kapsül sayısı. Sahnede Level1..Level7 var.</summary>
-    private const int NodeCount = 7;
-
     private static readonly Vector2 StarSize = new Vector2(36f, 36f);
     private const float StarSpacing = 44f;
-
-    /// <summary>Kapsül yarı yüksekliği 75; satır onun 20 birim altında.</summary>
-    private const float RowY = -95f;
 
     [MenuItem("NEXUM/Bölüm Haritası Yıldızlarını Kur")]
     public static void RunFromMenu() { Build(false); }
@@ -57,11 +51,11 @@ public static class LevelMapStarsBuilder
         Sprite bos = LoadSprite(StarEmptyPath);
         Sprite dolu = LoadSprite(StarFullPath);
         int kurulan = 0;
+        int nodeCount = LevelProgress.Count;
 
-        for (int n = 1; n <= NodeCount; n++)
+        for (int n = 1; n <= nodeCount; n++)
         {
-            string nodeName = "Level" + n;
-            string nodePath = MapPath + "/" + nodeName;
+            string nodePath = LevelMapBuilder.NodePath(n - 1);
 
             if (b.FindObject(nodePath) == null)
             {
@@ -78,8 +72,10 @@ public static class LevelMapStarsBuilder
             // sonra bu dal hiç çalışmaz.
             if (row == null) continue;
 
+            // Satırın y'si de LevelMapBuilder'da: kapsülün altındaki
+            // bandı o kurucu paylaştırıyor (yıldız -95, en iyi hamle -150).
             b.SetFixed(row, UITokens.Center, new Vector2(3f * StarSpacing, StarSize.y),
-                       new Vector2(0f, RowY));
+                       new Vector2(0f, LevelMapBuilder.StarsY));
 
             Image[] images = new Image[3];
             for (int i = 0; i < 3; i++)
@@ -111,8 +107,9 @@ public static class LevelMapStarsBuilder
             kurulan++;
         }
 
-        Debug.Log($"{Tag}: {kurulan} düğüme yıldız satırı " +
-                  $"({StarSize.x:F0} birim, hatve {StarSpacing:F0}, y={RowY:F0})");
+        Debug.Log($"{Tag}: {kurulan}/{nodeCount} düğüme yıldız satırı " +
+                  $"({StarSize.x:F0} birim, hatve {StarSpacing:F0}, " +
+                  $"y={LevelMapBuilder.StarsY:F0})");
 
         b.End();
     }

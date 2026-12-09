@@ -34,6 +34,12 @@ public class MenuHub : MonoBehaviour
     public GameObject streakBadge;
 
     [Header("Kahraman kart")]
+    [Tooltip("Kartın büyük etiketinin sözlük bağı. Metni LocalizedText " +
+             "yazar (tek yazıcı), ANAHTARI bu script seçer: her bölüm üç " +
+             "yıldızlı olduğunda kart bölüm başlatmaz, haritayı açar ve " +
+             "etiket onu söyler.")]
+    public LocalizedText heroLabel;
+
     public TextMeshProUGUI heroStatusText;
     [Tooltip("3 yıldız (2.2): HubFeatures.Stars ile yönetilir.")]
     public GameObject heroStars;
@@ -134,32 +140,57 @@ public class MenuHub : MonoBehaviour
     // ----------------------------------------------------- sıradaki bölüm
 
     /// <summary>
-    /// Oynanacak sıradaki bölümün indeksi: açık ve TAMAMLANMAMIŞ en yüksek
-    /// bölüm. Hepsi tamamlandıysa son bölüm.
+    /// Oynanacak sıradaki bölüm. <b>Hesap BURADA DEĞİL</b>
+    /// (<see cref="LevelProgress.NextLevelIndex"/>): 2.5'te bölüm
+    /// haritası da aynı soruyu soruyor (hangi düğüm "SIRADAKİ", harita
+    /// açılınca nereye kayacak) ve iki ayrı hesap sessizce ayrışırdı —
+    /// menüde "Bölüm 4" yazarken haritada 5. düğüm vurgulanabilirdi.
     ///
-    /// <c>unlockedLevel</c> zaten "şu an oynanacak bölüm" anlamında
-    /// tutuluyor (<c>LevelMenuManager</c> onu "güncel", altındakileri
-    /// "tamamlanmış", üstündekileri "kilitli" sayıyor), bu yüzden burada
-    /// yeni bir ilerleme kavramı UYDURULMUYOR; aynı alan bölüm sayısına
-    /// kırpılıyor.
-    ///
-    /// <b>TEK KAYNAK:</b> kahraman kartın alt satırındaki "Bölüm N" de,
-    /// karta basınca açılan bölüm de buradan gelir. Kart ne yazıyorsa onu
-    /// açar — ikisi ayrı hesaplansaydı sessizce ayrışabilirlerdi.
+    /// <b>TEK KAYNAK:</b> kartın yazdığı bölüm, kartın açtığı bölüm ve
+    /// haritanın vurguladığı düğüm hep bu özellikten gelir.
     /// </summary>
     public int NextLevelIndex
     {
-        get
-        {
-            int bolumSayisi = LevelCount();
-            if (bolumSayisi <= 0) return 0;
-            return Mathf.Clamp(SaveService.Data.unlockedLevel, 0, bolumSayisi - 1);
-        }
+        get { return LevelProgress.NextLevelIndex; }
     }
 
     /// <summary>
-    /// Kahraman kart: sıradaki bölümü DOĞRUDAN başlatır (bölüm haritasını
-    /// açmaz). Harita için ayrı bir kart var.
+    /// KAHRAMAN KARTA DOKUNULDU (2.5). Kartın yazdığı iş neyse onu yapar:
+    ///
+    ///   oynanacak bölüm var        -> bölümü başlatır
+    ///   her bölüm üç yıldızlı      -> BÖLÜM HARİTASINI açar
+    ///
+    /// İkinci durumda başlatacak bir "sıradaki bölüm" kalmıyor: oyuncunun
+    /// yapacak işi kalmadığında kart onu haritaya gönderir, çünkü oradan
+    /// istediği bölümü tekrar oynayabilir. Kartın ETİKETİ de bunu söyler
+    /// (<see cref="ApplyHero"/>) — buton yazdığından başka bir şey
+    /// yapmaz.
+    ///
+    /// Sahne yükleyen metot: <c>NexumValidation.SceneLoadMethods</c>
+    /// içinde kayıtlı.
+    /// </summary>
+    public void HeroTap()
+    {
+        if (LevelProgress.AllThreeStars)
+        {
+            MainMenuManager harita = FindObjectOfType<MainMenuManager>();
+            if (harita == null)
+            {
+                Debug.LogError("MenuHub: MainMenuManager yok, harita açılamadı");
+                return;
+            }
+
+            // Paneli AÇ, sahne YÜKLEME (CLAUDE.md panel erişimi).
+            harita.OpenLevelSelection();
+            return;
+        }
+
+        StartNextLevel();
+    }
+
+    /// <summary>
+    /// Sıradaki bölümü başlatır. Kart dışından da çağrılabilir olsun diye
+    /// ayrı duruyor; <see cref="HeroTap"/> karar verir, bu metot yapar.
     /// </summary>
     public void StartNextLevel()
     {
@@ -188,11 +219,7 @@ public class MenuHub : MonoBehaviour
                 : ad.Trim();
         }
 
-        if (heroStatusText != null)
-        {
-            // Yazılan bölüm ile AÇILAN bölüm aynı kaynaktan (NextLevelIndex).
-            heroStatusText.text = Loc.Format(CodeStrings.HubHeroStatus, NextLevelIndex + 1);
-        }
+        ApplyHero();
 
         if (levelSelectStatusText != null)
         {
@@ -218,6 +245,49 @@ public class MenuHub : MonoBehaviour
 
         ApplyRank();
         ApplyHeroStars();
+    }
+
+    /// <summary>
+    /// KAHRAMAN KARTIN METNİ (2.5) — üç hâl, hepsi GERÇEK KAYITTAN:
+    ///
+    ///   1. oynanacak bölüm var   -> "Bölüm 4 · kaldığın yerden"
+    ///   2. hepsi bitti, yıldız eksik -> "Bölüm 2 · yıldızları tamamla"
+    ///      (en az yıldızlı bölüm; eşitlikte en küçük numara)
+    ///   3. hepsi üç yıldızlı     -> "Tüm bölümler üç yıldızlı" ve kart
+    ///      artık BÖLÜM HARİTASI'nı açar
+    ///
+    /// Etiket de burada yazılıyor: kart 3. hâlde bölüm başlatmadığı için
+    /// "DENEYİ BAŞLAT" demesi YANLIŞ olurdu. Bu yüzden etiketin üstünde
+    /// <c>LocalizedText</c> yok — metnin tek yazıcısı bu metot.
+    ///
+    /// Yazılan bölüm ile AÇILAN bölüm aynı kaynaktan
+    /// (<see cref="NextLevelIndex"/> -> <see cref="LevelProgress"/>).
+    /// </summary>
+    private void ApplyHero()
+    {
+        bool hepsiUcYildiz = LevelProgress.AllThreeStars;
+        bool hepsiBitti = LevelProgress.AllCompleted;
+
+        if (heroLabel != null)
+        {
+            // Metnin tek yazıcısı LocalizedText; burada yalnızca ANAHTAR
+            // seçiliyor. Böylece dil değişince etiket de kendiliğinden
+            // güncelleniyor (iki yazıcı olsaydı biri diğerini geri alırdı).
+            heroLabel.key = hepsiUcYildiz ? CodeStrings.HubHeroMap : CodeStrings.HubHero;
+            heroLabel.Apply();
+        }
+
+        if (heroStatusText == null) return;
+
+        if (hepsiUcYildiz)
+        {
+            heroStatusText.text = Loc.Get(CodeStrings.HubHeroAllStars);
+            return;
+        }
+
+        heroStatusText.text = hepsiBitti
+            ? Loc.Format(CodeStrings.HubHeroStatusStars, NextLevelIndex + 1)
+            : Loc.Format(CodeStrings.HubHeroStatus, NextLevelIndex + 1);
     }
 
     /// <summary>

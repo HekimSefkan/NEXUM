@@ -28,6 +28,16 @@ public class BackButtonTests
         m.Invoke(target, null);
     }
 
+    /// <summary>Argümanlı çağrı (ör. TapLevel(0)).</summary>
+    private void Call(MonoBehaviour target, string method, params object[] args)
+    {
+        System.Type[] tipler = args.Select(a => a.GetType()).ToArray();
+        MethodInfo m = target.GetType().GetMethod(method,
+            BindingFlags.Public | BindingFlags.Instance, null, tipler, null);
+        Assert.IsNotNull(m, method + " yok");
+        m.Invoke(target, args);
+    }
+
     private object Prop(MonoBehaviour target, string name)
     {
         PropertyInfo p = target.GetType().GetProperty(name, BindingFlags.Public | BindingFlags.Instance);
@@ -138,6 +148,45 @@ public class BackButtonTests
         Assert.IsFalse((bool)Prop(menu, "IsAtMainMenuRoot"),
             "geri tuşu vitrinden ana menü köküne attı (profile dönmeliydi)");
         Assert.AreSame(profil, aktif, "vitrinden geri profili açmadı");
+    }
+
+    /// <summary>
+    /// 2.5: ÖNİZLEME KARTINDAN GERİ, HARİTADA KALIR. Kart haritanın
+    /// ÜSTÜNDE açılıyor ve bir panel değil (sahne de yüklemiyor), yani
+    /// MainMenuManager'ın panel zincirinde yok; zincire eklenmezse geri
+    /// tuşu kartı atlayıp haritayı kapatırdı — oyuncu kapattığını
+    /// sandığı şeyden fazlasını kaybederdi.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator OnizlemeKartindanGeri_HaritadaKalir()
+    {
+        Call(menu, "OpenLevelSelection");
+        yield return new WaitForSeconds(1f);
+
+        MonoBehaviour harita = Object.FindObjectsOfType<MonoBehaviour>(true)
+            .FirstOrDefault(m => m != null && m.GetType().Name == "LevelMapPanel");
+        Assert.IsNotNull(harita, "LevelMapPanel yok");
+
+        Call(harita, "TapLevel", 0);
+        yield return null;
+        Assert.IsTrue((bool)Prop(harita, "IsPreviewOpen"), "önizleme kartı açılmadı");
+
+        bool quit = Back();
+        yield return new WaitForSeconds(1f);
+
+        Debug.Log($"{Tag}: onizleme acik -> geri -> kart={Prop(harita, "IsPreviewOpen")} " +
+                  $"kokte={Prop(menu, "IsAtMainMenuRoot")} cikis={quit}");
+
+        Assert.IsFalse(quit, "kart kapanırken çıkış istenmemeli");
+        Assert.IsFalse((bool)Prop(harita, "IsPreviewOpen"), "geri tuşu kartı kapatmadı");
+        Assert.IsFalse((bool)Prop(menu, "IsAtMainMenuRoot"),
+            "geri tuşu kartla birlikte haritayı da kapattı");
+
+        // İkinci basış haritayı kapatır (zincir doğru sırada).
+        quit = Back();
+        yield return new WaitForSeconds(1f);
+        Assert.IsFalse(quit, "harita kapanırken çıkış istenmemeli");
+        Assert.IsTrue((bool)Prop(menu, "IsAtMainMenuRoot"), "ikinci geri haritayı kapatmadı");
     }
 
     [UnityTest]

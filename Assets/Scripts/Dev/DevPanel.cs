@@ -135,6 +135,91 @@ public static class DevPanel
     }
 
     /// <summary>
+    /// Bölümün EN İYİ HAMLE sayısını yazar. <c>StarService.Record</c> bu
+    /// değeri yalnızca MIN ile günceller (daha kötü sonuç iyiyi
+    /// bozmaz) — panelin istediği değeri yazabilmesi gerektiği için
+    /// listeye doğrudan yazılıyor, <see cref="YildizMaskesi"/>'ndeki
+    /// aynı gerekçe.
+    ///
+    /// 0 yazmak "hiç bitirilmemiş" demektir (harita düğümü en iyi hamle
+    /// satırını gizler).
+    /// </summary>
+    public static void EnIyiHamle(int bolum, int hamle)
+    {
+        if (bolum < 0) return;
+
+        List<int> liste = SaveService.Data.levelBestMoves;
+        while (liste.Count <= bolum) liste.Add(0);
+        liste[bolum] = Mathf.Max(0, hamle);
+        Yaz();
+        Debug.Log($"{Tag}: bölüm {bolum + 1} en iyi hamle={liste[bolum]}");
+    }
+
+    /// <summary>
+    /// BÖLÜM HARİTASI HAZIR DURUMLARI (2.5). Harita üç farklı oyuncuda
+    /// farklı görünüyor; cihaz render'ları ve elle bakmak için o
+    /// durumları tek dokunuşla kurar.
+    ///
+    ///   0 YENİ      : hiçbir bölüm bitmemiş, yalnızca 1. bölüm açık
+    ///   1 ORTA      : ilk üç bölüm bitmiş (yıldızlar eksik), 4. açık
+    ///   2 BİTMİŞ    : hepsi bitmiş, yıldızlar EKSİK (kahraman kart
+    ///                 "yıldızları tamamla" diyor)
+    ///   3 ÜÇ YILDIZ : hepsi ★★★ (kahraman kart haritayı açıyor)
+    ///
+    /// Hamle sayıları sınırdan TÜRETİLİYOR, elle yazılmıyor: sınır
+    /// değişince hazır durum da birlikte değişir.
+    /// </summary>
+    public static void HaritaDurumu(int hangi)
+    {
+        int bolumSayisi = StatsIntegrity.LevelCount();
+        if (bolumSayisi <= 0) return;
+
+        int biten;
+        switch (hangi)
+        {
+            case 0: biten = 0; break;
+            case 1: biten = Mathf.Min(3, bolumSayisi); break;
+            default: biten = bolumSayisi; break;
+        }
+
+        BolumAc(Mathf.Clamp(biten + 1, 1, bolumSayisi));
+
+        for (int i = 0; i < bolumSayisi; i++)
+        {
+            if (i >= biten)
+            {
+                YildizMaskesi(i, 0);
+                EnIyiHamle(i, 0);
+                continue;
+            }
+
+            int sinir = StarRules.MoveLimit(i);
+
+            if (hangi >= 3)
+            {
+                YildizMaskesi(i, StarRules.All);
+                EnIyiHamle(i, Mathf.Max(1, sinir - 4));
+                continue;
+            }
+
+            // Eksik yıldız deseni bölüme göre dönüyor: haritada bir
+            // yıldızlı, iki yıldızlı ve üç yıldızlı düğüm aynı ekranda
+            // görünsün (render'ın işi).
+            int desen = i % 3;
+            int maske = StarRules.Complete;
+            if (desen >= 1) maske |= StarRules.UnderMoveLimit;
+            if (desen >= 2) maske |= StarRules.NoHelp;
+
+            YildizMaskesi(i, maske);
+            EnIyiHamle(i, StarRules.Has(maske, StarRules.UnderMoveLimit)
+                          ? Mathf.Max(1, sinir - 4)
+                          : sinir + 6);
+        }
+
+        Debug.Log($"{Tag}: harita durumu={hangi} biten={biten}/{bolumSayisi}");
+    }
+
+    /// <summary>
     /// Rozeti verir / geri alır. VERME <see cref="Badges.TryEarn"/>
     /// üzerinden: <c>available</c> bayrağı kapalı rozet panelden de
     /// kazanılamaz, yoksa oyunun üretemeyeceği bir kayıt doğardı.
@@ -311,6 +396,7 @@ public static class DevPanel
             Baslik();
             XpBolumu();
             BolumBolumu();
+            HaritaBolumu();
             YildizBolumu();
             RozetBolumu();
             LabBolumu();
@@ -395,6 +481,23 @@ public static class DevPanel
 
             GUILayout.Label($"unlockedLevel={SaveService.Data.unlockedLevel}  " +
                             $"maxLevelUnlocked={SaveService.Data.maxLevelUnlocked}");
+            Cizgi();
+        }
+
+        private static void HaritaBolumu()
+        {
+            GUILayout.Label("BÖLÜM HARİTASI (hazır durumlar: açık bölüm + yıldız + en iyi hamle)");
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("YENİ", GUILayout.Height(36f))) DevPanel.HaritaDurumu(0);
+            if (GUILayout.Button("ORTA", GUILayout.Height(36f))) DevPanel.HaritaDurumu(1);
+            if (GUILayout.Button("BİTMİŞ", GUILayout.Height(36f))) DevPanel.HaritaDurumu(2);
+            if (GUILayout.Button("★★★", GUILayout.Height(36f))) DevPanel.HaritaDurumu(3);
+            GUILayout.EndHorizontal();
+
+            GUILayout.Label($"sıradaki bölüm={LevelProgress.NextLevelIndex + 1}  " +
+                            $"hepsi bitti={LevelProgress.AllCompleted}  " +
+                            $"hepsi ★★★={LevelProgress.AllThreeStars}");
             Cizgi();
         }
 

@@ -177,6 +177,8 @@ public class DevPanelTests
         Cagir("YildizMaskesi", 2, StarRules.All);
         Cagir("RozetAyarla", Badges.FirstSynthesis, true);
         Cagir("KutlamayiSifirla");
+        Cagir("EnIyiHamle", 2, 19);                 // 2.5
+        Cagir("HaritaDurumu", 1);                   // 2.5: hazır durum
 
         d = SaveService.Data;
         Assert.AreEqual(41, d.totalSynthesis, "TotalSynthesis oynadı");
@@ -185,6 +187,52 @@ public class DevPanelTests
         Assert.AreEqual(9, d.quizAttempts, "QuizAttempts oynadı");
         Assert.AreEqual(1234, d.totalScore, "TotalScore oynadı");
         Assert.AreEqual(1, d.discoveredRecipes.Count, "discoveredRecipes oynadı");
+    }
+
+    /// <summary>
+    /// 2.5: HARİTA HAZIR DURUMLARI. Panel ilerlemeyi doğrudan yazıyor
+    /// (<c>levelStars</c> + <c>levelBestMoves</c>), ama XP defterlerine
+    /// DOKUNMUYOR — yoksa cihazda haritaya bakmak için kurulan bir durum
+    /// oyuncunun XP geçmişini de uyduruyor olurdu.
+    /// </summary>
+    [Test]
+    public void HaritaHazirDurumlari_XpDefterineDokunmuyor()
+    {
+        SaveData d = SaveService.Data;
+        d.xp = 777;
+        d.levelXpGranted = new List<int> { 60, 0, 0 };
+        d.quizXpAwarded = new List<string> { "soru_1" };
+        d.quizXpPaid = 20;
+        SaveService.MarkDirty();
+
+        Cagir("HaritaDurumu", 3);
+
+        d = SaveService.Data;
+        int bolumSayisi = BolumSayisi();
+
+        Debug.Log($"{Tag}: ★★★ durumu -> yıldız {string.Join(",", d.levelStars)} " +
+                  $"hamle {string.Join(",", d.levelBestMoves)} xp={d.xp}");
+
+        Assert.AreEqual(777, d.xp, "XP oynadı");
+        Assert.AreEqual(new[] { 60, 0, 0 }, d.levelXpGranted.ToArray(), "bölüm XP defteri oynadı");
+        Assert.AreEqual(new[] { "soru_1" }, d.quizXpAwarded.ToArray(), "quiz XP defteri oynadı");
+        Assert.AreEqual(20, d.quizXpPaid, "quiz XP toplamı oynadı");
+
+        for (int i = 0; i < bolumSayisi; i++)
+        {
+            Assert.AreEqual(StarRules.All, StarService.StarsFor(i),
+                $"B{i + 1} üç yıldızlı değil");
+            Assert.Greater(StarService.BestMoves(i), 0, $"B{i + 1} en iyi hamlesi yok");
+            Assert.LessOrEqual(StarService.BestMoves(i), StarRules.MoveLimit(i),
+                $"B{i + 1} hamle sınırını aşıyor ama ★★★ görünüyor");
+        }
+
+        // YENİ durumu her şeyi geri alır (düğmeler tek yönlü değil).
+        Cagir("HaritaDurumu", 0);
+        d = SaveService.Data;
+        Assert.AreEqual(0, StarService.StarsFor(0), "yeni oyuncu durumunda yıldız kaldı");
+        Assert.AreEqual(0, StarService.BestMoves(0), "yeni oyuncu durumunda hamle kaldı");
+        Assert.AreEqual(1, d.maxLevelUnlocked, "yeni oyuncuda yalnız 1. bölüm açık olmalı");
     }
 
     // ------------------------------------------------------------ bölüm

@@ -223,8 +223,20 @@
             "value": "DENEYİ BAŞLAT"
         },
         {
+            "key": "hub.hero_all_stars",
+            "value": "Tüm bölümler üç yıldızlı"
+        },
+        {
+            "key": "hub.hero_map",
+            "value": "BÖLÜM HARİTASI"
+        },
+        {
             "key": "hub.hero_status",
             "value": "Bölüm {0} · kaldığın yerden"
+        },
+        {
+            "key": "hub.hero_status_stars",
+            "value": "Bölüm {0} · yıldızları tamamla"
         },
         {
             "key": "hub.how_to_play",
@@ -455,6 +467,34 @@
             "value": "LABORATUVAR İSTATİSTİKLERİ"
         },
         {
+            "key": "map.chapter_1",
+            "value": "I. İlk Sentezler"
+        },
+        {
+            "key": "map.chapter_2",
+            "value": "II. Oksitler ve Gazlar"
+        },
+        {
+            "key": "map.chapter_3",
+            "value": "III. Karbonat Kimyası"
+        },
+        {
+            "key": "map.endless_lab",
+            "value": "SONSUZ LABORATUVAR"
+        },
+        {
+            "key": "map.goal_separator",
+            "value": " · "
+        },
+        {
+            "key": "map.locked_hint",
+            "value": "Önce Bölüm {0} tamamlanmalı"
+        },
+        {
+            "key": "map.next_badge",
+            "value": "SIRADAKİ"
+        },
+        {
             "key": "menu.boiling_point",
             "value": "KAYNAMA NOKTASI"
         },
@@ -509,6 +549,54 @@
         {
             "key": "menu.weekly_experiment_this",
             "value": "Bu hafta: {0}"
+        },
+        {
+            "key": "moves.unit",
+            "value": "{0} hamle"
+        },
+        {
+            "key": "moves.used_of_limit",
+            "value": "{0} / {1}"
+        },
+        {
+            "key": "preview.best_label",
+            "value": "EN İYİ SONUÇ"
+        },
+        {
+            "key": "preview.best_none",
+            "value": "Henüz oynamadın"
+        },
+        {
+            "key": "preview.goals_label",
+            "value": "HEDEF"
+        },
+        {
+            "key": "preview.reactions_label",
+            "value": "GEREKEN TEPKİMELER"
+        },
+        {
+            "key": "preview.retry",
+            "value": "TEKRAR DENE"
+        },
+        {
+            "key": "preview.star_2",
+            "value": "{0} içinde bitir"
+        },
+        {
+            "key": "preview.star_2_no_limit",
+            "value": "Bu bölümde hamle sınırı yok"
+        },
+        {
+            "key": "preview.star_3",
+            "value": "İpucu ve ücretli Joker kullanma"
+        },
+        {
+            "key": "preview.stars_label",
+            "value": "YILDIZLAR"
+        },
+        {
+            "key": "preview.start",
+            "value": "BAŞLA"
         },
         {
             "key": "profile.badge_count",
@@ -863,10 +951,6 @@
             "value": "HAMLE"
         },
         {
-            "key": "result.moves_with_limit",
-            "value": "{0}/{1}"
-        },
-        {
             "key": "result.next",
             "value": "SONRAKİ BÖLÜM"
         },
@@ -892,7 +976,7 @@
         },
         {
             "key": "result.star_need_moves",
-            "value": "Hamle sınırı {0} — sen {1} hamlede bitirdin"
+            "value": "{0} — sınırı aşmadan bitir"
         },
         {
             "key": "result.star_need_nohelp",

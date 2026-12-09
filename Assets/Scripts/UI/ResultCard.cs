@@ -136,9 +136,15 @@ public class ResultCard : MonoBehaviour
     // -------------------------------------------------------------- yıldız
 
     /// <summary>
-    /// Hamle kutusu. Sınır VARSA "37/33" yazılır: ikinci yıldızın
+    /// Hamle kutusu. Sınır VARSA "37 / 33" yazılır: ikinci yıldızın
     /// ölçütü tam da bu sayı, ve kutuda göstermek ayrı bir satıra
     /// gerek bırakmıyor. Sınırı olmayan bölümde yalnızca hamle yazılır.
+    ///
+    /// <b>Biçim KART'IN DEĞİL, <see cref="MoveCount"/>'un işi (2.5):</b>
+    /// aynı çift bölüm haritasının önizleme kartında da görünüyor ve
+    /// 2.2'de bu kartın kendi yıldız satırı çifti TERS SIRADA okuyordu.
+    /// Birim ("hamle") burada yazılmaz; kutunun üstünde "HAMLE" etiketi
+    /// zaten var.
     /// </summary>
     private void FillMoves(int levelIndex)
     {
@@ -146,7 +152,7 @@ public class ResultCard : MonoBehaviour
 
         int limit = starsEnabled ? StarRules.MoveLimit(levelIndex) : -1;
         movesValueText.text = limit > 0
-            ? Loc.Format(CodeStrings.ResultMovesWithLimit, LevelRun.Moves, limit)
+            ? MoveCount.UsedOfLimit(LevelRun.Moves, limit)
             : LevelRun.Moves.ToString();
     }
 
@@ -192,7 +198,8 @@ public class ResultCard : MonoBehaviour
         {
             int limit = StarRules.MoveLimit(levelIndex);
             starHintText.text = limit > 0
-                ? Loc.Format(CodeStrings.ResultStarNeedMoves, limit, LevelRun.Moves)
+                ? Loc.Format(CodeStrings.ResultStarNeedMoves,
+                             MoveCount.UsedOfLimitWithUnit(LevelRun.Moves, limit))
                 : Loc.Get(CodeStrings.ResultStarNeedNoHelp);
             return;
         }

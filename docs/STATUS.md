@@ -1,6 +1,6 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 9 Aralık 2026 · **Dal:** `my-lab` (Faz 2 / 2.4)
+**Tarih:** 9 Aralık 2026 · **Dal:** `level-select` (Faz 2 / 2.5)
 
 > **FAZ 2 / 2.3 — PROFİL PANELİ İLERLEME MERKEZİ OLDU (PR #35 birleşti).**
 > Kimlik kartında rütbe + kesin XP + rütbeye göre metal çerçeve,
@@ -25,6 +25,121 @@
 >
 > **HAMLE SINIRLARI 8 ARALIK 2026'DA ONAYLANDI** (2.2'den devredilen
 > son madde): 8 · 11 · 16 · 37 · 30 · 38 · 43.
+
+> **FAZ 2 / 2.5 — BÖLÜM SEÇİM EKRANI (FAZ 2 KAPANDI).**
+> Harita artık üç fasla bölünmüş, kaydırılabilir bir yol:
+> **I. İlk Sentezler (1–3) · II. Oksitler ve Gazlar (4–5) ·
+> III. Karbonat Kimyası (6–7)**. Eşleme tek yerde
+> (`UI/LevelChapters.cs`) ve tablo bölümlerin tamamını kapsamazsa
+> kurucu DURUR.
+>
+> **DÜĞÜMÜN ÜÇ HÂLİ, TEK YAZICI.** Tamamlanan yıldızını ve
+> "27 / 37 hamle"yi gösterir; sıradaki bölüm "SIRADAKİ" şeridiyle
+> vurgulanır; kilitli düğüm **karanlık değil** — siluet kapsül, hedef
+> formülü ve kilit simgesi; dokununca "Önce Bölüm N tamamlanmalı" der,
+> önizleme AÇMAZ. `LevelMenuManager`'ın eski çizim kodu kaldırıldı
+> (aynı `Image`'ı iki kural sürüyordu).
+>
+> **ÖNİZLEME KARTI KEŞFİ BOZMAZ.** Açık bölüme dokunmak hedefleri
+> (kendi taş görselleriyle), gereken tepkimeleri, yıldız koşullarını ve
+> en iyi sonucu gösteren bir kart açıyor. Tepkimeler **üretim
+> grafiğinden** türetiliyor; keşfedilmemiş olan `? + ? → ?` (defterle
+> aynı dil, denklem yine `ReactionText`). Ölçüm iki yönlü: boş kayıtta
+> hiçbir ürün formülü sızmıyor, her tarif keşfedilmişken hepsi yazılıyor.
+>
+> **HAMLE SAYACI HER YERDE "kullandığın / sınır".** 2.2'de sonuç
+> kartının kutusu `37/33` yazarken AYNI kartın yıldız satırı "Hamle
+> sınırı 33 — sen 37 hamlede bitirdin" diyordu. Kalıp tek yerde
+> (`MoveCount`), eski anahtar kaldırıldı ve bir **dosya taraması**
+> başka dosyanın kendi kalıbını kurmasını kapı yapıyor — asıl düzeltme
+> bu taramadır.
+>
+> **KAHRAMAN KARTIN ÜÇ HÂLİ.** Oynanacak bölüm varsa onu başlatır;
+> hepsi bitmiş ama yıldız eksikse "Bölüm N · yıldızları tamamla" der ve
+> o bölümü başlatır; hepsi ★★★ ise "Tüm bölümler üç yıldızlı" yazıp
+> **haritayı açar** (etiket de "BÖLÜM HARİTASI" olur). Metnin tek
+> yazıcısı hâlâ `LocalizedText`; kod yalnızca anahtarı seçiyor.
+>
+> **DÜĞÜMLER TAŞINDI, YENİDEN YARATILMADI** (`fileID` korundu);
+> `managed.json`'daki 28 yıldız kaydı yeni yollara göçürüldü ve
+> düğümün yolu tek kaynak oldu (`LevelMapBuilder.NodePath`).
+> Sütunlar ±150 — ±250'de kapsül, geri tuşunun dokunma alanını 74 birim
+> keserdi ve kesişme kaydırma konumuna bağlı olurdu.
+>
+> **Sonsuz Laboratuvar** düğümü kurulu ama satırı gizli (Faz 5) ve
+> üzerinde **buton yok**: çağıracak hedef olmadan buton koymak "bağlı
+> ama hiçbir şey yapmayan buton" demekti.
+>
+> **ÖLÇÜM İKİ GERÇEK HATA BULDU.** (1) Tepkime listesi tek sütunda
+> **kırpılıyordu**: TMP satırı 66 birim, L7'nin on tepkimesi 662 birim
+> istiyor, kutu 460 (%144). Punto küçültmek yasak, kutuyu 780 yapmak
+> kartı 1838 birime taşıyor — liste **iki sütuna** alındı (5+5, sütun
+> 414, doluluk %72). (2) İki hedefli düğümün hedef satırı 50 puntoda
+> %97 dolduruyordu; 40'a indi (%78). İkisi de tahminle değil ölçümle
+> çıktı ve ölçüm fail'leri `scratch/tests1.xml` içinde duruyor.
+>
+> **İKİ YAZICI BULUNDU VE KALDIRILDI.** Yedi düğümün hedef satırında
+> eski bir otomatik çeviri bağı (`LocalizedText`,
+> "mainmenu.levelN.text_tmp") duruyordu ve sözlükteki eski metni
+> `LevelNodeView.Apply`'ın üstüne yazıyordu: **4. bölüm oyuncuya
+> "F₂CO₃ / NH₃" diyordu, doğrusu "Fe₂O₃ · NH₃"**. Bileşenleri kurucu
+> kaldırıyor; kapı `LevelMapTests.DugumMetni_TekYazicidan_Geliyor`
+> (iki yönlü: çeviri bileşeni yok + ekrandaki metin katalogdan
+> türetilenin ta kendisi). **Artık okunmayan yedi sözlük anahtarı**
+> (`mainmenu.level1..7.text_tmp`) duruyor; silinmedi, sonraki sözlük
+> turunda temizlenecek.
+>
+> **RENDER İKİ HATA DAHA BULDU (sığma ölçümünün göremediği).** Kartın
+> içeriği üstten aşağı bir imleçle diziliyor, ama `StartButton`,
+> `CloseButton` ve hedef `Symbol`/`Amount` parçaları **merkez
+> anchor'da** kalmıştı: butonlar kartın **695 birim altına**, yani
+> ekranın dışına düşüyordu (**BAŞLA butonu hiç görünmüyordu**),
+> semboller yuvasının 73-115 birim altına taşıp "GEREKEN TEPKİMELER"
+> başlığıyla çakışıyordu. Sığma testi kutunun doluluğuna bakar,
+> kutunun NEREDE olduğuna bakmaz — yeşil geçiyordu. Kapı:
+> `LevelMapFitTests.OnizlemeKarti_ParcalariYerinde`. Ayrıca render
+> aracı haritayı **boş** çekiyordu (edit modunda LayoutGroup koşmuyor);
+> `HaritayiKaydir` artık düzeni işaretleyip canvas'ı güncelliyor.
+> Ayrıntı: `docs/DESIGN_TOKENS.md` **16.18 / 16.19**.
+>
+> **ÜÇÜNCÜ HATA: HARİTA HİÇ ÇİZİLMİYORDU.** Kaydırma alanının maskesi
+> alfa 0 bir grafikle kurulmuştu; `Mask` stencil'i o grafiği çizerek
+> yazdığı ve shader alfası ~0 pikseli attığı için **kaydırma içindeki
+> her şey görünmezdi** — oyunda da. Düğümler, fasıl başlıkları, hiçbiri
+> ekrana gelmiyordu; bütün rect'ler yerli yerindeydi, sığma ölçümleri
+> yeşildi. Alfa 1 oldu (diğer dört panelde zaten öyle). Kapı **render
+> tabanlı**: `LevelMapFitTests.HaritaDugumu_EkranaCiziliyor` aynı kareyi
+> düğüm açık/kapalı çekip karşılaştırır (negatif kontrol:
+> `açık #142331 / kapalı #142331 fark=0,000`).
+> Ayrıntı: `docs/DESIGN_TOKENS.md` **16.20**.
+>
+> **Geliştirici panelinde dört hazır durum:** YENİ · ORTA · BİTMİŞ ·
+> ★★★. Hamle sayıları sınırdan türetiliyor; XP defterlerine ve ömür
+> boyu sayaçlara dokunmuyor. `NexumDeviceShot` render'ları da bu
+> durumlardan kuruyor (beş yeni ekran).
+>
+> Ayrıntı: `docs/DESIGN_TOKENS.md` **16**.
+
+> **SONRAKİ ADIM — 2.6: ARAŞTIRMA PUANI EKONOMİSİ** (Faz 3'ten ÖNCE).
+> Tasarım 25 Kasım 2026'da onaylandı (`docs/ECONOMY_PROPOSAL.md`), kod
+> YOK. Üç bağlayıcı karar duruyor: bölüm skoru bölüm içi cüzdan olarak
+> KALIR (ipucu/geri al/Joker bedelleri değişmez, RP yalnızca KALICI
+> yükseltmelerin para birimi), **iade yok**, ve yükseltme listesi
+> bugünkü arzın altında kalır (arz 491 RP, liste 470 RP).
+>
+> **ÖNERİ YENİDEN TÜRETİLMELİ:** belgedeki arz hesabı 3 Aralık denge
+> turundan ÖNCEki kazanma oranlarına ve 2.2'nin eski hamle sınırlarına
+> dayanıyor. Uygulama turu ilk işi olarak `Tools/sim_xp.py` +
+> `sim_stars.py` çıktılarıyla arzı yeniden ölçer; yükseltmeler
+> `baseHintCost` / `currentUndoLimit` / `CatalystChargeLimit` /
+> `startingTileCount` değerlerine bağlanacağı için **oyun hissini
+> değiştirir ve kendi analiz + onay turunu ister**.
+>
+> **Hub dikey bütçesi:** bugün 1624, bütün bayraklar açıkken 1828
+> (< 1920, kaydırma yok). Faz 3 (günlük bulmaca, seri takvimi) ve Faz 5
+> (Kaynama Noktası, Sonsuz Laboratuvar) bayrakları açıldığında bu
+> **SafeArea dahil** yeniden ölçülür: güvenli alan uzun telefonlarda
+> 1920'nin tamamını vermiyor.
 
 > **FAZ 2 / 2.4 — LABORATUVARIM AÇILDI (koleksiyon vitrini).**
 > Profilde "VİTRİNİ AÇ"; raflarda oyuncunun ÜRETTİĞİ 18 bileşik, dört

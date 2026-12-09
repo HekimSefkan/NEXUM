@@ -192,6 +192,18 @@ namespace Nexum.Core
                 return true;
             }
 
+            // Bölüm önizleme kartı HARİTANIN ÜSTÜNDE açılıyor: geri tuşu
+            // önce onu kapatır, haritadan çıkmaz. Kart bir panel değil
+            // (sahne de yüklemiyor), bu yüzden MainMenuManager'ın panel
+            // zincirinde değil; en üstteki katman o olduğu için panel
+            // kontrollerinden ÖNCE geliyor.
+            LevelMapPanel harita = Object.FindObjectOfType<LevelMapPanel>(true);
+            if (harita != null && harita.IsPreviewOpen)
+            {
+                harita.ClosePreview();
+                return true;
+            }
+
             // Laboratuvarım PROFİLDEN açılıyor: geri tuşu da profile döner,
             // ana menüye değil. Panelin kendi geri butonuyla aynı yer.
             if (menu.IsMyLabOpen)

@@ -57,6 +57,19 @@ public class RecipeCatalog : ScriptableObject
         /// </summary>
         [Tooltip("Kararsız ara ürün (gerçek hayatta şişede saklanamaz).")]
         public bool unstable;
+
+        /// <summary>
+        /// Taşın KENDİ görseli: prefab'ın kök Image'ındaki sprite (2.5).
+        ///
+        /// Neden katalogda: bölüm haritasının önizleme kartı hedefi
+        /// "kendi taş görseliyle" gösteriyor ve kart ANA MENÜDE açılıyor —
+        /// taş prefab'ları ise yalnızca Game sahnesinden erişilebilir
+        /// (<c>GridManager.recipes</c>). Sonuç kartı aynı görseli oyun
+        /// içinde prefab'ın Image'ından okuyor; ikisi de AYNI sprite,
+        /// çünkü bu alan oradan pişiriliyor (<c>NexumRecipeCatalog</c>).
+        /// </summary>
+        [Tooltip("Taş prefab'ının kök Image sprite'ı (önizleme kartı için).")]
+        public Sprite sprite;
     }
 
     [System.Serializable]
@@ -65,6 +78,13 @@ public class RecipeCatalog : ScriptableObject
         public string levelName;
         public List<string> spawnPool = new List<string>();   // Tile_* adları (ağırlık > 0)
         public List<string> goals = new List<string>();       // Tile_* adları
+
+        /// <summary>
+        /// Hedef adetleri, <see cref="goals"/> ile AYNI SIRADA (2.5).
+        /// Önizleme kartı "x3" yazabilsin diye; sayı uydurulmaz,
+        /// <c>LevelGoal.targetAmount</c>'tan pişirilir.
+        /// </summary>
+        public List<int> goalAmounts = new List<int>();
     }
 
     public List<Entry> entries = new List<Entry>();

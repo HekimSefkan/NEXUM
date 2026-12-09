@@ -58,6 +58,8 @@ public static class NexumValidation
         "UIManager.GoToMainMenu",
         "UIManager.NextLevel",
         "MenuHub.StartNextLevel",
+        "MenuHub.HeroTap",                  // kart: sıradaki bölümü başlatır ya da haritayı açar
+        "LevelPreviewCard.StartLevel",      // önizleme kartındaki BAŞLA
     };
 
     // Resources altında kalmasına izin verilen (kod tarafından yüklenen) girdiler
