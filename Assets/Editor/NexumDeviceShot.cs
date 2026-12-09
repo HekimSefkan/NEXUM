@@ -965,7 +965,16 @@ public static class NexumDeviceShot
     {
         if (haritaPanel == null) return;
 
+        // DÜZEN ELLE TETİKLENİYOR: harita içeriği VerticalLayoutGroup +
+        // ContentSizeFitter ile diziliyor ve bu bileşenler EDIT MODUNDA
+        // kendiliğinden koşmuyor; render'da bütün satırlar y=0'da üst üste
+        // kalıp kaydırmayla ekranın dışına çıkıyordu (harita BOŞ çıktı).
+        // ForceRebuildLayoutImmediate YASAK (boyutu fitter sürüyor), bu yüzden
+        // işaretleyip canvas'ı güncelliyoruz.
+        if (haritaPanel.content != null)
+            LayoutRebuilder.MarkLayoutForRebuild(haritaPanel.content);
         Canvas.ForceUpdateCanvases();
+
         haritaPanel.ScrollToLevel(haritaKaymaHedefi);
 
         Debug.Log($"{Tag}_KAYDIRMA: harita hedef={haritaKaymaHedefi + 1} " +
