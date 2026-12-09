@@ -200,9 +200,18 @@ MonoBehaviour:
   - key: hub.hero
     turkish: "DENEY\u0130 BA\u015ELAT"
     english: "DENEY\u0130 BA\u015ELAT"
+  - key: hub.hero_all_stars
+    turkish: "T\xFCm b\xF6l\xFCmler \xFC\xE7 y\u0131ld\u0131zl\u0131"
+    english: All levels at three stars
+  - key: hub.hero_map
+    turkish: "B\xD6L\xDCM HAR\u0130TASI"
+    english: LEVEL MAP
   - key: hub.hero_status
     turkish: "B\xF6l\xFCm {0} \xB7 kald\u0131\u011F\u0131n yerden"
     english: "B\xF6l\xFCm {0} \xB7 kald\u0131\u011F\u0131n yerden"
+  - key: hub.hero_status_stars
+    turkish: "B\xF6l\xFCm {0} \xB7 y\u0131ld\u0131zlar\u0131 tamamla"
+    english: "Level {0} \xB7 complete the stars"
   - key: hub.how_to_play
     turkish: "Nas\u0131l Oynan\u0131r"
     english: "Nas\u0131l Oynan\u0131r"
@@ -414,6 +423,27 @@ MonoBehaviour:
   - key: mainmenu.statssection.statsheadertext
     turkish: "LABORATUVAR \u0130STAT\u0130ST\u0130KLER\u0130"
     english: "LABORATUVAR \u0130STAT\u0130ST\u0130KLER\u0130"
+  - key: map.chapter_1
+    turkish: "I. \u0130lk Sentezler"
+    english: I. First Syntheses
+  - key: map.chapter_2
+    turkish: II. Oksitler ve Gazlar
+    english: II. Oxides and Gases
+  - key: map.chapter_3
+    turkish: "III. Karbonat Kimyas\u0131"
+    english: III. Carbonate Chemistry
+  - key: map.endless_lab
+    turkish: SONSUZ LABORATUVAR
+    english: ENDLESS LAB
+  - key: map.goal_separator
+    turkish: " \xB7 "
+    english: " \xB7 "
+  - key: map.locked_hint
+    turkish: "\xD6nce B\xF6l\xFCm {0} tamamlanmal\u0131"
+    english: Complete Level {0} first
+  - key: map.next_badge
+    turkish: "SIRADAK\u0130"
+    english: UP NEXT
   - key: menu.boiling_point
     turkish: KAYNAMA NOKTASI
     english: BOILING POINT
@@ -456,6 +486,42 @@ MonoBehaviour:
   - key: menu.weekly_experiment_this
     turkish: 'Bu hafta: {0}'
     english: 'This week: {0}'
+  - key: moves.unit
+    turkish: '{0} hamle'
+    english: '{0} moves'
+  - key: moves.used_of_limit
+    turkish: '{0} / {1}'
+    english: '{0} / {1}'
+  - key: preview.best_label
+    turkish: "EN \u0130Y\u0130 SONU\xC7"
+    english: BEST RESULT
+  - key: preview.best_none
+    turkish: "Hen\xFCz oynamad\u0131n"
+    english: Not played yet
+  - key: preview.goals_label
+    turkish: HEDEF
+    english: GOAL
+  - key: preview.reactions_label
+    turkish: "GEREKEN TEPK\u0130MELER"
+    english: REQUIRED REACTIONS
+  - key: preview.retry
+    turkish: TEKRAR DENE
+    english: TRY AGAIN
+  - key: preview.star_2
+    turkish: "{0} i\xE7inde bitir"
+    english: Finish within {0}
+  - key: preview.star_2_no_limit
+    turkish: "Bu b\xF6l\xFCmde hamle s\u0131n\u0131r\u0131 yok"
+    english: This level has no move limit
+  - key: preview.star_3
+    turkish: "\u0130pucu ve \xFCcretli Joker kullanma"
+    english: No hint, no paid Joker
+  - key: preview.stars_label
+    turkish: YILDIZLAR
+    english: STARS
+  - key: preview.start
+    turkish: "BA\u015ELA"
+    english: START
   - key: profile.badge_count
     turkish: '{0} / {1} rozet'
     english: '{0} / {1} rozet'
@@ -830,9 +896,6 @@ MonoBehaviour:
   - key: result.moves_label
     turkish: HAMLE
     english: HAMLE
-  - key: result.moves_with_limit
-    turkish: '{0}/{1}'
-    english: '{0}/{1}'
   - key: result.next
     turkish: "SONRAK\u0130 B\xD6L\xDCM"
     english: "SONRAK\u0130 B\xD6L\xDCM"
@@ -853,7 +916,7 @@ MonoBehaviour:
     english: "PAYLA\u015E"
   - key: result.star_need_moves
     turkish: "Hamle s\u0131n\u0131r\u0131 {0} \u2014 sen {1} hamlede bitirdin"
-    english: "Hamle s\u0131n\u0131r\u0131 {0} \u2014 sen {1} hamlede bitirdin"
+    english: "{0} \u2014 finish within the limit"
   - key: result.star_need_nohelp
     turkish: "Yard\u0131ms\u0131z bitir: ipucu ve \xFCcretli Joker yok"
     english: "Yard\u0131ms\u0131z bitir: ipucu ve \xFCcretli Joker yok"

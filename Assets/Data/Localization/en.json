@@ -223,8 +223,20 @@
             "value": "DENEYİ BAŞLAT"
         },
         {
+            "key": "hub.hero_all_stars",
+            "value": "All levels at three stars"
+        },
+        {
+            "key": "hub.hero_map",
+            "value": "LEVEL MAP"
+        },
+        {
             "key": "hub.hero_status",
             "value": "Bölüm {0} · kaldığın yerden"
+        },
+        {
+            "key": "hub.hero_status_stars",
+            "value": "Level {0} · complete the stars"
         },
         {
             "key": "hub.how_to_play",
@@ -455,6 +467,34 @@
             "value": "LABORATUVAR İSTATİSTİKLERİ"
         },
         {
+            "key": "map.chapter_1",
+            "value": "I. First Syntheses"
+        },
+        {
+            "key": "map.chapter_2",
+            "value": "II. Oxides and Gases"
+        },
+        {
+            "key": "map.chapter_3",
+            "value": "III. Carbonate Chemistry"
+        },
+        {
+            "key": "map.endless_lab",
+            "value": "ENDLESS LAB"
+        },
+        {
+            "key": "map.goal_separator",
+            "value": " · "
+        },
+        {
+            "key": "map.locked_hint",
+            "value": "Complete Level {0} first"
+        },
+        {
+            "key": "map.next_badge",
+            "value": "UP NEXT"
+        },
+        {
             "key": "menu.boiling_point",
             "value": "BOILING POINT"
         },
@@ -509,6 +549,54 @@
         {
             "key": "menu.weekly_experiment_this",
             "value": "This week: {0}"
+        },
+        {
+            "key": "moves.unit",
+            "value": "{0} moves"
+        },
+        {
+            "key": "moves.used_of_limit",
+            "value": "{0} / {1}"
+        },
+        {
+            "key": "preview.best_label",
+            "value": "BEST RESULT"
+        },
+        {
+            "key": "preview.best_none",
+            "value": "Not played yet"
+        },
+        {
+            "key": "preview.goals_label",
+            "value": "GOAL"
+        },
+        {
+            "key": "preview.reactions_label",
+            "value": "REQUIRED REACTIONS"
+        },
+        {
+            "key": "preview.retry",
+            "value": "TRY AGAIN"
+        },
+        {
+            "key": "preview.star_2",
+            "value": "Finish within {0}"
+        },
+        {
+            "key": "preview.star_2_no_limit",
+            "value": "This level has no move limit"
+        },
+        {
+            "key": "preview.star_3",
+            "value": "No hint, no paid Joker"
+        },
+        {
+            "key": "preview.stars_label",
+            "value": "STARS"
+        },
+        {
+            "key": "preview.start",
+            "value": "START"
         },
         {
             "key": "profile.badge_count",
@@ -863,10 +951,6 @@
             "value": "HAMLE"
         },
         {
-            "key": "result.moves_with_limit",
-            "value": "{0}/{1}"
-        },
-        {
             "key": "result.next",
             "value": "SONRAKİ BÖLÜM"
         },
@@ -892,7 +976,7 @@
         },
         {
             "key": "result.star_need_moves",
-            "value": "Hamle sınırı {0} — sen {1} hamlede bitirdin"
+            "value": "{0} — finish within the limit"
         },
         {
             "key": "result.star_need_nohelp",
@@ -1119,14 +1203,12 @@
         "result.menu",
         "result.more_reactions",
         "result.moves_label",
-        "result.moves_with_limit",
         "result.next",
         "result.no_reactions",
         "result.reactions_label",
         "result.restart",
         "result.score_label",
         "result.share",
-        "result.star_need_moves",
         "result.star_need_nohelp",
         "result.star_perfect",
         "result.xp_label",
