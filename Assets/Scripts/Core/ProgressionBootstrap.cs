@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -39,6 +39,13 @@ public static class ProgressionBootstrap
     {
         // 1) Defter doldurması (kendi bayrağıyla korunur)
         RecipeBook.RunBackfillOnce();
+
+        // 1b) Laboratuvarım'ın "görüldü" anlık görüntüsü (kendi bayrağıyla
+        //     korunur). Defter doldurmasından SONRA: doldurma mevcut
+        //     oyuncunun keşiflerini yazıyor ve anlık görüntü ONLARI da
+        //     "gösterildi" saymak zorunda, yoksa panelin ilk açılışı 18
+        //     şişeyi birden oynatırdı.
+        Collection.RunSeenBackfillOnce();
 
         // 2) XP'nin geriye dönük hesabı (kendi bayrağıyla korunur)
         ProgressionService.RunBackfillOnce(LevelCount(), RecipeCount(), QuizCount());

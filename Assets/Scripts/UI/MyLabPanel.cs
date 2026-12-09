@@ -1,5 +1,6 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,10 +25,24 @@ using UnityEngine.UI;
 ///
 /// Sıvının rengi taşın seviye rengidir ve <see cref="TileLevelPalette"/>'ten
 /// gelir — sprite'lar düz beyaz çizilir, renk burada verilir.
+///
+/// <b>YENİ ŞİŞE ANİMASYONU (2.4).</b> Son ziyaretten beri eklenen şişeler
+/// kısa bir "yerine oturma" hareketiyle gelir ve her şişe YALNIZCA BİR KEZ
+/// oynar. "Gösterildi" kaydı <c>SaveData.seenCompounds</c>; hangi şişenin
+/// yeni olduğunu <see cref="Collection.NewSince"/> söyler. Mühür animasyon
+/// BAŞLARKEN vurulur, bitişinde değil: oyuncu paneli hareketin ortasında
+/// kapatırsa şişe ikinci kez oynamamalı. Tam ekran efekt yok, parlama yok;
+/// süreler temadan (<c>NexumTheme.motion</c>).
 /// </summary>
 public class MyLabPanel : MonoBehaviour
 {
     private const string Tag = "NEXUM_LAB";
+
+    /// <summary>Şişe bu kadar yukarıdan düşer (birim).</summary>
+    private const float DropHeight = 36f;
+
+    /// <summary>Şişe bu ölçekten büyüyerek oturur.</summary>
+    private const float DropScale = 0.82f;
 
     [Tooltip("Renkler buradan gelir (UIBuilder bağlar).")]
     public NexumTheme theme;
@@ -57,10 +72,14 @@ public class MyLabPanel : MonoBehaviour
         public Image empty;
         public TextMeshProUGUI formula;
         public GameObject tag;
+
+        /// <summary>Kurucunun verdiği dinlenme konumu (tween buraya oturur).</summary>
+        public Vector2 rest;
     }
 
     private readonly Dictionary<string, SlotView> slots = new Dictionary<string, SlotView>();
     private readonly Dictionary<int, TextMeshProUGUI> headers = new Dictionary<int, TextMeshProUGUI>();
+    private readonly List<string> lastAnimated = new List<string>();
     private bool cached;
 
     private void Awake()
@@ -72,7 +91,8 @@ public class MyLabPanel : MonoBehaviour
     {
         CacheSlots();
         RecipeBook.RunBackfillOnce();
-        Refresh();
+        Collection.RunSeenBackfillOnce();
+        Refresh(true);
         StartCoroutine(ResetScrollNextFrames());
     }
 
@@ -99,9 +119,12 @@ public class MyLabPanel : MonoBehaviour
 
             if (!t.name.StartsWith("Slot_")) continue;
 
+            RectTransform rt = t as RectTransform;
+
             slots[t.name.Substring("Slot_".Length)] = new SlotView
             {
                 root = t.gameObject,
+                rest = rt != null ? rt.anchoredPosition : Vector2.zero,
                 button = t.GetComponent<Button>(),
                 liquid = Bul<Image>(t, "Liquid"),
                 glass = Bul<Image>(t, "Glass"),
@@ -141,10 +164,24 @@ public class MyLabPanel : MonoBehaviour
         }
     }
 
-    /// <summary>Vitrini güncel kayda göre yazar.</summary>
+    /// <summary>Vitrini güncel kayda göre yazar (animasyon YOK).</summary>
     public void Refresh()
     {
+        Refresh(false);
+    }
+
+    /// <summary>
+    /// Vitrini güncel kayda göre yazar. <paramref name="animasyon"/> true ise
+    /// son ziyaretten beri gelen şişeler bir kez oynatılır (panel açılışı).
+    /// </summary>
+    public void Refresh(bool animasyon)
+    {
         CacheSlots();
+
+        // Yeni şişeler yazmadan ÖNCE sorulur: Yaz() yuvayı dolu hâline
+        // getirdikten sonra "yeni mi" sorusunun cevabı değişmiyor ama
+        // mühür vurulacağı için sıra açık olsun.
+        List<string> yeniler = animasyon ? Collection.NewSince() : null;
 
         List<Collection.Slot> veri = Collection.Slots();
         int uretilen = 0;
@@ -173,6 +210,63 @@ public class MyLabPanel : MonoBehaviour
         if (counterText != null) counterText.text = Loc.Format(CodeStrings.LabCounter, uretilen, toplam);
         if (progressRing != null) progressRing.fillAmount = toplam > 0 ? (float)uretilen / toplam : 0f;
         if (ringValueText != null) ringValueText.text = Loc.Format(CodeStrings.LabRingValue, uretilen, toplam);
+
+        if (yeniler != null) YeniSiseleriOynat(yeniler);
+    }
+
+    /// <summary>
+    /// "Yerine oturma": şişe biraz yukarıdan ve küçükten gelip rafa oturur.
+    /// Tam ekran efekt YOK; süreler temadan, gecikme üst sınırlı (18 şişe
+    /// birden gelse bile hareket bir saniyeyi aşmaz).
+    ///
+    /// Mühür BAŞTA vurulur: panel hareketin ortasında kapanırsa şişe ikinci
+    /// kez oynamaz. <c>DOKill(true)</c> üst üste binen tween'e karşı
+    /// (CLAUDE.md göreli tween kuralı) ve yarım kalan hareketi dinlenme
+    /// konumunda bitirir.
+    /// </summary>
+    private void YeniSiseleriOynat(List<string> yeniler)
+    {
+        lastAnimated.Clear();
+        if (yeniler == null || yeniler.Count == 0) return;
+
+        float sure = theme != null ? theme.motion.durationMedium : 0.3f;
+        float adim = theme != null ? theme.motion.durationShort : 0.15f;
+        float enFazlaGecikme = theme != null ? theme.motion.durationLong : 0.5f;
+
+        int sira = 0;
+        foreach (string ad in yeniler)
+        {
+            SlotView v;
+            if (!slots.TryGetValue(ad, out v) || v.root == null) continue;
+
+            RectTransform rt = v.root.transform as RectTransform;
+            if (rt == null) continue;
+
+            float gecikme = Mathf.Min(adim * sira, enFazlaGecikme);
+            sira++;
+            lastAnimated.Add(ad);
+
+            rt.DOKill(true);
+            rt.anchoredPosition = v.rest + new Vector2(0f, DropHeight);
+            rt.localScale = new Vector3(DropScale, DropScale, 1f);
+
+            // Eğriler temanın easeMove / easeAppear karşılıkları
+            // (RankUpPanel ile aynı desen: tema eğriyi AD olarak tutuyor,
+            //  DOTween'e bağımlılık yaratmamak için çeviri yapılmıyor).
+            rt.DOAnchorPos(v.rest, sure).SetEase(Ease.OutQuad)
+              .SetDelay(gecikme).SetUpdate(true);
+            rt.DOScale(Vector3.one, sure).SetEase(Ease.OutBack)
+              .SetDelay(gecikme).SetUpdate(true);
+        }
+
+        // Mühür: her şişe YALNIZCA BİR KEZ oynar.
+        Collection.MarkSeen(lastAnimated);
+
+        if (lastAnimated.Count > 0)
+        {
+            Debug.Log($"{Tag}: {lastAnimated.Count} yeni sise oynatildi -> " +
+                      string.Join(", ", lastAnimated.ToArray()));
+        }
     }
 
     private void Yaz(SlotView v, Collection.Slot s)
@@ -295,6 +389,39 @@ public class MyLabPanel : MonoBehaviour
             CacheSlots();
             return slots.Count;
         }
+    }
+
+    /// <summary>Test için: yuvanın kurucudan gelen dinlenme konumu.</summary>
+    public Vector2 SlotRest(string tileName)
+    {
+        CacheSlots();
+        SlotView v;
+        return slots.TryGetValue(tileName, out v) ? v.rest : Vector2.zero;
+    }
+
+    /// <summary>Test için: yuvanın o anki konumu (tween sürerken farklıdır).</summary>
+    public Vector2 SlotPos(string tileName)
+    {
+        CacheSlots();
+        SlotView v;
+        if (!slots.TryGetValue(tileName, out v) || v.root == null) return Vector2.zero;
+        RectTransform rt = v.root.transform as RectTransform;
+        return rt != null ? rt.anchoredPosition : Vector2.zero;
+    }
+
+    /// <summary>Test için: yuvanın o anki ölçeği.</summary>
+    public float SlotScale(string tileName)
+    {
+        CacheSlots();
+        SlotView v;
+        return slots.TryGetValue(tileName, out v) && v.root != null
+            ? v.root.transform.localScale.x : -1f;
+    }
+
+    /// <summary>Test için: son açılışta oynatılan şişeler.</summary>
+    public List<string> LastAnimated
+    {
+        get { return new List<string>(lastAnimated); }
     }
 
     /// <summary>Test için: halkanın dolum oranı.</summary>

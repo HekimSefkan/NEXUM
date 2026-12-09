@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 /// <summary>
 /// LABORATUVARIM (2.4) — koleksiyonun İÇERİĞİ. Tek kaynak: tarif kataloğu.
@@ -190,6 +190,97 @@ public static class Collection
 
         RecipeCatalog.TileInfo t = catalog.FindTileByData(data);
         return t != null && t.unstable;
+    }
+
+    // ------------------------------------------------- "görüldü" kaydı (2.4)
+
+    /// <summary>
+    /// Bu şişenin gelişi bir kez gösterildi mi? Kayıt
+    /// <c>SaveData.seenCompounds</c>; ÜRETİM KAYDI DEĞİLDİR. Üretim tek
+    /// kaynaktan gelir (<see cref="Produced(string)"/> → tarif defteri) ve
+    /// bu liste o sorunun cevabına HİÇ karışmaz: listeyi silmek yalnızca
+    /// animasyonu tekrar oynatır, bir bileşiği üretilmemiş yapmaz.
+    /// </summary>
+    public static bool IsSeen(string tileName)
+    {
+        return !string.IsNullOrEmpty(tileName)
+               && SaveService.Data.seenCompounds.Contains(tileName);
+    }
+
+    /// <summary>
+    /// SON ZİYARETTEN BERİ gelen şişeler: üretilmiş ama henüz
+    /// gösterilmemiş yuvalar, raf sırasıyla. Panel bunları oynatır ve
+    /// sonra <see cref="MarkSeen"/> ile mühürler — her şişe YALNIZCA BİR KEZ.
+    /// </summary>
+    public static List<string> NewSince()
+    {
+        List<string> yeni = new List<string>();
+        foreach (Slot s in Slots())
+        {
+            if (s.produced && !IsSeen(s.tileName)) yeni.Add(s.tileName);
+        }
+        return yeni;
+    }
+
+    /// <summary>
+    /// Verilen şişeleri "gösterildi" olarak mühürler. Yineleme eklenmez
+    /// (liste bir kümedir); koleksiyonda olmayan ad yazılmaz.
+    /// </summary>
+    public static void MarkSeen(IEnumerable<string> tileNames)
+    {
+        if (tileNames == null) return;
+
+        List<string> kayit = SaveService.Data.seenCompounds;
+        bool degisti = false;
+
+        foreach (string ad in tileNames)
+        {
+            if (string.IsNullOrEmpty(ad) || kayit.Contains(ad)) continue;
+            if (Find(ad) == null) continue;      // koleksiyonda olmayan ad
+            kayit.Add(ad);
+            degisti = true;
+        }
+
+        if (degisti) SaveService.MarkDirty();
+    }
+
+    /// <summary>
+    /// GERİYE DÖNÜK DOLDURMA, bir kez: kaydın bugünkü hâlinde ÜRETİLMİŞ olan
+    /// her bileşik "gösterildi" sayılır. Mevcut oyuncu paneli ilk açtığında
+    /// 18 şişenin birden oynamasını (animasyon yağmuru) bu engeller.
+    ///
+    /// Defterin kendi doldurmasından SONRA çağrılmalı — sıra
+    /// <c>ProgressionBootstrap</c>'ta kurulu. Bayrak kayıt katmanında
+    /// (<c>seenBackfillDone</c>); tarif defteri, XP ve yıldızlarla aynı desen.
+    /// </summary>
+    public static void RunSeenBackfillOnce()
+    {
+        if (SaveService.Data.seenBackfillDone != 0) return;
+
+        List<string> uretilmis = new List<string>();
+        foreach (Slot s in Slots())
+        {
+            if (s.produced) uretilmis.Add(s.tileName);
+        }
+
+        MarkSeen(uretilmis);
+        SaveService.Data.seenBackfillDone = 1;
+        SaveService.MarkDirty();
+
+        UnityEngine.Debug.Log($"NEXUM_LAB: goruldu kaydi dolduruldu -> " +
+                              $"{uretilmis.Count} bilesik");
+    }
+
+    /// <summary>
+    /// Görüldü kaydını sıfırlar (geliştirici paneli). Bayrak AÇIK kalır:
+    /// doldurma tekrar koşup kaydı hemen geri yazmasın, yoksa düğme
+    /// hiçbir şey yapmıyor gibi görünürdü.
+    /// </summary>
+    public static void ResetSeen()
+    {
+        SaveService.Data.seenCompounds.Clear();
+        SaveService.Data.seenBackfillDone = 1;
+        SaveService.MarkDirty();
     }
 
     /// <summary>Taş adından yuva (test ve tanı için); yoksa null.</summary>
