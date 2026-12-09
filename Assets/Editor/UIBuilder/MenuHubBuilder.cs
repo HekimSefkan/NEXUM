@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -50,15 +50,24 @@ public static class MenuHubBuilder
     private const string TrackPath = "Assets/Art/UI/progress_track_normal.png";
 
     // --- dikey ritim ------------------------------------------------------
-    // Hepsi açıkken toplam: 130+150+300+230+180+190+190 = 1370, 6 aralık
-    // x24 = 144, dolgu 2x60 = 120 -> 1634 < 1920. Kaydırma GEREKMEZ.
-    // Bugünkü bayraklarla mod satırı düşer: 1634-180-24 = 1430.
+    // Hepsi açıkken toplam: 130+150+300+230+180+190+170+190 = 1540, 7 aralık
+    // x24 = 168, dolgu 2x60 = 120 -> 1828 < 1920. Kaydırma GEREKMEZ.
+    // Bugünkü bayraklarla mod satırı düşer: 1828-180-24 = 1624.
+    // (2.4: LabRow eklendi; ölçüm MenuHubTests.GizliGirisBoslukBirakmiyor.)
     private const float LogoH = 130f;
     private const float ProfileH = 150f;
     private const float HeroH = 300f;
     private const float DualH = 230f;
     private const float ModeH = 180f;
     private const float InfoH = 190f;
+
+    /// <summary>
+    /// Laboratuvarım satırı. 170: etiket (56 @ +26) ve durum (42 @ -32)
+    /// birlikte 107 birim; çerçeve kenarlığı 2x28 düşünce 114 birim iç
+    /// yükseklik kalıyor. Dokunma hedefi sınırının (144) üstünde.
+    /// </summary>
+    private const float LabH = 170f;
+
     private const float IconsH = 190f;
     private const float RowSpacing = 24f;
     private const float SidePad = 40f;
@@ -293,6 +302,47 @@ public static class MenuHubBuilder
                                theme.palette.primaryBright, TextAlignmentOptions.Center);
         }
 
+        // --- 6b) LABORATUVARIM (2.4): KENDİ SATIRINDA, TAM GENİŞLİK
+        //
+        // Üçüncü kart bilgi satırına SIĞMIYOR. Ölçüm (HubInfoRowTests,
+        // 1080 canvas, iç pay 28+24=52): üç eşit kartta (317 birim)
+        // ANSİKLOPEDİ %120, TARİF DEFTERİ %132, LABORATUVARIM %117 —
+        // üçü de %85 sınırının üstünde, yani yalnızca yeni kart değil
+        // MEVCUT İKİSİ de taşıyordu. Bugünkü iki kart 488'de kalıyor
+        // (%66 / %73), Laboratuvarım 1000 birimlik kendi satırında (%28).
+        GameObject labRow = Satir(b, theme, "LabRow", LabH, null);
+        Yatay(b, labRow, 24f);
+
+        // SIRA: bilgi satırının hemen ALTINDA. b.Ensure yeni objeyi en sona
+        // ekler; ikon şeridi sahnede ÖNCEDEN var olduğu için satır elle
+        // yerleştirilir (ikinci koşuda indeks zaten doğru, dokunulmaz).
+        if (labRow != null && info != null)
+        {
+            int hedef = info.transform.GetSiblingIndex() + 1;
+            if (labRow.transform.GetSiblingIndex() != hedef)
+                labRow.transform.SetSiblingIndex(hedef);
+        }
+
+        GameObject lab = b.Ensure(Yol(labRow), "MyLabCard");
+        GameObject labStatus = null;
+        if (lab != null)
+        {
+            Esnek(b, lab);
+            Cerceve(b, lab, CardFramePath);
+            b.EnsureComponent<Button>(lab, btn => btn.transition = Selectable.Transition.ColorTint);
+
+            // Etiket kutusu: kart - 2x(kenarlık 28 + pay 24) = 1000 - 104.
+            GameObject labLabel = b.Ensure(Yol(labRow) + "/MyLabCard", "Label");
+            b.SetFixed(labLabel, UITokens.Center, new Vector2(896f, 56f), new Vector2(0f, 26f));
+            Yazi(b, theme, labLabel, theme.typography.subtitle, theme.palette.textPrimary,
+                 TextAlignmentOptions.Center);
+            Yerellestir(b, labLabel, CodeStrings.HubMyLab);
+
+            labStatus = Metin(b, theme, lab, "StatusText", new Vector2(896f, 42f),
+                              new Vector2(0f, -32f), theme.typography.label,
+                              theme.palette.primaryBright, TextAlignmentOptions.Center);
+        }
+
         // --- 7) ikon şeridi
         GameObject icons = Satir(b, theme, "IconStrip", IconsH, null);
         Yatay(b, icons, 16f);
@@ -332,6 +382,9 @@ public static class MenuHubBuilder
             h.weeklyExperimentCard = weekly;
             h.recipeBookCard = book;
             h.recipeBookStatusText = Tmp(bookStatus);
+            h.myLabCard = lab;
+            h.myLabStatusText = Tmp(labStatus);
+            h.labRow = labRow;
             h.mentorButton = mentor;
             h.soundIconImage = sound != null ? sound.GetComponent<Image>() : null;
             h.soundOnSprite = LoadSprite($"{IconDir}/icon_sound_on_normal.png");
@@ -372,6 +425,11 @@ public static class MenuHubBuilder
                     Sil(btn, "BackToMainMenu");
                 });
             }
+
+            // LABORATUVARIM: panel MainMenu sahnesinde KURULU (MyLabBuilder),
+            // "paneli aç" bir sahne yüklemesi DEĞİL (CLAUDE.md panel erişimi).
+            Button labButton = lab != null ? lab.GetComponent<Button>() : null;
+            if (menu != null && labButton != null) Bagla(labButton, menu, menu.OpenMyLab);
 
             Button soundButton = sound != null ? sound.GetComponent<Button>() : null;
             if (hub != null && soundButton != null) Bagla(soundButton, hub, hub.ToggleMute);

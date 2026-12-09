@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -63,6 +63,15 @@ public class MenuHub : MonoBehaviour
     public GameObject recipeBookCard;
     public TextMeshProUGUI recipeBookStatusText;
 
+    [Tooltip("\"Laboratuvarım\" kartı (2.4): HubFeatures.Lab ile yönetilir.")]
+    public GameObject myLabCard;
+
+    [Tooltip("Laboratuvarım kartının alt satırı (\"8 / 18 bileşik\").")]
+    public TextMeshProUGUI myLabStatusText;
+
+    [Tooltip("Laboratuvarım kartının satırı; kart gizlenince satır da kapanır.")]
+    public GameObject labRow;
+
     [Header("İkon şeridi")]
     public GameObject mentorButton;
     public Image soundIconImage;
@@ -101,6 +110,11 @@ public class MenuHub : MonoBehaviour
         // kendi dolgusu ve aralığı boşluk bırakırdı.
         Set(modeRow, HubFeatures.BoilingPoint || HubFeatures.EndlessLab
                      || HubFeatures.WeeklyExperiment);
+
+        // Laboratuvarım kendi satırında ve TEK çocuğu; bayrak kapanırsa
+        // satır da kapanır (mod satırıyla aynı kural).
+        Set(myLabCard, HubFeatures.Lab);
+        Set(labRow, HubFeatures.Lab);
 
         // Günlük bulmaca gizliyken Bölüm Seçimi satırın TAMAMINI alır.
         LayoutElement levelElement = levelSelectCard != null
@@ -191,6 +205,15 @@ public class MenuHub : MonoBehaviour
             int kesfedilen = data.discoveredRecipes != null ? data.discoveredRecipes.Count : 0;
             int toplam = RecipeCount();
             recipeBookStatusText.text = Loc.Format(CodeStrings.HubRecipeStatus, kesfedilen, toplam);
+        }
+
+        // Laboratuvarım: "8 / 18 bileşik". Sayı UYDURULMAZ, vitrinin kendi
+        // kaynağından gelir (Collection -> katalog + tarif defteri); hub
+        // ikinci bir sayma kuralı yazmaz.
+        if (myLabStatusText != null)
+        {
+            myLabStatusText.text = Loc.Format(CodeStrings.HubLabStatus,
+                                              Collection.ProducedCount, Collection.TotalCount);
         }
 
         ApplyRank();

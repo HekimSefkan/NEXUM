@@ -231,12 +231,20 @@
             "value": "Nasıl Oynanır"
         },
         {
+            "key": "hub.lab_status",
+            "value": "{0} / {1} compounds"
+        },
+        {
             "key": "hub.level_status",
             "value": "{0} / {1} açık"
         },
         {
             "key": "hub.mentor",
             "value": "Mentor"
+        },
+        {
+            "key": "hub.my_lab",
+            "value": "MY LAB"
         },
         {
             "key": "hub.recipe_book",

@@ -79,6 +79,8 @@ public static class CodeStrings
     public const string HubRecipeStatus = "hub.recipe_status";
     public const string HubRecipeBook = "hub.recipe_book";
     public const string HubEncyclopedia = "hub.encyclopedia";
+    public const string HubMyLab = "hub.my_lab";
+    public const string HubLabStatus = "hub.lab_status";
     public const string HubSettings = "hub.settings";
     public const string HubHowToPlay = "hub.how_to_play";
     public const string HubMentor = "hub.mentor";
@@ -304,6 +306,8 @@ public static class CodeStrings
         [HubRecipeStatus] = "{0} / {1} tepkime",
         [HubRecipeBook] = "TARİF DEFTERİ",
         [HubEncyclopedia] = "ANSİKLOPEDİ",
+        [HubMyLab] = "LABORATUVARIM",
+        [HubLabStatus] = "{0} / {1} bileşik",
         [HubSettings] = "Ayarlar",
         [HubHowToPlay] = "Nasıl Oynanır",
         [HubMentor] = "Mentor",

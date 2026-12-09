@@ -1153,6 +1153,22 @@
             "builder": "MenuHub"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/LabRow",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/LabRow/MyLabCard",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/LabRow/MyLabCard/Label",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/LabRow/MyLabCard/StatusText",
+            "builder": "MenuHub"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/Logo",
             "builder": "MenuHub"
         },

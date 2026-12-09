@@ -206,12 +206,18 @@ MonoBehaviour:
   - key: hub.how_to_play
     turkish: "Nas\u0131l Oynan\u0131r"
     english: "Nas\u0131l Oynan\u0131r"
+  - key: hub.lab_status
+    turkish: "{0} / {1} bile\u015Fik"
+    english: '{0} / {1} compounds'
   - key: hub.level_status
     turkish: "{0} / {1} a\xE7\u0131k"
     english: "{0} / {1} a\xE7\u0131k"
   - key: hub.mentor
     turkish: Mentor
     english: Mentor
+  - key: hub.my_lab
+    turkish: LABORATUVARIM
+    english: MY LAB
   - key: hub.recipe_book
     turkish: "TAR\u0130F DEFTER\u0130"
     english: "TAR\u0130F DEFTER\u0130"
