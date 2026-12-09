@@ -1648,3 +1648,295 @@ Panelde (yalnız dev build, 2.3 eki) iki düğme var:
 Ölçüm: `DevPanelTests.LabDugmeleri_XpVeCiftlikDefterineDokunmuyor`
 (XP, `levelXpGranted`, `quizXpAwarded`, `quizXpPaid`, `totalSynthesis`
 sabit; ikinci koşuda yineleme yok; mühür sıfırlama vitrini boşaltmıyor).
+
+---
+
+# 16. Bölüm haritası ve önizleme kartı (Faz 2 / 2.5)
+
+## 16.1 Fasıllar: eşleme TEK yerde
+
+Yedi bölüm üç fasla bölündü (9 Aralık 2026 kararı):
+
+| Fasıl | Bölümler | tr | en |
+|---|---|---|---|
+| I | 1–3 | İlk Sentezler | First Syntheses |
+| II | 4–5 | Oksitler ve Gazlar | Oxides and Gases |
+| III | 6–7 | Karbonat Kimyası | Carbonate Chemistry |
+
+Eşleme `Assets/Scripts/UI/LevelChapters.cs` içinde ve **başka hiçbir
+yerde yok**: başlıkların sırası, hangi başlığın hangi satırın üstüne
+geldiği ve metin anahtarı hep oradan okunuyor. Kurucu bölüm bölüm
+ilerlerken "burada fasıl başlıyor mu" diye tabloya soruyor
+(`ChapterStartingAt`), yani bir bölüm eklendiğinde başlıklar
+kendiliğinden kayıyor.
+
+**Tablo bölümlerin tamamını kapsamazsa kurucu DURUR** (`Covers`:
+bitişik, boşluksuz, örtüşmesiz). Bir bölüm başlıksız ya da iki fasılda
+kalsaydı harita yanlış anlatır ve bu sahneye kaydedilirdi.
+
+Ölçüm: `LevelMapFitTests` üç başlığı iki dilde ölçüyor;
+`LevelMapTests` düğüm sayısının bölüm sayısına eşit olduğunu.
+
+## 16.2 Düğümün üç hâli ve TEK yazıcısı
+
+| Hâl | Kapsül | Ek |
+|---|---|---|
+| Tamamlandı | `level_node_done` | yıldızlar + "27 / 37 hamle" |
+| Açık (sıradaki) | `level_node_open` | üstünde "SIRADAKİ" şeridi |
+| Kilitli | `level_node_locked` | kilit simgesi, hedef formülü KALIR |
+
+Kuralı `LevelNodeView` uyguluyor ve kapsülün `Image`'ını **yalnızca o**
+yazıyor. `LevelMenuManager.UpdateLevelButtons` eskiden aynı alana
+yazıyordu (tamamlanmış yeşil / güncel mavi / kilitli gri); o kod
+kaldırıldı, metot artık düğümlere "kendini çiz" diyor. İki kural aynı
+alanı sürdüğü sürece hangisinin son yazdığı çağrı sırasına kalırdı.
+
+**Kilitli düğüm KARANLIK DEĞİL.** Siluet kapsül + hedef formülü
+gösteriliyor; nereye gittiğini görmek oyuncunun hakkı, keşfi bozan şey
+formül değil TARİF (16.5). Dokunmak önizleme açmaz, yalnızca "Önce
+Bölüm N tamamlanmalı" der.
+
+## 16.3 Sütunlar ±150, ±250 DEĞİL
+
+Geri tuşu panelin sol üst köşesinde **14..164** birimi tutuyor.
+Kaydırma içeriği pencereden taştığı için (içerik 2894, pencere 1660)
+bir satır her an o bandın hizasına gelebiliyor. 400 birimlik kapsül
+x = −250'de 90..490'ı tutar, yani geri tuşunun dokunma alanını **74
+birim keserdi**; uGUI raycast'i ebeveyn rect'ine kırpılmadığı için bu
+gerçek bir çakışmadır ve iki dokunma alanı kesişemez
+(`TouchTargetTests` 3. kural). Üstelik kesişme kaydırma konumuna bağlı
+olacağı için ölçüm de kararsız olurdu.
+
+−150'de kapsül 190'da başlıyor: **26 birim pay**.
+
+## 16.4 Satır yüksekliği 330 ÖLÇÜLDÜ
+
+Satır bir kapsülün ihtiyacı olan her şeyi taşıyor:
+
+```
+şerit (44, merkez +105)  ·  kapsül (150)  ·  yıldızlar (−95)  ·  en iyi hamle (−150)
+→ 64 (üst pay) + 75 + 172 + 18 (alt pay) = 329 → 330
+```
+
+"SIRADAKİ" şeridi kapsülün ÜSTÜNDE duruyor ve ilk hesapta satır dışına
+14 birim taşıyordu — komşu satırın en iyi hamle satırına girecekti. Üst
+pay 64'e çıkarıldı. Kapı: `LevelMapFitTests.HaritaSatirlari_BirbirineGirmiyor`
+(hem satır × satır çakışması, hem düğüm parçalarının satır dışına
+taşması; dört canvas boyutunda).
+
+İçerik 2894 > pencere 1660 olduğu için **kaydırma zorunlu**: başlıklar
+ve yedi satır tek ekrana sığmıyor.
+
+## 16.5 Önizleme kartı keşfi BOZMAZ
+
+Kart "gereken tepkimeler" listesini **üretim grafiğinden** türetiyor
+(`LevelPlan.Steps`: spawn havuzundan erişilebilir kapanış, sonra
+hedeflerden geriye BFS). Keşfedilmiş tarif tam yazılır, keşfedilmemiş
+olan `? + ? → ?` olarak görünür — tarif defteriyle **aynı dil**, ve
+denklemin tek kaynağı yine `ReactionText`.
+
+Ölçüm iki yönlü: keşif kaydı boşken hiçbir ürünün formülü metinde
+GEÇMİYOR, her tarif keşfedilmişken de hepsi yazılıyor. Tek yönlü
+ölçerken boş bir metin de testi geçerdi.
+
+## 16.6 Hamle sayacı: tek biçim, "kullandığın / sınır"
+
+2.2'de sonuç kartının hamle kutusu `{0}/{1}` ile kullandığın/sınır
+yazarken, **aynı kartın** yıldız satırı "Hamle sınırı 33 — sen 37
+hamlede bitirdin" diyordu: aynı iki sayı aynı kartta ters sırada
+okunuyordu. Kalıp artık tek yerde (`MoveCount`), eski anahtar
+(`result.moves_with_limit`) kaldırıldı.
+
+Sıra ile birim **ayrı**: `UsedOfLimit` yalnızca sırayı ve ayırıcıyı
+tanımlar (kutuda "HAMLE" etiketi zaten var), birim gereken yerde
+`WithUnit` ile sarılır.
+
+Kapı `MoveFormatTests`: sıranın doğruluğu (27 ve 37 — farklı sayılar,
+ters sıra metinde görünür), kartın iki yerinde aynı çiftin okunması ve
+**dosya taraması** — `CodeStrings.MovesUsedOfLimit` / `MovesUnit`
+anahtarlarına `MoveCount.cs` dışında dokunan dosya testi düşürür. İki
+kalıp iki dosyada durduğu sürece fark hiçbir ölçüme takılmıyordu; asıl
+düzeltme bu taramadır.
+
+## 16.7 Harita açılınca SIRADAKİ bölüme kayar
+
+Hedef `LevelProgress.NextLevelIndex`: **açık ama bitirilmemiş** ilk
+bölüm, hepsi bitmişse en az yıldızlı bölüm (eşitlikte en küçük numara).
+Kahraman kart da aynı özelliği okuyor — ikisi ayrı hesaplasaydı oyuncu
+kartta "Bölüm 4" okur, harita başka bölüme kayardı.
+
+İki teknik not:
+
+- Kayma **iki kare** sonra yazılıyor. İçeriği `ContentSizeFitter`
+  sürüyor ve `ForceRebuildLayoutImmediate` yasak (CLAUDE.md), yani
+  yüksekliği ilk karede güvenilir değil.
+- `MainMenuManager` her panel açılışında ScrollRect'leri "en üste al"
+  diye sıfırlıyor. Harita bunun **dışında**: `ScrollKeepsOwnPosition`
+  işaretli kaydırmalar atlanıyor. Coroutine sırasına güvenmek kırılgandı
+  — iki istek aynı kareleri paylaşıyor.
+
+## 16.8 Kahraman kartın üç hâli
+
+| Kayıt | Durum satırı | Etiket | Dokunuş |
+|---|---|---|---|
+| oynanacak bölüm var | "Bölüm 4 · kaldığın yerden" | DENEYİ BAŞLAT | bölümü başlatır |
+| hepsi bitti, yıldız eksik | "Bölüm 2 · yıldızları tamamla" | DENEYİ BAŞLAT | o bölümü başlatır |
+| hepsi ★★★ | "Tüm bölümler üç yıldızlı" | BÖLÜM HARİTASI | **haritayı açar** |
+
+Etiket de değişiyor, çünkü son hâlde kart bölüm başlatmıyor; "DENEYİ
+BAŞLAT" yazması yanlış olurdu. Ama metnin tek yazıcısı hâlâ
+`LocalizedText` — `MenuHub` yalnızca **anahtarı** seçiyor, böylece dil
+değişince etiket de güncelleniyor. Metni koddan yazmak ikinci bir yazıcı
+demekti ve dil değişiminde `LocalizedText` onu geri alırdı.
+
+Yıldız karakteri (U+2605) **yazılmıyor**: proje fontlarının hiçbirinde
+glif yok ve atlaslar statik (ok sembolünde yaşanan sorun). Kartın kendi
+yıldız görselleri zaten dolu görünüyor.
+
+## 16.9 Düğümler TAŞINDI, yeniden yaratılmadı
+
+`Level1..Level7` sahnede duruyordu ve `LevelMenuManager.levelButtons`
+onlara referans veriyordu. Kurucu onları `MapBG` altından kaydırma
+içeriğine **taşıdı** (`fileID` korunur): dizi, `Stars` alt ağacı ve
+yıldız kurucusunun sahipliği yerinde kaldı. Yenisini kurup eskisini
+bırakmak iki düğüm kümesi demekti.
+
+İki iş birlikte yapıldı:
+
+- `managed.json`'daki 28 yıldız kaydı yeni yollara **göçürüldü**.
+  Kurucu kayıtta olmayan objeyi sahiplenmez, hata verir — göç olmasa
+  yıldız kurucusu düğümleri bulamadığını ancak koşarken söylerdi.
+- Düğümün yolu **tek kaynak** oldu (`LevelMapBuilder.NodePath`);
+  `LevelMapStarsBuilder` onu soruyor, kendi yolunu yazmıyor. Bölüm
+  sayısı da elle yazılmıyor.
+
+Kanıt: iki kurucu da **ilk koşuda** depodaki sahneyi aynen üretiyor
+(`NEXUM_SWEEP: 18 kurucu, sapan 0`; yıldız kurucusu 0 oluşturulan /
+0 güncellenen / 84 dokunulmayan).
+
+## 16.10 Sonsuz Laboratuvar: kurulu, gizli, BUTONSUZ
+
+Faz 5 girişi haritanın sonunda kurulu ama `HubFeatures.EndlessLab`
+kapalı olduğu için **satırı** kapalı (düğümü değil: açık satır 330
+birimlik boş yer tutardı — hub'daki "uygulanmamış giriş tamamen gizli"
+kuralının aynısı).
+
+Düğümde **`Button` YOK.** Mod kurulmadığı için çağıracak hedef de yok;
+boş bir buton koymak "bağlı ama hiçbir şey yapmayan buton" demekti —
+`WiredButtonTests`'in tam olarak yakaladığı kusur. Mod geldiğinde butonu
+eklenir. Ölçüm: `LevelMapTests.SonsuzLaboratuvar_BayrakKapaliykenGorunmez`
+(hem bayrakla uyum, hem alt ağaçta buton olmaması).
+
+## 16.11 Kilit mesajı kendi bandında
+
+Kilitli düğüme dokunmak kartı açmaz, haritanın alt bandında bir satır
+yazar (900×108, alt kenardan 120). Kombo/sistem bandı kuralının aynısı:
+iki bildirim aynı karede doğup birbirinin üstüne yazmasın.
+
+Metinde bölüm numarasına **Türkçe ek getirilmiyor**: "Bölüm 1'i" doğru
+ama "Bölüm 2'i" yanlış ve ek sayının son hecesine göre değişiyor, kalıpta
+çözülemez. Edilgen çatı her sayıda doğru: **"Önce Bölüm {0} tamamlanmalı"**.
+
+## 16.12 Önizleme kartının yüksekliği ELLE yazılmıyor
+
+İçerik yukarıdan aşağı bir imleçle diziliyor ve çerçeve o imleçten
+hesaplanıyor (980 × imleç + çerçeve payı). Bir satırın yüksekliği
+değişince kart kendiliğinden büyüyor; sabit bir yükseklik yazmak, metin
+uzadığında sessizce taşmak demekti.
+
+Tepkime kutusu **460** birim: en uzun bölüm (L7) on tepkime gerektiriyor
+ve 30 puntoda satır ~36 birim, yani %78. Yeni tarif eklenince kutu
+büyütülür, **punto küçültülmez** (çalışma zamanı auto-size yok).
+
+Butonlar yan yana ve aralarında 24 birim var: dokunma alanları
+kesişemez. BAŞLA / TEKRAR DENE ayrımı kayıttan geliyor (bölüm
+tamamlanmış mı).
+
+## 16.13 Geliştirici paneli: harita hazır durumları
+
+Dört düğme — **YENİ · ORTA · BİTMİŞ · ★★★** — haritanın üç farklı
+oyuncudaki hâlini tek dokunuşla kuruyor (cihaz render'ları da aynı
+kapıyı kullanıyor, yani testin kurduğu durum elle bakılabilen durumla
+aynı). Hamle sayıları **sınırdan türetiliyor**, elle yazılmıyor: sınır
+değişince hazır durum da birlikte değişir.
+
+Yeni yazıcı `EnIyiHamle` (`levelBestMoves`) `StarService.Record`'un MIN
+muhasebesini atlıyor — panelin istediği değeri yazabilmesi gerekiyor,
+`YildizMaskesi`'ndeki aynı gerekçe. İkisi de XP defterlerine ve ömür
+boyu sayaçlara **dokunmuyor**; iki test bunu kapı yapıyor
+(`HicbirYazma_OmurBoyuSayaclariOynatmiyor` +
+`HaritaHazirDurumlari_XpDefterineDokunmuyor`).
+
+### 16.14 Tepkime listesi İKİ SÜTUN (ölçümle)
+
+İlk kurulumda liste tek sütundu ve kutu 460 birimdi; tahmin "30 puntoda
+satır ~36 birim" idi. Ölçüm (`LevelMapFitTests.OnizlemeKarti_...`) bunu
+yıktı: TMP satır yüksekliği **66 birim**, yani L7'nin on tepkimesi
+**662 birim** istiyor — kutuda %144 ve **kırpılıyor** (TMP 276×662,
+kutu 876×460).
+
+Üç seçenek vardı, biri seçildi:
+
+| Seçenek | Sonuç | Karar |
+|---|---|---|
+| Puntoyu küçült | Çalışma zamanı auto-size yasak ve `label` (30) en küçük metin rolü | Olmaz |
+| Kutuyu 780'e çıkar | Kart 1838 birime çıkıyor, 1920'lik tasarım alanına sığmaz | Olmaz |
+| **İki sütun (5+5)** | Sütun 414 birim, en geniş satır 276 (%67); yükseklik 330/460 (%72) | **Seçildi** |
+
+Sütun sayısı **sabit 2**: üçüncü sütun 276 birimlik satırı taşımazdı.
+Liste beş satıra sığıyorsa sağ sütun **kapatılır** — açık kalan boş kutu
+ölçümde kartın en kötü hâlini yanıltır. Ekrandaki listenin tamamını
+`LevelPreviewCard.ReactionsOnScreen` verir; ölçümler ve "keşif sızmıyor"
+kontrolü oradan okur, çünkü tek sütuna bakmak listenin yarısını ölçmek
+olurdu. **Yeni tarif eklenirse** sütun başına altıncı satır %86 yapar ve
+ölçüm düşer; o gün kutu büyütülür, punto küçültülmez.
+
+### 16.15 İki hedefli düğümde punto 40
+
+Düğümün hedef satırı iki hedefte `title` (50) puntoyla kuruluydu; ölçüm
+L7'de ("CaCO₃ · CO₂") 360 birimlik kutuda **%97** dedi, sınır %85.
+`subtitle` (40) ile %78. **Tek hedefli** bölümde büyük punto (`display`)
+kalıyor — orada satır kısa ve düğümün okunurluğu ondan geliyor.
+
+### 16.16 Render'lar geliştirici panelinin hazır durumlarından
+
+`NexumDeviceShot` haritanın üç oyuncu hâlini
+(`bolum-haritasi-yeni` / `-orta` / `-bitmis`), önizleme kartını
+(`bolum-onizleme`) ve kilitli düğüme dokunulmuş hâli
+(`bolum-haritasi-kilitli`) çekiyor. Durumları **`DevPanel.HaritaDurumu`
+kuruyor**: render'da görülen hâl, cihazda tek dokunuşla kurulabilen
+hâlin ta kendisi — ikinci bir "temsilî kayıt" tablosu yok. Edit mode'da
+`OnEnable` koşmadığı için gerçek kod yolu elle çağrılıyor
+(`Refresh`, `LevelNodeStars.Apply`, `TapLevel`, `previewCard.Open`) ve
+kayma en sonda (`Cek`'in son hazırlık kancası), çünkü içeriğin yüksekliği
+ancak canvas güncellendikten sonra biliniyor. Kayıt yedeklenip geri
+yükleniyor: görüntü almak oyuncunun kaydını değiştirmez.
+
+### 16.17 Düğüm metninin tek yazıcısı (gerçek hata, 2.5'te bulundu)
+
+Yedi düğümün hedef satırında **eski bir otomatik çeviri bağı** duruyordu:
+`LocalizedText` bileşeni, anahtarı `mainmenu.levelN.text_tmp`. Sözlükteki
+elle yazılmış eski metni `LevelNodeView.Apply`'ın üstüne yazıyordu ve
+hangisinin kazandığı çağrı sırasına kalıyordu — bu yüzden bazı düğümler
+doğru, bazıları yanlış görünüyordu. **4. bölüm oyuncuya "F₂CO₃ / NH₃"
+diyordu; doğrusu "Fe₂O₃ · NH₃"** (ilk sembol var olmayan bir bileşik).
+7. bölümde de hedefler ters sıradaydı.
+
+Bileşenleri `LevelMapBuilder` kaldırıyor (`b.RemoveComponent<LocalizedText>`,
+yoksa dokunmuyor), yani sahne yeniden kurulduğunda da geri gelmiyor.
+Sözlük anahtarları duruyor ama artık kimse okumuyor — **silinmedi**,
+çünkü dosya silmek bu turun yetkisinde değil; bir sonraki sözlük turunda
+temizlenecek madde olarak `docs/STATUS.md`'de duruyor.
+
+Kapı `LevelMapTests.DugumMetni_TekYazicidan_Geliyor` ve ölçümü **iki
+yönlü**: (1) koddan sürülen metinlerde çeviri bileşeni YOK, (2) ekrandaki
+metin katalogdan türetilen satırın ta kendisi. Yalnızca ikincisini
+ölçmek yetmezdi: sözlük değeri doğru metne denk gelen düğümlerde test
+sessizce geçerdi. Beklenen satır teste **sabit yazılmaz**,
+`LevelPlan.Goals` + sözlükteki ayırıcıdan kurulur.
+
+> Aynı tur bir ölçüm tuzağı daha gösterdi: `LevelMapFitTests` düğüm
+> metnini sahnede YAZILI duran (bayat) değerle ölçüyordu ve panel
+> geçişini sabit süre bekleyen test, geçiş sürerken yok sayılan
+> "paneli aç" çağrısından sonra **bir önceki durumun** kayma hedefini
+> okuyordu. İkisi de `MainMenuManager.IsSwitching` beklenerek kapatıldı.

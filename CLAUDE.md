@@ -79,6 +79,15 @@ NEXUM stuff/         Ham kaynaklar, APK, PDF'ler (git'te ignore edilir, Unity d�
 | `Editor/UIBuilder/LevelMapStarsBuilder` | Harita düğümlerine yıldız satırı kurar |
 | `UI/RankUpPanel` | Rütbe atlama kutlaması (iki sahnede kurulu, dokununca kapanır, bir kez) |
 | `Editor/UIBuilder/RankUpPanelBuilder` | Kutlama panelini MainMenu ve Game sahnelerine kurar |
+| `UI/LevelChapters` | Fasıl → bölüm eşlemesi (tek kaynak; boşluk/örtüşme kontrollü) |
+| `UI/LevelPlan` | Bölümün hedefleri ve gereken tepkimeleri (üretim grafiğinden türetir) |
+| `UI/LevelProgress` | Bölümün hâli (kilitli/açık/tamamlandı), sıradaki bölüm, en az yıldızlı bölüm |
+| `UI/MoveCount` | Hamle sayacının tek biçimi ("kullandığın / sınır") |
+| `UI/LevelMapPanel` | Bölüm haritası: düğümleri çizdirir, sıradaki bölüme kaydırır, kilit mesajı |
+| `UI/LevelNodeView` | Harita düğümünün üç hâli (tamamlandı / sıradaki / kilitli) |
+| `UI/LevelPreviewCard` | Bölüm önizleme kartı: hedefler, gereken tepkimeler, yıldızlar, en iyi sonuç |
+| `UI/ScrollKeepsOwnPosition` | İşaret: bu ScrollRect kendi konumunu yönetir (panel açılışında sıfırlanmaz) |
+| `Editor/UIBuilder/LevelMapBuilder` | Bölüm haritasını kurar (fasıllar, satırlar, önizleme kartı) |
 
 ## Durum notu
 Projenin bugünkü hâli, tamamlananlar ve açık maddeler (teknik / kapsam dışı oyun mantığı / yayın) **`docs/STATUS.md`** içindedir. Yeni bir oturuma bu dosyayla başlanır; ara verilip dönüldüğünde önce orası okunur ve tur sonunda güncellenir.
@@ -369,6 +378,49 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
   temadan. Kendiliğinden kapanmaz, dokununca kapanır ve bir kez
   gösterilir (`rankCelebrated`). Oyunun ortasında açılmaz: yalnızca
   sonuç kartından sonra ve ana menüde.
+- **Bölüm haritası (2.5):** fasıl eşlemesi TEK yerde
+  (`UI/LevelChapters`) ve tablo bölümlerin tamamını kapsamazsa kurucu
+  DURUR. Beş kesin kural:
+  1. **Düğümün görselini TEK kural yazar** (`LevelNodeView`).
+     `LevelMenuManager`'ın eski çizim kodu kaldırıldı; aynı `Image`'ı iki
+     kural sürdüğü sürece hangisinin son yazdığı çağrı sırasına kalır.
+  2. **Kilitli düğüm KARANLIK DEĞİL:** siluet kapsül + hedef formülü +
+     kilit simgesi; dokunmak önizleme AÇMAZ, "Önce Bölüm N tamamlanmalı"
+     der. Keşfi bozan şey formül değil TARİF'tir.
+  3. **Önizleme kartı keşfi bozmaz:** tepkimeler üretim grafiğinden
+     türetilir (`LevelPlan.Steps`), keşfedilmemiş olan `? + ? → ?` ve
+     denklem yine `ReactionText`'ten geçer. Ölçüm İKİ YÖNLÜ (boş kayıtta
+     sızmıyor + her şey keşfedilmişken yazılıyor); tek yönlü ölçerken boş
+     bir metin de geçerdi.
+  4. **"Sıradaki bölüm" tek kaynak** (`LevelProgress.NextLevelIndex`):
+     açık ama bitirilmemiş ilk bölüm, hepsi bitmişse en az yıldızlı
+     bölüm. Kahraman kart ile haritanın kayma hedefi aynı özelliği okur.
+  5. **Harita düğümleri TAŞINDI, yeniden yaratılmadı** (`fileID`
+     korundu) ve düğümün yolu tek kaynak oldu
+     (`LevelMapBuilder.NodePath`; `LevelMapStarsBuilder` onu sorar).
+     Düğüm sütunları **±150** — ±250'de kapsül geri tuşunun dokunma
+     alanını 74 birim keserdi.
+  6. **Önizleme kartının tepkime listesi İKİ SÜTUN** ve bu ölçümün
+     kararı: on tepkime tek sütunda 662 birim istiyor (30 puntoda satır
+     66), kutu 460 — punto küçültmek yasak, kutuyu 780 yapmak kartı
+     1838'e taşıyor. Ekrandaki listenin tamamını
+     `LevelPreviewCard.ReactionsOnScreen` verir; **ölçüm ve "keşif
+     sızmıyor" kontrolü oradan okur**, tek sütuna bakmak listenin
+     yarısını ölçmek olur. İki hedefli düğümün puntosu 40 (50'de %97).
+  7. **Render durumları geliştirici panelinden** gelir
+     (`DevPanel.HaritaDurumu` → `NexumDeviceShot`): görüntüdeki hâl,
+     cihazda tek dokunuşla kurulabilen hâlin ta kendisi. İkinci bir
+     "temsilî kayıt" tablosu tutulmaz.
+  **Haritaya yeni bir satır/parça eklenirse** satır yüksekliği (330)
+  yeniden ölçülür: `LevelMapFitTests.HaritaSatirlari_BirbirineGirmiyor`
+  hem satır çakışmasını hem düğüm parçasının satır dışına taşmasını
+  yakalar. Ayrıntı: `docs/DESIGN_TOKENS.md` 16.
+- **Hamle sayacı tek biçim (2.5):** "kullandığın / sınır", bu sırayla ve
+  kalıbı kuran tek yer `UI/MoveCount`. Sıra ile birim AYRI (kutuda
+  "HAMLE" etiketi zaten var). `CodeStrings.MovesUsedOfLimit` /
+  `MovesUnit` anahtarlarına **başka dosya dokunamaz**: `MoveFormatTests`
+  `Assets/Scripts` altını tarar ve kaçak dosyada düşer. Yeni bir hamle
+  gösterimi eklenirse kendi kalıbını kurmaz, `MoveCount`'u çağırır.
 - **Araştırma Puanı (tasarım 25 Kasım 2026'da ONAYLANDI, KOD YOK):**
   `docs/ECONOMY_PROPOSAL.md`. Üç bağlayıcı karar: (1) **bölüm skoru
   bölüm içi cüzdan olarak KALIR** — ipucu/geri al/Joker bedelleri
@@ -503,3 +555,9 @@ Açık kalanlar:
 - TotalAccidents / flashcard / mentor ipucu özelliklerinin anlamı
 - ~~**L4–L7 dengesi**~~ — **3 Aralık 2026'da kapandı.** Zincir dışı doğma ağırlıkları zayıflatıldı (L4 f=0,25 · L5 f=0,35 · L6 f=0,50 · L7 f=0); kazanma %84/%70/%64/%27. L7 için önerilen içerik değişikliği (tek hedef) UYGULANMADI. Ayrıntı: `docs/BALANCE_ANALYSIS.md` 6.
 - **Na₂ / Ca₂ tarifleri** — bilerek eklenmedi (karar).
+
+**2.5'te kapandı:** bölüm seçim ekranı (fasıllar, düğüm hâlleri,
+önizleme kartı), hamle sayacının ters sıralı gösterimi, kahraman kartın
+"hepsi bitti" hâli. **Sonraki adım 2.6: Araştırma Puanı ekonomisi**
+(Faz 3'ten önce; arz hesabı denge turundan sonra yeniden türetilecek —
+`docs/ECONOMY_PROPOSAL.md`).
