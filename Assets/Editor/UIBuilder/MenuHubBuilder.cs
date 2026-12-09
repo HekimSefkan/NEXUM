@@ -199,7 +199,7 @@ public static class MenuHubBuilder
 
         // --- 3) kahraman kart: mevcut OYNA eylemi
         GameObject hero = Devral(b, "PlayButton");
-        GameObject heroStatus = null, heroStars = null;
+        GameObject heroLabel = null, heroStatus = null, heroStars = null;
         List<Image> heroStarImages = new List<Image>();
         if (hero != null)
         {
@@ -207,7 +207,7 @@ public static class MenuHubBuilder
             Yukseklik(b, hero, HeroH);
             Cerceve(b, hero, HeroFramePath);
 
-            GameObject heroLabel = DevralCocuk(b, hero, "Label");
+            heroLabel = DevralCocuk(b, hero, "Label");
             if (heroLabel != null)
             {
                 // 50 punto 70 birimlik kutuda %90 dolduruyordu (ölçüldü)
@@ -219,6 +219,13 @@ public static class MenuHubBuilder
                 b.SetFixed(heroLabel, UITokens.Center, new Vector2(640f, 90f), new Vector2(-120f, 70f));
                 Yazi(b, theme, heroLabel, theme.typography.title, theme.palette.textPrimary,
                      TextAlignmentOptions.Left);
+
+                // Sahnedeki varsayılan anahtar. 2.5'te MenuHub bu anahtarı
+                // DEĞİŞTİRİYOR (her bölüm üç yıldızlı olduğunda kart bölüm
+                // başlatmıyor, haritayı açıyor): metni yine LocalizedText
+                // yazıyor, yalnızca anahtarı kod seçiyor. Metni koddan
+                // yazmak ikinci bir yazıcı demekti ve dil değişiminde
+                // LocalizedText onu geri alırdı.
                 Yerellestir(b, heroLabel, CodeStrings.HubHero);
             }
 
@@ -368,6 +375,7 @@ public static class MenuHubBuilder
             h.rankText = Tmp(rankText);
             h.xpFill = xpFill != null ? xpFill.GetComponent<Image>() : null;
             h.streakBadge = streak;
+            h.heroLabel = heroLabel != null ? heroLabel.GetComponent<LocalizedText>() : null;
             h.heroStatusText = Tmp(heroStatus);
             h.heroStars = heroStars;
             h.heroStarImages = heroStarImages.ToArray();
@@ -414,7 +422,11 @@ public static class MenuHubBuilder
                 // (1.7 negatif kontrolünde bu tuzağa düşüldü).
                 b.Apply(hero, heroButton, btn =>
                 {
-                    Degistir(btn, "OpenLevelSelection", hub, hub.StartNextLevel);
+                    // 2.5: StartNextLevel yerine HeroTap. Kartın yazdığı
+                    // iş neyse onu yapıyor (bölüm başlat / harita aç);
+                    // StartNextLevel kararı vermiyor, işi yapıyor.
+                    Degistir(btn, "OpenLevelSelection", hub, hub.HeroTap);
+                    Sil(btn, "StartNextLevel");
 
                     // BackToMainMenu da düşer: panel geçiş döneminden kalma
                     // ve artık GERÇEKTEN çalışıyor. Eskiden OpenLevelSelection
