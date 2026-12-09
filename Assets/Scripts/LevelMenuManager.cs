@@ -15,8 +15,8 @@ using UnityEngine.SceneManagement;
 /// sürdüğü sürece hangisinin son yazdığı sahne/çağrı sırasına kalırdı.
 /// Bu yüzden buradaki çizim kodu kaldırıldı; <c>UpdateLevelButtons</c>
 /// yalnızca düğümlere "kendini çiz" diyor. Metot DURUYOR çünkü
-/// dışarıdan çağrılıyor (<c>NexumDeviceShot.HaritaYildizlariniDoldur</c>
-/// temsilî kayıt yazıp haritayı yeniden çizdiriyor).
+/// dışarıdan çağrılıyor (<c>LevelMapPanel.Refresh</c> ve görüntü aracı
+/// <c>NexumDeviceShot.HaritayiDoldur</c> haritayı yeniden çizdiriyor).
 ///
 /// <c>levelButtons</c> dizisi sahnede bağlı duruyor ve düğümleri
 /// bulmanın yolu olmaya devam ediyor.

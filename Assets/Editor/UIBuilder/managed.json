@@ -1005,6 +1005,10 @@
             "builder": "LevelMap"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/ReactionsText2",
+            "builder": "LevelMap"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Star2Text",
             "builder": "LevelMap"
         },

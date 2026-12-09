@@ -411,9 +411,21 @@ public static class LevelMapBuilder
         int hedefSayisi = Mathf.Max(1, LevelPlan.Goals(index).Count);
         b.SetFixed(goal, UITokens.Center, new Vector2(NodeSize.x - 40f, NodeSize.y - 30f),
                    Vector2.zero);
+        // İKİ HEDEFLİ bölümde punto küçük: 50'de en uzun satır (L7:
+        // "CaCO₃ · CO₂") 360 birimlik kutuda %97 dolduruyordu, sınır %85.
+        // 40'ta %78. Tek hedefli bölümde büyük punto kalıyor.
         b.EnsureComponent<TextMeshProUGUI>(goal, tmp => ApplyText(tmp, theme,
-            hedefSayisi > 1 ? theme.typography.title : theme.typography.display,
+            hedefSayisi > 1 ? theme.typography.subtitle : theme.typography.display,
             theme.palette.textPrimary, TextAlignmentOptions.Center));
+
+        // İKİNCİ YAZICI KALDIRILIYOR. Düğümün hedef satırında eski bir
+        // otomatik çeviri bağı duruyordu (`LocalizedText`,
+        // "mainmenu.levelN.text_tmp"): sözlükteki elle yazılmış eski
+        // metni `LevelNodeView.Apply`'ın üstüne yazıyordu ve 4. ile 7.
+        // bölümde oyuncu YANLIŞ hedef görüyordu ("F₂CO₃ / NH₃" —
+        // doğrusu "Fe₂O₃ · NH₃"). Metnin tek yazıcısı Apply; bu satır
+        // bileşeni kaldırıyor (yoksa dokunmuyor).
+        b.RemoveComponent<LocalizedText>(goal);
 
         GameObject badge = b.Ensure(nodePath, "NextBadge");
         b.SetFixed(badge, UITokens.Center, BadgeSize, new Vector2(0f, BadgeY));
@@ -438,6 +450,7 @@ public static class LevelMapBuilder
         b.SetFixed(best, UITokens.Center, BestSize, new Vector2(0f, BestY));
         b.EnsureComponent<TextMeshProUGUI>(best, tmp => ApplyText(tmp, theme,
             theme.typography.label, theme.palette.textSecondary, TextAlignmentOptions.Center));
+        b.RemoveComponent<LocalizedText>(best);   // "27 / 37 hamle" koddan gelir
         Kapat(best, dryRun);
 
         return b.EnsureComponent<LevelNodeView>(node, v =>
@@ -554,12 +567,35 @@ public static class LevelMapBuilder
                                                theme.typography.label, theme.palette.textSecondary);
         EnsureLocalized(b, reactionsLabel, CodeStrings.PreviewReactionsLabel);
 
-        // 460 ÖLÇÜLDÜ: en uzun bölüm (L7) on tepkime gerektiriyor, 30
-        // puntoda satır ~36 birim -> 360 birim, yani %78. %85 kuralı
-        // (LevelMapFitTests) bunu ölçüyor; yeni tarif eklenince kutu
-        // büyütülür, punto küçültülmez.
-        GameObject reactions = KartSatiri(b, theme, "ReactionsText", ic, 460f, ref imlec,
-                                          theme.typography.label, theme.palette.textSecondary);
+        // İKİ SÜTUN, ölçümle: en uzun bölüm (L7) on tepkime gerektiriyor
+        // ve TEK sütunda 662 birim istiyor (30 puntoda satır 66 birim).
+        // 460'lık kutuda %144'e çıkıyordu, üstelik kırpılıyordu; punto
+        // küçültmek yasak (çalışma zamanı auto-size yok ve 30 en küçük
+        // metin rolü), kutuyu 780'e çıkarmak da kartı 1838 birime
+        // taşıyordu. Beş satır = 330 birim, yani 460'ta %72.
+        float sutun = (ic - theme.spacing.md) * 0.5f;
+        float tepkimeH = 460f;
+        GameObject reactions = b.Ensure(FramePath, "ReactionsText");
+        GameObject reactions2 = b.Ensure(FramePath, "ReactionsText2");
+        if (reactions != null)
+        {
+            b.SetFixed(reactions, new Vector2(0.5f, 1f), new Vector2(sutun, tepkimeH),
+                       new Vector2(-(sutun + theme.spacing.md) * 0.5f,
+                                   -(imlec + tepkimeH * 0.5f)));
+            b.EnsureComponent<TextMeshProUGUI>(reactions, tmp => ApplyText(tmp, theme,
+                theme.typography.label, theme.palette.textSecondary,
+                TextAlignmentOptions.Top));
+        }
+        if (reactions2 != null)
+        {
+            b.SetFixed(reactions2, new Vector2(0.5f, 1f), new Vector2(sutun, tepkimeH),
+                       new Vector2((sutun + theme.spacing.md) * 0.5f,
+                                   -(imlec + tepkimeH * 0.5f)));
+            b.EnsureComponent<TextMeshProUGUI>(reactions2, tmp => ApplyText(tmp, theme,
+                theme.typography.label, theme.palette.textSecondary,
+                TextAlignmentOptions.Top));
+        }
+        imlec += tepkimeH;
         imlec += theme.spacing.sm;
 
         GameObject starsLabel = KartSatiri(b, theme, "StarsLabel", ic, 44f, ref imlec,
@@ -653,6 +689,7 @@ public static class LevelMapBuilder
             c.goalAmountTexts = goalAmounts.ToArray();
             c.goalSpacing = GoalSpacing;
             c.reactionsText = Tmp(reactions);
+            c.reactionsText2 = Tmp(reactions2);
             c.starImages = starImages.ToArray();
             c.starFullSprite = LoadSprite(StarFullPath);
             c.starEmptySprite = LoadSprite(StarEmptyPath);

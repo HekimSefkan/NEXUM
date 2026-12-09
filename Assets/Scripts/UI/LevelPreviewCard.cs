@@ -54,7 +54,12 @@ public class LevelPreviewCard : MonoBehaviour
     public float goalSpacing = 260f;
 
     [Header("Tepkimeler")]
+    [Tooltip("SOL sütun. Liste İKİ SÜTUN: on satır tek sütunda 662 birim " +
+             "istiyor (ölçüldü), kutu 460.")]
     public TextMeshProUGUI reactionsText;
+
+    [Tooltip("SAĞ sütun; liste beş satıra sığdığında kapalı kalır.")]
+    public TextMeshProUGUI reactionsText2;
 
     [Header("Yıldızlar")]
     [Tooltip("Üç yuva, soldan sağa (StarRules bit sırası).")]
@@ -224,11 +229,40 @@ public class LevelPreviewCard : MonoBehaviour
         string kilit = Loc.Get(CodeStrings.RecipeBookLockedSymbol);
 
         List<LevelPlan.Step> adimlar = LevelPlan.Steps(LevelIndex);
+
+        // İKİ SÜTUN. Ölçüm: on tepkime tek sütunda 662 birim istiyor,
+        // kutu 460 — ve punto küçültmek yasak (çalışma zamanı auto-size
+        // yok, 30 zaten en küçük metin rolü). Sütun sayısı sabit 2:
+        // en geniş satır 276 birim, sütun 414; üçüncü sütun sığmazdı.
+        int solSatir = reactionsText2 != null ? (adimlar.Count + 1) / 2 : adimlar.Count;
+
+        reactionsText.text = Sutun(adimlar, 0, solSatir, dim, bright, kilit);
+
+        if (reactionsText2 != null)
+        {
+            ReactionText.Bind(reactionsText2);
+            string sag = Sutun(adimlar, solSatir, adimlar.Count, dim, bright, kilit);
+            reactionsText2.text = sag;
+
+            // Boş sütun KAPATILIR: açık kalan boş kutu ölçümde de
+            // görünür ve kartın en kötü hâlini yanıltır.
+            bool dolu = !string.IsNullOrEmpty(sag);
+            if (reactionsText2.gameObject.activeSelf != dolu)
+            {
+                reactionsText2.gameObject.SetActive(dolu);
+            }
+        }
+    }
+
+    /// <summary>Bir sütunun metni; satırları TEK kaynaktan dizer.</summary>
+    private string Sutun(List<LevelPlan.Step> adimlar, int bas, int son,
+                         Color dim, Color bright, string kilit)
+    {
         StringBuilder sb = new StringBuilder();
 
-        for (int i = 0; i < adimlar.Count; i++)
+        for (int i = bas; i < son && i < adimlar.Count; i++)
         {
-            if (i > 0) sb.Append('\n');
+            if (sb.Length > 0) sb.Append('\n');
 
             LevelPlan.Step a = adimlar[i];
             sb.Append(a.discovered
@@ -236,7 +270,24 @@ public class LevelPreviewCard : MonoBehaviour
                 : ReactionText.Colored(kilit, kilit, kilit, dim, dim));
         }
 
-        reactionsText.text = sb.ToString();
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Ekranda duran tepkime listesinin TAMAMI (iki sütun birlikte).
+    /// Ölçümler ve "keşif sızmıyor" kontrolü buradan okur; tek sütuna
+    /// bakmak listenin yarısını ölçmek olurdu.
+    /// </summary>
+    public string ReactionsOnScreen
+    {
+        get
+        {
+            string sol = reactionsText != null ? reactionsText.text : "";
+            string sag = reactionsText2 != null && reactionsText2.gameObject.activeSelf
+                ? reactionsText2.text
+                : "";
+            return string.IsNullOrEmpty(sag) ? sol : sol + "\n" + sag;
+        }
     }
 
     /// <summary>
