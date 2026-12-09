@@ -1,6 +1,6 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 8 Aralık 2026 · **Dal:** `my-lab` (Faz 2 / 2.4)
+**Tarih:** 9 Aralık 2026 · **Dal:** `my-lab` (Faz 2 / 2.4)
 
 > **FAZ 2 / 2.3 — PROFİL PANELİ İLERLEME MERKEZİ OLDU (PR #35 birleşti).**
 > Kimlik kartında rütbe + kesin XP + rütbeye göre metal çerçeve,
@@ -54,6 +54,27 @@
 > şeyi değiştirmediği 171 sprite'ın bit birebir aynı üretilmesiyle
 > gösterildi). Görseller kit üretecinden, Metal kiti dilinde; yeni
 > görsel dil açılmadı.
+>
+> **YENİ ŞİŞE ANİMASYONU.** Vitrin açılınca son ziyaretten beri eklenen
+> şişeler kısa bir "yerine oturma" hareketiyle gelir; **her şişe
+> yalnızca bir kez**. Mühür `SaveData.seenCompounds` (`saveVersion` 6) ve
+> animasyon BAŞLARKEN vurulur — panel hareketin ortasında kapanırsa şişe
+> ikinci kez oynamaz. Göçte mevcut keşiflerin HEPSİ görüldü sayılır
+> (animasyon yağmuru yok). Bu kayıt **üretim kaydı değil**: silinirse
+> animasyon tekrar oynar, hiçbir bileşik üretilmemiş olmaz.
+>
+> **HUB GİRİŞİ: KENDİ SATIRINDA, TAM GENİŞLİK.** Üç eşit kart (317 birim)
+> ölçümde sığmadı — ANSİKLOPEDİ %120, TARİF DEFTERİ %132, LABORATUVARIM
+> %155 (sınır %85), yani yalnızca yeni kart değil mevcut ikisi de
+> taşıyordu. Uygulanan düzen: bilgi satırı bugünkü iki kartla kaldı,
+> Laboratuvarım altta 1000 birimlik `LabRow`'da (%28) ve alt satırında
+> "{n} / 18 bileşik" yazıyor. Dikey bütçe (ölçülen satır yığını)
+> bugün 1504, hepsi açık 1708; dolgu dahil 1624 / 1828 < 1920 —
+> kaydırma yok. Panel yalnızca `MainMenu`'de.
+>
+> **Geliştirici panelinde iki vitrin düğmesi:** "tüm bileşikleri keşfet"
+> ve "görüldü bilgisini sıfırla". İkisi de XP'ye ve çiftlik defterlerine
+> dokunmaz.
 >
 > Ayrıntı: `docs/DESIGN_TOKENS.md` **15**.
 

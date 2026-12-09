@@ -1559,3 +1559,92 @@ ikinci koşu temiz görünse bile **ilk koşu depodaki sahneyi aynen
 üretmez** ve `NexumValidation` kurucu sapması olarak FAIL verir.
 
 **Yeni bir panel kurucusu yazılırken aynı sıra geçerlidir.**
+
+## 15.10 Yeni şişe animasyonu ve "görüldü" kaydı
+
+Laboratuvarım açılınca **son ziyaretten beri eklenen** şişeler kısa bir
+"yerine oturma" hareketiyle gelir: yuva 36 birim yukarıdan ve 0,82
+ölçekten dinlenme konumuna oturur (`DOAnchorPos` + `DOScale`, süre
+`motion.durationMedium`, şişe başına gecikme `durationShort`, gecikme
+tavanı `durationLong` — 18 şişe birden gelse bile hareket bir saniyeyi
+aşmaz). **Tam ekran efekt, parlama, hale yoktur** (rütbe kutlamasıyla
+aynı ölçü kuralı, 12.x).
+
+**Her şişe YALNIZCA BİR KEZ oynar.** Kayıt `SaveData.seenCompounds`
+(`saveVersion` 6) ve mühür animasyon **başlarken** vurulur, bitişinde
+değil: oyuncu paneli hareketin ortasında kapatırsa şişe ikinci kez
+oynamamalı.
+
+**Bu kayıt ÜRETİM KAYDI DEĞİL.** Hangi bileşiğin üretildiğini yalnızca
+tarif defteri söyler (15.2); mühür listesi silinirse animasyon tekrar
+oynar, hiçbir bileşik üretilmemiş olmaz. 15.2'nin alan taraması
+(`CollectionTests.Kayitta_IkinciBirUretimKaydiYok`) `seen` geçen alanları
+da şüpheli sayar; bu iki alan **ad ad ve gerekçeli** muaf tutuldu ve
+muafiyetin bedeli bir ölçüm:
+`CollectionTests.GorulduKaydi_UretimKaydiDegil` mühürle üretimi iki yönde
+de ayırıyor. Yarın `seenProduced` gibi bir alan eklenirse tarama onu
+yakalamaya devam eder.
+
+**Göçte mevcut keşiflerin HEPSİ görüldü sayılır** — yoksa eski oyuncunun
+ilk açılışı 18 şişeyi birden oynatırdı (animasyon yağmuru). Göç adımı
+yalnızca bayrağı kurar (`seenBackfillDone = 0`); anlık görüntüyü
+`Collection.RunSeenBackfillOnce` alır ve `ProgressionBootstrap` onu
+**defter doldurmasından sonra** çağırır — tarif defteri, XP ve
+yıldızlarla aynı desen (kayıt katmanı hiçbir derlemeye bağlı değil).
+
+Ölçüm: `MyLabPanelTests.YeniSise_BirKezOynuyor` (hareket gerçekten var,
+dinlenme konumuna oturuyor, ikinci açılışta oynamıyor),
+`MyLabPanelTests.Goc_MevcutKesifler_AnimasyonsuzAciliyor`,
+`CollectionTests.Goc_MevcutKesifler_GorulduSayilir`,
+`CollectionTests.YeniKesif_BirKezYeniSayilir`.
+
+## 15.11 Hub bilgi satırı: üç eşit kart SIĞMIYOR
+
+2.4'te hub'a üçüncü bir bilgi girişi geldi (Laboratuvarım). İki düzen
+vardı ve seçim **ölçümle** yapıldı (`HubInfoRowTests`, 1080 canvas,
+etiket kutusu = kart − 2×(çerçeve kenarlığı 28 + tasarım payı 24) = kart
+− 104):
+
+| Düzen | Kart | ANSİKLOPEDİ | TARİF DEFTERİ | LABORATUVARIM / MY LAB |
+|---|---|---|---|---|
+| A — üç eşit kart | 317 | **%120** | **%132** | **%155** tr · %67 en |
+| B — iki kart + alt satır | 488 / 1000 | %66 | %73 | %37 tr · %16 en |
+
+Sınır %85. A düzeninde yalnızca yeni kart değil **mevcut ikisi de**
+taşıyor (ANSİKLOPEDİ ve TARİF DEFTERİ iki dilde de çevrilmemiş, yani
+İngilizcede de Türkçe metin ölçülüyor), yani üç eşit kart ancak puntoyu
+küçülterek ya da başlıkları kısaltarak kurulabilirdi. **B uygulandı:**
+bugünkü iki kart bilgi satırında kaldı, Laboratuvarım 1000 birimlik
+kendi satırında (`LabRow`, 170 birim).
+
+Dikey bütçe (ölçülen satır yığını, kök dolgusu hariç): bugünkü
+bayraklarla **1504**, hepsi açıkken **1708** — dolgu dahil 1624 / 1828,
+ikisi de 1920'nin altında, **kaydırma yok**. Kapı
+`MenuHubTests.GizliGirisBoslukBirakmiyor`.
+Kartın alt satırı vitrinin kendi sayısını gösterir
+(`hub.lab_status` → "8 / 18 bileşik"); sayı `Collection`'dan gelir, hub
+ikinci bir sayma kuralı yazmaz.
+
+Etiket iki dilde de aynı kutuda ölçüldü; sahnedeki hâli
+`MenuHubFitTests` dört canvas boyutunda, iki dilde ve **iki bayrak
+hâlinde** denetliyor.
+
+## 15.12 Geliştirici paneli: iki vitrin düğmesi
+
+Panelde (yalnız dev build, 2.3 eki) iki düğme var:
+
+- **"tüm bileşikleri keşfet"** — katalogdaki her tarifi
+  `RecipeBook.Discover` ile keşfedilmiş yapar. Defteri yazan tek kapı
+  yine `RecipeBook`; panel `discoveredRecipes` listesine elle dokunmaz.
+  **XP dağıtmaz:** tarif XP'si keşfin kendisinden değil
+  `GridManager`'ın ayrı `AwardRecipeDiscovery` çağrısından geliyor.
+  Bu, panelin yazdığı **tek ömür boyu kayıt** ve bilerek: vitrini
+  cihazda dolu görmek bugün oyunun tamamını oynamak demek.
+- **"görüldü bilgisini sıfırla"** — `Collection.ResetSeen`; mühür
+  listesini boşaltır, doldurma bayrağını AÇIK bırakır (yoksa doldurma
+  tekrar koşup kaydı hemen geri yazar ve düğme hiçbir şey yapmıyor gibi
+  görünürdü). Üretim kaydına dokunmaz.
+
+Ölçüm: `DevPanelTests.LabDugmeleri_XpVeCiftlikDefterineDokunmuyor`
+(XP, `levelXpGranted`, `quizXpAwarded`, `quizXpPaid`, `totalSynthesis`
+sabit; ikinci koşuda yineleme yok; mühür sıfırlama vitrini boşaltmıyor).
