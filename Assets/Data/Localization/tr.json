@@ -976,7 +976,7 @@
         },
         {
             "key": "result.star_need_moves",
-            "value": "Hamle sınırı {0} — sen {1} hamlede bitirdin"
+            "value": "{0} — sınırı aşmadan bitir"
         },
         {
             "key": "result.star_need_nohelp",
