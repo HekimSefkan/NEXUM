@@ -107,6 +107,13 @@ public class MainMenuManager : MonoBehaviour
             {
                 if (scroll == null || scroll.content == null) continue;
 
+                // KENDİ KONUMUNU YÖNETEN kaydırma atlanır (2.5): bölüm
+                // haritası açılınca SIRADAKİ bölüme kayıyor, en üste
+                // değil. İstek sahnede işaretli (ScrollKeepsOwnPosition);
+                // coroutine sırasına güvenmek kırılgandı, iki istek aynı
+                // kareleri paylaşıyor.
+                if (scroll.GetComponent<ScrollKeepsOwnPosition>() != null) continue;
+
                 scroll.StopMovement();
                 // İçerik pivotu üstte (y=1) olduğu için y=0 her zaman en üst demek
                 scroll.content.anchoredPosition = new Vector2(0f, 0f);
