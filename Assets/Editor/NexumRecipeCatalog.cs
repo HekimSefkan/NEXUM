@@ -114,6 +114,7 @@ public static class NexumRecipeCatalog
                 symbol = Symbol(prefab),
                 data = Data(prefab),
                 unstable = System.Array.IndexOf(KararsizAraUrunler, prefab.name) >= 0,
+                sprite = Gorsel(prefab),
             });
         }
 
@@ -151,7 +152,9 @@ public static class NexumRecipeCatalog
             }
             foreach (LevelGoal g in level.levelGoals)
             {
-                if (g.targetPrefab != null) info.goals.Add(g.targetPrefab.name);
+                if (g.targetPrefab == null) continue;
+                info.goals.Add(g.targetPrefab.name);
+                info.goalAmounts.Add(g.targetAmount);
             }
 
             levelInfos.Add(info);
@@ -200,6 +203,7 @@ public static class NexumRecipeCatalog
             if (catalog.tiles[i].symbol != tiles[i].symbol) return true;
             if (catalog.tiles[i].data != tiles[i].data) return true;
             if (catalog.tiles[i].unstable != tiles[i].unstable) return true;
+            if (catalog.tiles[i].sprite != tiles[i].sprite) return true;
         }
         return false;
     }
@@ -224,6 +228,8 @@ public static class NexumRecipeCatalog
         {
             if (string.Join(",", catalog.levels[i].goals) != string.Join(",", levels[i].goals)) return true;
             if (string.Join(",", catalog.levels[i].spawnPool) != string.Join(",", levels[i].spawnPool)) return true;
+            if (string.Join(",", catalog.levels[i].goalAmounts) !=
+                string.Join(",", levels[i].goalAmounts)) return true;
         }
 
         return false;
@@ -234,6 +240,17 @@ public static class NexumRecipeCatalog
         ElementData data = Data(tilePrefab);
         if (data != null && !string.IsNullOrEmpty(data.symbol)) return data.symbol;
         return tilePrefab.name.Replace("Tile_", "");
+    }
+
+    /// <summary>
+    /// Taşın kök Image sprite'ı (2.5). Oyun içindeki sonuç kartı da aynı
+    /// yerden okuyor (<c>ResultCard.FillGoals</c>), yani ana menüdeki
+    /// önizleme kartı ile oyun içindeki kart AYNI görseli gösterir.
+    /// </summary>
+    private static Sprite Gorsel(GameObject tilePrefab)
+    {
+        UnityEngine.UI.Image image = tilePrefab.GetComponent<UnityEngine.UI.Image>();
+        return image != null ? image.sprite : null;
     }
 
     private static ElementData Data(GameObject tilePrefab)
