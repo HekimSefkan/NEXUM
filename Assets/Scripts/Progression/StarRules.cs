@@ -10,11 +10,12 @@
 /// <b>Hamle sınırları ÖLÇÜMLE kalibre edildi</b> (<c>Tools/sim_stars.py</c>,
 /// bölüm başına 2000 tohum, derinlik-2 bot): kazanılan oyunların
 /// hamle dağılımının %75'i. Ayrıntı ve tablo: docs/DESIGN_TOKENS.md 13.
-/// <b>SINIRLAR ONAY BEKLİYOR (3 Aralık 2026 kalibrasyonu)</b> — bkz.
-/// docs/DESIGN_TOKENS.md 13.3. 25 Kasım 2026'da onaylanan tablo
-/// (8 · 11 · 15 · 33 · 29 · 28 · 37) geçersiz kaldı: denge turu L4–L7'yi
-/// kolaylaştırdı ve ölçüm hatası düzeltildi (bot artık katalizörün
-/// BEDAVA Joker hakkını kullanıyor — docs/BALANCE_ANALYSIS.md 6.1).
+/// <b>SINIRLAR 8 ARALIK 2026'DA ONAYLANDI</b> (3 Aralık 2026
+/// kalibrasyonu) — bkz. docs/DESIGN_TOKENS.md 13.3. 25 Kasım 2026'da
+/// onaylanan tablo (8 · 11 · 15 · 33 · 29 · 28 · 37) geçersiz kalmıştı:
+/// denge turu L4–L7'yi kolaylaştırdı ve ölçüm hatası düzeltildi (bot
+/// artık katalizörün BEDAVA Joker hakkını kullanıyor —
+/// docs/BALANCE_ANALYSIS.md 6.1).
 /// Değiştirilecekse Tools/sim_stars.py yeniden koşturulur ve o tablo
 /// güncellenir; yükseltmeler geldiğinde kalibrasyonun bozulmaması
 /// docs/ECONOMY_PROPOSAL.md §3.1'de şart olarak duruyor.

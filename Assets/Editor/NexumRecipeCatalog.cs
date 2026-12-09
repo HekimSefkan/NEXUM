@@ -25,6 +25,30 @@ public static class NexumRecipeCatalog
     private const string AssetDir = "Assets/Resources";
     private const string AssetPath = AssetDir + "/" + RecipeCatalog.ResourcePath + ".asset";
 
+    /// <summary>
+    /// KARARSIZ ARA ÜRÜNLER (2.4 kararı, 8 Aralık 2026).
+    ///
+    /// Üçü de oyunda tutulabilen bir taş ama gerçek hayatta yalnızca çok
+    /// kısa süre var olabilen türler: NH (nitren/imidojen ara ürünü),
+    /// C2 (dikarbon, yıldız atmosferlerinde ve alevde) ve Fe2 (demir
+    /// dimeri, yalnızca soy gaz matrisinde). Vitrinde mühürlü ampul
+    /// görünümüne düşerler.
+    ///
+    /// Liste TÜRETİLEMEZ: "kararsız mı" sorusu tarif grafiğinde değil
+    /// kimyada yazılı. Bu yüzden karar burada duruyor ve katalogdaki tek
+    /// bayrağa (<c>TileInfo.unstable</c>) pişiriliyor; ekran kendi listesini
+    /// tutmaz. BAŞKA TAŞ EKLENMEZ, ÇIKARILMAZ (kararın kendisi).
+    ///
+    /// Tabloda sahnede karşılığı olmayan ad varsa kurucu HATA verir —
+    /// yazım hatası sessizce "hiçbir taş kararsız değil" sonucunu vermesin.
+    /// </summary>
+    private static readonly string[] KararsizAraUrunler =
+    {
+        "Tile_NH",
+        "Tile_C2",
+        "Tile_Fe2",
+    };
+
     [MenuItem("NEXUM/Tarif Kataloğunu Kur")]
     public static void Run()
     {
@@ -89,6 +113,7 @@ public static class NexumRecipeCatalog
                 name = prefab.name,
                 symbol = Symbol(prefab),
                 data = Data(prefab),
+                unstable = System.Array.IndexOf(KararsizAraUrunler, prefab.name) >= 0,
             });
         }
 
@@ -98,6 +123,18 @@ public static class NexumRecipeCatalog
             TasEkle(r.element1);
             TasEkle(r.element2);
             TasEkle(r.resultPrefab);
+        }
+
+        // Kararsiz ara urun tablosu sahneyle TUTUYOR MU? Yazim hatasi
+        // "hicbir tas kararsiz degil" diye sessizce gecmesin.
+        foreach (string ad in KararsizAraUrunler)
+        {
+            if (!tasGorulen.Contains(ad))
+            {
+                Debug.LogError($"{Tag}: kararsiz ara urun tablosunda \"{ad}\" var ama " +
+                               "sahnede boyle bir tas yok -- katalog YAZILMADI");
+                return;
+            }
         }
 
         List<RecipeCatalog.LevelGoalInfo> levelInfos = new List<RecipeCatalog.LevelGoalInfo>();
@@ -162,6 +199,7 @@ public static class NexumRecipeCatalog
             if (catalog.tiles[i].name != tiles[i].name) return true;
             if (catalog.tiles[i].symbol != tiles[i].symbol) return true;
             if (catalog.tiles[i].data != tiles[i].data) return true;
+            if (catalog.tiles[i].unstable != tiles[i].unstable) return true;
         }
         return false;
     }

@@ -928,15 +928,16 @@ karma), birleşme puanı (sınav modunda ×2).
 > kullanma" kalıyor. Karşılığında oyuncu ipucu desteğinden tamamen
 > vazgeçiyor ve puan ×2 alıyor. **Bu bir gözlem; zorluğa dokunulmadı.**
 
-## 13.3 Hamle sınırları — ONAY BEKLİYOR (3 Aralık 2026 kalibrasyonu)
+## 13.3 Hamle sınırları — ONAYLANDI (8 Aralık 2026)
 
-> **Bu tablo bir ÖNERİDİR, karar değil.** 25 Kasım 2026'da onaylanan
-> tablo (8 · 11 · 15 · 33 · 29 · 28 · 37) **geçersiz kaldı**: denge
-> turu L4–L7'yi kolaylaştırdı ve ölçüm hatası düzeltildi (bot artık
+> **Tablo 8 Aralık 2026'da ONAYLANDI:** 8 · 11 · 16 · 37 · 30 · 38 · 43
+> (3 Aralık 2026 kalibrasyonu). 25 Kasım 2026'da onaylanan tablo
+> (8 · 11 · 15 · 33 · 29 · 28 · 37) **geçersiz kaldı**: denge turu
+> L4–L7'yi kolaylaştırdı ve ölçüm hatası düzeltildi (bot artık
 > katalizörün bedava Joker hakkını kullanıyor, bkz.
 > `docs/BALANCE_ANALYSIS.md` 6.1). İkisi birlikte kazanan oyunların
-> hamle dağılımını değiştirdi, yani eski sınırlar artık başka bir
-> oyunu ölçüyor. Yeni tablo **kullanıcı onayı bekliyor**.
+> hamle dağılımını değiştirdi, yani eski sınırlar başka bir oyunu
+> ölçüyordu.
 > Bir sınır değişecekse: `StarRules.MoveLimits` düzenlenir,
 > `Tools/sim_stars.py` yeniden koşturulur, aşağıdaki iki tablo
 > güncellenir ve `StarTests` yeşil kalmalıdır (sınır tablosunun bölüm
@@ -1437,3 +1438,213 @@ Karşılığında üç sert kısıt:
 
 Yazma metotları arayüzden ayrı `public static` duruyor — IMGUI'nin içine
 gömülü bir yazma, "deftere dokunmuyor" iddiasını kanıtlanamaz bırakırdı.
+
+---
+
+# 15. Laboratuvarım — koleksiyon vitrini (Faz 2 / 2.4)
+
+## 15.1 Liste ELLE YAZILMAZ: içerik katalogdan türetilir
+
+Vitrinde duran bileşikler `Assets/Scripts/UI/Collection.cs` içinde
+**türetilir**, tanımlanmaz: koleksiyon = `RecipeCatalog`'da bir tarifin
+ÜRÜNÜ olan her taş. Temel elementler (H, O, C, N, Na, Cl, Fe, Ca)
+listede yoktur — üretilmiyorlar, doğuyorlar; "temel mi" sorusunun
+cevabı da tahmin edilmez, `TileLevels` tarif grafiğinden söyler.
+
+Bugün 18 bileşik, 4 raf. **Hiçbir yerde 18 yazılı değil**: sayaç da
+("18 / 18 bileşik üretildi"), halka da, raf sayısı da katalogdan gelir.
+Tarif tablosu bir bileşik eklediğinde vitrin kendiliğinden büyür; sabit
+liste olsaydı yeni bileşik SESSİZCE görünmezdi.
+
+Ölçüm: `CollectionTests.Liste_KatalogdanTuretiliyor_TemelElementYok`.
+Negatif kontrol: `Collection.Build` son bileşiği düşürdü → test düştü.
+
+## 15.2 "Üretildi" İKİNCİ KEZ KAYDEDİLMEZ
+
+Tek kayıt tarif defterinin keşif kümesidir (`SaveData.discoveredRecipes`).
+Bir bileşiği üreten tariflerden **herhangi biri** keşfedilmişse o bileşik
+üretilmiş sayılır ("hepsi" yanlış olurdu: CO₂'nin iki üreticisi var).
+
+Ayrı bir `producedCompounds` alanı olsaydı geri alma, göç ve kombo
+yollarında vitrin ile defter sessizce ayrışabilirdi; kayıt alanlarını
+tarayan bir test bunu **kapı** yapıyor
+(`CollectionTests.Kayitta_IkinciBirUretimKaydiYok`). Mevcut oyuncuda
+defterin geriye dönük doldurması ne verdiyse vitrin onu gösterir —
+**yeni veri uydurulmaz**.
+
+## 15.3 Kararsız ara ürünler: NH · C₂ · Fe₂
+
+Bu üç taş gerçekte şişede saklanamaz. Karar (8 Aralık 2026): vitrinden
+**çıkarılmıyorlar** — oyuncu onları gerçekten üretti — ama **mühürlü
+ampul** olarak duruyorlar, altlarında "KARARSIZ ARA ÜRÜN" etiketi var ve
+ansiklopedi kartlarının açıklamasına tek cümlelik not ekleniyor
+(`lab.unstable_note`, tr + en). **Başka taş eklenmez, çıkarılmaz.**
+
+Bayrak **tek yerde**: `RecipeCatalog.TileInfo.unstable`
+(`NexumRecipeCatalog.KararsizAraUrunler` yazıyor). Vitrin de ansiklopedi
+de aynı alana bakar; ikinci bir liste tutulmaz.
+
+Ayrımın görsel taşıyıcısı **metal kapak**: şişenin gümüş kapağı var,
+ampulün yok — camı eriyip kapanmış. Yeni görsel dil açılmadı, kit
+üretecinin kendi malzemeleri kullanıldı.
+
+## 15.4 Sıvı rengi = SEVİYE rengi, tek kaynaktan
+
+Şişe ve ampul **düz beyaz** çizilir (`lab_*_liquid.png`), renk çalışma
+zamanında `TileLevelPalette.Of(seviye)` ile verilir. Böylece dört
+seviye için dört sprite ailesi üretilmedi ve renk taşla aynı yerden
+geliyor — seviye paleti değişirse vitrin kendiliğinden takip eder.
+
+`Assets/Scripts/Core/TileLevelPalette.cs` bu turda **tek kaynak** oldu:
+tablo Python üretecinden koda taşındı, `generate_ui_kit.py` artık rolleri
+o dosyadan okuyor. Taşımanın hiçbir şeyi değiştirmediği 171 kit
+sprite'ının **bit birebir aynı** yeniden üretilmesiyle gösterildi.
+
+## 15.5 Üretilmemiş bileşiğin FORMÜLÜ GÖSTERİLMEZ
+
+Üretilmemiş yuva **siluet**tir ve formülü yazılmaz; "kararsız" etiketi de
+görünmez. Gerekçe: vitrin "ne üretebilirim" sorusunu cevaplarsa keşfi
+bozar — tarif defterindeki `? + ? → ?` ile aynı dil. Dolu yuvaya
+dokunmak **ansiklopedi kartını** açar (ikinci bir kart yazılmadı), boş
+yuva dokunulamaz.
+
+Ölçüm: `MyLabPanelTests.UretilmemisBilesik_SiluetVeFormulYok`.
+
+## 15.6 Formül görselin İÇİNE basılmaz
+
+Formül bir TMP etiketidir (alt simgeler `<sub>`), plakanın üzerinde
+durur ve plakanın ölçüleri `Tools/ui-kit/manifest.json` → `vitrin.plaka`
+üzerinden geliyor: çizim ile kurucu **aynı sayıyı** kullanır.
+
+Plaka **opak** ve `TILE_CORE` renginde çizilir; böylece formülün
+kontrastı sıvının renginden bağımsızdır (sıvı dört seviye rengine
+boyanıyor).
+
+**Satır başına üç yuva.** Dördüncü sütun yuvayı 180 birime indirir,
+orada plaka 96 birime düşer ve en uzun formül (H₂CO₃) %85 sığma
+sınırını aşar. Üçte plaka 128 birim.
+
+## 15.7 Ölçümle değişen iki sayı
+
+| Ne | Önce | Sonra | Neden |
+|---|---|---|---|
+| Etiket şeridi (`TagHeight`) | 64 | **88** | "KARARSIZ ARA ÜRÜN" 240 birimlik yuvada iki satıra düşüyor ve 67 birim istiyor; 64'te doluluk %105 (sınır %85). Metni küçültmek yerine şerit yükseltildi → %76 |
+| Kart açıklaması + not | — | **%82** | Ansiklopedi kartı kaydırılamaz (539×660, punto 40); notla birlikte en kötü hâl İngilizce C₂ kartında %82 |
+
+Ölçüm: `LabFitTests` (216 vitrin metni + 144 kart metni, dört canvas
+boyutu × iki dil). Negatif kontroller: şerit 64'e döndü → fit testi
+düştü; not uzun bir metinle değiştirildi → kart testi düştü.
+
+## 15.8 Panel ERİŞİMİ ve geri tuşu
+
+Vitrine **profilden** giriliyor ("VİTRİNİ AÇ"). Panel bugün yalnızca
+`MainMenu` sahnesine kurulu ve bu bir **parametre**:
+`MyLabBuilder.Scenes`. Oyun içinden bir giriş eklenirse panel Game
+sahnesine de kurulur — "paneli aç" **asla sahne yüklemesi olarak
+yazılmaz** (`MyLabPanelTests.PanelAcmak_SahneYuklemiyor` bunu kapı
+yapıyor; 2d-3c/1'de defter tam bu yüzden oyunu terk ettiriyordu).
+
+Geri tuşu vitrinden **profile** döner, ana menü köküne değil: oyuncuyu
+geldiği yerden koparmamak için. Zincir `BackButtonHandler.HandleBackPress`
+içinde, ölçümü `BackButtonTests.VitrindenGeri_ProfileDoner`.
+
+## 15.9 Kurucu paneli KURULUŞTAN ÖNCE kapatır
+
+`MyLabBuilder` panel objesini oluşturur oluşturmaz `SetActive(false)`
+yapar, içeriği ondan sonra kurar. Gerekçe ölçümle bulundu: panel açık
+kalırsa `AspectRatioFitter` ve `LayoutGroup`'lar kurucunun yazdığı
+rect'leri kuruluş sırasında ezer ve sahne **sürülen** değerlerle
+kaydedilir (`Backdrop` sizeDelta y = 2629; kurucu 0 yazıyor). Sonuç:
+ikinci koşu temiz görünse bile **ilk koşu depodaki sahneyi aynen
+üretmez** ve `NexumValidation` kurucu sapması olarak FAIL verir.
+
+**Yeni bir panel kurucusu yazılırken aynı sıra geçerlidir.**
+
+## 15.10 Yeni şişe animasyonu ve "görüldü" kaydı
+
+Laboratuvarım açılınca **son ziyaretten beri eklenen** şişeler kısa bir
+"yerine oturma" hareketiyle gelir: yuva 36 birim yukarıdan ve 0,82
+ölçekten dinlenme konumuna oturur (`DOAnchorPos` + `DOScale`, süre
+`motion.durationMedium`, şişe başına gecikme `durationShort`, gecikme
+tavanı `durationLong` — 18 şişe birden gelse bile hareket bir saniyeyi
+aşmaz). **Tam ekran efekt, parlama, hale yoktur** (rütbe kutlamasıyla
+aynı ölçü kuralı, 12.x).
+
+**Her şişe YALNIZCA BİR KEZ oynar.** Kayıt `SaveData.seenCompounds`
+(`saveVersion` 6) ve mühür animasyon **başlarken** vurulur, bitişinde
+değil: oyuncu paneli hareketin ortasında kapatırsa şişe ikinci kez
+oynamamalı.
+
+**Bu kayıt ÜRETİM KAYDI DEĞİL.** Hangi bileşiğin üretildiğini yalnızca
+tarif defteri söyler (15.2); mühür listesi silinirse animasyon tekrar
+oynar, hiçbir bileşik üretilmemiş olmaz. 15.2'nin alan taraması
+(`CollectionTests.Kayitta_IkinciBirUretimKaydiYok`) `seen` geçen alanları
+da şüpheli sayar; bu iki alan **ad ad ve gerekçeli** muaf tutuldu ve
+muafiyetin bedeli bir ölçüm:
+`CollectionTests.GorulduKaydi_UretimKaydiDegil` mühürle üretimi iki yönde
+de ayırıyor. Yarın `seenProduced` gibi bir alan eklenirse tarama onu
+yakalamaya devam eder.
+
+**Göçte mevcut keşiflerin HEPSİ görüldü sayılır** — yoksa eski oyuncunun
+ilk açılışı 18 şişeyi birden oynatırdı (animasyon yağmuru). Göç adımı
+yalnızca bayrağı kurar (`seenBackfillDone = 0`); anlık görüntüyü
+`Collection.RunSeenBackfillOnce` alır ve `ProgressionBootstrap` onu
+**defter doldurmasından sonra** çağırır — tarif defteri, XP ve
+yıldızlarla aynı desen (kayıt katmanı hiçbir derlemeye bağlı değil).
+
+Ölçüm: `MyLabPanelTests.YeniSise_BirKezOynuyor` (hareket gerçekten var,
+dinlenme konumuna oturuyor, ikinci açılışta oynamıyor),
+`MyLabPanelTests.Goc_MevcutKesifler_AnimasyonsuzAciliyor`,
+`CollectionTests.Goc_MevcutKesifler_GorulduSayilir`,
+`CollectionTests.YeniKesif_BirKezYeniSayilir`.
+
+## 15.11 Hub bilgi satırı: üç eşit kart SIĞMIYOR
+
+2.4'te hub'a üçüncü bir bilgi girişi geldi (Laboratuvarım). İki düzen
+vardı ve seçim **ölçümle** yapıldı (`HubInfoRowTests`, 1080 canvas,
+etiket kutusu = kart − 2×(çerçeve kenarlığı 28 + tasarım payı 24) = kart
+− 104):
+
+| Düzen | Kart | ANSİKLOPEDİ | TARİF DEFTERİ | LABORATUVARIM / MY LAB |
+|---|---|---|---|---|
+| A — üç eşit kart | 317 | **%120** | **%132** | **%155** tr · %67 en |
+| B — iki kart + alt satır | 488 / 1000 | %66 | %73 | %37 tr · %16 en |
+
+Sınır %85. A düzeninde yalnızca yeni kart değil **mevcut ikisi de**
+taşıyor (ANSİKLOPEDİ ve TARİF DEFTERİ iki dilde de çevrilmemiş, yani
+İngilizcede de Türkçe metin ölçülüyor), yani üç eşit kart ancak puntoyu
+küçülterek ya da başlıkları kısaltarak kurulabilirdi. **B uygulandı:**
+bugünkü iki kart bilgi satırında kaldı, Laboratuvarım 1000 birimlik
+kendi satırında (`LabRow`, 170 birim).
+
+Dikey bütçe (ölçülen satır yığını, kök dolgusu hariç): bugünkü
+bayraklarla **1504**, hepsi açıkken **1708** — dolgu dahil 1624 / 1828,
+ikisi de 1920'nin altında, **kaydırma yok**. Kapı
+`MenuHubTests.GizliGirisBoslukBirakmiyor`.
+Kartın alt satırı vitrinin kendi sayısını gösterir
+(`hub.lab_status` → "8 / 18 bileşik"); sayı `Collection`'dan gelir, hub
+ikinci bir sayma kuralı yazmaz.
+
+Etiket iki dilde de aynı kutuda ölçüldü; sahnedeki hâli
+`MenuHubFitTests` dört canvas boyutunda, iki dilde ve **iki bayrak
+hâlinde** denetliyor.
+
+## 15.12 Geliştirici paneli: iki vitrin düğmesi
+
+Panelde (yalnız dev build, 2.3 eki) iki düğme var:
+
+- **"tüm bileşikleri keşfet"** — katalogdaki her tarifi
+  `RecipeBook.Discover` ile keşfedilmiş yapar. Defteri yazan tek kapı
+  yine `RecipeBook`; panel `discoveredRecipes` listesine elle dokunmaz.
+  **XP dağıtmaz:** tarif XP'si keşfin kendisinden değil
+  `GridManager`'ın ayrı `AwardRecipeDiscovery` çağrısından geliyor.
+  Bu, panelin yazdığı **tek ömür boyu kayıt** ve bilerek: vitrini
+  cihazda dolu görmek bugün oyunun tamamını oynamak demek.
+- **"görüldü bilgisini sıfırla"** — `Collection.ResetSeen`; mühür
+  listesini boşaltır, doldurma bayrağını AÇIK bırakır (yoksa doldurma
+  tekrar koşup kaydı hemen geri yazar ve düğme hiçbir şey yapmıyor gibi
+  görünürdü). Üretim kaydına dokunmaz.
+
+Ölçüm: `DevPanelTests.LabDugmeleri_XpVeCiftlikDefterineDokunmuyor`
+(XP, `levelXpGranted`, `quizXpAwarded`, `quizXpPaid`, `totalSynthesis`
+sabit; ikinci koşuda yineleme yok; mühür sıfırlama vitrini boşaltmıyor).

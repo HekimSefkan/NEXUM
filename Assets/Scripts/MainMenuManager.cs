@@ -13,6 +13,7 @@ public class MainMenuManager : MonoBehaviour
     public GameObject profilePanel;
     public GameObject settingsPanel; 
     public GameObject recipeBookPanel;   // tarif defteri (UIBuilder bağlar)
+    public GameObject myLabPanel;        // Laboratuvarım vitrini (UIBuilder bağlar)
 
     private GameObject currentPanel;
 
@@ -35,6 +36,7 @@ public class MainMenuManager : MonoBehaviour
         levelSelectionPanel.SetActive(false);
         encyclopediaPanel.SetActive(false);
         if (recipeBookPanel != null) recipeBookPanel.SetActive(false);
+        if (myLabPanel != null) myLabPanel.SetActive(false);
         howToPlayPanel.SetActive(false);
         profilePanel.SetActive(false);
         if(settingsPanel != null) settingsPanel.SetActive(false); 
@@ -118,6 +120,15 @@ public class MainMenuManager : MonoBehaviour
     public void OpenProfile() { SwitchPanel(profilePanel); }
     public void OpenSettingsPanel() { SwitchPanel(settingsPanel); }
     public void OpenRecipeBook() { SwitchPanel(recipeBookPanel); }
+
+    /// <summary>
+    /// Laboratuvarım vitrini (2.4). Profil panelinden açılıyor; SAHNE
+    /// YÜKLENMEZ, panel değişir.
+    /// </summary>
+    public void OpenMyLab() { SwitchPanel(myLabPanel); }
+
+    /// <summary>Vitrinde miyiz? (geri tuşu zinciri için)</summary>
+    public bool IsMyLabOpen { get { return myLabPanel != null && currentPanel == myLabPanel; } }
     
     public void BackToMainMenu() { SwitchPanel(mainMenuPanel); }
 

@@ -80,6 +80,13 @@ public static class NexumDeviceShot
 
         // 2.3: mentor seçici profilin ÜSTÜNDE açılır.
         public bool mentorSecici;
+
+        // 2.4: Laboratuvarım (koleksiyon vitrini).
+        //   0 yok, 1 DOLU vitrin (her bileşik üretilmiş), 2 BOŞ vitrin
+        public int lab;
+
+        /// <summary>Vitrin kaydırmasının oranı (0 en üst, 1 en dip).</summary>
+        public float labKaydirma;
     }
 
     public static readonly Ekran[] Ekranlar =
@@ -283,6 +290,32 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
                     profil = 2, mentorSecici = true },
 
+        // --- 2.4 Laboratuvarım: dolu raf, boş raf, alt raflar (ampuller
+        // 2. rafta duruyor, yani ilk karede görünüyorlar).
+        new Ekran { ad = "laboratuvarim-dolu", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MyLabPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel",
+                                   "SafeAreaRoot/LevelSelectionPanel", "SafeAreaRoot/MentorPickerPanel" },
+                    lab = 1 },
+
+        new Ekran { ad = "laboratuvarim-bos", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MyLabPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel",
+                                   "SafeAreaRoot/LevelSelectionPanel", "SafeAreaRoot/MentorPickerPanel" },
+                    lab = 2 },
+
+        new Ekran { ad = "laboratuvarim-alt-raflar", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MyLabPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel",
+                                   "SafeAreaRoot/LevelSelectionPanel", "SafeAreaRoot/MentorPickerPanel" },
+                    lab = 1, labKaydirma = 1f },
+
         new Ekran { ad = "duraklat-bilgi-kapali", scene = "Assets/Scenes/Game.unity",
                     ac = new[] { "PausePanel" },
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel",
@@ -318,15 +351,22 @@ public static class NexumDeviceShot
                 if (e.haritaYildiz) HaritaYildizlariniDoldur();
                 if (e.hub > 0) HubuDoldur(e.hub == 2);
                 if (e.profil > 0) ProfiliDoldur(e);
+                if (e.lab > 0) LaboratuvariDoldur(e);
                 if (e.kutlama) KutlamayiDoldur();
                 BilgiKartiniAyarla(canvasGo.transform, e.bilgiKartlariKapali);
 
                 string yol = $"{OutDir}/{e.ad}_{boy.x}x{boy.y}.png";
                 Ekran ekran = e;
                 Transform kok = canvasGo.transform;
-                System.Action son = ekran.profilKaydirma > 0f
-                    ? (System.Action)(() => ProfiliKaydir(kok, ekran.profilKaydirma))
-                    : null;
+                System.Action son = null;
+                if (ekran.profilKaydirma > 0f)
+                {
+                    son = () => PaneliKaydir(kok, "ProfilePanel", ekran.profilKaydirma);
+                }
+                else if (ekran.labKaydirma > 0f)
+                {
+                    son = () => PaneliKaydir(kok, "MyLabPanel", ekran.labKaydirma);
+                }
                 if (Cek(canvasGo, boy, yol, son)) alinan++;
             }
         }
@@ -647,20 +687,67 @@ public static class NexumDeviceShot
     }
 
     /// <summary>
+    /// LABORATUVARIM (2.4). Vitrin iki hâlde görüntüleniyor: DOLU (her
+    /// bileşiğin üreticilerinden biri keşfedilmiş) ve BOŞ (hiç keşif yok,
+    /// siluet yuvalar). Kayıt geçici: görüntü alındıktan sonra geri yüklenir.
+    ///
+    /// Keşif ELLE YAZILMAZ — katalogdaki tariflerden geçilir; vitrin
+    /// içeriğini de aynı yerden türettiği için görüntü her zaman bugünkü
+    /// tarif tablosunu gösterir.
+    /// </summary>
+    public static void LaboratuvariDoldur(Ekran e)
+    {
+        MyLabPanel panel = Object.FindObjectOfType<MyLabPanel>(true);
+        if (panel == null) { Debug.LogError($"{Tag}: MyLabPanel yok"); return; }
+
+        string yedek = SaveService.ExportRaw();
+        try
+        {
+            SaveService.ImportRaw(null);
+            SaveService.Data.recipeBackfillDone = 1;   // uydurma veri gelmesin
+
+            if (e.lab == 1)
+            {
+                RecipeCatalog catalog = RecipeCatalog.Load();
+                if (catalog == null) Debug.LogError($"{Tag}: RecipeCatalog yok");
+                else
+                {
+                    HashSet<string> gorulen = new HashSet<string>();
+                    foreach (RecipeCatalog.Entry kayit in catalog.entries)
+                    {
+                        if (gorulen.Add(kayit.productName)) RecipeBook.Discover(kayit.key);
+                    }
+                }
+            }
+
+            panel.Refresh();
+
+            Debug.Log($"{Tag}_LAB: senaryo={e.lab} uretilen={Collection.ProducedCount}/" +
+                      $"{Collection.TotalCount} kararsiz=" +
+                      string.Join(",", Collection.Slots().Where(x => x.unstable)
+                                                 .Select(x => x.tileName)));
+        }
+        finally
+        {
+            SaveService.ImportRaw(yedek);
+        }
+    }
+
+    /// <summary>
     /// Rozet duvarı viewport'un ALTINDA kalıyor (içerik ~4100 birim).
     /// Kaydırma elle yazılıyor çünkü edit mode'da ScrollRect'in kendi
     /// sürüklemesi yok; <c>ContentSizeFitter</c> süren rect'te
     /// <c>ForceRebuildLayoutImmediate</c> YASAK olduğu için yalnızca
     /// <c>anchoredPosition</c> yazılır.
     /// </summary>
-    private static void ProfiliKaydir(Transform canvas, float oran)
+    private static void PaneliKaydir(Transform canvas, string panel, float oran)
     {
         ScrollRect scroll = canvas.GetComponentsInChildren<ScrollRect>(true)
             .FirstOrDefault(sr => sr.transform.parent != null &&
-                                  sr.transform.parent.name == "ProfilePanel");
+                                  sr.transform.parent.name == panel);
         if (scroll == null || scroll.content == null || scroll.viewport == null)
         {
-            Debug.LogError($"{Tag}: ProfilePanel ScrollRect bulunamadi");
+            Debug.LogError($"{Tag}: {panel} ScrollRect bulunamadi");
             return;
         }
 
@@ -669,7 +756,7 @@ public static class NexumDeviceShot
         scroll.content.anchoredPosition =
             new Vector2(scroll.content.anchoredPosition.x, pay * Mathf.Clamp01(oran));
 
-        Debug.Log($"{Tag}_PROFIL_KAYDIRMA: oran={oran:F2} icerik={scroll.content.rect.height:F0} " +
+        Debug.Log($"{Tag}_KAYDIRMA: {panel} oran={oran:F2} icerik={scroll.content.rect.height:F0} " +
                   $"viewport={scroll.viewport.rect.height:F0} y={scroll.content.anchoredPosition.y:F0}");
     }
 

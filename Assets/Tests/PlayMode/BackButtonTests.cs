@@ -105,6 +105,41 @@ public class BackButtonTests
         Assert.IsTrue((bool)Prop(menu, "IsAtMainMenuRoot"), "Geri tuşu paneli kapatmadı");
     }
 
+    /// <summary>
+    /// 2.4: VİTRİNDEN GERİ, PROFİLE DÖNER — ana menüye değil. Vitrine
+    /// profilden giriliyor; kökü göstermek oyuncuyu geldiği yerden
+    /// koparırdı. Panel zincirine eklenmeyen her yeni panel bu testte
+    /// düşer (vitrin açıkken geri tuşu "çıkmak için tekrar bas"a düşerdi).
+    /// </summary>
+    [UnityTest]
+    public IEnumerator VitrindenGeri_ProfileDoner()
+    {
+        Call(menu, "OpenProfile");
+        yield return new WaitForSeconds(1f);
+
+        Call(menu, "OpenMyLab");
+        yield return new WaitForSeconds(1f);
+        Assert.IsTrue((bool)Prop(menu, "IsMyLabOpen"), "vitrin açılmadı");
+
+        bool quit = Back();
+        yield return new WaitForSeconds(1f);
+
+        object aktif = menu.GetType()
+            .GetField("currentPanel", BindingFlags.NonPublic | BindingFlags.Instance)
+            ?.GetValue(menu);
+        object profil = menu.GetType()
+            .GetField("profilePanel", BindingFlags.Public | BindingFlags.Instance)
+            ?.GetValue(menu);
+
+        Debug.Log($"{Tag}: vitrin acik -> geri -> panel={(aktif as GameObject)?.name} cikis={quit}");
+
+        Assert.IsFalse(quit, "panel kapanırken çıkış istenmemeli");
+        Assert.IsFalse((bool)Prop(menu, "IsMyLabOpen"), "geri tuşu vitrini kapatmadı");
+        Assert.IsFalse((bool)Prop(menu, "IsAtMainMenuRoot"),
+            "geri tuşu vitrinden ana menü köküne attı (profile dönmeliydi)");
+        Assert.AreSame(profil, aktif, "vitrinden geri profili açmadı");
+    }
+
     [UnityTest]
     public IEnumerator GecisSirasindaGeriTusuYokSayilir()
     {

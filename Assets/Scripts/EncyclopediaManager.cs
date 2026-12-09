@@ -82,7 +82,17 @@ public class EncyclopediaManager : MonoBehaviour
             : ReactionText.Equation(clickedElement.recipe, clickedElement.symbol);
         detailRecipeText.text = Loc.Format(CodeStrings.EncyclopediaSynthesis, recipeText);
         detailScoreText.text = $"Puan: {clickedElement.synthesisScore} | Silme: {clickedElement.jokerCost}";
-        detailDescText.text = clickedElement.description;
+        // KARARSIZ ARA URUN NOTU (2.4). Ayri bir metin kutusu acilmadi:
+        // kart iki sahnede kurulu (EncyclopediaDetail + ...Game) ve yeni bir
+        // obje iki kurucuya da eklenmek zorunda kalirdi. Not aciklamanin
+        // ALTINA ekleniyor; kaynagi katalogdaki tek bayrak.
+        string aciklama = clickedElement.description;
+        if (Collection.IsUnstable(clickedElement))
+        {
+            aciklama += System.Environment.NewLine + System.Environment.NewLine
+                        + Loc.Get(CodeStrings.LabUnstableNote);
+        }
+        detailDescText.text = aciklama;
 
         // Paneli görünür yap
         detailPanel.SetActive(true);

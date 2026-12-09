@@ -84,6 +84,15 @@ public static class NexumKitImport
         // yani "kullanilmayan sprite build'e girmez" kurali saglaniyor.
         "metal_frame_bronze", "metal_frame_silver",
         "metal_frame_gold", "metal_frame_gold_plus",
+
+        // 2.4 — Laboratuvarim vitrini. ALTISI DA KULLANILIYOR: uretilmis
+        // bilesik sise (kararsiz olanlar ampul), uretilmemis yuva siluet,
+        // her raf satirinin altinda tahta. Sivi sprite'lari DUZ BEYAZ ve
+        // renklerini TileLevelPalette veriyor; seviye basina ayri sise
+        // uretilmiyor.
+        "lab_shelf", "lab_slot_empty",
+        "lab_bottle_glass", "lab_bottle_liquid",
+        "lab_ampoule_glass", "lab_ampoule_liquid",
     };
 
     /// <summary>

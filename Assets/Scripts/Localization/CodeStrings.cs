@@ -79,6 +79,8 @@ public static class CodeStrings
     public const string HubRecipeStatus = "hub.recipe_status";
     public const string HubRecipeBook = "hub.recipe_book";
     public const string HubEncyclopedia = "hub.encyclopedia";
+    public const string HubMyLab = "hub.my_lab";
+    public const string HubLabStatus = "hub.lab_status";
     public const string HubSettings = "hub.settings";
     public const string HubHowToPlay = "hub.how_to_play";
     public const string HubMentor = "hub.mentor";
@@ -134,8 +136,23 @@ public static class CodeStrings
     /// <summary>Seri takviminin BOŞ durumu (Faz 3; bugün gizli).</summary>
     public const string ProfileStreakEmpty = "profile.streak_empty";
 
-    /// <summary>Laboratuvarım girişi (2.4; bugün gizli).</summary>
+    /// <summary>Laboratuvarım girişi ve panel başlığı (2.4). TEK ANAHTAR:
+    /// profildeki bölüm başlığı ile vitrinin başlığı aynı şeyi söylüyor.</summary>
     public const string ProfileLabTitle = "profile.lab_title";
+
+    // --- Laboratuvarım vitrini (2.4) --------------------------------------
+    public const string LabOpenButton = "lab.open_button";
+    public const string LabCounter = "lab.counter";
+    public const string LabRingValue = "lab.ring_value";
+    public const string LabShelfLevel = "lab.shelf_level";
+    public const string LabUnstableTag = "lab.unstable_tag";
+
+    /// <summary>
+    /// Kararsız ara ürünün ansiklopedi kartına eklenen TEK CÜMLE.
+    /// Kartın kendi açıklamasının ALTINA eklenir; ayrı bir metin kutusu
+    /// açılmadı, yoksa aynı not iki sahnede iki ayrı objeye bağlanırdı.
+    /// </summary>
+    public const string LabUnstableNote = "lab.unstable_note";
 
     // --- Kayıt ------------------------------------------------------------
     public const string RegNoMentorChosen = "registration.no_mentor_chosen";
@@ -263,6 +280,17 @@ public static class CodeStrings
         [RecipeBookCounter] = "{0} / {1} tepkime keşfedildi",
         [RecipeBookLockedSymbol] = "?",
         [RecipeBookRingValue] = "{0}/{1}",
+
+        // 2.4 vitrin. SAYACIN BIRIMI "bileşik": defterin sayacı "tepkime"
+        // sayıyor ve ikisi aynı ekranda olmasa da aynı dili konuşuyor;
+        // birim yazılmasaydı "8 / 18" iki farklı şeyi anlatırdı.
+        [LabOpenButton] = "VİTRİNİ AÇ",
+        [LabCounter] = "{0} / {1} bileşik üretildi",
+        [LabRingValue] = "{0}/{1}",
+        [LabShelfLevel] = "{0}. SEVİYE",
+        [LabUnstableTag] = "KARARSIZ ARA ÜRÜN",
+        [LabUnstableNote] = "Kararsız ara ürün: gerçekte yalnızca çok kısa süre " +
+                            "var olabilir, şişede saklanamaz.",
         [RecipeBookButtonLabel] = "TARİF DEFTERİ",
 
         [MenuPlay] = "OYNA",
@@ -278,6 +306,8 @@ public static class CodeStrings
         [HubRecipeStatus] = "{0} / {1} tepkime",
         [HubRecipeBook] = "TARİF DEFTERİ",
         [HubEncyclopedia] = "ANSİKLOPEDİ",
+        [HubMyLab] = "LABORATUVARIM",
+        [HubLabStatus] = "{0} / {1} bileşik",
         [HubSettings] = "Ayarlar",
         [HubHowToPlay] = "Nasıl Oynanır",
         [HubMentor] = "Mentor",

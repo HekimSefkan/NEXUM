@@ -1,4 +1,4 @@
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+﻿#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -150,6 +150,55 @@ public static class DevPanel
         Debug.Log($"{Tag}: rozet {anahtar} -> {Badges.IsEarned(anahtar)}");
     }
 
+    /// <summary>
+    /// LABORATUVARIM: katalogdaki her tarifi keşfedilmiş yapar (vitrin
+    /// dolar). Yeni keşif sayısını döndürür.
+    ///
+    /// <b>XP'YE VE ÇİFTLİK DEFTERLERİNE DOKUNMAZ.</b> Tarif XP'si keşfin
+    /// KENDİSİNDEN değil, <c>GridManager</c>'ın birleşme yolundaki ayrı
+    /// <c>ProgressionService.AwardRecipeDiscovery</c> çağrısından geliyor;
+    /// <c>RecipeBook.Discover</c> yalnızca defteri yazar ve olayını duyurur
+    /// (üretimde o olayın abonesi yok). Geriye dönük XP hesabı tarif
+    /// SAYISINI okur ama kendi bayrağıyla bir kez koşmuş olur.
+    ///
+    /// Defteri yazan TEK KAPI yine <c>RecipeBook.Discover</c>: panel
+    /// <c>discoveredRecipes</c> listesine elle dokunmaz, yoksa keşif
+    /// kuralının (yineleme yok, olay bir kez) ikinci bir kaynağı olurdu.
+    /// Bu, panelin yazdığı tek ömür boyu kayıttır ve bilerek: vitrini
+    /// cihazda dolu görmek bugün oyunun tamamını oynamak demek.
+    /// </summary>
+    public static int TumBilesikleriKesfet()
+    {
+        RecipeCatalog catalog = RecipeCatalog.Load();
+        if (catalog == null) return 0;
+
+        int yeni = 0;
+        foreach (RecipeCatalog.Entry e in catalog.entries)
+        {
+            if (RecipeBook.Discover(e.key)) yeni++;
+        }
+
+        Yaz();
+        Debug.Log($"{Tag}: {yeni} yeni tarif kesfedildi -> " +
+                  $"defter {RecipeBook.DiscoveredCount}/{RecipeBook.TotalCount}, " +
+                  $"vitrin {Collection.ProducedCount}/{Collection.TotalCount}");
+        return yeni;
+    }
+
+    /// <summary>
+    /// LABORATUVARIM: "görüldü" kaydını siler, yani yeni şişe animasyonu
+    /// bütün dolu şişeler için tekrar oynar. ÜRETİM KAYDINA DOKUNMAZ —
+    /// hangi bileşiğin üretildiğini tarif defteri söylüyor ve o yerinde
+    /// kalır (<c>Collection.ResetSeen</c>).
+    /// </summary>
+    public static void GorulduKaydiniSifirla()
+    {
+        Collection.ResetSeen();
+        Yaz();
+        Debug.Log($"{Tag}: goruldu kaydi sifirlandi -> " +
+                  $"{Collection.ProducedCount} sise yeniden oynayacak");
+    }
+
     /// <summary>Rütbe kutlaması bir daha gösterilsin.</summary>
     public static void KutlamayiSifirla()
     {
@@ -264,6 +313,7 @@ public static class DevPanel
             BolumBolumu();
             YildizBolumu();
             RozetBolumu();
+            LabBolumu();
             SifirlaBolumu();
 
             GUILayout.Space(12f);
@@ -402,6 +452,22 @@ public static class DevPanel
 
                 DevPanel.RozetAyarla(b.key, yeni);
             }
+            Cizgi();
+        }
+
+        private static void LabBolumu()
+        {
+            GUILayout.Label($"LABORATUVARIM (vitrin {Collection.ProducedCount}/" +
+                            $"{Collection.TotalCount}, " +
+                            $"gösterilmiş {SaveService.Data.seenCompounds.Count})");
+
+            if (GUILayout.Button("tüm bileşikleri keşfet", GUILayout.Height(44f)))
+                DevPanel.TumBilesikleriKesfet();
+
+            if (GUILayout.Button("görüldü bilgisini sıfırla (animasyon tekrar oynar)",
+                                 GUILayout.Height(44f)))
+                DevPanel.GorulduKaydiniSifirla();
+
             Cizgi();
         }
 

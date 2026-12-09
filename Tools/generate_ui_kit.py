@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "Tools", "ui-kit")
 THEME = os.path.join(ROOT, "Assets", "Data", "Theme", "NexumTheme.asset")
 THEME_CS = os.path.join(ROOT, "Assets", "Scripts", "Theme", "NexumTheme.cs")
+TILE_LEVEL_CS = os.path.join(ROOT, "Assets", "Scripts", "Core", "TileLevelPalette.cs")
 
 SS = 4          # superornekleme carpani
 CLEAR = (0, 0, 0, 0)
@@ -70,6 +71,31 @@ def load_palette():
 
 
 PAL = load_palette()
+
+
+def load_tile_level_roles():
+    """Seviye -> palet rolu: TEK KAYNAK TileLevelPalette.cs.
+
+    Merdivenin rengi onceden BU DOSYADA yaziliydi. Vitrin (2.4) ayni rengi
+    calisma zamaninda istedigi icin tablo C# tarafina tasindi; burada
+    ayristirilir. Rol adi paletle eslesmiyorsa sessizce gecilmez.
+    """
+    s = open(TILE_LEVEL_CS, encoding="utf-8").read()
+    m = re.search(r"string\[\]\s+Roles\s*=\s*\{(.*?)\};", s, re.S)
+    if not m:
+        raise SystemExit("TileLevelPalette.cs icinde Roles dizisi bulunamadi")
+
+    roller = re.findall(r'"(\w+)"', m.group(1))
+    if not roller:
+        raise SystemExit("TileLevelPalette.cs Roles dizisi bos")
+
+    eksik = [r for r in roller if r not in PAL]
+    if eksik:
+        raise SystemExit("TileLevelPalette.cs rolu paletle eslesmiyor: %s"
+                         % ", ".join(eksik))
+
+    print("seviye renkleri TileLevelPalette.cs'ten: %s" % ", ".join(roller))
+    return dict((i + 1, r) for i, r in enumerate(roller))
 
 
 def rgba(name, alpha=1.0):
@@ -631,12 +657,24 @@ TILE_CORE_L = 0.105                                       # ic alan (sabit)
 TILE_EMPTY_L = 0.005                                      # bos hucre kuyusu
 TILE_WHITE_MAX_L = 0.183                                  # beyaz 4,5:1 tavani
 
+# Seviye -> palet rolu BURADA YAZILI DEGIL. 2.4'te laboratuvar vitrinindeki
+# sisenin sivisi ayni rengi tasiyor, yani renk calisma zamaninda da gerekli;
+# tablo Assets/Scripts/Core/TileLevelPalette.cs'e tasindi ve buradan OKUNUYOR
+# (ayni yon NexumTheme.cs icin zaten gecerliydi). Degerler degismedi.
+TILE_LEVEL_ROLES = load_tile_level_roles()
+
 TILE_LEVELS = {
-    1: dict(notch=0, border=7,  sheen=0.10, hue="textSecondary", material="mat"),
-    2: dict(notch=1, border=8,  sheen=0.22, hue="primary",       material="fircalanmis"),
-    3: dict(notch=2, border=9,  sheen=0.34, hue="secondary",     material="fircalanmis"),
-    4: dict(notch=3, border=11, sheen=0.48, hue="warning",       material="parlak"),
+    1: dict(notch=0, border=7,  sheen=0.10, hue=TILE_LEVEL_ROLES.get(1), material="mat"),
+    2: dict(notch=1, border=8,  sheen=0.22, hue=TILE_LEVEL_ROLES.get(2), material="fircalanmis"),
+    3: dict(notch=2, border=9,  sheen=0.34, hue=TILE_LEVEL_ROLES.get(3), material="fircalanmis"),
+    4: dict(notch=3, border=11, sheen=0.48, hue=TILE_LEVEL_ROLES.get(4), material="parlak"),
 }
+
+# Tablonun iki yani ayni seviyelerden olusmali: C# tarafina besinci bir rol
+# eklenip uretec guncellenmezse .get(5) hic sorulmaz ve sapma SESSIZ kalirdi.
+if sorted(TILE_LEVEL_ROLES) != sorted(TILE_LEVELS):
+    raise SystemExit("TileLevelPalette.cs %d seviye tanimliyor, uretec %d bekliyor"
+                     % (len(TILE_LEVEL_ROLES), len(TILE_LEVELS)))
 
 TILE_CORE = hedefe_cek(PAL["cardBackground"], TILE_CORE_L)
 TILE_EMPTY = hedefe_cek(PAL["cardBackground"], TILE_EMPTY_L)
@@ -894,6 +932,364 @@ def uret_taslar(manifest):
     print("taslar: %d sprite -> %s" % (len(kayit), klasor))
 
 
+
+# ======================================================================
+# LABORATUVARIM VITRINI (2.4) - raf, sise, ampul, bos yuva
+# ======================================================================
+# YENI GORSEL DIL ACILMADI: pah olcusu, kenarlik kalinligi ve bezel Metal
+# kitinin (varyant C) kendi degerlerinden gelir; plaka ve bos yuva
+# renkleri TASIN kalibre edilmis degerlerini (TILE_CORE / TILE_EMPTY)
+# paylasir.
+#
+# SIVI AYRI BIR SPRITE ve DUZ BEYAZ cizilir: rengi calisma zamaninda
+# Image.color ile verilir ve TileLevelPalette'ten gelir (seviye renginin
+# tek kaynagi). Boylece seviye basina ayri sise sprite'i uretmek
+# gerekmiyor ve renk iki yerde tanimlanmiyor.
+#
+# SISE ve AMPUL AYNI KUTUDA, AYNI GOVDEDE ve AYNI PLAKADA: raf hizasi ve
+# formul etiketinin yeri tur degistirince KAYMAZ. Ayrim USTTE:
+#   sise  -> metal kapak (acilip kapanabilir)
+#   ampul -> cekilip muhurlenmis cam uc + muhur bilezigi, KAPAK YOK
+# Renk tek basina ayirt edici degil (tas dilindeki kural): ucun silueti
+# ve yuvadaki "kararsiz ara urun" etiketi iki ayri sinyaldir.
+
+VITRIN_SLOT = (240, 320)       # birim: yuvanin grafik alani
+
+# KAYNAK OLCUSU 1,5x BIRIM (360x480), 2x DEGIL.
+#
+# Doku import kurali maxTextureSize'i "en buyuk kullanimin 1,5 kati" ile
+# baglar ve kit sprite'larinda bu deger 512. 2x (480x640) kaynak 512'yi
+# ASARDI: ayar kaynagi kisitlar, validator uyarirdi. 1,5x hem 512'nin
+# altinda kalir hem de en genis ekranda (1440) hala KUCULTME olur:
+# 240 birim orada 320 piksel, kaynak 360.
+VITRIN_OUT = (360, 480)
+
+V_BODY = (40, 200, 108, 310)   # sise govdesi: x0, x1, y0, y1
+V_BODY_CHAMFER = 16
+
+# AMPUL GOVDESI DAHA DAR. Ilk denemede sise govdesiyle ayniydi ve dar
+# boyunla arasindaki omuz neredeyse yatay bir kama oluyordu: huni ya da
+# mum gibi okunuyordu (on izlemede goruldu). Ampul gercekten de ince
+# govdeli bir kaptir; dar govde hem dogru hem okunur.
+V_AMP_BODY = (64, 176, 116, 310)
+V_AMP_BODY_CHAMFER = 12
+
+V_CAP = (84, 156, 0, 34)       # sise kapagi (metal)
+V_NECK = (98, 142, 30, 72)     # sise boynu
+
+# Ampulun ustu: cekilip ERITILEREK KAPATILMIS cam. Sivri bir uc degil,
+# DUZ ve dar bir kutuk — kapatilmis olmanin okunabilir isareti bu.
+V_TIP_X = (116, 124)           # kutugun genisligi (duz tepe)
+V_TIP_TOP_Y = 14
+V_AMP_NECK_X = (108, 132)      # boyun
+V_AMP_TAPER_Y = 46             # boyun -> kutuk gecisi
+V_AMP_NECK_Y = 92              # boynun omuza baglandigi yer
+
+V_LIQUID_TOP = 136             # sise doluluk cizgisi
+V_AMP_LIQUID_TOP = 142         # ampul (govdesi daha asagida basliyor)
+V_LIQUID_BOTTOM = 308
+
+# Plaka: formul TMP etiketinin zemini. DIKEY YERI IKISINDE DE AYNI, yani
+# vitrinde formul satiri tur degistirince kaymiyor; yalnizca genislik
+# govdeye uyuyor. Kurucu etiket kutusunu buradan alir.
+V_PLATE = (56, 184, 188, 258)
+V_AMP_PLATE = (76, 164, 188, 258)
+V_PLATE_CHAMFER = 8
+
+V_SHELF = (420, 48)
+
+
+def _vs(x):
+    """Birim -> cizim pikseli (SS kati)."""
+    return int(round(x * SS))
+
+
+def vitrin_govdesi(kind):
+    """Turun govde dikdortgeni ve pah olcusu."""
+    if kind == "bottle":
+        return V_BODY, V_BODY_CHAMFER
+    return V_AMP_BODY, V_AMP_BODY_CHAMFER
+
+
+def vitrin_plakasi(kind):
+    """Turun formul plakasi (birim). Kurucu TMP kutusunu buradan olcer."""
+    return V_PLATE if kind == "bottle" else V_AMP_PLATE
+
+
+def vitrin_silueti(kind):
+    """Cam govdenin TEK PARCA konturu (birim koordinat).
+
+    Tek polygon olmasi onemli: kontur `outline` ile tek seferde cizilince
+    boyun/omuz birlesme yerlerinde ic dikis cizgisi olusmuyor.
+    """
+    (bx0, bx1, by0, by1), c = vitrin_govdesi(kind)
+    govde_sag = [(bx1, by0), (bx1, by1 - c), (bx1 - c, by1)]
+    govde_sol = [(bx0 + c, by1), (bx0, by1 - c), (bx0, by0)]
+
+    if kind == "bottle":
+        nx0, nx1, ny0, ny1 = V_NECK
+        ust = [(nx0, ny0), (nx1, ny0), (nx1, ny1)]
+        kapanis = [(nx0, ny1)]
+    else:
+        tx0, tx1 = V_TIP_X
+        nx0, nx1 = V_AMP_NECK_X
+        ust = [(tx0, V_TIP_TOP_Y), (tx1, V_TIP_TOP_Y),
+               (nx1, V_AMP_TAPER_Y), (nx1, V_AMP_NECK_Y)]
+        kapanis = [(nx0, V_AMP_NECK_Y), (nx0, V_AMP_TAPER_Y)]
+
+    return ust + govde_sag + govde_sol + kapanis
+
+
+def _v_mask(W, H, pts, outline_px=0):
+    """Verilen konturun dolgu ya da kontur maskesi (L kanali)."""
+    m = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(m)
+    nokta = [(_vs(x), _vs(y)) for x, y in pts]
+    if outline_px > 0:
+        d.polygon(nokta, fill=0, outline=255, width=outline_px)
+    else:
+        d.polygon(nokta, fill=255)
+    return m
+
+
+def _v_liquid_mask(W, H, kind):
+    """Sivi: govdenin IC maskesinin doluluk cizgisi altinda kalan kismi."""
+    bw = max(1, int(VARIANTS["C"]["border"] * SS))
+    (x0, x1, y0, y1), c = vitrin_govdesi(kind)
+
+    ic = Image.new("L", (W, H), 0)
+    ic.paste(inner_mask(_vs(x1 - x0), _vs(y1 - y0), 0, _vs(c), bw),
+             (_vs(x0), _vs(y0)))
+
+    ust = V_LIQUID_TOP if kind == "bottle" else V_AMP_LIQUID_TOP
+    bant = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(bant).rectangle([0, _vs(ust), W, _vs(V_LIQUID_BOTTOM)], fill=255)
+    return Image.composite(ic, Image.new("L", (W, H), 0), bant)
+
+
+def _v_cikti(img):
+    return img.resize(VITRIN_OUT, Image.LANCZOS)
+
+
+def vitrin_sivi(kind):
+    """Sivi sprite'i: DUZ BEYAZ, alfa 255.
+
+    Neden duz: calisma zamaninda Image.color ile boyaniyor, yani ciktiya
+    tam olarak TileLevelPalette.Of(level) rengi dusuyor. Icine parlaklik
+    gecisi konsaydi "sivinin rengi seviye rengidir" iddiasi olculemez
+    olurdu (hangi piksel?). Menisk ve cam parlamasi CAM sprite'indedir.
+    """
+    W, H = _vs(VITRIN_SLOT[0]), _vs(VITRIN_SLOT[1])
+    img = Image.new("RGBA", (W, H), (255, 255, 255, 0))
+    img.putalpha(_v_liquid_mask(W, H, kind))
+    return _v_cikti(img)
+
+
+def vitrin_cam(kind):
+    """Cam sprite'i: kontur, kapak/muhur, menisk, parlama ve plaka.
+
+    Govdenin ici SAYDAM kalir (sivi arkadan gorunur); yalnizca PLAKA
+    opaktir, cunku formul TMP etiketi onun uzerine biniyor ve beyaz
+    metnin kontrasti sivinin rengine BAGLI OLMAMALI. Plaka rengi tasin
+    ic alani ile ayni (TILE_CORE): o deger beyaz icin 4,5:1 tavanina gore
+    kalibre edilmisti.
+    """
+    v = VARIANTS["C"]
+    W, H = _vs(VITRIN_SLOT[0]), _vs(VITRIN_SLOT[1])
+    bw = max(1, int(v["border"] * SS))
+
+    pts = vitrin_silueti(kind)
+    siluet = _v_mask(W, H, pts)
+    kontur = _v_mask(W, H, pts, outline_px=bw)
+
+    img = Image.new("RGBA", (W, H), CLEAR)
+
+    # --- dis parilti (kitin kendi degerleri)
+    g = glow(siluet, v["glow_radius"] * SS, v["glow"])
+    g = Image.composite(Image.new("L", (W, H), 0), g, siluet)
+    kat = Image.new("RGBA", (W, H), PAL["secondary"] + (0,))
+    kat.putalpha(g.point(lambda x: min(255, int(x * 0.55))))
+    img = Image.alpha_composite(img, kat)
+
+    # --- cam govde: cok sonuk dolgu (bos sise de cam gibi okunsun)
+    kat = Image.new("RGBA", (W, H), PAL["secondary"] + (0,))
+    kat.putalpha(siluet.point(lambda x: int(x * 0.10)))
+    img = Image.alpha_composite(img, kat)
+
+    # --- menisk: sivinin ust yuzeyi (sivi sprite'i duz oldugu icin BURADA)
+    dolu = V_LIQUID_TOP if kind == "bottle" else V_AMP_LIQUID_TOP
+    menisk = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(menisk).rectangle([0, _vs(dolu - 2), W, _vs(dolu + 2)], fill=255)
+    menisk = Image.composite(menisk, Image.new("L", (W, H), 0), siluet)
+    kat = Image.new("RGBA", (W, H), (255, 255, 255, 0))
+    kat.putalpha(menisk.point(lambda x: int(x * 0.55)))
+    img = Image.alpha_composite(img, kat)
+
+    # --- cam parlamasi: sol ic kenarda dikey serit
+    (x0, x1, y0, y1), _ = vitrin_govdesi(kind)
+    parlama = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(parlama).rectangle(
+        [_vs(x0 + 18), _vs(y0 + 16), _vs(x0 + 30), _vs(y1 - 36)], fill=255)
+    parlama = Image.composite(parlama, Image.new("L", (W, H), 0), siluet)
+    parlama = parlama.filter(ImageFilter.GaussianBlur(3 * SS))
+    kat = Image.new("RGBA", (W, H), (255, 255, 255, 0))
+    kat.putalpha(parlama.point(lambda x: int(x * 0.45)))
+    img = Image.alpha_composite(img, kat)
+
+    # --- cam konturu
+    kat = Image.new("RGBA", (W, H), PAL["secondary"] + (0,))
+    kat.putalpha(kontur.point(lambda x: int(x * 0.92)))
+    img = Image.alpha_composite(img, kat)
+
+    # --- ust: SISEDE metal kapak, AMPULDE hic metal yok.
+    #
+    # Ampule once gumus bir muhur bilezigi konmustu; on izlemede cam ucun
+    # ustunde duran bir mum fitili gibi okundu. Asil isaret zaten
+    # METALIN YOKLUGU: sise acilip kapanabilir (kapak), ampul eritilerek
+    # KAPATILMIS (cekilmis cam kutuk, kapak yok). Ucun tepesine erimis
+    # camin parlamasi konuyor.
+    d = ImageDraw.Draw(img)
+    if kind == "bottle":
+        gumus = PAL["metalSilver"]
+        cx0, cx1, cy0, cy1 = V_CAP
+        orta = (cy0 + cy1) / 2.0
+        d.rectangle([_vs(cx0), _vs(cy0), _vs(cx1), _vs(orta)],
+                    fill=mix(gumus, (255, 255, 255), 0.45) + (255,))
+        d.rectangle([_vs(cx0), _vs(orta), _vs(cx1), _vs(cy1)],
+                    fill=mix(gumus, (0, 0, 0), 0.35) + (255,))
+    else:
+        tx0, tx1 = V_TIP_X
+        d.rectangle([_vs(tx0), _vs(V_TIP_TOP_Y), _vs(tx1), _vs(V_TIP_TOP_Y + 5)],
+                    fill=(255, 255, 255, 215))
+
+    # --- PLAKA: formulun zemini (opak, tasin ic alaniyla ayni renk)
+    px0, px1, py0, py1 = vitrin_plakasi(kind)
+    plaka = Image.new("L", (W, H), 0)
+    plaka.paste(body_mask(_vs(px1 - px0), _vs(py1 - py0), 0, _vs(V_PLATE_CHAMFER)),
+                (_vs(px0), _vs(py0)))
+    kat = Image.new("RGBA", (W, H), TILE_CORE + (0,))
+    kat.putalpha(plaka)
+    img = Image.alpha_composite(img, kat)
+
+    plakaKenar = Image.new("L", (W, H), 0)
+    plakaKenar.paste(ring_mask(_vs(px1 - px0), _vs(py1 - py0), 0,
+                               _vs(V_PLATE_CHAMFER), max(1, bw // 2)),
+                     (_vs(px0), _vs(py0)))
+    kat = Image.new("RGBA", (W, H), PAL["secondary"] + (0,))
+    kat.putalpha(plakaKenar.point(lambda x: int(x * 0.70)))
+    img = Image.alpha_composite(img, kat)
+
+    return _v_cikti(img)
+
+
+def vitrin_bos_yuva():
+    """Uretilmemis bilesigin yuvasi: SILUET. Formul YOK (kesfi bozmasin).
+
+    Siluet sisenin kendi konturu; dolgu rengi tasin BOS HUCRE kuyusuyla
+    ayni (TILE_EMPTY), kontur sonuk metin rolunde (textMuted). Boylece
+    "burasi dolacak" denir, ne ile dolacagi soylenmez — defterin
+    "? + ? -> ?" diliyle ayni.
+    """
+    W, H = _vs(VITRIN_SLOT[0]), _vs(VITRIN_SLOT[1])
+    pts = vitrin_silueti("bottle")
+    siluet = _v_mask(W, H, pts)
+    bw = max(1, int(VARIANTS["C"]["border"] * SS) // 2)
+    kontur = _v_mask(W, H, pts, outline_px=bw)
+
+    img = Image.new("RGBA", (W, H), CLEAR)
+
+    kat = Image.new("RGBA", (W, H), TILE_EMPTY + (0,))
+    kat.putalpha(siluet.point(lambda x: int(x * 0.92)))
+    img = Image.alpha_composite(img, kat)
+
+    # Kontur TAM OPAK: ilk denemede 0,80 alfa ile textMuted, koyu dolgunun
+    # uzerinde kaybolmustu ve yuva "delik" gibi okunuyordu (on izlemede
+    # olculdu). Yuva bos ama VAR; sinirini gostermesi gerekiyor.
+    kat = Image.new("RGBA", (W, H), PAL["textMuted"] + (0,))
+    kat.putalpha(kontur)
+    img = Image.alpha_composite(img, kat)
+
+    return _v_cikti(img)
+
+
+def vitrin_raf(variant):
+    """Raf tahtasi: 9-slice, YATAYDA gerilir.
+
+    Kitin kendi cercevesinden turetilir; uzerine iki serit eklenir: ustte
+    isik alan raf YUZEYI, altta on dudak golgesi. Ikisi de KENAR
+    SERIDINDE kalir, yani gerilince bozulmaz.
+    """
+    w, h = V_SHELF
+    img = frame(w, h, variant, "normal", role="ghost", fill_role="panelBackground")
+
+    v = VARIANTS[variant]
+    bw = max(1, int(v["border"]))
+    ic = inner_mask(w, h, 0, v["corner_size"], bw)
+
+    yuzey = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(yuzey).rectangle([0, bw, w, bw + 3], fill=255)
+    yuzey = Image.composite(yuzey, Image.new("L", (w, h), 0), ic)
+    kat = Image.new("RGBA", (w, h), PAL["secondary"] + (0,))
+    kat.putalpha(yuzey.point(lambda x: int(x * 0.55)))
+    img = Image.alpha_composite(img, kat)
+
+    dudak = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(dudak).rectangle([0, h - bw - 5, w, h - bw], fill=255)
+    dudak = Image.composite(dudak, Image.new("L", (w, h), 0), ic)
+    kat = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    kat.putalpha(dudak.point(lambda x: int(x * 0.45)))
+    img = Image.alpha_composite(img, kat)
+
+    return img
+
+
+def uret_vitrin(variant, klasor, kayit, manifest):
+    """Vitrin sprite'larini uretir ve manifest kaydina yazar."""
+    boy = list(VITRIN_OUT)
+
+    for kind, ad in (("bottle", "lab_bottle"), ("ampoule", "lab_ampoule")):
+        vitrin_cam(kind).save(os.path.join(klasor, ad + "_glass.png"))
+        kayit[ad + "_glass.png"] = {
+            "tip": "sabit", "boyut": boy, "border": [0, 0, 0, 0], "tur": kind,
+        }
+        vitrin_sivi(kind).save(os.path.join(klasor, ad + "_liquid.png"))
+        kayit[ad + "_liquid.png"] = {
+            "tip": "sabit", "boyut": boy, "border": [0, 0, 0, 0], "tur": kind,
+            "not": "DUZ BEYAZ; rengini calisma zamaninda TileLevelPalette verir",
+        }
+
+    vitrin_bos_yuva().save(os.path.join(klasor, "lab_slot_empty.png"))
+    kayit["lab_slot_empty.png"] = {"tip": "sabit", "boyut": boy, "border": [0, 0, 0, 0]}
+
+    vitrin_raf(variant).save(os.path.join(klasor, "lab_shelf.png"))
+    pay = border_payi(variant, V_SHELF[0], V_SHELF[1])
+    kayit["lab_shelf.png"] = {"tip": "9slice", "boyut": list(V_SHELF), "border": [pay] * 4}
+
+    # GEOMETRI MANIFESTE YAZILIR. Formul etiketinin yeri cizimin icinde
+    # tanimli; kurucu ayni sayilari ELLE yazsaydi plaka kaydiginda etiket
+    # yerinde kalirdi. Olculer BIRIM (yuva kutusu VITRIN_SLOT olcusunde
+    # cizildiginde gecerli); kurucu kendi yuva olcusune oranlar.
+    manifest["vitrin"] = {
+        "aciklama": "Laboratuvarim vitrini (2.4): raf, sise, ampul, bos yuva. "
+                    "Sivi AYRI sprite ve duz beyaz; rengini calisma zamaninda "
+                    "TileLevelPalette verir. Sise ve ampul ayni kutuda, plakanin "
+                    "DIKEY yeri ayni.",
+        "yuva": list(VITRIN_SLOT),
+        "kaynak": list(VITRIN_OUT),
+        "plaka": {
+            "bottle": list(V_PLATE),
+            "ampoule": list(V_AMP_PLATE),
+        },
+        "govde": {
+            "bottle": list(V_BODY),
+            "ampoule": list(V_AMP_BODY),
+        },
+        "raf": list(V_SHELF),
+    }
+
+    return 6
+
+
 def uret():
     manifest = {"varyantlar": {}, "not": "border = [sol, alt, sag, ust] (Unity spriteBorder sirasi)"}
 
@@ -949,6 +1345,9 @@ def uret():
                 "border": [mpay] * 4, "malzeme": rol, "durum": durum,
             }
 
+        # --- laboratuvar vitrini (2.4): raf, sise, ampul, bos yuva
+        uret_vitrin(vk, klasor, kayit["sprites"], manifest)
+
         img = ring(256, vk)
         img.save(os.path.join(klasor, "ring_progress.png"))
         kayit["sprites"]["ring_progress.png"] = {"tip": "sabit", "boyut": [256, 256], "border": [0, 0, 0, 0]}
@@ -987,7 +1386,9 @@ def uret():
             if k not in manifest:
                 manifest[k] = v
 
-    with open(yol, "w", encoding="utf-8") as f:
+    # LF ile yazilir (depo kurali, .gitattributes). Varsayilan metin modu
+    # Windows'ta CRLF yaziyor ve manifest her koshuda "degismis" gorunuyordu.
+    with open(yol, "w", encoding="utf-8", newline=chr(10)) as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     print("manifest: %s" % os.path.join(OUT, "manifest.json"))
     return manifest

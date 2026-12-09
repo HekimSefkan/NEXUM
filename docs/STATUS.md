@@ -1,12 +1,12 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 7 Aralık 2026 · **Dal:** `profile` (Faz 2 / 2.3, PR #35 açık — birleştirilmedi)
+**Tarih:** 9 Aralık 2026 · **Dal:** `my-lab` (Faz 2 / 2.4)
 
-> **FAZ 2 / 2.3 — PROFİL PANELİ İLERLEME MERKEZİ OLDU (açık PR).**
+> **FAZ 2 / 2.3 — PROFİL PANELİ İLERLEME MERKEZİ OLDU (PR #35 birleşti).**
 > Kimlik kartında rütbe + kesin XP + rütbeye göre metal çerçeve,
 > istatistiklerin altında paydası olan ikisine halka, dört kazanılabilir
 > rozetin duvarı, mentor bölümü ve "Mentoru Değiştir" seçici. Seri
-> takvimi (Faz 3) ve Laboratuvarım (2.4) **kurulu ama GİZLİ**.
+> takvimi (Faz 3) **kurulu ama GİZLİ**; Laboratuvarım 2.4'te AÇILDI.
 >
 > **RÜTBE TEK KAYNAK.** `RankDisplay` — ana menü şeridi, kimlik kartı ve
 > kutlama paneli üçü de onu çağırıyor. Ölçüm iki parçalı: aynı XP'de
@@ -23,8 +23,60 @@
 > göç GEREKMİYOR, çünkü varsayılan ad kayda hiç yazılmıyor (sözlükten
 > okunuyor). Oyuncunun yazdığı bir ada dokunulmadı.
 >
-> **HAMLE SINIRLARI HÂLÂ ONAY BEKLİYOR** (2.2'den devir):
-> 8 · 11 · 16 · 37 · 30 · 38 · 43.
+> **HAMLE SINIRLARI 8 ARALIK 2026'DA ONAYLANDI** (2.2'den devredilen
+> son madde): 8 · 11 · 16 · 37 · 30 · 38 · 43.
+
+> **FAZ 2 / 2.4 — LABORATUVARIM AÇILDI (koleksiyon vitrini).**
+> Profilde "VİTRİNİ AÇ"; raflarda oyuncunun ÜRETTİĞİ 18 bileşik, dört
+> seviye rafı, üstte "{n} / 18 bileşik üretildi" sayacı ve halka.
+> Dolu şişeye dokunmak ansiklopedi kartını açar, geri tuşu profile
+> döner. `HubFeatures.Lab` artık açık.
+>
+> **İÇERİK TEK KAYNAK.** Liste elle yazılmaz: koleksiyon
+> `RecipeCatalog`'un ÜRÜNLERİ (temel elementler yok), "üretildi" bilgisi
+> ise tarif defterinin keşif kaydı — **ikinci bir kayıt alanı yok** ve
+> kayıt alanlarını tarayan bir test bunu kapı yapıyor. Mevcut oyuncuda
+> defterin geriye dönük doldurması ne verdiyse vitrin onu gösterir.
+>
+> **KARARSIZ ARA ÜRÜNLER: NH · C₂ · Fe₂** (8 Aralık 2026 kararı,
+> başka taş eklenmez/çıkarılmaz). Vitrinde KALIYORLAR — oyuncu onları
+> gerçekten üretti — ama mühürlü **ampul** olarak, altlarında
+> "KARARSIZ ARA ÜRÜN" etiketiyle; ansiklopedi kartlarının açıklamasına
+> tek cümlelik not ekleniyor (tr + en). Bayrak tek yerde:
+> `RecipeCatalog.TileInfo.unstable`.
+>
+> **ÜRETİLMEMİŞ BİLEŞİĞİN FORMÜLÜ GÖSTERİLMEZ** (siluet yuva) —
+> defterdeki `? + ? → ?` ile aynı dil, keşif bozulmasın.
+>
+> **SIVI RENGİ = SEVİYE RENGİ**, tek kaynaktan
+> (`Core/TileLevelPalette.cs`; tablo Python üretecinden koda taşındı,
+> `generate_ui_kit.py` artık rolleri oradan okuyor — taşımanın hiçbir
+> şeyi değiştirmediği 171 sprite'ın bit birebir aynı üretilmesiyle
+> gösterildi). Görseller kit üretecinden, Metal kiti dilinde; yeni
+> görsel dil açılmadı.
+>
+> **YENİ ŞİŞE ANİMASYONU.** Vitrin açılınca son ziyaretten beri eklenen
+> şişeler kısa bir "yerine oturma" hareketiyle gelir; **her şişe
+> yalnızca bir kez**. Mühür `SaveData.seenCompounds` (`saveVersion` 6) ve
+> animasyon BAŞLARKEN vurulur — panel hareketin ortasında kapanırsa şişe
+> ikinci kez oynamaz. Göçte mevcut keşiflerin HEPSİ görüldü sayılır
+> (animasyon yağmuru yok). Bu kayıt **üretim kaydı değil**: silinirse
+> animasyon tekrar oynar, hiçbir bileşik üretilmemiş olmaz.
+>
+> **HUB GİRİŞİ: KENDİ SATIRINDA, TAM GENİŞLİK.** Üç eşit kart (317 birim)
+> ölçümde sığmadı — ANSİKLOPEDİ %120, TARİF DEFTERİ %132, LABORATUVARIM
+> %155 (sınır %85), yani yalnızca yeni kart değil mevcut ikisi de
+> taşıyordu. Uygulanan düzen: bilgi satırı bugünkü iki kartla kaldı,
+> Laboratuvarım altta 1000 birimlik `LabRow`'da (%28) ve alt satırında
+> "{n} / 18 bileşik" yazıyor. Dikey bütçe (ölçülen satır yığını)
+> bugün 1504, hepsi açık 1708; dolgu dahil 1624 / 1828 < 1920 —
+> kaydırma yok. Panel yalnızca `MainMenu`'de.
+>
+> **Geliştirici panelinde iki vitrin düğmesi:** "tüm bileşikleri keşfet"
+> ve "görüldü bilgisini sıfırla". İkisi de XP'ye ve çiftlik defterlerine
+> dokunmaz.
+>
+> Ayrıntı: `docs/DESIGN_TOKENS.md` **15**.
 
 > **PR #35 EKİ (7 Aralık 2026) — ORBITRON ÇEKİLDİ + GELİŞTİRİCİ PANELİ.**
 >
@@ -47,12 +99,18 @@
 > ve ömür boyu sayaçları DELMEZ. Kullanımı aşağıda, §4/6.
 > Ayrıntı: `docs/DESIGN_TOKENS.md` **14.11**.
 
-> **DENGE UYGULAMASI AÇIK PR.** L4–L7'nin zincir dışı doğma ağırlıkları
+> **DENGE UYGULAMASI BİRLEŞTİ (PR #34).** L4–L7'nin zincir dışı doğma ağırlıkları
 > zayıflatıldı (**L4 f=0,25 · L5 f=0,35 · L6 f=0,50 · L7 f=0,00**;
 > L1–L3 değişmedi). Kazanma oranı %42/%39/%25/%6 → **%84/%70/%64/%27**
 > (referans bot, 1200 tohum). Yalnızca `spawnWeight` DEĞERLERİ yazıldı
 > (17 satır); tarif tablosu, hedef bileşikler, başlangıç taşı, puanlama
 > ve bedeller değişmedi.
+>
+> **L4 f=0,25'te KALIYOR (8 Aralık 2026 kararı).** f=0 L4'ü %91'e
+> çıkarıyor, yani L4 → L5 adımı 21 puan oluyor ve L4 L3'ten ayrışmıyor.
+> Ayrıca zincir dışı taş tamamen ölü yük değil: katalizörün bedava
+> Joker'i seyrek kalan yalnız taşı temizliyor.
+> Bkz. `docs/BALANCE_ANALYSIS.md` 6.8.
 >
 > **ÖNCE ÖLÇÜM DÜZELTİLDİ:** bot katalizörün bedava Joker hakkını
 > kullanmıyordu. **Referans bot** (`sim_core_loop.REFERANS_BOT`)
@@ -69,8 +127,8 @@
 > **%27'yi kabul etti**. L7 artık şansa bağlı değil: beceri payı
 > 0 → +10, iyi oyuncunun tavanı %16 → %66.
 >
-> **HAMLE SINIRLARI YENİDEN KALİBRE EDİLDİ ve ONAY BEKLİYOR:**
-> 8 · 11 · 16 · 37 · 30 · 38 · 43 (eski onaylı tablo
+> **HAMLE SINIRLARI YENİDEN KALİBRE EDİLDİ ve 8 ARALIK 2026'DA
+> ONAYLANDI:** 8 · 11 · 16 · 37 · 30 · 38 · 43 (eski onaylı tablo
 > 8 · 11 · 15 · 33 · 29 · 28 · 37). Kazanılmış yıldızlar silinmiyor
 > (maske OR ile birikir; `StarTests.SinirDegisse_KazanilmisYildizDusmez`).
 > Rütbe eşikleri değişmedi, süre tahminleri kısaldı
@@ -249,7 +307,9 @@ Bu belge projeye ara verirken bırakılan durumu özetler. Ayrıntılı kurallar
   (kaybetmelerin %100'ü tahta dolması; L3 → L4 adımı dört şeyi aynı
   anda değiştiriyor) ve seçenek tabloları `docs/BALANCE_ANALYSIS.md`
   1–5'te; uygulama, referans bot ve L7 kararı 6'da. Kalan tek açık
-  madde: **hamle sınırı tablosu onay bekliyor** ve cihaz testi.
+  madde: cihaz testi. Hamle sınırı tablosu 8 Aralık 2026'da
+  ONAYLANDI ve **L4 f=0,25'te KALIYOR** (aynı gün);
+  bkz. `docs/BALANCE_ANALYSIS.md` 6.8.
 
 **2.1'de ONAYLANAN (25 Kasım 2026):**
 - **Rütbe adları ve eşikleri** — `docs/DESIGN_TOKENS.md` 12.1 / 12.2.
@@ -361,8 +421,8 @@ oyuncuda ikisi şeritte alt alta görünüyor
 
 **Açık kalanlar:**
 - ~~**L4–L7 dengesi**~~ — **uygulandı** (`docs/BALANCE_ANALYSIS.md` 6).
-  Yeniden ayarlananlar bitti: yıldız hamle sınırları (ONAY BEKLİYOR),
-  rütbe süre tahminleri, bölüm çözülebilirliği kapısı.
+  Yeniden ayarlananlar bitti: yıldız hamle sınırları (8 Aralık 2026'da
+  ONAYLANDI), rütbe süre tahminleri, bölüm çözülebilirliği kapısı.
 - **L7 %27'de kaldı** (hedef eğri %45 diyordu). Yalnızca spawn
   ağırlığıyla ulaşılabilen tavan bu; %45 ancak hedef sayısını bire
   indirerek gelir (%42,6) ve bu içerik değişikliği **bilinçli olarak

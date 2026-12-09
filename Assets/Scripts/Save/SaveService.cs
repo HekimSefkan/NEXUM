@@ -77,6 +77,17 @@ public class SaveData
     [Tooltip("Yıldızların geriye dönük hesabı bir kez çalışır.")]
     public int starBackfillDone;
 
+    // --- Laboratuvarım: "görüldü" kaydı (Faz 2 / 2.4) --------------------
+    [Tooltip("Yerine oturma animasyonu OYNATILMIŞ bileşik taşları " +
+             "(\"Tile_H2O\"). ÜRETİM KAYDI DEĞİLDİR: bir bileşiğin " +
+             "üretilip üretilmediğini yalnızca discoveredRecipes söyler. " +
+             "Buradaki ad \"bu şişenin gelişi bir kez gösterildi\" demektir; " +
+             "silinirse animasyon tekrar oynar, başka hiçbir şey değişmez.")]
+    public List<string> seenCompounds = new List<string>();
+
+    [Tooltip("Görüldü kaydının geriye dönük doldurması bir kez çalışır.")]
+    public int seenBackfillDone;
+
     // --- İstatistik -------------------------------------------------------
     public int totalScore;
     public int totalSynthesis;
@@ -100,7 +111,8 @@ public class SaveData
     // public int streakDays;                      // üst üste oynanan gün sayısı
     // public string lastPlayedDate;               // seri hesabı için (ISO 8601)
     // public List<string> discoveredRecipes;      // keşfedilen tarifler
-    // public List<string> collection;             // koleksiyondaki bileşikler
+    // (collection alanı 2.4'te REDDEDİLDİ: koleksiyon ikinci bir üretim
+    //  kaydı tutmaz, discoveredRecipes'ten türetilir — bkz. Collection)
     // public int researchPoints;                  // araştırma puanı ekonomisi
     // public List<string> encyclopediaRead;       // okunmuş ansiklopedi kartları
     // public List<string> dailyPuzzleHistory;     // günlük bulmaca geçmişi
@@ -120,7 +132,7 @@ public class SaveData
 public static class SaveService
 {
     public const string SaveKey = "NEXUM_SAVE";
-    public const int CurrentVersion = 5;
+    public const int CurrentVersion = 6;
     private const string Tag = "NEXUM_SAVE";
 
     /// <summary>Ad listelerinde kabul edilen en fazla girdi (bozuk veri koruması).</summary>
@@ -291,6 +303,7 @@ public static class SaveService
         repaired += RepairNameList(ref d.quizWrongPool, "quizWrongPool");
         repaired += RepairNameList(ref d.quizXpAwarded, "quizXpAwarded");
         repaired += RepairNameList(ref d.badges, "badges");
+        repaired += RepairNameList(ref d.seenCompounds, "seenCompounds");
         repaired += RepairIntList(ref d.levelXpGranted, "levelXpGranted");
         repaired += RepairIntList(ref d.levelStars, "levelStars");
         repaired += RepairIntList(ref d.levelBestMoves, "levelBestMoves");
@@ -309,6 +322,7 @@ public static class SaveService
         repaired += ClampRange(ref d.rankCelebrated, 0, RankCelebratedMax, "rankCelebrated");
         repaired += ClampRange(ref d.xpBackfillDone, 0, 1, "xpBackfillDone");
         repaired += ClampRange(ref d.starBackfillDone, 0, 1, "starBackfillDone");
+        repaired += ClampRange(ref d.seenBackfillDone, 0, 1, "seenBackfillDone");
         repaired += RepairStarMasks(d);
         repaired += ClampMin(ref d.totalScore, 0, "totalScore");
         repaired += ClampMin(ref d.totalSynthesis, 0, "totalSynthesis");
@@ -515,6 +529,21 @@ public static class SaveService
             if (d.levelBestMoves == null) d.levelBestMoves = new List<int>();
             d.starBackfillDone = 0;     // ilk fırsatta hesaplansın
             d.saveVersion = 5;
+            steps++;
+        }
+
+        // Sürüm 6: Laboratuvarım'ın "görüldü" kaydı (Faz 2 / 2.4). Eski
+        // kayıtta yok. GÖÇTE MEVCUT KEŞİFLERİN HEPSİ GÖRÜLDÜ SAYILIR —
+        // yoksa panel ilk açılışta 18 şişeyi birden oynatırdı (animasyon
+        // yağmuru). Hangi taşların üretildiğini bu derleme BİLMEZ (katalog
+        // Assembly-CSharp'ta), bu yüzden burada yalnızca bayrak kurulur;
+        // anlık görüntüyü Collection.RunSeenBackfillOnce alır ve
+        // ProgressionBootstrap onu defter doldurmasından SONRA çağırır.
+        if (d.saveVersion < 6)
+        {
+            if (d.seenCompounds == null) d.seenCompounds = new List<string>();
+            d.seenBackfillDone = 0;     // ilk fırsatta anlık görüntü alınsın
+            d.saveVersion = 6;
             steps++;
         }
 

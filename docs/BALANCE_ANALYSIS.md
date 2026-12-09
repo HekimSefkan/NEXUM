@@ -519,7 +519,8 @@ Eğri artık **monoton azalan** ve L3 → L4 uçurumu %99 → %84'e indi
 
 **Yıldız hamle sınırları yeniden kalibre edildi** — bölümler
 kolaylaştığı için kazanan oyunların hamle dağılımı değişti. Yeni tablo
-`docs/DESIGN_TOKENS.md` 13.3'te ve **ONAY BEKLİYOR**.
+`docs/DESIGN_TOKENS.md` 13.3'te ve **8 Aralık 2026'da ONAYLANDI**:
+8 · 11 · 16 · 37 · 30 · 38 · 43.
 
 **Rütbe eşikleri değişmedi**, tahmini ulaşma süreleri kısaldı
 (12.2'deki sütun güncellendi): aynı XP daha az denemeyle kazanılıyor.
@@ -541,3 +542,35 @@ ağırlıklar negatif değil ve bölüm toplamı 0 değil; sahnede en az bir
 0 ağırlıklı girdi duruyor (L7 kararının silinmediğinin kanıtı);
 0 ağırlıklı taş 4000 çekilişte hiç doğmuyor; her bölümün her hedefi o
 bölümün havuzundan üretilebiliyor; hiçbir tarif erişilemez değil.
+
+## 6.8 L4 f=0,25'te KALIYOR (8 Aralık 2026 kararı)
+
+6.2'nin tablosu L4 için iki yakın aday bırakmıştı: f=0 (%91) ve
+f=0,25 (%85). Hedef %80 olduğu için ikisi de "±5 puan"a yakın
+görünüyor. Karar **f=0,25**, iki gerekçeyle:
+
+**1. Eğrinin adımı.** f=0 ile L4 %91 olur, L5 ise %71'de kalır: aradaki
+adım **21 puan**. Bu, teşhiste (1.4) kapatılmaya çalışılan L3 → L4
+uçurumunu bir basamak ileri taşımak demek — L4 artık L3'ten
+ayrışmıyor (%99 → %91), kopuş L4 → L5'e kayıyor. f=0,25 ile dizi
+%99 → %85 → %71 → %64 → %27, yani **monoton ve adımları benzer**.
+
+| senaryo | L3 | L4 | L5 | L3→L4 | L4→L5 |
+|---|---|---|---|---|---|
+| f=0 | 99% | 91% | 71% | 8 | **21** |
+| **f=0,25** | 99% | **85%** | 71% | **14** | **14** |
+
+**2. Zincir dışı taş ölü yük değil.** f=0 bütün zincir dışı türleri
+havuzdan çıkarır. Oysa bu taşlar katalizörle kullanılıyor: referans
+bot ölçümünde katalizörün **bedava Joker hakkı** tam olarak seyrek
+kalan yalnız taşı (zincir dışı +100, tahtada eşi olmayan +50 sezgisi)
+temizliyor — 6.1'in bulgusu buydu, bedava Joker tek başına L4'ü
+%30 → %41 çıkardı. Havuzu tamamen temizlemek katalizörün kurban
+sezgisini de anlamsızlaştırır: parçalanacak bir şey kalmaz.
+
+**L7 bu gerekçenin dışında** ve f=0'da kalıyor: orada mesele adım
+değil taban (%5,5 → %27) ve 6.3'ün ölçümü f>0'ın her değerini
+eşiğin daha da altına düşürüyordu (f=0,15 ile %21,9).
+
+**Dokunulan dosya yok** — bugünkü sahne zaten f=0,25 ile yazılmıştı
+(6.4). Bu bölüm kararı kayda geçirir.
