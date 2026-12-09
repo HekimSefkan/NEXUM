@@ -67,8 +67,15 @@ public static class NexumDeviceShot
         //   1 üç yıldız, 2 yalnızca birinci yıldız (sınır aşıldı + ipucu)
         public int yildiz;
 
-        // 2.2: bölüm haritası yıldızları doldurulsun mu?
-        public bool haritaYildiz;
+        // 2.5: bölüm haritası senaryosu.
+        //   0 yok · 1 YENİ oyuncu · 2 ORTA (ilk üç bölüm bitmiş) · 3 hepsi ★★★
+        public int harita;
+
+        // 2.5: önizleme kartı hangi bölümle açılsın? (0 kapalı, yoksa bölüm+1)
+        public int onizleme;
+
+        // 2.5: kilitli düğüme dokunulmuş hâli (bandda uyarı satırı).
+        public bool haritaKilit;
 
         // 2.3: profil paneli senaryosu.
         //   0 yok, 1 YENİ oyuncu (boş durumlar), 2 İLERLEMİŞ oyuncu
@@ -239,13 +246,44 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, sonucKarti = 1, yildiz = 2 },
 
-        // 2.2: bölüm haritası düğümlerindeki yıldızlar.
-        new Ekran { ad = "bolum-haritasi", scene = "Assets/Scenes/MainMenu.unity",
+        // --- 2.5 bölüm haritası: üç oyuncu hâli + önizleme + kilitli düğüm.
+        // Harita üç farklı oyuncuda farklı görünüyor; durumları
+        // geliştirici panelinin HAZIR DURUMLARI kuruyor, yani render'da
+        // görülen durum cihazda tek dokunuşla kurulabilen durumla aynı.
+        new Ekran { ad = "bolum-haritasi-yeni", scene = "Assets/Scenes/MainMenu.unity",
                     ac = new[] { "SafeAreaRoot/LevelSelectionPanel" },
                     kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
                                    "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel" },
-                    haritaYildiz = true },
+                    harita = 1 },
+
+        new Ekran { ad = "bolum-haritasi-orta", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/LevelSelectionPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel" },
+                    harita = 2 },
+
+        new Ekran { ad = "bolum-haritasi-bitmis", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/LevelSelectionPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel" },
+                    harita = 3 },
+
+        new Ekran { ad = "bolum-onizleme", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/LevelSelectionPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel" },
+                    harita = 2, onizleme = 4 },
+
+        new Ekran { ad = "bolum-haritasi-kilitli", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/LevelSelectionPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel" },
+                    harita = 2, haritaKilit = true },
 
         // 2.1: rütbe atlama anı. Kutlama sonuç kartının ÜSTÜNDE duruyor;
         // görüntü ikisini birlikte gösteriyor ki perdenin kartı nasıl
@@ -348,7 +386,7 @@ public static class NexumDeviceShot
                 if (e.geriBildirim) GeriBildirimiDoldur(canvasGo.transform);
                 if (e.quiz > 0) QuiziDoldur(canvasGo.transform, e.quiz == 2);
                 if (e.sonucKarti > 0) SonucKartiniDoldur(e.sonucKarti == 1, e.yildiz);
-                if (e.haritaYildiz) HaritaYildizlariniDoldur();
+                if (e.harita > 0) HaritayiDoldur(e);
                 if (e.hub > 0) HubuDoldur(e.hub == 2);
                 if (e.profil > 0) ProfiliDoldur(e);
                 if (e.lab > 0) LaboratuvariDoldur(e);
@@ -366,6 +404,14 @@ public static class NexumDeviceShot
                 else if (ekran.labKaydirma > 0f)
                 {
                     son = () => PaneliKaydir(kok, "MyLabPanel", ekran.labKaydirma);
+                }
+                else if (ekran.harita > 0)
+                {
+                    // Kayma EN SONDA: layout ancak canvas güncellendikten
+                    // sonra içeriğin gerçek yüksekliğini biliyor. Hedef
+                    // doldurma sırasında hesaplandı (kayıt o sırada
+                    // temsilî; burada geri yüklenmiş olabilir).
+                    son = HaritayiKaydir;
                 }
                 if (Cek(canvasGo, boy, yol, son)) alinan++;
             }
@@ -823,42 +869,107 @@ public static class NexumDeviceShot
     }
 
     /// <summary>
-    /// Bölüm haritası yıldızları: her düğüm kendini kayıttan doldurur
-    /// (<c>LevelNodeStars.Apply</c>), ama edit mode'da OnEnable koşmaz.
-    /// GERÇEK KOD YOLU çağrılır; yalnızca girdi (temsilî kayıt) kurulur
-    /// ve KAYIT GERİ YÜKLENİR.
+    /// 2.5 BÖLÜM HARİTASI. Durumu geliştirici panelinin HAZIR
+    /// DURUMLARIYLA kuruyor (<c>DevPanel.HaritaDurumu</c>): render'da
+    /// görülen hâl, cihazda tek dokunuşla kurulabilen hâlin ta kendisi.
+    /// Kayıt yedeklenip geri yüklenir.
+    ///
+    /// Edit mode'da <c>OnEnable</c> koşmaz, bu yüzden GERÇEK KOD YOLU
+    /// elle çağrılıyor: <c>LevelMapPanel.Refresh</c>, yıldız satırları,
+    /// kilitli dokunuş (<c>TapLevel</c>) ve önizleme kartı
+    /// (<c>Open</c>). Kayma en sonda (<see cref="HaritayiKaydir"/>),
+    /// çünkü içeriğin yüksekliği ancak canvas güncellendikten sonra
+    /// biliniyor.
     /// </summary>
-    public static void HaritaYildizlariniDoldur()
+    public static void HaritayiDoldur(Ekran e)
     {
-        LevelNodeStars[] dugumler = Object.FindObjectsOfType<LevelNodeStars>(true);
-        if (dugumler.Length == 0) { Debug.LogError($"{Tag}: LevelNodeStars yok"); return; }
+        LevelMapPanel panel = Object.FindObjectOfType<LevelMapPanel>(true);
+        if (panel == null) { Debug.LogError($"{Tag}: LevelMapPanel yok"); return; }
+
+        haritaPanel = panel;
+        haritaKaymaHedefi = 0;
 
         string yedek = SaveService.ExportRaw();
         try
         {
-            // Temsilî ilerleme: ilk bölüm kusursuz, sonrakiler eksik.
-            SaveService.Data.levelStars = new System.Collections.Generic.List<int>
+            DevPanel.HaritaDurumu(e.harita - 1 >= 0 ? HazirDurum(e.harita) : 0);
+
+            // Önizleme kartı tarif KEŞFİYLE doluyor: boş kayıtta bütün
+            // satırlar "? + ? -> ?" olurdu ve görüntü kartın ne
+            // gösterdiğini anlatmazdı.
+            if (e.onizleme > 0) DevPanel.TumBilesikleriKesfet();
+
+            panel.Refresh();
+            foreach (LevelNodeStars d in Object.FindObjectsOfType<LevelNodeStars>(true)) d.Apply();
+
+            haritaKaymaHedefi = LevelProgress.NextLevelIndex;
+
+            if (e.haritaKilit)
             {
-                StarRules.All,
-                StarRules.Complete | StarRules.NoHelp,
-                StarRules.Complete | StarRules.UnderMoveLimit,
-                StarRules.Complete,
-            };
-            SaveService.Data.unlockedLevel = 4;
-            SaveService.Data.maxLevelUnlocked = 5;
+                int kilitli = KilitliBolum();
+                if (kilitli >= 0)
+                {
+                    panel.TapLevel(kilitli);          // gerçek kod yolu
+                    haritaKaymaHedefi = kilitli;
+                }
+            }
 
-            LevelMenuManager menu = Object.FindObjectOfType<LevelMenuManager>(true);
-            if (menu != null) menu.UpdateLevelButtons();
+            if (e.onizleme > 0)
+            {
+                int bolum = Mathf.Clamp(e.onizleme - 1, 0, LevelProgress.Count - 1);
+                panel.previewCard.Open(bolum);
+                haritaKaymaHedefi = bolum;
+            }
 
-            foreach (LevelNodeStars d in dugumler) d.Apply();
-
-            Debug.Log($"{Tag}_HARITA: {dugumler.Length} dugum, temsili kayit " +
-                      $"(L1 3 yildiz, L2 1+3, L3 1+2, L4 1)");
+            Debug.Log($"{Tag}_HARITA: senaryo={e.harita} dugum={panel.NodeCount} " +
+                      $"siradaki={LevelProgress.NextLevelIndex + 1} " +
+                      $"kayma={haritaKaymaHedefi + 1} " +
+                      $"onizleme={(e.onizleme > 0 ? e.onizleme.ToString() : "-")}");
         }
         finally
         {
             SaveService.ImportRaw(yedek);
         }
+    }
+
+    private static LevelMapPanel haritaPanel;
+    private static int haritaKaymaHedefi;
+
+    /// <summary>Ekran senaryosu -> DevPanel hazır durumu.</summary>
+    private static int HazirDurum(int harita)
+    {
+        switch (harita)
+        {
+            case 1: return 0;      // yeni oyuncu
+            case 2: return 1;      // orta
+            default: return 3;     // hepsi üç yıldızlı
+        }
+    }
+
+    /// <summary>İlk KİLİTLİ bölüm (yoksa -1).</summary>
+    private static int KilitliBolum()
+    {
+        for (int i = 0; i < LevelProgress.Count; i++)
+        {
+            if (!LevelProgress.IsUnlocked(i)) return i;
+        }
+        return -1;
+    }
+
+    /// <summary>
+    /// Haritayı hedef bölüme kaydırır. Cek() bunu canvas güncellemeleri
+    /// bittikten SONRA çağırıyor; hedef doldurma sırasında hesaplandı
+    /// (kayıt o sırada temsilî, burada geri yüklenmiş durumda).
+    /// </summary>
+    private static void HaritayiKaydir()
+    {
+        if (haritaPanel == null) return;
+
+        Canvas.ForceUpdateCanvases();
+        haritaPanel.ScrollToLevel(haritaKaymaHedefi);
+
+        Debug.Log($"{Tag}_KAYDIRMA: harita hedef={haritaKaymaHedefi + 1} " +
+                  $"y={haritaPanel.ScrollY:F0}");
     }
 
     /// <summary>
