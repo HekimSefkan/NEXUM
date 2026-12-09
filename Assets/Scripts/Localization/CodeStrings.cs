@@ -75,6 +75,15 @@ public static class CodeStrings
     // Durum satırları GERÇEK KAYITTAN gelir; sahte değer yok.
     public const string HubHero = "hub.hero";
     public const string HubHeroStatus = "hub.hero_status";
+
+    /// <summary>Her bölüm bitti ama yıldızlar eksik (2.5).</summary>
+    public const string HubHeroStatusStars = "hub.hero_status_stars";
+
+    /// <summary>Her bölüm üç yıldızlı; kart artık haritayı açar (2.5).</summary>
+    public const string HubHeroAllStars = "hub.hero_all_stars";
+
+    /// <summary>Kartın etiketi, haritayı açtığı hâlde (2.5).</summary>
+    public const string HubHeroMap = "hub.hero_map";
     public const string HubLevelStatus = "hub.level_status";
     public const string HubRecipeStatus = "hub.recipe_status";
     public const string HubRecipeBook = "hub.recipe_book";
@@ -235,13 +244,59 @@ public static class CodeStrings
     public const string ResultXpValue = "result.xp_value";
 
     // --- Yıldızlar (Faz 2 / 2.2) -----------------------------------------
-    /// <summary>Hamle kutusu: "37/33" (sınır varsa).</summary>
-    public const string ResultMovesWithLimit = "result.moves_with_limit";
+    // 2.5: "result.moves_with_limit" KALDIRILDI. Hamle çiftinin biçimi
+    // artık tek yerde (MoveCount -> moves.used_of_limit); iki kalıp iki
+    // dosyada durduğu sürece aynı çift ters sırada okunabiliyordu.
 
     /// <summary>Sonuç kartında yıldız durumu: tek satır, TEK sonraki adım.</summary>
     public const string ResultStarPerfect = "result.star_perfect";
     public const string ResultStarNeedMoves = "result.star_need_moves";
     public const string ResultStarNeedNoHelp = "result.star_need_nohelp";
+
+    // --- Hamle sayacı (Faz 2 / 2.5) --------------------------------------
+    // TEK BİÇİM: "kullandığın / sınır". Kalıbı kuran tek yer MoveCount;
+    // sıra ile birim ayrı tutuluyor ki hamle kutusu birimi tekrar yazmasın.
+    public const string MovesUsedOfLimit = "moves.used_of_limit";
+    public const string MovesUnit = "moves.unit";
+
+    // --- Bölüm haritası (Faz 2 / 2.5) ------------------------------------
+    // Fasıl adları 9 Aralık 2026'da karara bağlandı; eşleme LevelChapters'ta.
+    public const string MapChapter1 = "map.chapter_1";
+    public const string MapChapter2 = "map.chapter_2";
+    public const string MapChapter3 = "map.chapter_3";
+
+    /// <summary>Sıradaki düğümün vurgu şeridi.</summary>
+    public const string MapNextBadge = "map.next_badge";
+
+    /// <summary>Kilitli düğüme dokununca çıkan satır (önizleme AÇILMAZ).</summary>
+    public const string MapLockedHint = "map.locked_hint";
+
+    /// <summary>Sonsuz Laboratuvar düğümü (Faz 5; bugün gizli).</summary>
+    public const string MapEndlessLab = "map.endless_lab";
+
+    /// <summary>
+    /// İki hedefi olan bölümün düğümünde formülleri ayıran dizi.
+    /// Ayırıcı da sözlükte: noktalı ayrım dile bağlı bir seçim.
+    /// </summary>
+    public const string MapGoalSeparator = "map.goal_separator";
+
+    // --- Bölüm önizleme kartı (Faz 2 / 2.5) ------------------------------
+    public const string PreviewGoalsLabel = "preview.goals_label";
+    public const string PreviewReactionsLabel = "preview.reactions_label";
+    public const string PreviewStarsLabel = "preview.stars_label";
+    public const string PreviewStar2 = "preview.star_2";
+
+    /// <summary>
+    /// Hamle sınırı TANIMSIZ olan bölüm (StarRules.MoveLimit -1).
+    /// Bugün yedi bölümün yedisinde sınır var; yeni bölüm eklenip
+    /// tabloya yazılmazsa kart sahte bir sayı değil bunu gösterir.
+    /// </summary>
+    public const string PreviewStar2NoLimit = "preview.star_2_no_limit";
+    public const string PreviewStar3 = "preview.star_3";
+    public const string PreviewBestLabel = "preview.best_label";
+    public const string PreviewBestNone = "preview.best_none";
+    public const string PreviewStart = "preview.start";
+    public const string PreviewRetry = "preview.retry";
 
     // --- Rozetler (Faz 2 / 2.1) ------------------------------------------
     // Verisi bugün OLMAYAN rozetlerin adı da burada: rozet tablosu tek
@@ -302,6 +357,13 @@ public static class CodeStrings
 
         [HubHero] = "DENEYİ BAŞLAT",
         [HubHeroStatus] = "Bölüm {0} · kaldığın yerden",
+        [HubHeroStatusStars] = "Bölüm {0} · yıldızları tamamla",
+        // "★★★" YAZILMIYOR: yıldız karakteri (U+2605) proje fontlarının
+        // hiçbirinde yok ve atlaslar statik (ok sembolünde yaşanan sorun;
+        // AtlasCoversAllDisplayedTextTests düşerdi). Üç yıldız kartın
+        // KENDİ yıldız görsellerinde zaten dolu görünüyor.
+        [HubHeroAllStars] = "Tüm bölümler üç yıldızlı",
+        [HubHeroMap] = "BÖLÜM HARİTASI",
         [HubLevelStatus] = "{0} / {1} açık",
         [HubRecipeStatus] = "{0} / {1} tepkime",
         [HubRecipeBook] = "TARİF DEFTERİ",
@@ -415,9 +477,40 @@ public static class CodeStrings
         [ResultXpLabel] = "DENEYİM",
         [ResultXpValue] = "+{0} XP",
 
-        [ResultMovesWithLimit] = "{0}/{1}",
+        // 2.5: hamle sayacı tek biçim. Sıra "kullandığın / sınır";
+        // birim ayrı kalıpta (kutuda "HAMLE" etiketi zaten var).
+        [MovesUsedOfLimit] = "{0} / {1}",
+        [MovesUnit] = "{0} hamle",
+
+        // 2.5: bölüm haritası
+        [MapChapter1] = "I. İlk Sentezler",
+        [MapChapter2] = "II. Oksitler ve Gazlar",
+        [MapChapter3] = "III. Karbonat Kimyası",
+        [MapNextBadge] = "SIRADAKİ",
+        // Bölüm numarasına Türkçe ek GETİRİLMİYOR ("1'i" doğru ama "2'i"
+        // yanlış; ek sayının son hecesine göre değişiyor ve kalıpta
+        // çözülemez). Edilgen çatı her sayıda doğru.
+        [MapLockedHint] = "Önce Bölüm {0} tamamlanmalı",
+        [MapEndlessLab] = "SONSUZ LABORATUVAR",
+        [MapGoalSeparator] = " · ",
+
+        // 2.5: bölüm önizleme kartı
+        [PreviewGoalsLabel] = "HEDEF",
+        [PreviewReactionsLabel] = "GEREKEN TEPKİMELER",
+        [PreviewStarsLabel] = "YILDIZLAR",
+        [PreviewStar2] = "{0} içinde bitir",
+        [PreviewStar2NoLimit] = "Bu bölümde hamle sınırı yok",
+        [PreviewStar3] = "İpucu ve ücretli Joker kullanma",
+        [PreviewBestLabel] = "EN İYİ SONUÇ",
+        [PreviewBestNone] = "Henüz oynamadın",
+        [PreviewStart] = "BAŞLA",
+        [PreviewRetry] = "TEKRAR DENE",
         [ResultStarPerfect] = "Üç yıldız! Kusursuz sentez.",
-        [ResultStarNeedMoves] = "Hamle sınırı {0} — sen {1} hamlede bitirdin",
+        // 2.5: TERS SIRA DÜZELTİLDİ. Eskiden "Hamle sınırı 33 — sen 37
+        // hamlede bitirdin" yazıyordu, yani aynı kartın hamle kutusu
+        // (37/33) ile satırı aynı çifti ters sırada okuyordu. Artık {0}
+        // MoveCount'tan geliyor ve her yerde kullandığın/sınır.
+        [ResultStarNeedMoves] = "{0} — sınırı aşmadan bitir",
         [ResultStarNeedNoHelp] = "Yardımsız bitir: ipucu ve ücretli Joker yok",
 
         [BadgeFirstSynthesis] = "İlk Sentez",

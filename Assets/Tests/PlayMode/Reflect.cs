@@ -184,4 +184,35 @@ public static class Reflect
     public static float TileMinFont() { return EditorConst("MinFont", 32f); }
 
     public static float TileMaxFont() { return EditorConst("MaxFont", 72f); }
+
+    // ------------------------------------------------- hamle biçimi (2.5)
+    // Hamle sayacı HER YERDE "kullandığın / sınır" okunuyor ve bu biçimin
+    // tek kaynağı MoveCount. Test tarafı beklenen metni elle kurmaz,
+    // kaynağa sorar: biçim değişirse testler yeni biçimi ölçer, eski
+    // biçimi kemikleştirmez.
+
+    public static string MovesUsedOfLimit(int used, int limit)
+    {
+        return Call<string>("MoveCount", "UsedOfLimit", used, limit);
+    }
+
+    public static string MovesUsedOfLimitWithUnit(int used, int limit)
+    {
+        return Call<string>("MoveCount", "UsedOfLimitWithUnit", used, limit);
+    }
+
+    public static string MovesUsed(int moves)
+    {
+        return Call<string>("MoveCount", "Used", moves);
+    }
+
+    public static string MovesWithUnit(string counter)
+    {
+        return Call<string>("MoveCount", "WithUnit", counter);
+    }
+
+    public static string MovesForLevel(int levelIndex, int used, bool withUnit)
+    {
+        return Call<string>("MoveCount", "ForLevel", levelIndex, used, withUnit);
+    }
 }

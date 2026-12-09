@@ -32,7 +32,7 @@ public class StarFitTests
     private static readonly string[] IngilizceAdaylar =
     {
         "Three stars! Flawless synthesis.",
-        "Move limit 37 — you finished in 999",
+        "999 / 37 moves — finish within the limit",
         "Finish unaided: no hint, no paid Joker",
     };
 
@@ -101,7 +101,7 @@ public class StarFitTests
                 }
 
                 Olc(asanlar, tablo, canvas, dil, "MovesBox", moves,
-                    Loc.Format(CodeStrings.ResultMovesWithLimit, EnGenisHamle, enBuyukSinir));
+                    Reflect.MovesUsedOfLimit(EnGenisHamle, enBuyukSinir));
             }
         }
 

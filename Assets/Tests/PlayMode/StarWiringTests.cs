@@ -308,13 +308,16 @@ public class StarWiringTests
         TMP_Text moves = (TMP_Text)Reflect.Get(card, "movesValueText");
         Assert.IsNotNull(hint, "yıldız yönlendirme satırı bağlı değil");
 
-        string beklenen = Loc.Format(CodeStrings.ResultStarNeedMoves, limit, Hamle());
+        // 2.5: satır da "kullandığın / sınır" biçiminde okuyor
+        // (eskiden "Sınır 33 — 37 hamlede bitirdin" diye ters sıradaydı).
+        string beklenen = Loc.Format(CodeStrings.ResultStarNeedMoves,
+                                     Reflect.MovesUsedOfLimitWithUnit(Hamle(), limit));
 
         Debug.Log($"{Tag}_KACAN: hamle kutusu \"{moves.text}\", satir \"{hint.text}\"");
 
         Assert.IsFalse(StarRules.Has(Yildizlar(), StarRules.UnderMoveLimit));
         Assert.AreEqual(beklenen, hint.text, "kaçan koşul yazılmadı");
-        Assert.AreEqual(Loc.Format(CodeStrings.ResultMovesWithLimit, Hamle(), limit), moves.text,
+        Assert.AreEqual(Reflect.MovesUsedOfLimit(Hamle(), limit), moves.text,
             "hamle kutusu sınırı göstermiyor");
     }
 
