@@ -89,6 +89,19 @@
 > (`mainmenu.level1..7.text_tmp`) duruyor; silinmedi, sonraki sözlük
 > turunda temizlenecek.
 >
+> **RENDER İKİ HATA DAHA BULDU (sığma ölçümünün göremediği).** Kartın
+> içeriği üstten aşağı bir imleçle diziliyor, ama `StartButton`,
+> `CloseButton` ve hedef `Symbol`/`Amount` parçaları **merkez
+> anchor'da** kalmıştı: butonlar kartın **695 birim altına**, yani
+> ekranın dışına düşüyordu (**BAŞLA butonu hiç görünmüyordu**),
+> semboller yuvasının 73-115 birim altına taşıp "GEREKEN TEPKİMELER"
+> başlığıyla çakışıyordu. Sığma testi kutunun doluluğuna bakar,
+> kutunun NEREDE olduğuna bakmaz — yeşil geçiyordu. Kapı:
+> `LevelMapFitTests.OnizlemeKarti_ParcalariYerinde`. Ayrıca render
+> aracı haritayı **boş** çekiyordu (edit modunda LayoutGroup koşmuyor);
+> `HaritayiKaydir` artık düzeni işaretleyip canvas'ı güncelliyor.
+> Ayrıntı: `docs/DESIGN_TOKENS.md` **16.18 / 16.19**.
+>
 > **Geliştirici panelinde dört hazır durum:** YENİ · ORTA · BİTMİŞ ·
 > ★★★. Hamle sayıları sınırdan türetiliyor; XP defterlerine ve ömür
 > boyu sayaçlara dokunmuyor. `NexumDeviceShot` render'ları da bu

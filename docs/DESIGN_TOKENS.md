@@ -1940,3 +1940,48 @@ sessizce geçerdi. Beklenen satır teste **sabit yazılmaz**,
 > geçişini sabit süre bekleyen test, geçiş sürerken yok sayılan
 > "paneli aç" çağrısından sonra **bir önceki durumun** kayma hedefini
 > okuyordu. İkisi de `MainMenuManager.IsSwitching` beklenerek kapatıldı.
+
+### 16.18 İmleçle dizilen parçanın anchor'ı (gerçek hata, cihaz render'ı buldu)
+
+Önizleme kartı içeriği **üstten aşağı bir imleçle** diziliyor: her satır
+`-(imlec + yukseklik/2)` konumunu alıyor. Bu hesap yalnızca **ÜST**
+anchor'da (0.5, 1) doğrudur; merkez anchor'da (0.5, 0.5) aynı negatif y,
+parçayı ebeveynin ORTASINDAN aşağı taşır, yani kart büyüdükçe parça
+dışarı kaçar.
+
+İki parça kümesi merkez anchor'da kalmıştı:
+
+| Parça | Nereye düşüyordu |
+|---|---|
+| `StartButton` + `CloseButton` (ve çocukları) | kartın **695 birim** altına, ekranın dışına |
+| Hedef `Symbol` / `Amount` | yuvasının **73 / 115 birim** altına, "GEREKEN TEPKİMELER" başlığının üstüne |
+
+Yani kartta **BAŞLA butonu hiç görünmüyordu** ve hedef formülleri
+tepkime başlığıyla çakışıyordu.
+
+**Sığma ölçümü bunu göremez:** `LevelMapFitTests` kutunun İÇİNDEKİ metnin
+doluluğuna bakar, kutunun NEREDE olduğuna bakmaz — kaçan kutu da %85
+sınırının altında kalıyordu, test yeşildi. Hatayı `NexumDeviceShot`
+render'ı gösterdi.
+
+Kapı: `LevelMapFitTests.OnizlemeKarti_ParcalariYerinde` — (1) çerçevenin
+her aktif torunu çerçevenin içinde, (2) hedef sembolü/adedi kendi
+yuvasının içinde. Düzeltmeden önceki hâlde yukarıdaki dört satırla
+düşüyor (negatif kontrol).
+
+Üst anchor artık tek yerde: `LevelMapBuilder.UstOrta`. `Metin()` yardımcısı
+varsayılan olarak MERKEZ verir (buton etiketi gibi ortalanan çocuklar için
+doğrusu odur) ve imleçle dizilen çağrılar anchor'ı açıkça geçer.
+
+### 16.19 Edit modunda düzen koşmaz (render aracı)
+
+İlk harita render'ları **boş** çıktı: başlık ve geri tuşu vardı, düğümler
+yoktu. Sebep sahne değil ölçüm aracı — harita içeriğini
+`VerticalLayoutGroup` + `ContentSizeFitter` diziyor ve bu bileşenler
+**edit modunda kendiliğinden koşmuyor**; bütün satırlar y=0'da üst üste
+duruyordu, kaydırma da onları ekranın dışına taşıyordu.
+
+`NexumDeviceShot.HaritayiKaydir` artık kaydırmadan önce
+`LayoutRebuilder.MarkLayoutForRebuild` + `Canvas.ForceUpdateCanvases`
+çağırıyor. `ForceRebuildLayoutImmediate` **kullanılmadı**: içeriğin boyutunu
+`ContentSizeFitter` sürüyor (proje kuralı).
