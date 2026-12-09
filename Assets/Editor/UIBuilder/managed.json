@@ -897,6 +897,10 @@
             "builder": "Background"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap",
+            "builder": "LevelMap"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/BackgroundTreatment",
             "builder": "Background"
         },
@@ -915,6 +919,130 @@
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/BackgroundTreatment/Vignette",
             "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/BestLabel",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/BestText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/CloseButton",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/CloseButton/Icon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal0",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal0/Amount",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal0/Icon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal0/Symbol",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal1",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal1/Amount",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal1/Icon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal1/Symbol",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal2",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal2/Amount",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal2/Icon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Goal2/Symbol",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/GoalsLabel",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/ReactionsLabel",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/ReactionsText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Star2Text",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/Star3Text",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/StarsLabel",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/StarsRow",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/StarsRow/Star0",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/StarsRow/Star1",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/StarsRow/Star2",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/StartButton",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/StartButton/Label",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/LevelPreviewCard/Frame/TitleText",
+            "builder": "LevelMap"
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/BackgroundTreatment",
@@ -937,116 +1065,328 @@
             "builder": "Background"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level1/Stars",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MessageBand",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MessageBand/MessageText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Chapter0",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Chapter1",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Chapter2",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/EndlessRow",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/EndlessRow/EndlessNode",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/EndlessRow/EndlessNode/Label",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0/Level1",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0/Level1/BestText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0/Level1/LockIcon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0/Level1/NextBadge",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0/Level1/Stars",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level1/Stars/Star0",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0/Level1/Stars/Star0",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level1/Stars/Star1",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0/Level1/Stars/Star1",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level1/Stars/Star2",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0/Level1/Stars/Star2",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level2/Stars",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row0/Level1/Text (TMP)",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1/Level2",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1/Level2/BestText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1/Level2/LockIcon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1/Level2/NextBadge",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1/Level2/Stars",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level2/Stars/Star0",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1/Level2/Stars/Star0",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level2/Stars/Star1",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1/Level2/Stars/Star1",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level2/Stars/Star2",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1/Level2/Stars/Star2",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level3/Stars",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row1/Level2/Text (TMP)",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2/Level3",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2/Level3/BestText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2/Level3/LockIcon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2/Level3/NextBadge",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2/Level3/Stars",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level3/Stars/Star0",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2/Level3/Stars/Star0",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level3/Stars/Star1",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2/Level3/Stars/Star1",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level3/Stars/Star2",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2/Level3/Stars/Star2",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level4/Stars",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row2/Level3/Text (TMP)",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3/Level4",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3/Level4/BestText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3/Level4/LockIcon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3/Level4/NextBadge",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3/Level4/Stars",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level4/Stars/Star0",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3/Level4/Stars/Star0",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level4/Stars/Star1",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3/Level4/Stars/Star1",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level4/Stars/Star2",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3/Level4/Stars/Star2",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level5/Stars",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row3/Level4/Text (TMP)",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4/Level5",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4/Level5/BestText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4/Level5/LockIcon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4/Level5/NextBadge",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4/Level5/Stars",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level5/Stars/Star0",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4/Level5/Stars/Star0",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level5/Stars/Star1",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4/Level5/Stars/Star1",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level5/Stars/Star2",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4/Level5/Stars/Star2",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level6/Stars",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row4/Level5/Text (TMP)",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5/Level6",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5/Level6/BestText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5/Level6/LockIcon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5/Level6/NextBadge",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5/Level6/Stars",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level6/Stars/Star0",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5/Level6/Stars/Star0",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level6/Stars/Star1",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5/Level6/Stars/Star1",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level6/Stars/Star2",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5/Level6/Stars/Star2",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level7/Stars",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row5/Level6/Text (TMP)",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6/Level7",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6/Level7/BestText",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6/Level7/LockIcon",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6/Level7/NextBadge",
+            "builder": "LevelMap"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6/Level7/Stars",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level7/Stars/Star0",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6/Level7/Stars/Star0",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level7/Stars/Star1",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6/Level7/Stars/Star1",
             "builder": "LevelMapStars"
         },
         {
-            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/MapBG/Level7/Stars/Star2",
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6/Level7/Stars/Star2",
             "builder": "LevelMapStars"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap/Scroll View/Viewport/MapContent/Row6/Level7/Text (TMP)",
+            "builder": "LevelMap"
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/EncyclopediaButton",
