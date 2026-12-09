@@ -71,6 +71,64 @@ public class LevelMapTests
         SaveService.ImportRaw(yedek);
     }
 
+    // ------------------------------------------- 0. düğüm metni tek yazıcı
+
+    /// <summary>
+    /// DÜĞÜMÜN HEDEF SATIRINI TEK ŞEY YAZAR: <c>LevelNodeView.Apply</c>.
+    ///
+    /// Bu test gerçek bir hatayı yakaladı: yedi düğümün hedef metninde
+    /// eski bir otomatik çeviri bağı (<c>LocalizedText</c>,
+    /// "mainmenu.levelN.text_tmp") duruyordu ve sözlükteki elle yazılmış
+    /// eski metni Apply'ın üstüne yazıyordu — 4. bölümde oyuncu
+    /// "F₂CO₃ / NH₃" görüyordu, doğrusu "Fe₂O₃ · NH₃". İki yazıcıdan
+    /// hangisinin kazandığı çağrı sırasına kalıyordu, yani bazı
+    /// düğümlerde doğru bazılarında yanlış görünüyordu.
+    ///
+    /// Ölçüm İKİ YÖNLÜ: (1) koddan sürülen metinlerde çeviri bileşeni
+    /// YOK, (2) ekrandaki metin katalogdan türetilen satırın TA KENDİSİ.
+    /// Birincisi olmadan ikinci ölçüm sözlük değerine denk gelen
+    /// bölümlerde sessizce geçerdi.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator DugumMetni_TekYazicidan_Geliyor()
+    {
+        Reflect.Call("DevPanel", "HaritaDurumu", 1);
+        yield return Ac();
+
+        string ayirici = Loc.Get(CodeStrings.MapGoalSeparator);
+        List<string> sorunlar = new List<string>();
+
+        for (int i = 0; i < BolumSayisi; i++)
+        {
+            object dugum = Reflect.Call(panel, "Node", i);
+            TMP_Text hedef = (TMP_Text)Reflect.Get(dugum, "goalText");
+            TMP_Text enIyi = (TMP_Text)Reflect.Get(dugum, "bestText");
+
+            foreach (TMP_Text metin in new[] { hedef, enIyi })
+            {
+                Component ceviri = metin.GetComponents<Component>()
+                    .FirstOrDefault(c => c != null && c.GetType().Name == "LocalizedText");
+                if (ceviri != null)
+                    sorunlar.Add($"B{i + 1} {metin.name}: ikinci yazıcı (LocalizedText)");
+            }
+
+            // Beklenen satır: katalogdan türetilir, teste sabit yazılmaz.
+            List<string> semboller = new List<string>();
+            foreach (object g in (IEnumerable)Reflect.Call("LevelPlan", "Goals", i))
+            {
+                semboller.Add((string)Reflect.Get(g, "symbol"));
+            }
+            string beklenen = string.Join(ayirici, semboller);
+
+            Debug.Log($"{Tag}_METIN: B{i + 1} ekranda=\"{hedef.text}\" beklenen=\"{beklenen}\"");
+
+            if (hedef.text != beklenen)
+                sorunlar.Add($"B{i + 1} hedef metni \"{hedef.text}\" != \"{beklenen}\"");
+        }
+
+        Assert.IsEmpty(sorunlar, "düğüm metni: " + string.Join(" | ", sorunlar));
+    }
+
     // ------------------------------------------------------ 1. düğüm hâlleri
 
     [UnityTest]
@@ -237,8 +295,9 @@ public class LevelMapTests
             Reflect.Call(kart, "Open", i);
             yield return null;
 
-            TMP_Text tepkimeler = (TMP_Text)Reflect.Get(kart, "reactionsText");
-            string metin = tepkimeler.text;
+            // İKİ SÜTUN birlikte okunuyor: tek sütuna bakmak listenin
+            // yarısını ölçmek olurdu (sızma öbür sütunda kalabilir).
+            string metin = Reflect.Get<string>(kart, "ReactionsOnScreen");
 
             Debug.Log($"{Tag}_ONIZLEME: B{i + 1}\n{metin}");
 
@@ -278,8 +337,7 @@ public class LevelMapTests
         Reflect.Call(kart, "Open", 0);
         yield return null;
 
-        TMP_Text tepkimeler = (TMP_Text)Reflect.Get(kart, "reactionsText");
-        string metin = tepkimeler.text;
+        string metin = Reflect.Get<string>(kart, "ReactionsOnScreen");
         Debug.Log($"{Tag}_KESFEDILDI: B1\n{metin}");
 
         Assert.IsFalse(metin.Contains(Loc.Get(CodeStrings.RecipeBookLockedSymbol)),
@@ -406,12 +464,38 @@ public class LevelMapTests
             .FirstOrDefault(m => m != null && m.GetType().Name == tip);
     }
 
-    /// <summary>Haritayı açar (panel geçişi beklenir) ve kaymayı bitirir.</summary>
+    /// <summary>
+    /// Panel geçişi bitene kadar bekler. SABİT SÜRE YETMİYOR: geçiş
+    /// 0,3 + 0,3 saniye ve <c>MainMenuManager.SwitchPanel</c> geçiş
+    /// sürerken yeni geçişi SESSİZCE yok sayıyor — 0,5 saniyelik
+    /// beklemeyle "paneli aç" çağrısı düşüyordu ve ölçüm bir önceki
+    /// durumun kayma hedefini okuyordu.
+    /// </summary>
+    private IEnumerator GecisBitsin()
+    {
+        yield return null;
+        for (int i = 0; i < 300 && Reflect.Get<bool>(menu, "IsSwitching"); i++)
+        {
+            yield return null;
+        }
+        Assert.IsFalse(Reflect.Get<bool>(menu, "IsSwitching"), "panel geçişi bitmedi");
+    }
+
+    /// <summary>
+    /// Haritayı açar (panel geçişi beklenir) ve kaymayı bitirir.
+    ///
+    /// ÖNCE KAPATIR: panel zaten açıksa <c>SetActive(true)</c> hiçbir şey
+    /// yapmaz, <c>OnEnable</c> koşmaz ve kayma bir önceki durumun
+    /// hedefinde kalır (aynı testte iki kayıt denerken bu ölçüldü:
+    /// beklenen 1. bölüm, gelen 4. bölüm).
+    /// </summary>
     private IEnumerator Ac()
     {
+        Reflect.Call(menu, "BackToMainMenu");
+        yield return GecisBitsin();
+
         Reflect.Call(menu, "OpenLevelSelection");
-        yield return null;
-        yield return new WaitForSeconds(0.6f);
+        yield return GecisBitsin();
 
         // Kayma iki kare sonra yazılıyor (ContentSizeFitter).
         yield return null;

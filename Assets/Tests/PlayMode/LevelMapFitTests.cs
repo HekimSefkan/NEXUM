@@ -189,6 +189,7 @@ public class LevelMapFitTests
 
                     Olc1(asanlar, tablo, ekran, "Baslik/" + b, Metin("titleText"), true);
                     Olc1(asanlar, tablo, ekran, "Tepkimeler/" + b, Metin("reactionsText"), false);
+                    Olc1(asanlar, tablo, ekran, "Tepkimeler2/" + b, Metin("reactionsText2"), false);
                     Olc1(asanlar, tablo, ekran, "Yildiz2/" + b, Metin("star2Text"), false);
                     Olc1(asanlar, tablo, ekran, "Yildiz3/" + b, Metin("star3Text"), false);
                     Olc1(asanlar, tablo, ekran, "EnIyi/" + b, Metin("bestText"), true);

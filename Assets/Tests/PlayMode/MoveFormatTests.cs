@@ -134,9 +134,13 @@ public class MoveFormatTests
 
         // Sınırı AŞAN bir oyun: ikinci yıldız kaçıyor, yani hem kutu hem
         // yönlendirme satırı yazılıyor.
+        // Hamle sayısı GERÇEK KOD YOLUNDAN artırılıyor (LevelRun.Moves
+        // salt okunur bir özellik; alanı zorlamak ölçümü oyunun
+        // yazmadığı bir duruma kurardı).
         int hamle = sinir + 6;
         Reflect.Call("LevelRun", "Reset");
-        Reflect.SetField("LevelRun", "Moves", hamle);
+        for (int i = 0; i < hamle; i++) Reflect.Call("LevelRun", "CountMove");
+        Assert.AreEqual(hamle, Reflect.Prop<int>("LevelRun", "Moves"), "hamle sayacı kurulamadı");
         SaveService.Data.selectedLevel = bolum;
 
         Reflect.Call(kart, "Fill");
@@ -187,7 +191,11 @@ public class MoveFormatTests
         foreach (string yol in dosyalar)
         {
             string ad = Path.GetFileName(yol);
-            string metin = File.ReadAllText(yol);
+
+            // YORUMLAR TARANMAZ: kaldırılan anahtarın NEDEN kaldırıldığı
+            // CodeStrings'te bir yorum olarak duruyor ve durması iyi —
+            // aranan şey anahtarın KULLANILMASI.
+            string metin = Kod(File.ReadAllText(yol));
 
             if (metin.Contains("result.moves_with_limit") ||
                 metin.Contains("ResultMovesWithLimit"))
@@ -216,6 +224,18 @@ public class MoveFormatTests
                                  string.Join(", ", kacaklar));
         Assert.IsEmpty(eskiKalip, "eski hamle kalıbı hâlâ kullanılıyor: " +
                                   string.Join(", ", eskiKalip));
+    }
+
+    /// <summary>
+    /// Dosyanın yorumsuz hâli: tek satırlık (<c>//</c>) yorumlar atılır.
+    /// Blok yorum projede kullanılmıyor.
+    /// </summary>
+    private static string Kod(string metin)
+    {
+        IEnumerable<string> satirlar = metin
+            .Split('\n')
+            .Where(x => !x.TrimStart().StartsWith("//"));
+        return string.Join("\n", satirlar);
     }
 
     /// <summary>
