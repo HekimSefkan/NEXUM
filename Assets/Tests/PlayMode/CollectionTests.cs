@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -30,6 +30,18 @@ public class CollectionTests
 
     /// <summary>2.4 kararı: başka taş eklenmez, çıkarılmaz.</summary>
     private static readonly string[] KararsizUcluk = { "Tile_NH", "Tile_C2", "Tile_Fe2" };
+
+    /// <summary>
+    /// ÜRETİM KAYDI DEĞİL, GÖRÜNÜM DURUMU. Tarama "seen" geçen alanı da
+    /// şüpheli sayıyor; bu ikisi 2.4'ün yeni şişe animasyonunun "bu şişenin
+    /// gelişi gösterildi" mührü ve onun göç bayrağı. Muafiyet GEREKÇELİ ve
+    /// AD AD verilir: listeyi silmek animasyonu tekrar oynatır, hiçbir
+    /// bileşiği üretilmemiş yapmaz — kanıtı
+    /// <see cref="GorulduKaydi_UretimKaydiDegil"/>. Yarın "seenProduced"
+    /// gibi bir alan eklenirse tarama onu yakalamaya devam eder.
+    /// </summary>
+    private static readonly HashSet<string> GorunumKaydi =
+        new HashSet<string> { "seenCompounds", "seenBackfillDone" };
 
     private string yedek;
 
@@ -140,8 +152,9 @@ public class CollectionTests
         {
             string ad = f.Name.ToLowerInvariant();
             if (ad.Contains("discovered")) continue;        // defterin kendi kaydı
+            if (GorunumKaydi.Contains(f.Name)) continue;    // görünüm durumu (aşağıda)
             if (ad.Contains("produced") || ad.Contains("collection") || ad.Contains("collected")
-                || ad.Contains("vitrin") || ad.Contains("lab"))
+                || ad.Contains("vitrin") || ad.Contains("lab") || ad.Contains("seen"))
             {
                 suphe.Add(f.Name);
             }
@@ -149,6 +162,115 @@ public class CollectionTests
 
         Debug.Log($"{Tag}_KAYIT: {typeof(SaveData).GetFields().Length} alan tarandı");
         Assert.IsEmpty(suphe, "vitrin için ikinci üretim kaydı eklenmiş: " + string.Join(", ", suphe));
+    }
+
+    /// <summary>
+    /// GÖRÜLDÜ KAYDI ÜRETİM KAYDI DEĞİL. Bir taş "gösterildi" diye
+    /// mühürlenince üretilmiş SAYILMAZ; tersine, keşif silinmeden mühür
+    /// silinirse bileşik üretilmiş kalır. İki kayıt bilerek ayrık: mühür
+    /// yalnızca animasyonun bir kez oynamasını sağlıyor.
+    ///
+    /// Bu test <see cref="GorunumKaydi"/> muafiyetinin bedelidir: alan adı
+    /// taramadan muaf tutuluyorsa davranışı ÖLÇÜMLE bağlanmak zorunda.
+    /// </summary>
+    [Test]
+    public void GorulduKaydi_UretimKaydiDegil()
+    {
+        string tas = (string)Reflect.Get(Yuvalar()[0], "tileName");
+
+        Reflect.Call("Collection", "MarkSeen", new List<string> { tas });
+
+        Debug.Log($"{Tag}_MUHUR: {tas} muhurlendi -> uretildi=" +
+                  Reflect.Call<bool>("Collection", "Produced", tas) +
+                  $", kayitta={SaveService.Data.seenCompounds.Count} ad");
+
+        Assert.IsFalse(Reflect.Call<bool>("Collection", "Produced", tas),
+            "mühür vurmak bileşiği üretilmiş yaptı");
+        Assert.AreEqual(0, Reflect.Prop<int>("Collection", "ProducedCount"),
+            "mühür sayaca karıştı");
+
+        // Ters yön: keşif varken mührü silmek üretimi bozmuyor.
+        string anahtar = IlkUretici(tas);
+        Assert.IsTrue(Reflect.Call<bool>("RecipeBook", "Discover", anahtar),
+            "keşif yazılamadı");
+        Reflect.Call("Collection", "ResetSeen");
+
+        Assert.IsTrue(Reflect.Call<bool>("Collection", "Produced", tas),
+            "mühür silinince bileşik üretilmemiş oldu");
+        Assert.AreEqual(1, Reflect.Prop<int>("Collection", "ProducedCount"));
+    }
+
+    /// <summary>
+    /// YENİ ŞİŞE BİR KEZ YENİ SAYILIR. Keşiften sonra o taş
+    /// <c>NewSince</c>'te; mühür vurulduktan sonra bir daha değil. Mühür
+    /// yineleme eklemiyor ve koleksiyonda olmayan ad yazılmıyor.
+    /// </summary>
+    [Test]
+    public void YeniKesif_BirKezYeniSayilir()
+    {
+        SaveService.Data.seenBackfillDone = 1;   // göç karışmasın
+
+        string tas = (string)Reflect.Get(Yuvalar()[0], "tileName");
+        Assert.IsTrue(Reflect.Call<bool>("RecipeBook", "Discover", IlkUretici(tas)),
+            "keşif yazılamadı");
+
+        List<string> yeni = Reflect.Call<List<string>>("Collection", "NewSince");
+        Debug.Log($"{Tag}_YENI: kesiften sonra yeni = {string.Join(", ", yeni)}");
+        CollectionAssert.AreEqual(new[] { tas }, yeni, "keşfedilen şişe yeni sayılmadı");
+
+        Reflect.Call("Collection", "MarkSeen", new List<string> { tas });
+        Assert.IsEmpty(Reflect.Call<List<string>>("Collection", "NewSince"),
+            "mühürlenen şişe ikinci kez yeni sayıldı");
+
+        // İkinci mühür yineleme eklemez; uydurma ad hiç yazılmaz.
+        Reflect.Call("Collection", "MarkSeen", new List<string> { tas, "Tile_Yok" });
+        Debug.Log($"{Tag}_YENI: kayit = {string.Join(", ", SaveService.Data.seenCompounds)}");
+        CollectionAssert.AreEqual(new[] { tas }, SaveService.Data.seenCompounds,
+            "mühür kaydı yineleme ya da koleksiyon dışı ad aldı");
+    }
+
+    /// <summary>
+    /// GÖÇ: eski kayıttaki (sürüm 5) keşiflerin HEPSİ görüldü sayılır.
+    /// Yoksa panel ilk açılışta 18 şişeyi birden oynatırdı. Göç adımı
+    /// yalnızca bayrağı kurar; anlık görüntüyü <c>RunSeenBackfillOnce</c>
+    /// alır (tarif defteri ve XP ile aynı desen).
+    /// </summary>
+    [Test]
+    public void Goc_MevcutKesifler_GorulduSayilir()
+    {
+        // Katalogdaki her bileşiğin bir üreticisi keşfedilmiş eski kayıt.
+        List<string> anahtarlar = new List<string>();
+        foreach (object y in Yuvalar())
+        {
+            anahtarlar.Add(IlkUretici((string)Reflect.Get(y, "tileName")));
+        }
+
+        string defter = string.Join(",", anahtarlar.Select(a => "\"" + a + "\"").ToArray());
+        SaveService.ImportRaw("{\"saveVersion\":5,\"maxLevelUnlocked\":7," +
+                              "\"recipeBackfillDone\":1,\"discoveredRecipes\":[" + defter + "]}");
+
+        SaveData d = SaveService.Data;      // ilk erişim göçü tetikler
+
+        Assert.AreEqual(SaveService.CurrentVersion, d.saveVersion, "göç olmadı");
+        Assert.AreEqual(0, d.seenBackfillDone, "göç adımı bayrağı açık bırakmalı");
+        Assert.IsEmpty(d.seenCompounds, "göç adımı anlık görüntü almamalı");
+
+        int uretilen = Reflect.Prop<int>("Collection", "ProducedCount");
+        Reflect.Call("Collection", "RunSeenBackfillOnce");
+
+        List<string> yeni = Reflect.Call<List<string>>("Collection", "NewSince");
+        Debug.Log($"{Tag}_GOC: uretilen={uretilen} muhurlu={d.seenCompounds.Count} " +
+                  $"yeni={yeni.Count}");
+
+        Assert.AreEqual(uretilen, d.seenCompounds.Count,
+            "doldurma üretilmiş bileşiklerin hepsini mühürlemedi");
+        Assert.IsEmpty(yeni, "mevcut keşifler animasyon kuyruğuna girdi (animasyon yağmuru)");
+        Assert.AreEqual(1, d.seenBackfillDone, "doldurma bayrağı kapanmadı");
+
+        // Doldurma BİR KEZ: mühür silinip tekrar çağrılınca geri yazmaz.
+        Reflect.Call("Collection", "ResetSeen");
+        Reflect.Call("Collection", "RunSeenBackfillOnce");
+        Assert.IsEmpty(d.seenCompounds, "doldurma ikinci kez koştu");
     }
 
     /// <summary>
@@ -324,5 +446,20 @@ public class CollectionTests
         List<object> sonuc = new List<object>();
         foreach (object o in (IEnumerable)enumerable) sonuc.Add(o);
         return sonuc;
+    }
+
+    /// <summary>Taşı üreten İLK tarifin anahtarı (katalog sırası).</summary>
+    private static string IlkUretici(string tileName)
+    {
+        foreach (object e in Liste(Reflect.Get(Katalog(), "entries")))
+        {
+            if ((string)Reflect.Get(e, "productName") == tileName)
+            {
+                return (string)Reflect.Get(e, "key");
+            }
+        }
+
+        Assert.Fail("üreticisi olmayan taş: " + tileName);
+        return null;
     }
 }

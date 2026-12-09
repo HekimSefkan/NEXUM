@@ -306,10 +306,10 @@ public static class MenuHubBuilder
         //
         // Üçüncü kart bilgi satırına SIĞMIYOR. Ölçüm (HubInfoRowTests,
         // 1080 canvas, iç pay 28+24=52): üç eşit kartta (317 birim)
-        // ANSİKLOPEDİ %120, TARİF DEFTERİ %132, LABORATUVARIM %117 —
+        // ANSİKLOPEDİ %120, TARİF DEFTERİ %132, LABORATUVARIM %155 —
         // üçü de %85 sınırının üstünde, yani yalnızca yeni kart değil
         // MEVCUT İKİSİ de taşıyordu. Bugünkü iki kart 488'de kalıyor
-        // (%66 / %73), Laboratuvarım 1000 birimlik kendi satırında (%28).
+        // (%66 / %73), Laboratuvarım 1000 birimlik kendi satırında (%37).
         GameObject labRow = Satir(b, theme, "LabRow", LabH, null);
         Yatay(b, labRow, 24f);
 

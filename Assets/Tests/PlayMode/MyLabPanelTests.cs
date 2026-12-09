@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -28,6 +28,12 @@ using UnityEngine.UI;
 public class MyLabPanelTests
 {
     private const string Tag = "NEXUM_LAB_PANEL";
+
+    /// <summary>Çizilebilir eleman bütçesi (ProfileScrollTests ile aynı sayı).</summary>
+    private const int GrafikButcesi = 220;
+
+    /// <summary>Raycast hedefi bütçesi: her hedef dokunuşta taranıyor.</summary>
+    private const int RaycastButcesi = 40;
 
     private string yedek;
     private MonoBehaviour panel;
@@ -261,6 +267,101 @@ public class MyLabPanelTests
     }
 
     /// <summary>
+    /// YENİ ŞİŞE ANİMASYONU BİR KEZ OYNAR (2.4 / 4).
+    ///
+    /// Ölçüm üç adımda: (1) boş vitrinde oynayacak şey yok, (2) bir bileşik
+    /// keşfedilince panel açılışında YALNIZCA o şişe oynuyor ve hareket
+    /// gerçekten var (ölçek küçük, konum dinlenmenin üstünde), hareket
+    /// bitince dinlenme konumuna oturuyor, (3) panel tekrar açılınca
+    /// AYNI şişe bir daha oynamıyor.
+    ///
+    /// Üçüncü adım mührün (<c>SaveData.seenCompounds</c>) kapısıdır:
+    /// mühür vurulmasa panel her açılışta aynı şişeyi oynatırdı.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator YeniSise_BirKezOynuyor()
+    {
+        SaveService.Data.seenBackfillDone = 1;   // göç anlık görüntüsü karışmasın
+        Reflect.Call("Collection", "ResetSeen");
+
+        // 1) Boş vitrin: oynayacak şişe yok.
+        Reflect.Call(panel, "Refresh", true);
+        yield return null;
+        Assert.IsEmpty(Oynayanlar(), "boş vitrinde animasyon oynadı");
+
+        // 2) Bir bileşik keşfet.
+        object yuva = Yuvalar()[0];
+        string ad = (string)Reflect.Get(yuva, "tileName");
+        Reflect.Call("RecipeBook", "Discover", IlkUretici(ad));
+
+        Vector2 dinlenme = Reflect.Call<Vector2>(panel, "SlotRest", ad);
+
+        Reflect.Call(panel, "Refresh", true);
+        yield return null;
+
+        List<string> oynayan = Oynayanlar();
+        Vector2 konum = Reflect.Call<Vector2>(panel, "SlotPos", ad);
+        float olcek = Reflect.Call<float>(panel, "SlotScale", ad);
+
+        Debug.Log($"{Tag}_ANIM: oynayan = [{string.Join(", ", oynayan)}], " +
+                  $"{ad} konum {konum.y:F1} (dinlenme {dinlenme.y:F1}), ölçek {olcek:F2}");
+
+        CollectionAssert.AreEqual(new[] { ad }, oynayan,
+            "yeni şişe oynamadı ya da fazladan şişe oynadı");
+        Assert.Greater(konum.y, dinlenme.y + 1f, "şişe yukarıdan gelmiyor (hareket yok)");
+        Assert.Less(olcek, 0.999f, "şişe küçükten büyümüyor (hareket yok)");
+
+        // Hareket bitince DİNLENME konumuna oturuyor (raf kayması kalmıyor).
+        yield return new WaitForSeconds(1.2f);
+        Vector2 sonra = Reflect.Call<Vector2>(panel, "SlotPos", ad);
+        float olcekSonra = Reflect.Call<float>(panel, "SlotScale", ad);
+
+        Debug.Log($"{Tag}_ANIM: bitiste konum {sonra.y:F1} ölçek {olcekSonra:F2}");
+        Assert.AreEqual(dinlenme.y, sonra.y, 0.5f, "şişe dinlenme konumuna oturmadı");
+        Assert.AreEqual(1f, olcekSonra, 0.01f, "şişe ölçeği 1'e dönmedi");
+
+        // 3) İKİNCİ AÇILIŞ: aynı şişe bir daha oynamaz.
+        Reflect.Call(panel, "Refresh", true);
+        yield return null;
+
+        Debug.Log($"{Tag}_ANIM: ikinci acilista oynayan = {Oynayanlar().Count}, " +
+                  $"muhurlu = {SaveService.Data.seenCompounds.Count}");
+
+        Assert.IsEmpty(Oynayanlar(), "aynı şişe ikinci kez oynadı (mühür çalışmıyor)");
+        CollectionAssert.Contains(SaveService.Data.seenCompounds, ad, "mühür kayda yazılmadı");
+        Assert.AreEqual(dinlenme.y, Reflect.Call<Vector2>(panel, "SlotPos", ad).y, 0.5f,
+            "ikinci açılış yuvayı yerinden oynattı");
+    }
+
+    /// <summary>
+    /// GÖÇ: mevcut keşiflerin HEPSİ görüldü sayılır, yani eski oyuncunun
+    /// paneli ilk açılışı ANİMASYONSUZ. Burada sahnedeki panelle ölçülüyor
+    /// (<c>CollectionTests</c> aynı şeyi kayıt tarafında ölçer).
+    /// </summary>
+    [UnityTest]
+    public IEnumerator Goc_MevcutKesifler_AnimasyonsuzAciliyor()
+    {
+        HepsiniKesfet();                      // "eski" oyuncunun keşifleri
+        SaveService.Data.seenCompounds.Clear();
+        SaveService.Data.seenBackfillDone = 0;   // sürüm 6 göçünün bıraktığı hâl
+
+        Reflect.Call("Collection", "RunSeenBackfillOnce");
+
+        Reflect.Call(panel, "Refresh", true);
+        yield return null;
+
+        int toplam = Reflect.Prop<int>("Collection", "TotalCount");
+        Debug.Log($"{Tag}_GOC: {toplam} bileşik üretilmiş, " +
+                  $"oynayan = {Oynayanlar().Count}, " +
+                  $"mühürlü = {SaveService.Data.seenCompounds.Count}");
+
+        Assert.IsEmpty(Oynayanlar(),
+            "göçten sonra ilk açılış animasyon yağmuru oynattı");
+        Assert.AreEqual(toplam, SaveService.Data.seenCompounds.Count,
+            "doldurma üretilmiş bileşiklerin hepsini mühürlemedi");
+    }
+
+    /// <summary>
     /// Panel ana menüde KURULU ve "paneli aç" bir sahne yüklemesi DEĞİL.
     /// 2d-3c/1'de defter yalnızca MainMenu'ye kurulduğu için duraklat
     /// menüsünden açmak oyunu terk ettiriyordu.
@@ -280,6 +381,61 @@ public class MyLabPanelTests
         Assert.IsTrue(Reflect.Get<bool>(menu, "IsMyLabOpen"), "vitrin açılmadı");
     }
 
+    // ------------------------------------------------------- havuzlama kararı
+
+    /// <summary>
+    /// HAVUZLAMA KARARI (2.4). Profildeki yöntemin aynısı
+    /// (<c>ProfileScrollTests.ElemanSayisi_HavuzlamaButcesininAltinda</c>):
+    /// kaydırmalı içerikteki ETKİN çizilebilir eleman ve raycast hedefi
+    /// sayılır, bütçeyle karşılaştırılır. Sayılar log'a yazılır; karar
+    /// <c>docs/DESIGN_TOKENS.md</c>'de bu ölçüme dayanır.
+    ///
+    /// Vitrin bugünün en kalabalık aday paneli: 18 yuva × (siluet + sıvı +
+    /// cam + formül) + raf başlıkları + raf tahtaları. Sayı bütçenin çok
+    /// altındaysa havuzlama ÖLÜ KARMAŞIKLIK olur; bütçe aşılırsa bu test
+    /// düşer ve havuzlama o turun işi olur.
+    ///
+    /// <b>DOLU vitrinle ölçülür:</b> boş vitrinde her yuvada yalnızca
+    /// siluet açık, yani en kalabalık hâl ölçülmemiş olurdu.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator ElemanSayisi_HavuzlamaButcesininAltinda()
+    {
+        HepsiniKesfet();
+        Reflect.Call(panel, "Refresh");
+        yield return null;
+        yield return null;
+
+        ScrollRect scroll = (ScrollRect)Reflect.Get(panel, "scrollRect");
+        Assert.IsNotNull(scroll, "scrollRect bağlı değil");
+        RectTransform content = scroll.content;
+        Assert.IsNotNull(content, "ScrollRect içeriği yok");
+
+        Graphic[] hepsi = content.GetComponentsInChildren<Graphic>(true);
+        Graphic[] etkin = hepsi.Where(g => g.isActiveAndEnabled).ToArray();
+        Graphic[] raycast = etkin.Where(g => g.raycastTarget).ToArray();
+
+        // Raf raf döküm: hangi raf kalabalık, sayıyla görülsün.
+        foreach (Transform raf in content)
+        {
+            Graphic[] g = raf.GetComponentsInChildren<Graphic>(true);
+            int aktif = g.Count(x => x.isActiveAndEnabled);
+            Debug.Log($"{Tag}_RAFSAYIM: {raf.name,-16} " +
+                      $"{(raf.gameObject.activeSelf ? "açık " : "GİZLİ")} " +
+                      $"grafik {aktif}/{g.Length}  " +
+                      $"yükseklik {((RectTransform)raf).rect.height:F0}");
+        }
+
+        Debug.Log($"{Tag}_SAYIM: etkin grafik {etkin.Length} (toplam {hepsi.Length}), " +
+                  $"raycast hedefi {raycast.Length}, içerik {content.rect.height:F0} birim");
+        Debug.Log($"{Tag}_BUTCE: grafik {GrafikButcesi}, raycast {RaycastButcesi}");
+
+        Assert.LessOrEqual(etkin.Length, GrafikButcesi,
+            $"kaydırmalı içerik {etkin.Length} grafiğe çıktı: havuzlama gerekebilir");
+        Assert.LessOrEqual(raycast.Length, RaycastButcesi,
+            $"{raycast.Length} raycast hedefi: her dokunuşta taranıyor");
+    }
+
     // ------------------------------------------------------------ yardımcı
 
     private static List<object> Yuvalar()
@@ -297,6 +453,27 @@ public class MyLabPanelTests
         {
             Reflect.Call("RecipeBook", "Discover", (string)Reflect.Get(e, "key"));
         }
+    }
+
+    private List<string> Oynayanlar()
+    {
+        return Reflect.Get<List<string>>(panel, "LastAnimated");
+    }
+
+    /// <summary>Taşı üreten İLK tarifin anahtarı (katalog sırası).</summary>
+    private static string IlkUretici(string tileName)
+    {
+        object catalog = Reflect.Call("RecipeCatalog", "Load");
+        foreach (object e in (IEnumerable)Reflect.Get(catalog, "entries"))
+        {
+            if ((string)Reflect.Get(e, "productName") == tileName)
+            {
+                return (string)Reflect.Get(e, "key");
+            }
+        }
+
+        Assert.Fail("üreticisi olmayan taş: " + tileName);
+        return null;
     }
 
     private Button Buton(string tileName)

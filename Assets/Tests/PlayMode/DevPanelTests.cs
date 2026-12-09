@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
@@ -45,11 +45,11 @@ public class DevPanelTests
         return Reflect.Call<int>("StatsIntegrity", "LevelCount");
     }
 
-    private static void Cagir(string ad, params object[] args)
+    private static object Cagir(string ad, params object[] args)
     {
         MethodInfo m = Tip.GetMethod(ad, BindingFlags.Public | BindingFlags.Static);
         Assert.IsNotNull(m, "DevPanel." + ad + " yok");
-        m.Invoke(null, args);
+        return m.Invoke(null, args);
     }
 
     [SetUp]
@@ -151,6 +151,15 @@ public class DevPanelTests
                   $"defter={d.levelXpGranted.Count} quizXpPaid={d.quizXpPaid}");
     }
 
+    /// <summary>
+    /// İLERLEME YAZMALARI ömür boyu sayaçları oynatmaz.
+    ///
+    /// Buradaki çağrı listesi bilerek EKSİK: 2.4'ün "tüm bileşikleri
+    /// keşfet" düğmesi <c>discoveredRecipes</c>'i YAZAR (vitrini cihazda
+    /// dolu görmenin tek yolu) ve kendi testiyle ölçülür
+    /// (<see cref="LabDugmeleri_XpVeCiftlikDefterineDokunmuyor"/>).
+    /// Listeye yeni bir yazma eklenirse buraya da eklenir.
+    /// </summary>
     [Test]
     public void HicbirYazma_OmurBoyuSayaclariOynatmiyor()
     {
@@ -281,5 +290,73 @@ public class DevPanelTests
             Assert.AreNotEqual("DevPanel", go.name,
                 "panel sahneye obje bırakmış: yayın sürümünde missing script olur");
         }
+    }
+
+    // ------------------------------------------------- 2.4 laboratuvarım
+
+    /// <summary>
+    /// LABORATUVARIM DÜĞMELERİ: "tüm bileşikleri keşfet" defteri doldurur
+    /// ama XP'ye ve çiftlik defterlerine DOKUNMAZ; "görüldü bilgisini
+    /// sıfırla" yalnızca mührü siler, ÜRETİM kaydını değil.
+    ///
+    /// Tarif XP'si keşfin kendisinden değil GridManager'ın ayrı
+    /// <c>AwardRecipeDiscovery</c> çağrısından geliyor; bu ayrım bozulursa
+    /// panel 21 tarif × 30 XP = 630 XP'yi sessizce dağıtırdı.
+    /// </summary>
+    [Test]
+    public void LabDugmeleri_XpVeCiftlikDefterineDokunmuyor()
+    {
+        SaveData d = SaveService.Data;
+        d.xp = 250;
+        d.levelXpGranted = new List<int> { 60, 0, 0 };
+        d.quizXpAwarded = new List<string> { "soru_1" };
+        d.quizXpPaid = 12;
+        d.totalSynthesis = 41;
+        d.xpBackfillDone = 1;
+        SaveService.MarkDirty();
+
+        int yeni = (int)Cagir("TumBilesikleriKesfet");
+
+        d = SaveService.Data;
+        int toplamTarif = Reflect.Prop<int>("RecipeBook", "TotalCount");
+        int vitrin = Reflect.Prop<int>("Collection", "TotalCount");
+
+        Debug.Log($"{Tag}_LAB: +{yeni} tarif -> defter {d.discoveredRecipes.Count}/" +
+                  $"{toplamTarif}, xp={d.xp}, vitrin=" +
+                  $"{Reflect.Prop<int>("Collection", "ProducedCount")}/{vitrin}");
+
+        Assert.AreEqual(toplamTarif, yeni, "düğme bütün tarifleri keşfetmedi");
+        Assert.AreEqual(toplamTarif, d.discoveredRecipes.Count);
+        Assert.AreEqual(vitrin, Reflect.Prop<int>("Collection", "ProducedCount"),
+            "vitrin dolmadı");
+
+        Assert.AreEqual(250, d.xp, "keşif düğmesi XP dağıttı");
+        Assert.AreEqual(new[] { 60, 0, 0 }, d.levelXpGranted.ToArray(),
+            "levelXpGranted değişti");
+        Assert.AreEqual(new[] { "soru_1" }, d.quizXpAwarded.ToArray(),
+            "quizXpAwarded değişti");
+        Assert.AreEqual(12, d.quizXpPaid, "quizXpPaid değişti");
+        Assert.AreEqual(41, d.totalSynthesis, "totalSynthesis değişti");
+
+        // İkinci kez: yineleme eklemez (defterin kendi kuralı).
+        Assert.AreEqual(0, (int)Cagir("TumBilesikleriKesfet"),
+            "aynı tarif ikinci kez keşif sayıldı");
+
+        // Görüldü kaydı: mühür silinir, üretim kaydı yerinde kalır.
+        Reflect.Call("Collection", "RunSeenBackfillOnce");
+        Assert.IsNotEmpty(SaveService.Data.seenCompounds, "mühür yazılamadı");
+
+        Cagir("GorulduKaydiniSifirla");
+
+        d = SaveService.Data;
+        Debug.Log($"{Tag}_LAB: muhur sifirlandi -> muhurlu={d.seenCompounds.Count}, " +
+                  $"defter={d.discoveredRecipes.Count}, xp={d.xp}");
+
+        Assert.IsEmpty(d.seenCompounds, "görüldü kaydı silinmedi");
+        Assert.AreEqual(toplamTarif, d.discoveredRecipes.Count,
+            "mühür sıfırlama ÜRETİM kaydını da sildi");
+        Assert.AreEqual(vitrin, Reflect.Prop<int>("Collection", "ProducedCount"),
+            "mühür sıfırlama vitrini boşalttı");
+        Assert.AreEqual(250, d.xp, "mühür sıfırlama XP'yi oynattı");
     }
 }
