@@ -304,7 +304,75 @@ public class LevelMapFitTests
         Assert.IsEmpty(sorunlar, "yerleşim sorunu: " + string.Join(" | ", sorunlar.Take(6)));
     }
 
+    /// <summary>
+    /// Kartın parçaları kartın İÇİNDE mi? Sığma ölçümü metnin kutusuna bakar,
+    /// kutunun NEREDE olduğuna bakmaz: imlecle dizilen bir satıra ÜST yerine
+    /// MERKEZ anchor verilirse kutu doğru boyda kalır ama kartın dışına düşer
+    /// (2.5'te Başla/Kapat butonları ve hedef sembolleri böyle kaçtı, cihaz
+    /// render'ında görüldü). İki iddia: (1) çerçevenin her aktif torunu
+    /// çerçevenin içinde, (2) hedef sembolü/adedi kendi yuvasının içinde.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator OnizlemeKarti_ParcalariYerinde()
+    {
+        RectTransform safeRoot = LayoutCheck.PrepareSafeRoot();
+        LayoutCheck.SetCanvasSize(safeRoot, LayoutCheck.CanvasSizes[0]);
+        yield return null;
+
+        Transform kartKok = ((Component)kart).transform;
+        RectTransform cerceve = (RectTransform)kartKok.Find("Frame");
+        Assert.IsNotNull(cerceve, "kartta Frame yok");
+
+        List<string> sorunlar = new List<string>();
+        int bolumSayisi = Reflect.Prop<int>("LevelProgress", "Count");
+
+        for (int i = 0; i < bolumSayisi; i++)
+        {
+            Reflect.Call(kart, "Open", i);
+            yield return null;
+
+            Vector4 sinir = LayoutCheck.LocalRect(safeRoot, cerceve);
+
+            foreach (RectTransform r in cerceve.GetComponentsInChildren<RectTransform>(false))
+            {
+                if (r == cerceve) continue;
+                float tasma = LayoutCheck.Overflow(LayoutCheck.LocalRect(safeRoot, r), sinir);
+                if (tasma > 1f)
+                    sorunlar.Add($"B{i + 1} {Yol(cerceve, r)} kartın dışında {tasma:F0} birim");
+            }
+
+            TMP_Text[] semboller = (TMP_Text[])Dizi("goalSymbolTexts");
+            TMP_Text[] adetler = (TMP_Text[])Dizi("goalAmountTexts");
+
+            for (int y = 0; y < semboller.Length; y++)
+            {
+                if (semboller[y] == null || !semboller[y].gameObject.activeInHierarchy) continue;
+
+                RectTransform yuva = (RectTransform)semboller[y].transform.parent;
+                Vector4 yuvaRect = LayoutCheck.LocalRect(safeRoot, yuva);
+
+                foreach (TMP_Text parca in new[] { semboller[y], adetler[y] })
+                {
+                    if (parca == null) continue;
+                    float tasma = LayoutCheck.Overflow(
+                        LayoutCheck.LocalRect(safeRoot, (RectTransform)parca.transform), yuvaRect);
+                    if (tasma > 1f)
+                        sorunlar.Add($"B{i + 1} {parca.name} hedef yuvasının dışında {tasma:F0} birim");
+                }
+            }
+        }
+
+        Assert.IsEmpty(sorunlar, "kart yerleşimi: " + string.Join(" | ", sorunlar.Take(8)));
+    }
+
     // ------------------------------------------------------------ yardımcı
+
+    private static string Yol(Transform kok, Transform t)
+    {
+        string yol = t.name;
+        for (Transform p = t.parent; p != null && p != kok; p = p.parent) yol = p.name + "/" + yol;
+        return yol;
+    }
 
     private List<TMP_Text> Fasillar()
     {

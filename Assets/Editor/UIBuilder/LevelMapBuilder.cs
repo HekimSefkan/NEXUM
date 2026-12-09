@@ -121,6 +121,13 @@ public static class LevelMapBuilder
 
     // --- önizleme kartı
     private const float CardWidth = 980f;
+    /// <summary>
+    /// İmleçle dizilen her parçanın anchor'ı. Kartın içeriği ÜSTTEN aşağı
+    /// diziliyor; merkez anchor'la konumlanan parça kart büyüdükçe dışarı
+    /// kaçar.
+    /// </summary>
+    private static readonly Vector2 UstOrta = new Vector2(0.5f, 1f);
+
     private static readonly Vector2 GoalIconSize = new Vector2(140f, 140f);
     private const float GoalSpacing = 260f;
     private const int GoalSlots = 3;
@@ -211,7 +218,7 @@ public static class LevelMapBuilder
 
         GameObject content = b.Ensure(ScrollPath + "/Viewport", "MapContent");
         b.SetRect(content, new Vector2(0f, 1f), new Vector2(1f, 1f),
-                  new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
+                  UstOrta, Vector2.zero, Vector2.zero);
         b.EnsureComponent<VerticalLayoutGroup>(content, layout =>
         {
             layout.spacing = theme.spacing.md;
@@ -254,7 +261,7 @@ public static class LevelMapBuilder
             if (fasil >= 0)
             {
                 GameObject header = b.Ensure(ContentPath, "Chapter" + fasil);
-                b.SetFixed(header, new Vector2(0.5f, 1f), new Vector2(RowWidth, HeaderHeight));
+                b.SetFixed(header, UstOrta, new Vector2(RowWidth, HeaderHeight));
                 b.EnsureComponent<TextMeshProUGUI>(header, tmp => ApplyText(tmp, theme,
                     theme.typography.title, theme.palette.primaryBright,
                     TextAlignmentOptions.Center));
@@ -372,7 +379,7 @@ public static class LevelMapBuilder
         GameObject row = b.Ensure(ContentPath, rowName);
         if (row == null) return null;        // ilk dry-run: satır henüz yok
 
-        b.SetFixed(row, new Vector2(0.5f, 1f), new Vector2(RowWidth, RowHeight));
+        b.SetFixed(row, UstOrta, new Vector2(RowWidth, RowHeight));
         b.EnsureComponent<LayoutElement>(row, el =>
         {
             el.minHeight = RowHeight;
@@ -483,7 +490,7 @@ public static class LevelMapBuilder
         GameObject row = b.Ensure(ContentPath, "EndlessRow");
         if (row == null) return null;
 
-        b.SetFixed(row, new Vector2(0.5f, 1f), new Vector2(RowWidth, RowHeight));
+        b.SetFixed(row, UstOrta, new Vector2(RowWidth, RowHeight));
         b.EnsureComponent<LayoutElement>(row, el =>
         {
             el.minHeight = RowHeight;
@@ -579,7 +586,7 @@ public static class LevelMapBuilder
         GameObject reactions2 = b.Ensure(FramePath, "ReactionsText2");
         if (reactions != null)
         {
-            b.SetFixed(reactions, new Vector2(0.5f, 1f), new Vector2(sutun, tepkimeH),
+            b.SetFixed(reactions, UstOrta, new Vector2(sutun, tepkimeH),
                        new Vector2(-(sutun + theme.spacing.md) * 0.5f,
                                    -(imlec + tepkimeH * 0.5f)));
             b.EnsureComponent<TextMeshProUGUI>(reactions, tmp => ApplyText(tmp, theme,
@@ -588,7 +595,7 @@ public static class LevelMapBuilder
         }
         if (reactions2 != null)
         {
-            b.SetFixed(reactions2, new Vector2(0.5f, 1f), new Vector2(sutun, tepkimeH),
+            b.SetFixed(reactions2, UstOrta, new Vector2(sutun, tepkimeH),
                        new Vector2((sutun + theme.spacing.md) * 0.5f,
                                    -(imlec + tepkimeH * 0.5f)));
             b.EnsureComponent<TextMeshProUGUI>(reactions2, tmp => ApplyText(tmp, theme,
@@ -627,7 +634,7 @@ public static class LevelMapBuilder
         float butonY = -(imlec + StartButtonSize.y * 0.5f);
 
         GameObject start = b.Ensure(FramePath, "StartButton");
-        b.SetFixed(start, UITokens.Center, StartButtonSize,
+        b.SetFixed(start, UstOrta, StartButtonSize,
                    new Vector2(solKenar + StartButtonSize.x * 0.5f, butonY));
         b.EnsureComponent<Image>(start, image =>
         {
@@ -643,7 +650,7 @@ public static class LevelMapBuilder
                                       theme.typography.title, theme.palette.textPrimary);
 
         GameObject close = b.Ensure(FramePath, "CloseButton");
-        b.SetFixed(close, UITokens.Center, CloseButtonSize,
+        b.SetFixed(close, UstOrta, CloseButtonSize,
                    new Vector2(solKenar + StartButtonSize.x + theme.spacing.md
                                + CloseButtonSize.x * 0.5f, butonY));
         b.EnsureComponent<Image>(close, image =>
@@ -734,12 +741,12 @@ public static class LevelMapBuilder
             // Konum ÇALIŞMA ZAMANINDA ortalanıyor (kullanılan yuva sayısına
             // göre, sonuç kartıyla aynı desen); buradaki x yalnızca
             // sahnedeki başlangıç değeri.
-            b.SetFixed(slot, new Vector2(0.5f, 1f), new Vector2(GoalSpacing, yuvaH),
+            b.SetFixed(slot, UstOrta, new Vector2(GoalSpacing, yuvaH),
                        new Vector2((i - (GoalSlots - 1) * 0.5f) * GoalSpacing,
                                    -(yuvaY + yuvaH * 0.5f)));
 
             GameObject icon = b.Ensure(FramePath + "/" + ad, "Icon");
-            b.SetFixed(icon, new Vector2(0.5f, 1f), GoalIconSize,
+            b.SetFixed(icon, UstOrta, GoalIconSize,
                        new Vector2(0f, -GoalIconSize.y * 0.5f));
             icons.Add(b.EnsureComponent<Image>(icon, image =>
             {
@@ -752,12 +759,14 @@ public static class LevelMapBuilder
 
             GameObject symbol = Metin(b, theme, slot, "Symbol", new Vector2(GoalSpacing, 48f),
                                       new Vector2(0f, -(GoalIconSize.y + 24f)),
-                                      theme.typography.body, theme.palette.textPrimary);
+                                      theme.typography.body, theme.palette.textPrimary,
+                                      UstOrta);
             symbols.Add(Tmp(symbol));
 
             GameObject amount = Metin(b, theme, slot, "Amount", new Vector2(GoalSpacing, 44f),
                                       new Vector2(0f, -(GoalIconSize.y + 68f)),
-                                      theme.typography.label, theme.palette.warning);
+                                      theme.typography.label, theme.palette.warning,
+                                      UstOrta);
             amounts.Add(Tmp(amount));
         }
 
@@ -770,7 +779,7 @@ public static class LevelMapBuilder
         GameObject row = b.Ensure(FramePath, "StarsRow");
         if (row == null) { imlec += satirH; return; }
 
-        b.SetFixed(row, new Vector2(0.5f, 1f), new Vector2(ic, satirH),
+        b.SetFixed(row, UstOrta, new Vector2(ic, satirH),
                    new Vector2(0f, -(imlec + satirH * 0.5f)));
 
         for (int i = 0; i < StarRules.Count; i++)
@@ -799,7 +808,7 @@ public static class LevelMapBuilder
         GameObject go = b.Ensure(FramePath, ad);
         if (go != null)
         {
-            b.SetFixed(go, new Vector2(0.5f, 1f), new Vector2(genislik, yukseklik),
+            b.SetFixed(go, UstOrta, new Vector2(genislik, yukseklik),
                        new Vector2(0f, -(imlec + yukseklik * 0.5f)));
             b.EnsureComponent<TextMeshProUGUI>(go, tmp => ApplyText(tmp, theme, style, color,
                                                                     TextAlignmentOptions.Center));
@@ -845,16 +854,23 @@ public static class LevelMapBuilder
         if (go.activeSelf) go.SetActive(false);
     }
 
+    /// <param name="anchor">
+    /// VARSAYILAN MERKEZ, ama imleçle (üstten aşağı) dizilen bir parça için
+    /// ÜST verilmek ZORUNDA: merkez anchor'da negatif y kutuyu ebeveynin
+    /// ortasından aşağı taşır, yani içerik büyüdükçe parça dışarı kaçar
+    /// (2.5'te hedef sembolleri yuvasından 73-115 birim taştı,
+    /// <c>LevelMapFitTests.OnizlemeKarti_ParcalariYerinde</c>).
+    /// </param>
     private static GameObject Metin(UIBuilder b, NexumTheme theme, GameObject parent, string ad,
                                     Vector2 size, Vector2 pos, NexumTheme.TypeStyle style,
-                                    Color color)
+                                    Color color, Vector2? anchor = null)
     {
         if (parent == null) return null;
 
         GameObject go = b.Ensure(Yol(parent), ad);
         if (go == null) return null;
 
-        b.SetFixed(go, UITokens.Center, size, pos);
+        b.SetFixed(go, anchor ?? UITokens.Center, size, pos);
         b.EnsureComponent<TextMeshProUGUI>(go, tmp => ApplyText(tmp, theme, style, color,
                                                                 TextAlignmentOptions.Center));
         return go;
