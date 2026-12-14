@@ -148,7 +148,7 @@
         },
         {
             "key": "equip.signature.effect",
-            "value": "Your name and rank are written at the bottom of the recipe book."
+            "value": "Adds your name and rank to the recipe book."
         },
         {
             "key": "equip.signature.name",

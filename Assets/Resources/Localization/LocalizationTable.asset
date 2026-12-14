@@ -81,58 +81,58 @@ MonoBehaviour:
     english: 'Sentez: {0}'
   - key: equip.balance
     turkish: "Ara\u015Ft\u0131rma Puan\u0131: {0} RP"
-    english: "Ara\u015Ft\u0131rma Puan\u0131: {0} RP"
+    english: 'Research Points: {0} RP'
   - key: equip.catalyst.effect
     turkish: "Bedava Joker i\xE7in sentez say\u0131s\u0131: {0}"
-    english: "Bedava Joker i\xE7in sentez say\u0131s\u0131: {0}"
+    english: 'Syntheses per free Joker: {0}'
   - key: equip.catalyst.name
     turkish: "Kataliz\xF6r Verimi"
-    english: "Kataliz\xF6r Verimi"
+    english: Catalyst Efficiency
   - key: equip.confirm.balance
     turkish: 'Bakiye: {0} RP'
-    english: 'Bakiye: {0} RP'
+    english: 'Balance: {0} RP'
   - key: equip.confirm.cost
     turkish: 'Bedel: {0} RP'
-    english: 'Bedel: {0} RP'
+    english: 'Cost: {0} RP'
   - key: equip.confirm.no
     turkish: "VAZGE\xC7"
-    english: "VAZGE\xC7"
+    english: CANCEL
   - key: equip.confirm.note
     turkish: "Sat\u0131n al\u0131nan donan\u0131m iade edilmez."
-    english: "Sat\u0131n al\u0131nan donan\u0131m iade edilmez."
+    english: Purchased equipment cannot be refunded.
   - key: equip.confirm.title
     turkish: SATIN ALINSIN MI?
-    english: SATIN ALINSIN MI?
+    english: BUY THIS?
   - key: equip.confirm.yes
     turkish: SATIN AL
-    english: SATIN AL
+    english: BUY
   - key: equip.done
     turkish: TAMAM
-    english: TAMAM
+    english: DONE
   - key: equip.exam_note
     turkish: "S\u0131nav modunda donan\u0131m \xE7al\u0131\u015Fmaz."
-    english: "S\u0131nav modunda donan\u0131m \xE7al\u0131\u015Fmaz."
+    english: Equipment is disabled in Exam mode.
   - key: equip.price
     turkish: '{0} RP'
     english: '{0} RP'
   - key: equip.reagent.effect
     turkish: "B\xF6l\xFCm ba\u015F\u0131nda ek ta\u015F: {0}"
-    english: "B\xF6l\xFCm ba\u015F\u0131nda ek ta\u015F: {0}"
+    english: 'Extra starting tiles per level: {0}'
   - key: equip.reagent.name
     turkish: Fazladan Reaktif
-    english: Fazladan Reaktif
+    english: Extra Reagent
   - key: equip.signature.effect
     turkish: "Tarif defterinin alt\u0131na ad\u0131n ve r\xFCtben yaz\u0131l\u0131r."
-    english: "Tarif defterinin alt\u0131na ad\u0131n ve r\xFCtben yaz\u0131l\u0131r."
+    english: Adds your name and rank to the recipe book.
   - key: equip.signature.name
     turkish: "Defter \u0130mzas\u0131"
-    english: "Defter \u0130mzas\u0131"
+    english: Notebook Signature
   - key: equip.signature_line
     turkish: '{0} - {1}'
     english: '{0} - {1}'
   - key: equip.title
     turkish: LABORATUVAR DONANIMI
-    english: LABORATUVAR DONANIMI
+    english: LAB EQUIPMENT
   - key: feedback.no_reaction
     turkish: Bu ikisi tepkimeye girmiyor.
     english: These two don't react.

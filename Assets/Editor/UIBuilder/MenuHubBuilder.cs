@@ -130,14 +130,15 @@ public static class MenuHubBuilder
         LayoutDisi(b, nameText);
 
         // --- Araştırma Puanı bakiyesi (2.6): şeridin SAĞ ÜSTÜ, adın hizasında.
-        // Ad 420 birim (-280..140); çip 280 birim ve sağ kenardan 150 içeride
-        // (210..490) — ikisi arasında 70 birim boşluk. Rütbe grubu (y -30)
+        // Ad 420 birim (-280..140); çip 280 birim ve sağ kenardan 180 içeride
+        // (180..460; çerçeve kenarından 40 pay — 150'de metin çerçeveye
+        // yapışıyordu, cihaz görüntüsünde görüldü) — ikisi arasında 40 birim boşluk. Rütbe grubu (y -30)
         // ile aynı sütunda DEĞİL: çip y +28 (2..54), grup y -30.
         // Gün serisi rozeti (Faz 3, şimdilik gizli) çipin ALTINA alındı
         // (y -36, -72..0): gizli de olsa çakışma ölçülüyor ve açıldığında
         // çip ile yerleşim yeniden pazarlık edilmesin.
         GameObject researchChip = b.Ensure(RootPath + "/ProfileStrip", "ResearchPointsText");
-        b.SetFixed(researchChip, new Vector2(1f, 0.5f), new Vector2(280f, 52f), new Vector2(-150f, 28f));
+        b.SetFixed(researchChip, new Vector2(1f, 0.5f), new Vector2(280f, 52f), new Vector2(-180f, 28f));
         Yazi(b, theme, researchChip, theme.typography.label, theme.palette.textPrimary,
              TextAlignmentOptions.Right);
         LayoutDisi(b, researchChip);

@@ -311,6 +311,95 @@ public class LabEquipmentTests
         StringAssert.Contains(Reflect.Call<string>("RankDisplay", "RankName"), imza.text);
     }
 
+    // ===================================================== çeviri
+
+    /// <summary>
+    /// 2.6'da yaşandı: yerelleştirme koşusu derleme hatasıyla düştü, İngilizce
+    /// metinler asset'e HİÇ basılmadı ve sığma testi İngilizce satırlarda
+    /// Türkçe ölçtü — yeşil kaldı. Her donanım anahtarının İngilizcesi
+    /// Türkçesinden FARKLI olmak zorunda (yalnızca yer tutucu ve "RP" olan
+    /// kalıplar muaf: iki dilde aynı yazılır).
+    /// </summary>
+    [Test]
+    public void DonanimMetinleri_IngilizceBasili_TurkceyeEsitDegil()
+    {
+        System.Reflection.FieldInfo[] alanlar = typeof(CodeStrings).GetFields(
+            System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static |
+            System.Reflection.BindingFlags.FlattenHierarchy);
+
+        int olculen = 0;
+        List<string> esit = new List<string>();
+        foreach (System.Reflection.FieldInfo f in alanlar)
+        {
+            if (f.FieldType != typeof(string) || !(f.Name.StartsWith("Equip") || f.Name == "HubResearchPoints"))
+                continue;
+
+            string anahtar = (string)f.GetValue(null);
+            Loc.SetLanguage(Loc.Language.Turkish);
+            string tr = Loc.Get(anahtar);
+            Loc.SetLanguage(Loc.Language.English);
+            string en = Loc.Get(anahtar);
+
+            string harfler = System.Text.RegularExpressions.Regex.Replace(tr, @"\{\d\}|RP|[\s\-]", "");
+            if (harfler.Length == 0) continue;   // yalnızca yer tutucu: iki dilde aynı
+
+            olculen++;
+            if (en == tr) esit.Add(f.Name + " = \"" + tr + "\"");
+        }
+
+        Debug.Log($"{Tag}_CEVIRI: {olculen} anahtar ölçüldü, Türkçe'ye eşit İngilizce {esit.Count}");
+        Assert.Greater(olculen, 10, "ölçülen anahtar sayısı beklenenden az: alan adları değişti mi?");
+        Assert.IsEmpty(esit, "İngilizce basılmamış: " + string.Join(", ", esit));
+    }
+
+    // ===================================================== örtüşme
+
+    private static Vector4 Dunya(RectTransform r)
+    {
+        Vector3[] c = new Vector3[4];
+        r.GetWorldCorners(c);
+        return new Vector4(c[0].x, c[0].y, c[2].x, c[2].y);
+    }
+
+    /// <summary>
+    /// Metin kutuları fiyat butonuna GİRMEZ. Cihaz görüntüsünde etki
+    /// cümlesinin son sözcüğü butonun altında kalmıştı; sığma ölçümü kutuya
+    /// bakıyordu, kutunun KOMŞUSUNA değil.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator SatirdaMetinKutulari_ButonaGirmiyor()
+    {
+        Yenile();
+        yield return null;
+        Canvas.ForceUpdateCanvases();
+
+        foreach (object r in Satirlar())
+        {
+            Vector4 buton = Dunya(Al(r).GetComponent<RectTransform>());
+            foreach (string ad in new[] { "nameText", "effectText" })
+            {
+                Vector4 kutu = Dunya(Yazi(r, ad).rectTransform);
+                Assert.AreEqual(0f, LayoutCheck.OverlapArea(kutu, buton),
+                    $"satır {Id(r)}: {ad} kutusu fiyat butonuna giriyor");
+            }
+        }
+
+        // onay kartında da: butonlar metin satırlarının altında
+        KartKok.SetActive(true);
+        Canvas.ForceUpdateCanvases();
+        Vector4 evet = Dunya(Dugme("UpgradeConfirm/Frame/ConfirmYes").GetComponent<RectTransform>());
+        Vector4 hayir = Dunya(Dugme("UpgradeConfirm/Frame/ConfirmNo").GetComponent<RectTransform>());
+        Assert.AreEqual(0f, LayoutCheck.OverlapArea(evet, hayir), "onay butonları kesişiyor");
+        foreach (string ad in new[] { "ConfirmTitle", "ConfirmName", "ConfirmEffect", "ConfirmCost",
+                                      "ConfirmBalance", "ConfirmNote" })
+        {
+            Vector4 kutu = Dunya(Metin(KartKok.transform, "Frame/" + ad).rectTransform);
+            Assert.AreEqual(0f, LayoutCheck.OverlapArea(kutu, evet), ad + " x ConfirmYes");
+            Assert.AreEqual(0f, LayoutCheck.OverlapArea(kutu, hayir), ad + " x ConfirmNo");
+        }
+        KartKok.SetActive(false);
+    }
+
     // ===================================================== sığma
 
     [UnityTest]
@@ -425,6 +514,17 @@ public class LabEquipmentTests
         tablo.Add($"{ekran} {etiket,-24} \"{Kisalt(metin)}\" " +
                   $"kutu {tmp.rectTransform.rect.width:F0}x{tmp.rectTransform.rect.height:F0} " +
                   $"y%{y * 100f:F0} x%{x * 100f:F0} satır {satir}");
+
+        // GERÇEK alan ayarıyla (kırma açık/kapalı) çizim kutuyu aşıyor mu?
+        // FillRatio kırmayı HER ZAMAN açık varsayar; kırması kapalı kurulmuş
+        // bir alan kutudan taşsa da yeşil çıkardı (2.6'da yaşandı: etki
+        // metni butonun altına giriyordu, test geçiyordu).
+        string eski = tmp.text;
+        tmp.text = metin;
+        string detay;
+        bool kirpik = LayoutCheck.IsClipped(tmp, out detay);
+        tmp.text = eski;
+        if (kirpik) asanlar.Add($"{ekran} {etiket} KIRPIK: {detay}");
 
         if (y > LayoutCheck.MaxFillRatio)
             asanlar.Add($"{ekran} {etiket} yükseklik %{y * 100f:F0}");

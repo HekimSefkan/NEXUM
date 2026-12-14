@@ -211,9 +211,12 @@ public static class LabEquipmentBuilder
             theme.typography.body, theme.palette.textPrimary, TextAlignmentOptions.Left));
 
         GameObject effect = b.Ensure(rowPath, "EffectText");
-        b.SetFixed(effect, UITokens.Center, new Vector2(TextColumnW, 110f), new Vector2(solX, -22f));
+        // 130 birim: iki satırlık etki cümlesinde ok sprite'ı satırı yükseltiyor,
+        // 97 birim istiyor; 110'da %88 doluyordu (ölçüldü).
+        b.SetFixed(effect, UITokens.Center, new Vector2(TextColumnW, 130f), new Vector2(solX, -30f));
         b.EnsureComponent<TextMeshProUGUI>(effect, tmp => ApplyText(tmp, theme,
-            theme.typography.label, theme.palette.textSecondary, TextAlignmentOptions.TopLeft));
+            theme.typography.label, theme.palette.textSecondary, TextAlignmentOptions.TopLeft,
+            true));
 
         float butonX = w * 0.5f - UITokens.PanelPadding - BuyButtonSize.x * 0.5f;
 
@@ -303,7 +306,7 @@ public static class LabEquipmentBuilder
         GameObject name = KartSatiri(b, theme, "ConfirmName", ic, 56f, ref imlec,
                                      theme.typography.subtitle, theme.palette.primaryBright);
         GameObject effect = KartSatiri(b, theme, "ConfirmEffect", ic, 110f, ref imlec,
-                                       theme.typography.label, theme.palette.textSecondary);
+                                       theme.typography.label, theme.palette.textSecondary, true);
         imlec += theme.spacing.sm;
 
         GameObject cost = KartSatiri(b, theme, "ConfirmCost", ic, 50f, ref imlec,
@@ -416,7 +419,7 @@ public static class LabEquipmentBuilder
 
     private static GameObject KartSatiri(UIBuilder b, NexumTheme theme, string ad, float genislik,
                                          float yukseklik, ref float imlec,
-                                         NexumTheme.TypeStyle style, Color color)
+                                         NexumTheme.TypeStyle style, Color color, bool wrap = false)
     {
         GameObject go = b.Ensure(FramePath, ad);
         if (go != null)
@@ -424,7 +427,7 @@ public static class LabEquipmentBuilder
             b.SetFixed(go, UstOrta, new Vector2(genislik, yukseklik),
                        new Vector2(0f, -(imlec + yukseklik * 0.5f)));
             b.EnsureComponent<TextMeshProUGUI>(go, tmp => ApplyText(tmp, theme, style, color,
-                                                                    TextAlignmentOptions.Center));
+                                                                    TextAlignmentOptions.Center, wrap));
         }
         imlec += yukseklik;
         return go;
@@ -463,11 +466,17 @@ public static class LabEquipmentBuilder
 
     private static void ApplyText(TextMeshProUGUI tmp, NexumTheme theme,
                                   NexumTheme.TypeStyle style, Color color,
-                                  TextAlignmentOptions align)
+                                  TextAlignmentOptions align, bool wrap = false)
     {
         tmp.font = style.font;
         tmp.fontSize = style.size;
         tmp.enableAutoSizing = false;
+        // Kod ile eklenen TMP'de kırma KAPALI geliyor (ölçüldü: 797670947).
+        // Çok satırlı etki cümleleri açıkça AÇIK, tek satırlıklar açıkça KAPALI
+        // yazılır; varsayılana bırakılan alan, kutunun dışına (butonun
+        // altına) taşıyan tek satır olarak çıktı.
+        tmp.enableWordWrapping = wrap;
+        tmp.overflowMode = TextOverflowModes.Overflow;
         tmp.alignment = align;
         tmp.color = color;
         tmp.raycastTarget = false;
