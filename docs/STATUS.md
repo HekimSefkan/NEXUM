@@ -17,7 +17,11 @@
 > SATILMIYOR. İade yok; **sınav modunda yükseltmeler kapalı**
 > (`UpgradeService.ActiveFor`). `totalScore` KALDIRILDI (`saveVersion` 7).
 > Ekran: Laboratuvarım → "Laboratuvar Donanımı" (onay kartıyla satın
-> alma), profil şeridinde RP çipi, tarif defterinde imza. Ayrıntı,
+> alma), profil şeridinde RP çipi, tarif defterinde imza. **Ölçüm:**
+> tam PlayMode süiti (grafikli) 352/352, 0 atlanan; doğrulayıcı OK, 0
+> uyarı; builder sweep 19 kurucu sapma 0. Yeni testler
+> (`ResearchTests`, `UpgradeTests`, `LabEquipmentTests`, DevPanel ve geri
+> tuşu eklemeleri) temiz ağaçta negatif kontrolle düşürüldü. Ayrıntı,
 > elenen adaylar ve tasarımdan sapmalar: `docs/ECONOMY_PROPOSAL.md` 2–4.
 >
 > **FAZ 3 KABUL KRİTERİ (bağlayıcı): günlük bulmaca turu RP ARZINI ve
