@@ -102,6 +102,39 @@ public static class DevPanel
         Debug.Log($"{Tag}: xp={SaveService.Data.xp} rütbe={ProgressionService.RankIndex + 1}");
     }
 
+    /// <summary>
+    /// Araştırma Puanı BAKİYESİNİ doğrudan yazar (2.6). Defterlere ve
+    /// alınmış basamaklara DOKUNMAZ; bu yüzden panelle yazılan bakiye
+    /// "bakiye + harcanan = defterlerden türeyen" değişmezini bilerek
+    /// bozar — cihazda donanım ekranını denemek için. Değişmezi geri
+    /// kurmak için <see cref="RpDefterdenKur"/>.
+    /// </summary>
+    public static void RpYaz(int rp)
+    {
+        SaveService.Data.researchPoints = Mathf.Max(0, rp);
+        Yaz();
+        Debug.Log($"{Tag}: rp={SaveService.Data.researchPoints}");
+    }
+
+    /// <summary>Bakiyeyi defterlerden yeniden kurar (türev − harcanan).</summary>
+    public static void RpDefterdenKur()
+    {
+        int bakiye = ResearchService.Reconcile(ProgressionBootstrap.RecipeCount());
+        Yaz();
+        Debug.Log($"{Tag}: rp defterden kuruldu -> {bakiye}");
+    }
+
+    /// <summary>
+    /// Alınmış tüm yükseltmeleri sıfırlar ve bakiyeyi defterlerden yeniden
+    /// kurar (iade DEĞİL: oyunda iade yok, bu yalnızca geliştirici aracı).
+    /// </summary>
+    public static void YukseltmeleriSifirla()
+    {
+        UpgradeService.ResetAll(ProgressionBootstrap.RecipeCount());
+        Yaz();
+        Debug.Log($"{Tag}: yukseltmeler sifirlandi, rp={ResearchService.Balance}");
+    }
+
     /// <summary>Kaç bölüm açık olacak (1..bölüm sayısı).</summary>
     public static void BolumAc(int acikSayisi)
     {
@@ -348,6 +381,7 @@ public static class DevPanel
         // panel durumu
         private Vector2 kaydirma;
         private string xpKutusu = "";
+        private string rpKutusu = "";
         private bool sifirlamaOnayi;
 
         private void Update()
@@ -395,6 +429,7 @@ public static class DevPanel
 
             Baslik();
             XpBolumu();
+            RpBolumu();
             BolumBolumu();
             HaritaBolumu();
             YildizBolumu();
@@ -462,6 +497,32 @@ public static class DevPanel
                             $"(kutlanan {ProgressionService.CelebratedRank + 1})");
             if (GUILayout.Button("kutlamayı tekrar göster (rankCelebrated = 0)"))
                 DevPanel.KutlamayiSifirla();
+            Cizgi();
+        }
+
+        private void RpBolumu()
+        {
+            GUILayout.Label($"ARAŞTIRMA PUANI  bakiye {ResearchService.Balance}   " +
+                            $"harcanan {UpgradeService.SpentTotal()}   " +
+                            $"türev {ResearchService.Derive(ProgressionBootstrap.RecipeCount())}");
+
+            GUILayout.BeginHorizontal();
+            rpKutusu = GUILayout.TextField(rpKutusu, GUILayout.Width(120f));
+            if (GUILayout.Button("yaz", GUILayout.Width(60f)))
+            {
+                int n;
+                if (int.TryParse(rpKutusu, out n)) DevPanel.RpYaz(n);
+            }
+            if (GUILayout.Button("-100", GUILayout.Width(70f)))
+                DevPanel.RpYaz(ResearchService.Balance - 100);
+            if (GUILayout.Button("+100", GUILayout.Width(70f)))
+                DevPanel.RpYaz(ResearchService.Balance + 100);
+            GUILayout.EndHorizontal();
+
+            if (GUILayout.Button("yükseltmeleri sıfırla (bakiye defterden kurulur)", GUILayout.Height(44f)))
+                DevPanel.YukseltmeleriSifirla();
+            if (GUILayout.Button("bakiyeyi defterlerden yeniden kur", GUILayout.Height(44f)))
+                DevPanel.RpDefterdenKur();
             Cizgi();
         }
 
