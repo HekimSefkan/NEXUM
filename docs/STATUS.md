@@ -21,7 +21,7 @@
 > (`UpgradeService.ActiveFor`). `totalScore` KALDIRILDI (`saveVersion` 7).
 > Ekran: Laboratuvarım → "Laboratuvar Donanımı" (onay kartıyla satın
 > alma), profil şeridinde RP çipi, tarif defterinde imza. **Ölçüm:**
-> tam PlayMode süiti (grafikli) 352/352, 0 atlanan; doğrulayıcı OK, 0
+> tam PlayMode süiti (grafikli) 355/355, 0 atlanan; doğrulayıcı OK, 0
 > uyarı; builder sweep 19 kurucu sapma 0. Yeni testler
 > (`ResearchTests`, `UpgradeTests`, `LabEquipmentTests`, DevPanel ve geri
 > tuşu eklemeleri) temiz ağaçta negatif kontrolle düşürüldü. Ayrıntı,
