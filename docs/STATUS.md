@@ -1,6 +1,34 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 9 Aralık 2026 · **Dal:** `level-select` (Faz 2 / 2.5)
+**Tarih:** 14 Aralık 2026 · **Dal:** `economy` (Faz 2 / 2.6)
+
+> **FAZ 2 / 2.6 — ARAŞTIRMA PUANI EKONOMİSİ (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
+> RP, XP'nin defterlerinden **türetilir** (ikinci defter yok):
+> bakiye + harcanan = türetilen, her kaynakta ve karışık akışta ölçülü
+> (`ResearchTests`). Kaynaklar: bölüm 15 + puan payı (bölüm tavanlı),
+> tarif 8, quiz 3, yıldız 3, rozet 20; günlük bulmaca ve ansiklopedi
+> bayrakları KAPALI. **Yeni arz tavanı 576 RP; yükseltme listesi 550 RP
+> (%95,5).** Üç yükseltme: Katalizör Verimi (2 basamak: 5 → 4 → 3,
+> 100/230 RP), Fazladan Reaktif (1 basamak, +1 başlangıç taşı, 170 RP),
+> Defter İmzası (kozmetik, 50 RP). **Her basamak simülasyonla ölçüldü**
+> (`docs/upgrade_measurements.json`): C1 +7,2 pp, C2 +16,2 pp kazanma,
+> R1 −3,6 hamle; tüm yükseltmeler açıkken ★2 en çok %86,2 (sınır %90).
+> Asistan ödeneği ve yedek numune ölçülebilir etki vermediği için
+> SATILMIYOR. İade yok; **sınav modunda yükseltmeler kapalı**
+> (`UpgradeService.ActiveFor`). `totalScore` KALDIRILDI (`saveVersion` 7).
+> Ekran: Laboratuvarım → "Laboratuvar Donanımı" (onay kartıyla satın
+> alma), profil şeridinde RP çipi, tarif defterinde imza. Ayrıntı,
+> elenen adaylar ve tasarımdan sapmalar: `docs/ECONOMY_PROPOSAL.md` 2–4.
+>
+> **FAZ 3 KABUL KRİTERİ (bağlayıcı): günlük bulmaca turu RP ARZINI ve
+> YENİ HARCAMA YERLERİNİ BİRLİKTE getirmek zorunda.** Liste bugünkü arza
+> sığıyor (550/576); tamamlayan oyuncuda RP susar. Yalnızca günlük
+> bulmaca (10 RP/gün, `ResearchSources.DailyPuzzle`) eklenirse ölü para
+> birimini daha hızlı biriktiririz. Faz 3 turu ölçümlü yeni madde(ler)
+> (`UpgradeTable` + `sim_upgrades.py`) olmadan RP kaynağını açamaz.
+> **Faz 3 notu:** seri rozeti (`StreakBadge`, gizli) profil şeridinde RP
+> çipiyle aynı sağ bölgeyi paylaşıyor; açılırken yerleşim yeniden ölçülmeli.
+
 
 > **FAZ 2 / 2.3 — PROFİL PANELİ İLERLEME MERKEZİ OLDU (PR #35 birleşti).**
 > Kimlik kartında rütbe + kesin XP + rütbeye göre metal çerçeve,
@@ -410,13 +438,13 @@ Bu belge projeye ara verirken bırakılan durumu özetler. Ayrıntılı kurallar
 - **Aynı element tarifleri** — N+N→N₂, Cl+Cl→Cl₂, C+C→C₂ ve tüketicileri eklendi (tablo 21 satır). Na₂ / Ca₂ bilerek eklenmedi.
 - **Undo** — skor, hedef sayaçları, entropi, spawn sayacı ve toplam sentez geri alınıyor; geçersiz hamle snapshot bırakmıyor.
 - **Kazanma ekranı** — `hasWon` bayrağıyla bir kez tetikleniyor.
-- **`TotalScore`** — `Core/TotalScoreService.cs` ile canlandırıldı (gösterim Faz 2'ye bırakıldı).
+- ~~**`TotalScore`**~~ — 13. turda canlandırıldı, **2.6'da KALDIRILDI** (ölü kayıttı; yerini Araştırma Puanı aldı).
 - **`Shift()` refactor'ü** — dört kopya blok tek döngüde; parmak izi testiyle davranışın aynı kaldığı kanıtlandı.
 
 **Faz 2'ye devredilenler:**
 - **Yıldızlar (2.2).** Üç yıldızlık yer hem kahraman kartta hem bölüm sonu sonuç kartında KURULU ama `HubFeatures.Stars` / `ResultCard.starsEnabled` ile gizli. Yıldız XP'si (`ProgressionTable.StarXp = 20`) ve "Üç Yıldızlı Bölüm" rozeti de tanımlı ama `XpSources.Stars` / `Badges` ile kapalı; 2.2'de tek satır açılır.
 - ~~**XP'nin kaynağı — KURAL.**~~ **2.1'de UYGULANDI:** XP `LevelRun.EarnedScore`'dan besleniyor, `HubFeatures.RankAndXp` açıldı.
-- **`totalScore` hâlâ ÖLÜ-KAYIT.** `SaveService.AddLevelScore` yazıyor, hiçbir ekran göstermiyor. XP ondan beslenmiyor. `docs/ECONOMY_PROPOSAL.md` kaldırılmasını ve yerini Araştırma Puanı'nın almasını öneriyor (bkz. `docs/STATS_INVENTORY.md`).
+- ~~**`totalScore` hâlâ ÖLÜ-KAYIT.**~~ **2.6'da KALDIRILDI** (`saveVersion` 7, alan ve `AddLevelScore` silindi); yerini Araştırma Puanı aldı.
 - ~~**L4–L7 dengesi — ANALİZ BİTTİ, uygulama bekliyor.**~~
   **3 Aralık 2026'da UYGULANDI** (`balance-apply`, PR açık). Teşhis
   (kaybetmelerin %100'ü tahta dolması; L3 → L4 adımı dört şeyi aynı

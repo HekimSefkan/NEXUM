@@ -73,6 +73,13 @@ NEXUM stuff/         Ham kaynaklar, APK, PDF'ler (git'te ignore edilir, Unity d�
 | `Progression/ProgressionTable` | XP miktarları, yedi rütbe ve eşikleri; `XpSources` bayrak tablosu |
 | `Progression/ProgressionService` | XP muhasebesi: kazanç, çiftlik koruması, kutlama bayrağı, geriye dönük hesap |
 | `Progression/BadgeTable` | Dokuz rozet, koşulları ve "kazanılabilir mi" bayrağı |
+| `Progression/ResearchTable` | RP miktarları, bölüm puan payı tavanları, arz tavanı hesabı; `ResearchSources` bayrak tablosu |
+| `Progression/ResearchService` | RP muhasebesi: XP defterlerinden TÜRETİLİR (ikinci defter yok), `Derive` / `Reconcile`, geriye dönük doldurma |
+| `Progression/UpgradeTable` | Yükseltmeler: fiyat ve değer tabloları — TEK kaynak (oyun ve ekran buradan okur) |
+| `Progression/UpgradeService` | Satın alma, basamak ve değer okuma, sınav modu kapısı (`ActiveFor`) |
+| `UI/LabEquipmentSection` | Laboratuvarım içindeki "Laboratuvar Donanımı" bölümü + satın alma onay kartı |
+| `UI/UpgradeText` | Yükseltme ad ve etki cümlesi ("5 → 4" kalıbı `ReactionText`'ten) |
+| `Editor/UIBuilder/LabEquipmentBuilder` | Donanım bölümünü ve onay kartını kurar (yalnızca MainMenu) |
 | `Progression/StarRules` | Üç yıldızın koşulları ve bölüm başına hamle sınırları |
 | `Progression/StarService` | Yıldız muhasebesi: en iyi sonuç, yıldız XP'si, geriye dönük hesap |
 | `UI/LevelNodeStars` | Bölüm haritası düğümündeki üç yıldız (kayıttan doldurur) |
@@ -296,8 +303,8 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
 - **`SaveService` ham erişim:** `PlayerPrefs` yalnızca `SaveService.cs` içinde kullanılabilir (validator FAIL verir). Testlerin eski sürüm kaydı yazması ve kendi yedeğini alması için **`ExportRaw` / `ImportRaw`** kapısı vardır; oyun kodu bunları çağırmaz. Yeni test yazarken `PlayerPrefs`'e doğrudan dokunma.
 - **UIBuilder nokta anchor'ı:** `SetFixed(anchor, size)` + `SetRectPosition(pos)` ikilisini KULLANMA — ilk çağrı konumu sıfırlar, ikincisi geri yazar; dosya değişmese bile kurucu her koşuda "güncellendi" raporlar ve idempotans kanıtı okunamaz hâle gelir. Tek çağrı: `SetFixed(anchor, size, anchoredPosition)`.
 - **Test derlemesi ve yansıma:** `Assets/Tests/PlayMode` kendi asmdef'inde; önceden derlenen `Assembly-CSharp` asmdef'leri referans alır, **tersi olmaz**. Bu yüzden oyun tiplerine (GridManager, ReactionText, RecipeBook, RecipeCatalog, panel scriptleri) `Assets/Tests/PlayMode/Reflect.cs` üzerinden erişilir. `SaveService` ve `Loc` kendi asmdef'lerinde olduğu için doğrudan kullanılır.
-- **TotalScore:** `SaveService.AddLevelScore` toplam skorun tek yazıcısı; bölüm kazanılınca o bölümün KALAN skoru ekleniyor (`GridManager.CheckWinCondition`). **Hiçbir ekranda gösterilmiyor ve hiçbir şey harcamıyor — ölü kayıt.** XP ondan BESLENMEZ (XP `LevelRun.EarnedScore`'dan gelir). `docs/ECONOMY_PROPOSAL.md` alanın kaldırılıp yerini Araştırma Puanı'nın almasını öneriyor. (Not: 13. turda anılan `Core/TotalScoreService.cs` dosyası projede yok; iş `SaveService` içinde duruyor.)
-- **Çekirdek döngü regresyon testi:** `Assets/Tests/PlayMode/CoreLoopTests.cs` (kazanma bir kez, geri alma sayaçları, duvara kadar kayma, aynı hamlede tekrar birleşmeme, melez spawn sıklığı, serbest modda ceza yok, TotalScore birikimi). `Assets/Tests/PlayMode/ShiftBehaviorTests.cs` kaydırma davranışının parmak izini loglar: **`Shift()` refactor'lerinde önce/sonra imza birebir aynı kalmalı** (davranış bilerek değişiyorsa commit mesajına yeni imza yazılır).
+- **TotalScore KALDIRILDI (2.6):** `SaveData.totalScore` ve `SaveService.AddLevelScore` silindi (`saveVersion` 7; eski kayıttaki alan göçte atılır). Hiçbir ekran göstermiyordu ve hiçbir şey harcamıyordu. Kalıcı para birimi artık **Araştırma Puanı** (aşağıdaki "Araştırma Puanı ve laboratuvar donanımı (2.6)" maddesi). Yeni bir kalıcı toplam skor alanı eklenmez.
+- **Çekirdek döngü regresyon testi:** `Assets/Tests/PlayMode/CoreLoopTests.cs` (kazanma bir kez, geri alma sayaçları, duvara kadar kayma, aynı hamlede tekrar birleşmeme, melez spawn sıklığı, serbest modda ceza yok, bölüm ödülünün bir kez yazılması). `Assets/Tests/PlayMode/ShiftBehaviorTests.cs` kaydırma davranışının parmak izini loglar: **`Shift()` refactor'lerinde önce/sonra imza birebir aynı kalmalı** (davranış bilerek değişiyorsa commit mesajına yeni imza yazılır).
 - **Ölçüm aracı:** `Tools/sim_core_loop.py` tarifleri, spawn havuzlarını ve hedefleri `Game.unity`'den okur. `python Tools/sim_core_loop.py [oyun_sayisi] [derinlik]`; `NEXUM_SCENE` ortam değişkeniyle başka bir sahne dosyası (ör. depodan çıkarılmış eski sürüm) okunabilir. Derin bot ileriye bakarken spawn'i yok sayar; **mutlak kazanma oranı değil, senaryolar arası fark anlamlıdır**.
 - **Terminal komutları:** Kullanıcıya verilen tüm komutlar **Windows PowerShell** uyumlu olmalı (`&` çağrı operatörü, Windows yolları, `$env:` değişkenleri). Bash/POSIX sözdizimi kullanma. Batch mode Unity komutlarının sonuna `| Out-Null` eklenir.
 - **Satır sonları (.gitattributes):** Depo kökündeki `.gitattributes` `* text=auto eol=lf` ile hem depoyu hem çalışma kopyasını LF'e sabitler; `core.autocrlf` ayarı artık sonucu değiştirmez. Unity YAML ve kod uzantıları metin, görsel/font/ses/dll/apk ikili olarak işaretlidir. (Sahne birleştirme için UnityYAMLMerge ayrıca kurulabilir; şu an yapılandırılmadı.)
@@ -339,7 +346,7 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
   değil** — bölüm, tarif ve quiz sayıları `ProgressionBootstrap`
   üzerinden parametre olarak gelir. Dört kesin kural:
   1. **XP KAZANILAN puandan beslenir** (`LevelRun.EarnedScore`), kalan
-     skordan (`GameManager.currentScore`, `SaveData.totalScore`) değil.
+     skordan (`GameManager.currentScore`) değil.
   2. **Geri alınan hamle XP bırakmaz** — anlık görüntüyle değil YAPIYLA:
      XP'nin hiçbir yazıcısı geri alınabilir bir ana bağlı değildir
      (bölüm XP'si kazanma ekranında, tarif XP'si kesinleşmiş keşifte,
@@ -436,6 +443,39 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
   `baseHintCost` / `currentUndoLimit` / `CatalystChargeLimit` /
   `startingTileCount` değerlerine bağlayacağı için oyun hissini
   değiştirir: kendi analiz + onay turunu ister.
+- **Araştırma Puanı ve laboratuvar donanımı (2.6, UYGULANDI):** tasarım
+  `docs/ECONOMY_PROPOSAL.md`. Kesin kurallar:
+  1. **RP'nin İKİNCİ DEFTERİ YOK.** Bakiye (`researchPoints`) +
+     `UpgradeService.SpentTotal()` her zaman XP defterlerinden türetilen
+     `ResearchService.Derive` toplamına eşit; kapı
+     `ResearchTests.Degismez_BakiyePlusHarcanan_DefterlerdenTureyenEsit`.
+     Yeni bir RP kaynağı eklenirse hem `ResearchTable`'a hem `Derive`'a
+     hem `ResearchSources` bayrak tablosuna yazılır. Çiftlik korumaları
+     XP'ninkiyle ORTAK (bölüm "en iyi sonuç", tarif/soru bir kez, yıldız
+     yalnızca yeni bit, rozet bir kez).
+  2. **Arz tavanı 576 RP, liste 550 RP (%95,5).** Tavan HESAPLANIR
+     (`ResearchTable.SupplyCeiling`); liste arzın %90–%100'ü olmak zorunda
+     (`ResearchTests.ListeArzinYuzde90ileYuzde100Arasinda`). Yeni kaynak
+     ya da yeni madde bu aralığı bozarsa ikisi BİRLİKTE güncellenir.
+  3. **Etkisi ölçülemeyen yükseltme SATILMAZ.** Her basamak
+     `Tools/sim_upgrades.py` ile ölçülür (`docs/upgrade_measurements.json`);
+     ölçüm CANLI `UpgradeTable` ile aynı olmak zorunda
+     (`UpgradeTests.OlcumDosyasi_CanliTabloyla_AyniTablo`), tüm
+     yükseltmeler açıkken ★2 oranı %90'ı geçemez. Tablo değişirse araç
+     yeniden koşturulur.
+  4. **İade YOK; satın alma ONAY KARTINDAN geçer.** Fiyat butonu satın
+     almaz, kart açar; vazgeç ve geri tuşu hiçbir şey harcamaz.
+  5. **Sınav modunda yükseltmeler KAPALI** ve bu tek kapıda
+     (`UpgradeService.ActiveFor`); oyun tarafı değerleri yalnızca
+     `UpgradeService`'ten okur (dağıtık sabit yok). Faz 5'in KAYNAMA
+     NOKTASI modu da bu kapıdan geçer.
+  6. **Panel yalnızca MainMenu'de** (`LabEquipmentBuilder.Scenes`);
+     oyun içinden açma yolu YOK — satın alma oyun içi karar değil.
+     Oyun içinden girişi eklenirse Game sahnesine de kurulur.
+  7. **Faz 3 şartı:** günlük bulmaca RP arzını ve yeni harcama yerlerini
+     BİRLİKTE getirmek zorunda (`docs/STATUS.md`).
+  Ölçüm: `ResearchTests`, `UpgradeTests`, `LabEquipmentTests`,
+  `BackButtonTests`.
 - **Laboratuvarım / koleksiyon vitrini (2.4):** içerik
   `Assets/Scripts/UI/Collection.cs` içinde **türetilir, yazılmaz** —
   koleksiyon = `RecipeCatalog`'da bir tarifin ÜRÜNÜ olan her taş (temel

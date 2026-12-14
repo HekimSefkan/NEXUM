@@ -1,9 +1,10 @@
 # NEXUM — Araştırma Puanı (Faz 2 / 2.1 eki)
 
-**Durum: TASARIM ONAYLANDI (25 Kasım 2026). Kod YAZILMADI,
-hiçbir bedel değiştirilmedi.** Uygulama ayrı bir adımda yapılacak ve
-oyun hissini değiştiren kısımları (bölüm 3, madde 3) kendi analiz +
-onay turunu ister.
+**Durum: UYGULANDI (2.6, 14 Aralık 2026).** Tasarım 25 Kasım 2026'da
+onaylandı; 2.6'da koda döküldü ve **sayılar yeniden ölçüldü**. Bu belgede
+"ölçülen" denen her sayı `Tools/sim_xp.py` / `Tools/sim_upgrades.py`
+çıktısıdır (`docs/upgrade_measurements.json`). 2.6'nın kararlarından
+tasarımdan **sapanlar** bölüm 4.4'te açıkça yazılı.
 
 Bu belge dört şeyi yapar:
 1. Bugünkü ekonomiyi **ölçer** (ne, neyle, kaça ödeniyor).
@@ -36,44 +37,23 @@ Sınav modunda **×2**.
 | ara bileşik | `H₂ + O → H₂O`, `Cl₂ + Na → NaCl` | 30 |
 | hedef bileşik | `CaO + CO₂ → CaCO₃`, `NH₃ + O₂ → NO` | 50 |
 
-> ### ⚠ BU BELGENİN SAYILARI BAYATLADI (3 Aralık 2026)
->
-> Denge turu L4–L7'nin doğma ağırlıklarını değiştirdi ve ölçüm referans
-> bota geçti (`docs/BALANCE_ANALYSIS.md` 6). Aşağıdaki **kazanılan puan,
-> kazanma oranı ve arz/liste aritmetiği o değişiklikten ÖNCEKİ ölçüme
-> dayanıyor**. Yeni ölçüm (`Tools/sim_xp.py` 400 oyun, referans bot):
->
-> | | L1 | L2 | L3 | L4 | L5 | L6 | L7 | toplam |
-> |---|---|---|---|---|---|---|---|---|
-> | kazanılan puan (eski) | 58 | 57 | 81 | 251 | 215 | 204 | 430 | 1296 |
-> | **kazanılan puan (yeni)** | 57 | 56 | 82 | **281** | 209 | **298** | **389** | **1372** |
-> | kazanma oranı (eski) | %100 | %100 | %100 | %13 | %37 | %15 | %3 |
-> | **kazanma oranı (yeni)** | %100 | %100 | %99 | **%84** | **%74** | **%61** | **%28** |
->
-> Toplam bütçe neredeyse aynı (1296 → 1372), ama **bölümler arası
-> dağılım ve özellikle KAZANMA ORANI değişti** — ve RP arzı "bölümü
-> bitirmek" üzerinden hesaplandığı için arz tarafı doğrudan etkilenir:
-> eskiden L4–L7 pratikte kapalıydı, şimdi değil. Yani §3'teki
-> **491 RP arz / 470 RP liste dengesi uygulama turunda YENİDEN
-> TÜRETİLMELİDİR**; "liste arza sığsın" kararı (onaylanmış) geçerli
-> kalıyor, sığdığı sayı geçerli değil.
->
-> §1.3'teki asıl bulgu DEĞİŞMEDİ: L1–L3'te yardım bölümün tüm
-> kazancına eşit ya da üstünde (bütçe bağlayıcı), L4–L7'de bütçe rahat
-> ama hak sayısı bağlayıcı. Denge turu bu iki uçtan hiçbirine
-> dokunmadı; yalnızca L4–L7'nin bitirilebilirliğini artırdı.
-
-Bölüm başına **kazanılan** puan (ölçüm: `Tools/sim_xp.py`, 80 oyun,
-derinlik-2 bot, kazanan oyunların ortalaması — **bayat, yukarıdaki
-uyarıya bakın**):
+Bölüm başına **kazanılan** puan (ölçüm: `Tools/sim_xp.py`, 400 oyun,
+referans bot, kazanan oyunların ortalaması; 3 Aralık 2026 denge turundan
+SONRA):
 
 | | L1 | L2 | L3 | L4 | L5 | L6 | L7 | toplam |
 |---|---|---|---|---|---|---|---|---|
-| kazanılan puan | 58 | 57 | 81 | 251 | 215 | 204 | 430 | **1296** |
-| ortalama hamle | 6 | 8 | 10 | 34 | 27 | 31 | 32 | |
+| kazanılan puan | 57 | 56 | 82 | 281 | 209 | 298 | 389 | **1372** |
+| ortalama hamle | 6 | 8 | 12 | 27 | 21 | 29 | 34 | |
+| kazanma oranı | %100 | %100 | %99 | %85 | %74 | %61 | %29 | |
+
+(Denge turundan ÖNCEKİ tablo — 58/57/81/251/215/204/430 puan, L4–L7
+kazanma %13/%37/%15/%3 — bu belgenin ilk taslağındaydı; RP arzı "bölümü
+bitirmek" üzerinden hesaplandığı için o sayılarla türetilen 491/470 dengesi
+2.6'da YENİDEN türetildi, bkz. 2.2 ve 2.4.)
 
 > Bot sezgiseldir; mutlak değer değil **büyüklük sırası** anlamlıdır.
-> L4–L7'de kazanma oranı düşük olduğu için o satırlar az örnekten gelir.
+> Bütün ölçüm araçları aynı referans botu kullanır (`sim_core_loop.REFERANS_BOT`).
 
 ### 1.3 Harcama tarafı
 
@@ -100,6 +80,10 @@ Mod farkları: Sınav modunda ipucu **kapalı** (bütçe yetse de verilmiyor),
 puan ×2. Serbest modda ipucu **bedava ve sınırsız**, entropi cezası yok.
 
 ### 1.4 Ölçümün söylediği: yardım, en çok gerektiği yerde en pahalı
+
+> Bu bölümün tablosu denge turundan ÖNCEKİ ölçümdür ve **tarihsel**
+> kayıt olarak durur; çıkarım (bütçe L1–L3'te, hak sayısı L4–L7'de
+> bağlayıcı) denge turundan sonra da geçerli.
 
 | | L1 | L2 | L3 | L4 | L5 | L6 | L7 |
 |---|---|---|---|---|---|---|---|
@@ -151,179 +135,133 @@ bir yükseltmeyle, geç bölümlerdeki "hak yetmiyor" sorunu **hak sayısını
 artıran** bir yükseltmeyle çözülür. İkisi de oyuncunun KARARI olur,
 tasarımcının bölüm bölüm ayarladığı bir sabit değil.
 
-### 2.2 Kazanım kaynakları
+### 2.2 Kazanım kaynakları (UYGULANDI)
 
-XP ile **aynı olayları** sayar, aynı çiftlik korumalarını kullanır
-(`ProgressionService` deseni: bölüm başına "en iyi sonuç" defteri, tarif
-ve soru başına bir kez). İkinci bir muhasebe yazılmaz.
+XP ile **aynı olayları** sayar, aynı çiftlik korumalarını kullanır ve
+**ikinci bir defter tutmaz**: RP, XP'nin defterlerinden TÜRETİLİR
+(`ResearchService.Derive`) ve bakiye + harcanan her zaman bu türetilene
+eşittir (`ResearchTests.Degismez_BakiyePlusHarcanan_DefterlerdenTureyenEsit`).
 
-| kaynak | RP | bugünkü tavan | not |
+| kaynak | RP | tavan | not |
 |---|---|---|---|
-| bölüm ilk tamamlama | 15 | 7 × 15 = **105** | tekrar oynamak yalnızca yeni en iyi sonuçta öder |
-| kazanılan puan payı | `kazanılan / 25` | ≈ **50** | L1 2 · L7 17 |
+| bölüm ilk tamamlama | 15 | 7 × 15 = **105** | tekrar yalnızca YENİ en iyi sonuçta öder |
+| kazanılan puan payı | `(XP − 60) / 5`, bölüm tavanlı | **52** | tavanlar `{2,2,3,11,8,11,15}` = ölçülen kazanılan puan / 25; tavan aşılırsa RP durur, XP durmaz |
 | yeni tarif keşfi | 8 | 21 × 8 = **168** | |
-| quiz ilk doğru cevabı | 3 | 36 × 3 = **108** | banka boyu tavanı |
-| rozet | 20 | bugün 3 × 20 = **60** | bugün kazanılabilir üç rozet |
-| günlük bulmaca (Faz 3) | 10/gün | — | tek YENİLENEBİLİR kaynak |
-| ansiklopedi kartı okuma (Faz 4) | 2 | 26 × 2 = 52 | kart başına bir kez |
+| quiz ilk doğru cevabı | 3 | 36 × 3 = **108** | banka boyu tavanı, soru başına bir kez |
+| yıldız (★ başına) | 3 | 21 × 3 = **63** | yalnızca YENİ bitler (`yeni & ~eski`) |
+| rozet | 20 | bugün 4 × 20 = **80** | yalnızca "kazanılabilir" rozetler; rozet XP vermez ama RP verir |
+| günlük bulmaca (Faz 3) | 10/gün | **bayrak KAPALI** | tek YENİLENEBİLİR kaynak |
+| ansiklopedi okuma (Faz 4) | 2 | **bayrak KAPALI** | |
 
-**Bugünkü tavan: ≈ 491 RP** (105 + 50 + 168 + 108 + 60).
+**Yeni arz tavanı: 576 RP** (105 + 52 + 168 + 108 + 63 + 80).
+Eski taslak 491 RP diyordu: fark yıldızların (+63) ve dördüncü rozetin
+(+20) eklenmesinden, puan payının 50 → 52'ye oturmasından gelir.
+Tavan `ResearchTable.SupplyCeiling(bölüm, tarif, quiz, rozet)` ile
+HESAPLANIR (elle yazılmaz) ve `ResearchTests.ListeArzinYuzde90ileYuzde100Arasinda`
+listenin bu sayıyla ilişkisini korur.
 
-Günlük bulmaca dışındaki **her kaynak sonlu**: 7 bölüm, 21 tarif, 36 soru,
-3 rozet. Süresiz akan tek musluk Faz 3'ün günlük bulmacası olacak —
-denge bozulursa nerede arayacağımız bu yüzden belli. Harcama listesi bu
-tavana göre ölçüldü (2.4) ve **tavanın altında** tutuldu (karar 4.3).
+Bölüm puan payı tavanı bilerek var: "en iyi sonuç" defteri tek başına RP
+arzını tanımsız bırakırdı (olağanüstü bir oyun sınırsız fark yazardı).
+Tavan, L1–L7'de **ölçülen ortalamanın** RP karşılığıdır, yani ortalama
+oyuncu tam payı alır, ortalamanın üstü RP getirmez (XP getirir).
 
-### 2.3 Harcama yerleri (kalıcı yükseltmeler)
+Geriye dönük RP (göç): yalnızca **kayıtlı veriden** türetilir
+(`levelXpGranted`, `discoveredRecipes`, `quizXpPaid`, yıldız maskeleri,
+rozetler). Mutlak yeniden kurulumdur (`Reconcile`), toplamalı değildir:
+ikinci çalıştırma bakiyeyi değiştirmez (`rpBackfillDone`).
 
-Her yükseltme **tek seferlik ya da basamaklı**, hepsi kalıcı. Hiçbiri
-bölüm içinde tüketilmiyor, yani "harcadım, kayboldu" duygusu yok.
+### 2.3 Harcama yerleri (UYGULANDI — ÖLÇÜLMÜŞ tablo)
 
-| yükseltme | etki | basamaklar | bedel | toplam |
+Kurallar: **etkisi ölçülemeyen yükseltme SATILMAZ**; tüm yükseltmeler
+açıkken hiçbir bölümde ★2 oranı %90'ı geçmez; liste, arz tavanının
+%90–%100'ü. Her basamak `Tools/sim_upgrades.py` ile **tek tek ölçüldü**
+(iki bot: referans ve "yardımlı", 400 / 1500 oyun).
+
+| yükseltme | basamak | bedel | etki | ölçülen etki |
 |---|---|---|---|---|
-| **Asistan ödeneği** | ipucu taban bedeli 25 → 20 → 15 | 2 | 55 / 80 | 135 |
-| **Yedek numune** | bölüm başına +1 geri alma hakkı | 2 | 60 / 90 | 150 |
-| **Katalizör verimi** | bedava Joker eşiği 5 → 4 sentez | 1 | 80 | 80 |
-| **Fazladan reaktif** | bölüm 1 fazla taşla başlar | 1 | 65 | 65 |
-| **Defter imzası** (kozmetik) | tarif defterinde oyuncu adı ve rütbesi | 1 | 40 | 40 |
-| | | | **toplam** | **470** |
+| **Katalizör verimi** | 2 | 100 / 230 | bedava Joker için sentez: 5 → 4 → 3 | C1 kazanma **+7,2 pp**, C2 **+16,2 pp** (L6: %61,5 → %77,8) |
+| **Fazladan reaktif** | 1 | 170 | bölüm +1 taşla başlar | kazanma +3,0 pp, kazanan oyunda ortalama hamle **−3,6** (L1: 6,4 → 5,0) |
+| **Defter imzası** (kozmetik) | 1 | 50 | tarif defterinin altında ad + rütbe | oynanışa etkisi yok (kozmetik) |
+| | | **toplam** | | **550 RP = arzın %95,5'i** (≥519 RP = %90 gerekliydi) |
 
-**Kozmetik listede ama yalnızca KİTTEN ÜRETİLEBİLEN kozmetik**
-(karar, bkz. 4.1). Defter imzası mevcut çerçeve + bir TMP etiketi, yani
-yeni varlık gerektirmiyor. Önceki taslakta duran "mentor portresi" (60 RP)
-**çıkarıldı**: dokuz yeni avatar demekti, yani bir çizim turu — üstelik
-mevcut avatarlar zaten "kaynak çözünürlüğü yetersiz" listesinde
-(`docs/STATUS.md`). Faz 6'nın görsel turuna bırakıldı.
+**Elenenler (ölçümle):**
 
-**İlk basamaklar bilerek ucuz** (40–80 RP, arzın %8–16'sı). Gerekçe
-4.2'de: iade yok, yani oyuncu ilk seçimini L4–L7 duvarını hiç görmeden
-yapıyor. Yanlış ilk seçimin bedeli küçük tutuldu.
+| aday | neden elendi |
+|---|---|
+| Asistan ödeneği (ipucu 25 → 20 → 15) | referans botun ipucu kararı yok; "yardımlı" botta bile ipucu oyun başına ≈0,2 — **etkisi ölçülemedi**, ölçülemeyen yükseltme satılmaz |
+| Yedek numune (+1 geri alma hakkı) | geri alma hakkı sınırı bağlayıcı olmuyor (kullanılan geri alma ≈0): **ölçülebilir etki yok** |
+| Katalizör 3. basamak (→ 2 sentez) | **tek satın alma oyunun zorluk sınıfını değiştiriyor** (L7 kazanma %29 → %47) |
+| Fazladan reaktif +2 / +3 | L1'de ★2 oranı %90'ı geçiyor (sınır ihlali) |
 
-### 2.4 Arz / talep dengesi
+Aday tabloların hepsi `Tools/upgrade_candidates/` altında, aynı araçla
+(`NEXUM_UPGRADES=<dosya>`) yeniden üretilebilir.
+
+**Tüm yükseltmeler açıkken** (katalizör 3 + reaktif 1): ★2 oranı en
+yüksek **%86,2** (L1; sınır %90 ✓). Kazanma oranları (referans bot, TABAN → tüm açık):
+L4 %85,2 → %92,8 · L5 %73,8 → %80,2 · L6 %61,5 → %76,5 · L7 %29,0 → %37,8.
+
+### 2.4 Arz / talep dengesi (yeniden türetildi)
 
 | | RP |
 |---|---|
-| bugünkü arz tavanı (%100 tamamlama) | **491** |
-| yükseltme listesinin toplamı | **470** |
-| **fark** | **+21** |
+| arz tavanı (%100 tamamlama, bugünkü içerik) | **576** |
+| yükseltme listesinin toplamı | **550** |
+| **fark** | **+26** (liste arzın %95,5'i) |
 
-**Liste bugünkü arza SIĞIYOR** (karar, bkz. 4.3). Üç sonucu var:
-
-1. **Ekranda görünen her madde ULAŞILABİLİR.** Hub'da verilen karar
-   ("uygulanmamış giriş tamamen gizli; kilitli kutu, 'yakında' rozeti,
-   soluk buton YOK") yükseltme ekranında da geçerli olur. Listenin
-   arzdan uzun olduğu bir tasarımda, oyuncuya *neden* erişemediğini
-   söyleyemezdik: Faz 3 henüz yok.
-2. **Seçim SIRA seçimidir, dışlama değil.** Yolculuğun tamamını
-   bitiren oyuncu (7 bölüm + 21 tarif + 36 soru) listenin tamamını
-   alabilir, 21 RP artar. Ama oraya varmak uzun: bot ölçümünde L7
-   kazanma oranı %3, L4 %13. Yolun büyük kısmında oyuncu "önce hangisi"
-   diye karar veriyor, ve bu karar iade edilemediği için gerçek.
-3. **%100'de para birimi SUSAR — ve bu Faz 3'e bir ŞART bırakır.**
-   Her şeyi bitiren oyuncunun RP'si birikmeye devam eder ama alacak bir
-   şey kalmaz. Bu, listeyi kısaltma kararının bedeli ve kabul edildi.
-   Karşılığında **Faz 3 arzı ve maddeleri BİRLİKTE getirmek zorunda**:
-   günlük bulmaca (10 RP/gün) tek başına eklenirse ölü para birimini
-   daha hızlı biriktirmiş oluruz. Günlük bulmaca turunun kabul
-   kriterine bu madde yazılmalı.
-
-**Kaçınılan iki hata:**
-
-- *Sentez başına RP vermek.* Serbest mod sınırsız oynanıyor; sentez
-  başına ödeme sınırsız RP demekti. Ölçüm: L7 ortalama 32 hamlede ~430
-  puan, yani sentez başına 1 RP bile saatte dört haneli üretirdi.
-- *Tekrar tamamlamaya tam RP vermek.* L1 ortalama **6 hamlede** bitiyor
-  (ölçüm). Tam ödeme olsaydı dakikada ~2 tamamlama × 15 RP = saatte
-  ~1800 RP; bütün liste 20 dakikada alınırdı. XP'deki "en iyi sonuç"
-  defteri (`levelXpGranted` deseni) aynen uygulanıyor.
+Eski bulgular geçerli: ekranda görünen her madde ULAŞILABİLİR; yolun
+tamamını bitiren oyuncuda para birimi SUSAR (26 RP artar) ve bu **Faz 3'e
+şart** koyar: günlük bulmaca turu **arzı ve yeni harcama yerlerini BİRLİKTE
+getirmek zorunda** (bkz. `docs/STATUS.md`, Faz 3 kabul kriteri). İki kaçınılan hata da aynen duruyor
+(sentez başına RP vermemek, tekrar tamamlamaya tam RP vermemek).
 
 ### 2.5 Öncesi / sonrası
 
-| | bugün | uygulanınca |
+| | 2.6'dan önce | 2.6'dan sonra |
 |---|---|---|
 | bölüm içi cüzdan | bölüm skoru | **değişmedi** |
-| ipucu bedeli | 25 / 50 / 75 | **değişmedi** (yükseltmeyle 20 / 40 / 60, sonra 15 / 30 / 45) |
-| geri alma bedeli | 50 | **değişmedi** |
-| geri alma hakkı | 2 + bölüm/2 | aynı + yükseltmeyle en fazla +2 |
-| Joker bedeli | taşın `jokerCost`'u | **değişmedi** |
-| katalizör eşiği | 5 sentez | aynı, yükseltmeyle 4 |
+| ipucu bedeli, geri alma bedeli ve hakkı, Joker bedeli | — | **değişmedi** |
+| katalizör eşiği | 5 sentez | 5; yükseltmeyle 4 → 3 (sınav modunda 5) |
+| başlangıç taşı sayısı | taban | taban; yükseltmeyle +1 (sınav modunda +0) |
 | kalıcı para birimi | yok (`totalScore` ölü kayıt) | **Araştırma Puanı** |
-| kalıcı harcama yeri | yok | 5 yükseltme (4 oynanış + 1 kozmetik), 470 RP |
-| `totalScore` | ölü kayıt | **kaldırılır** — anlamı yanlış (kalan skorların toplamı), yerini RP alır |
+| `totalScore` | ölü kayıt | **KALDIRILDI** (`saveVersion` 7) |
+| kalıcı harcama yeri | yok | 3 yükseltme (2 oynanış + 1 kozmetik), 550 RP |
 
 ---
 
-## 3. Uygulanırsa yapılacaklar (bu turda YAPILMADI)
+## 3. Uygulama (2.6)
 
-1. `SaveData.researchPoints` + yükseltme basamakları (`List<int>`),
-   `saveVersion` 5 ve göç. Geriye dönük RP, XP'nin geriye dönük hesabıyla
-   **aynı veriden** türetilir (uydurma yok).
-2. `ProgressionService` ile aynı derlemede bir `ResearchPoints`
-   muhasebesi: kazanç olayları ortak, böylece iki sayaç ayrışamaz.
-   Çiftlik korumaları XP ile aynı (bölüm başına "en iyi sonuç" defteri,
-   tarif ve soru başına bir kez).
-3. Yükseltmelerin oyun tarafına bağlanması: `baseHintCost`,
-   `currentUndoLimit`, `CatalystChargeLimit`, `startingTileCount` artık
-   sabit değil, yükseltme basamağından okunur. **Bu, oyun hissini
-   değiştiren bir değişikliktir**: ayrı analiz + onay turu ister.
-4. Yükseltme ekranı (yeni panel). Hangi sahnelerden açılacağı baştan
-   kararlaştırılır ve o sahnelerin HEPSİNE kurulur (CLAUDE.md panel
-   erişimi kuralı). Ekranda **her yükseltmenin etkisi somut yazılır**
-   ("ipucu 25 → 20 puan"), çünkü iade yok ve oyuncunun seçimini bilgiyle
-   yapması gerekiyor (karar 4.2).
-5. `Tools/sim_core_loop.py`'ye yükseltme senaryoları: her basamağın
-   L4–L7 kazanma oranına etkisi ölçülür, tahmin edilmez.
-6. Faz 3'ün günlük bulmaca turuna kabul kriteri: **arz ve yeni maddeler
-   birlikte** gelir (bkz. 2.4, madde 3).
+1. **Kayıt:** `researchPoints`, `rpBackfillDone`, `upgradeTiers`;
+   `saveVersion` 7; `totalScore` ve `AddLevelScore` kaldırıldı. Onarım
+   negatif RP'yi 0'a, basamakları tablonun içine kırpar.
+2. **Servisler** (`Nexum.Progression`): `ResearchTable` (miktarlar, tavanlar,
+   `ResearchSources` bayrak tablosu), `ResearchService` (kazanç, `Derive`,
+   `Reconcile`, geriye dönük doldurma), `UpgradeTable` (TEK değer
+   kaynağı), `UpgradeService` (satın alma, değer okuma, sınav modu kapısı).
+3. **Oyun tarafı:** `GridManager` katalizör sınırını ve başlangıç taşını
+   `UpgradeService`'ten okur; `baseHintCost`/`currentUndoLimit` de oradan
+   (satılan yükseltme olmadığı için taban değerler). Dağıtık sabit yok.
+4. **Ekran:** Laboratuvarım içinde "LABORATUVAR DONANIMI" bölümü; fiyat
+   butonu SATIN ALMAZ, **onay kartı** açar ("Bedel / Bakiye: a → b",
+   "Satın alınan donanım iade edilmez."). Panel yalnızca `MainMenu`'de
+   (oyun içinden açılmaz; satın alma oyun içi karar değil). Bakiye
+   profil şeridinde RP çipi olarak görünür. Geri tuşu zincirinde kart
+   panelden önce kapanır.
+5. **Geliştirici paneli:** RP yaz, defterden yeniden kur, yükseltmeleri
+   sıfırla (geliştirme derlemesi).
 
-### 3.1 Yıldızlardan gelen iki şart (2.2'de eklendi)
+### 3.1 Yıldızlardan gelen şartlar — SONUÇ
 
-Üç yıldız sistemi (Faz 2 / 2.2) yükseltmelerin uygulanmasına iki şart
-koyuyor. İkisi de **uygulama turunun kabul kriteridir**.
+- **Şart 1 (★2 ≤ %90):** tüm yükseltmeler açıkken en yüksek %86,2.
+  Ölçüm dosyada, test: `UpgradeTests.TumYukseltmelerAcik_HicBolumdeYildiz2Yuzde90uGecmiyor`.
+  Asistan ödeneği (★3'ü terk ettiren) satılmadığı için ★3 "tasarım
+  sorusu" da kapandı.
+- **Şart 2 (sınav modunda kapalı):** `UpgradeService.ActiveFor`, tek kapı.
+  Testler: `UpgradeTests.SinavModundaYukseltmelerKapali` ve oyun
+  sahnesinde `SinavModu_OyundaDaYukseltmeKapali`.
+- **Şart 3 (sıra):** 2.2'den sonra uygulandı.
 
-**Şart 1 — Yıldız sınırları yükseltmesiz zeminde kalibre edildi;
-yükseltmeler ★3'ü önemsizleştirmemeli.**
-
-`docs/DESIGN_TOKENS.md` 13.3'teki hamle sınırları **yükseltme yokken**
-ölçüldü. (3 Aralık 2026'da yeniden kalibre edildiler ve **onay
-bekliyor**: 8 / 11 / 16 / 37 / 30 / 38 / 43; eski tablo 8 / 11 / 15 /
-33 / 29 / 28 / 37'ydi. Şartın kendisi değişmiyor — hangi sayı olursa
-olsun yükseltmeler o sınırları önemsizleştirmemeli.) Listedeki dört oynanış
-yükseltmesinin üçü doğrudan yıldız ölçütlerine dokunuyor:
-
-| yükseltme | ★2'ye etkisi | ★3'e etkisi |
-|---|---|---|
-| Asistan ödeneği (ipucu 25 → 15) | dolaylı: ipucu ucuzlayınca daha çok alınır | **doğrudan tehdit**: ★3 "ipucu kullanma" diyor, ucuz ipucu ★3'ü terk ettirir |
-| Yedek numune (+1 geri alma) | geri alma hamleyi geri aldığı için **sınırı kolaylaştırır** | yok (geri alma ★3'ü bozmuyor) |
-| Katalizör verimi (5 → 4 sentez) | yok | **doğrudan tehdit**: bedava Joker ★3'ü bozmuyor, eşik düşünce ★3 bedavaya yaklaşır |
-| Fazladan reaktif (+1 başlangıç taşı) | **sınırı kolaylaştırır** (daha az hamlede zincir kurulur) | yok |
-
-Uygulama turu şunu göstermek zorunda: her yükseltme basamağı açıkken
-`Tools/sim_stars.py` yeniden koşturulur ve **★2 oranı kazanan oyunlarda
-%90'ı aşmaz**. Aşıyorsa ya sınır ya yükseltme ayarlanır — ikisinden
-hangisi değişirse değişsin, 13.3 tablosu güncellenir.
-
-★3 için ayrı bir ölçüm gerekmiyor: ★3 oyuncunun KARARI (yardım
-almamak), yükseltme onu kolaylaştırmaz. Tehdit tersinden geliyor —
-yardım ucuzlayınca ★3'ü hedeflemek anlamsızlaşır. Bu bir denge değil
-**tasarım** sorusu ve uygulama turunda açıkça cevaplanmalı.
-
-**Şart 2 — Sınav modunda (ve Faz 5'teki KAYNAMA NOKTASI'nda) kalıcı
-yükseltmeler DEVRE DIŞI.**
-
-Sınav modu "kendi bilgine güven" sözü veriyor: ipucu zaten engelli ve
-puan ×2. Kalıcı yükseltmeler orada da çalışsaydı, mod kendi sözünü
-tutmazdı — oyuncu dışarıda biriktirdiği avantajla "yardımsız" moda
-girerdi. Aynı mantık Faz 5'in KAYNAMA NOKTASI'na da uygulanır (o mod
-bir bilgi sınavı; satın alınmış avantaj ölçümü bozar).
-
-Bu, yükseltmelerin okunduğu tek yerde (yükseltme basamağını veren
-yardımcı) mod kontrolüyle uygulanır; `baseHintCost` ve arkadaşlarının
-her çağrı yerine dağıtılmaz.
-
-**Şart 3 — Uygulama sırası: 2.2'den SONRA.** Yıldızlar yükseltmelerden
-önce yerleşti ki sınırlar temiz bir zeminde ölçülebilsin. Tersi olsaydı
-"sınır mı yükseltme mi kolaylaştırdı" sorusu ayrıştırılamazdı.
+**Yıldız hamle sınırları** yükseltmeler açıkken de değişmedi
+(8·11·16·37·30·38·43); onay bekleyen tablo aynen duruyor.
 
 ---
 
@@ -356,13 +294,13 @@ cevabı kalmaz — denge turu ölçemez hâle gelir.
 görmeden, yani bilgisizce yapıyor. Bu iadeyle değil **bilgiyle**
 çözülür: (a) her yükseltmenin etkisi ekranda somut yazılır
 ("ipucu 25 → 20 puan"), (b) her yükseltmenin ilk basamağı ucuz tutulur
-(40–80 RP, arzın %8–16'sı), böylece yanlış ilk seçim pahalı olmaz.
+(taslak: 40–80 RP, arzın %8–16'sı; uygulanan sapma için bkz. 4.4), böylece yanlış ilk seçim pahalı olmaz.
 
 ### 4.3 Liste bugünkü arza sığar
 
-*Soru:* arz (491 RP) talebin altında kalsın mı?
+*Soru:* arz talebin altında kalsın mı? (taslakta 491 RP; 2.6'da yeniden türetildi: **576 RP**, bkz. 2.2)
 
-*Karar:* **Hayır — liste arza sığar (470 RP).**
+*Karar:* **Hayır — liste arza sığar** (taslakta 470 / 491 RP; uygulanan: **550 / 576 RP, %95,5**).
 
 *Gerekçe:* önceki taslak "arz talebin %77'si, bu kasten" diyordu ve bu,
 **projenin kendi kuralıyla çelişiyordu**: hub'da "uygulanmamış giriş
@@ -378,3 +316,19 @@ zorunda — bu, günlük bulmaca turunun kabul kriterine yazıldı.
 *Elenen seçenek:* "bugünden yenilenebilir bir kaynak ekle" (ör. günde
 bir kez bölüm tekrarına küçük RP). Yeni bir musluk, yeni bir çiftlik
 yüzeyi ve Faz 3'ün günlük bulmacasıyla çakışan bir mekanik demekti.
+
+### 4.4 2.6'da tasarımdan SAPILAN yerler (kayıt)
+
+1. **İlk basamaklar "ucuz" (40–80 RP) DEĞİL** — 100 / 170 / 50 RP.
+   *Neden:* liste "arzın %90–100'ü" şartını (≥519 RP) sağlamak zorundaydı;
+   ölçülebilir etkili iki yükseltmeyle (asistan ve yedek numune
+   ölçülemediği için elendi) toplam ancak bu fiyatlarla 550'ye varıyor.
+   *Karşılığı:* iade yok kararı AYNEN duruyor; yanlış ilk seçimi
+   hafifleten şey bilgi (ekranda somut etki + onay kartı) ve imzanın
+   ucuz (50 RP) olması. İlk basamak arzın %17'si (100 / 576).
+2. **Liste 5 → 3 yükseltme:** asistan ödeneği ve yedek numune ölçümle
+   elendi (2.3).
+3. **Arz 491 → 576 RP:** yıldız ve dördüncü rozet eklendi (2.2).
+4. **Katalizör iki basamak, hedef 4 → 3** (taslak: tek basamak, 5 → 4):
+   iki basamak ölçülebilir ve ★2 sınırının içinde; üçüncü basamak (→ 2)
+   zorluk sınıfını değiştirdiği için reddedildi.
