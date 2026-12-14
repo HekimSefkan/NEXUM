@@ -59,12 +59,22 @@ public static class RankDisplay
         public Sprite goldPlus;
     }
 
+    /// <summary>
+    /// Bugünkü rütbenin ADI. Rütbe adını başka bir ekranda (ör. tarif defteri
+    /// imzası) göstermek isteyen buradan okur: <c>RankNameKey</c>'i okuyan
+    /// tek dosya burası kalır (<c>RankSingleSourceTests</c>).
+    /// </summary>
+    public static string RankName()
+    {
+        return Loc.Get(ProgressionService.RankNameKey);
+    }
+
     /// <summary>Rütbe adı, XP çubuğu, kesin XP ve çerçeve malzemesi.</summary>
     public static void Apply(Slots slots)
     {
         if (slots.rankText != null)
         {
-            slots.rankText.text = Loc.Get(ProgressionService.RankNameKey);
+            slots.rankText.text = RankName();
         }
 
         if (slots.xpFill != null)

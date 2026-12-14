@@ -308,7 +308,7 @@ public class LabEquipmentTests
 
         Assert.IsTrue(imza.gameObject.activeSelf);
         StringAssert.Contains("Test Kimyager", imza.text);
-        StringAssert.Contains(Loc.Get(ProgressionService.RankNameKey), imza.text);
+        StringAssert.Contains(Reflect.Call<string>("RankDisplay", "RankName"), imza.text);
     }
 
     // ===================================================== sığma

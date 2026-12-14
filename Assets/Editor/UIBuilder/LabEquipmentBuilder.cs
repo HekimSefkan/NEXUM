@@ -308,7 +308,9 @@ public static class LabEquipmentBuilder
 
         GameObject cost = KartSatiri(b, theme, "ConfirmCost", ic, 50f, ref imlec,
                                      theme.typography.body, theme.palette.textPrimary);
-        GameObject balance = KartSatiri(b, theme, "ConfirmBalance", ic, 50f, ref imlec,
+        // 96 birim: "a → b" denklemindeki ok bir TMP sprite'ı ve satırı
+        // yükseltiyor; 50 birimde 36 punto %143 doluyordu (ölçüldü).
+        GameObject balance = KartSatiri(b, theme, "ConfirmBalance", ic, 96f, ref imlec,
                                         theme.typography.body, theme.palette.textPrimary);
         imlec += theme.spacing.sm;
 

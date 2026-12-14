@@ -150,7 +150,7 @@ public class RecipeBookPanel : MonoBehaviour
         string ad = SaveService.Data.playerName;
         if (string.IsNullOrWhiteSpace(ad)) ad = Loc.Get(CodeStrings.ProfileDefaultName);
         signatureText.text = Loc.Format(CodeStrings.EquipSignatureLine, ad.Trim(),
-                                        Loc.Get(ProgressionService.RankNameKey));
+                                        RankDisplay.RankName());
     }
 
     private void OpenCard(int index)
