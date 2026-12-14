@@ -91,6 +91,78 @@
             "value": "Sentez: {0}"
         },
         {
+            "key": "equip.balance",
+            "value": "Research Points: {0} RP"
+        },
+        {
+            "key": "equip.catalyst.effect",
+            "value": "Syntheses per free Joker: {0}"
+        },
+        {
+            "key": "equip.catalyst.name",
+            "value": "Catalyst Efficiency"
+        },
+        {
+            "key": "equip.confirm.balance",
+            "value": "Balance: {0} RP"
+        },
+        {
+            "key": "equip.confirm.cost",
+            "value": "Cost: {0} RP"
+        },
+        {
+            "key": "equip.confirm.no",
+            "value": "CANCEL"
+        },
+        {
+            "key": "equip.confirm.note",
+            "value": "Purchased equipment cannot be refunded."
+        },
+        {
+            "key": "equip.confirm.title",
+            "value": "BUY THIS?"
+        },
+        {
+            "key": "equip.confirm.yes",
+            "value": "BUY"
+        },
+        {
+            "key": "equip.done",
+            "value": "DONE"
+        },
+        {
+            "key": "equip.exam_note",
+            "value": "Equipment is disabled in Exam mode."
+        },
+        {
+            "key": "equip.price",
+            "value": "{0} RP"
+        },
+        {
+            "key": "equip.reagent.effect",
+            "value": "Extra starting tiles per level: {0}"
+        },
+        {
+            "key": "equip.reagent.name",
+            "value": "Extra Reagent"
+        },
+        {
+            "key": "equip.signature.effect",
+            "value": "Your name and rank are written at the bottom of the recipe book."
+        },
+        {
+            "key": "equip.signature.name",
+            "value": "Notebook Signature"
+        },
+        {
+            "key": "equip.signature_line",
+            "value": "{0} - {1}"
+        },
+        {
+            "key": "equip.title",
+            "value": "LAB EQUIPMENT"
+        },
+        {
             "key": "feedback.no_reaction",
             "value": "These two don't react."
         },
@@ -267,6 +339,10 @@
             "value": "{0} / {1} tepkime"
         },
         {
+            "key": "hub.research_points",
+            "value": "{0} RP"
+        },
+        {
             "key": "hub.settings",
             "value": "Ayarlar"
         },
@@ -389,34 +465,6 @@
         {
             "key": "mainmenu.howtoplaypanel.text_tmp",
             "value": "\"Maddelerin gizli dünyasını keşfet, elementleri birleştir ve kendi kimyasal yolculuğunu oluştur.\""
-        },
-        {
-            "key": "mainmenu.level1.text_tmp",
-            "value": "H<sub>2</sub>O"
-        },
-        {
-            "key": "mainmenu.level2.text_tmp",
-            "value": "NaCl"
-        },
-        {
-            "key": "mainmenu.level3.text_tmp",
-            "value": "CO<sub>2</sub>"
-        },
-        {
-            "key": "mainmenu.level4.text_tmp",
-            "value": "F<sub>2</sub>CO<sub>3</sub>\nNH<sub>3</sub>\n"
-        },
-        {
-            "key": "mainmenu.level5.text_tmp",
-            "value": "CaO\nCO<sub>2</sub>\n"
-        },
-        {
-            "key": "mainmenu.level6.text_tmp",
-            "value": "H<sub>2</sub>CO<sub>3</sub>\n"
-        },
-        {
-            "key": "mainmenu.level7.text_tmp",
-            "value": "CaCO<sub>3</sub>\nH<sub>2</sub>CO<sub>3</sub>\n\n\n"
         },
         {
             "key": "mainmenu.levelselectionpanel.text_tmp",
@@ -1099,13 +1147,6 @@
         "mainmenu.herocard.profileunvantext",
         "mainmenu.hintsrow.flashcardstext",
         "mainmenu.howtoplaypanel.text_tmp",
-        "mainmenu.level1.text_tmp",
-        "mainmenu.level2.text_tmp",
-        "mainmenu.level3.text_tmp",
-        "mainmenu.level4.text_tmp",
-        "mainmenu.level5.text_tmp",
-        "mainmenu.level6.text_tmp",
-        "mainmenu.level7.text_tmp",
         "mainmenu.levelselectionpanel.text_tmp",
         "mainmenu.musicrow.musictext",
         "mainmenu.normalmodebtn.text_tmp",

@@ -156,6 +156,27 @@ public static class CodeStrings
     public const string LabShelfLevel = "lab.shelf_level";
     public const string LabUnstableTag = "lab.unstable_tag";
 
+    // --- Laboratuvar donanımı / Araştırma Puanı (2.6) -----------------------
+    public const string EquipTitle = "equip.title";
+    public const string EquipBalance = "equip.balance";
+    public const string EquipExamNote = "equip.exam_note";
+    public const string EquipCatalystName = "equip.catalyst.name";
+    public const string EquipCatalystEffect = "equip.catalyst.effect";
+    public const string EquipReagentName = "equip.reagent.name";
+    public const string EquipReagentEffect = "equip.reagent.effect";
+    public const string EquipSignatureName = "equip.signature.name";
+    public const string EquipSignatureEffect = "equip.signature.effect";
+    public const string EquipDone = "equip.done";
+    public const string EquipPrice = "equip.price";
+    public const string EquipConfirmTitle = "equip.confirm.title";
+    public const string EquipConfirmCost = "equip.confirm.cost";
+    public const string EquipConfirmBalance = "equip.confirm.balance";
+    public const string EquipConfirmNote = "equip.confirm.note";
+    public const string EquipConfirmYes = "equip.confirm.yes";
+    public const string EquipConfirmNo = "equip.confirm.no";
+    public const string EquipSignatureLine = "equip.signature_line";
+    public const string HubResearchPoints = "hub.research_points";
+
     /// <summary>
     /// Kararsız ara ürünün ansiklopedi kartına eklenen TEK CÜMLE.
     /// Kartın kendi açıklamasının ALTINA eklenir; ayrı bir metin kutusu
@@ -344,6 +365,29 @@ public static class CodeStrings
         [LabRingValue] = "{0}/{1}",
         [LabShelfLevel] = "{0}. SEVİYE",
         [LabUnstableTag] = "KARARSIZ ARA ÜRÜN",
+
+        // 2.6 laboratuvar donanımı. "RP" iki dilde de aynı kısaltma
+        // (Research Points); satırdaki etki metni MEVCUT -> SONRAKİ değerini
+        // ok sprite'ıyla yazar (ReactionText.Equation), yani "5 -> 4".
+        [EquipTitle] = "LABORATUVAR DONANIMI",
+        [EquipBalance] = "Araştırma Puanı: {0} RP",
+        [EquipExamNote] = "Sınav modunda donanım çalışmaz.",
+        [EquipCatalystName] = "Katalizör Verimi",
+        [EquipCatalystEffect] = "Bedava Joker için sentez sayısı: {0}",
+        [EquipReagentName] = "Fazladan Reaktif",
+        [EquipReagentEffect] = "Bölüm başında ek taş: {0}",
+        [EquipSignatureName] = "Defter İmzası",
+        [EquipSignatureEffect] = "Tarif defterinin altına adın ve rütben yazılır.",
+        [EquipDone] = "TAMAM",
+        [EquipPrice] = "{0} RP",
+        [EquipConfirmTitle] = "SATIN ALINSIN MI?",
+        [EquipConfirmCost] = "Bedel: {0} RP",
+        [EquipConfirmBalance] = "Bakiye: {0} RP",
+        [EquipConfirmNote] = "Satın alınan donanım iade edilmez.",
+        [EquipConfirmYes] = "SATIN AL",
+        [EquipConfirmNo] = "VAZGEÇ",
+        [EquipSignatureLine] = "{0} - {1}",
+        [HubResearchPoints] = "{0} RP",
         [LabUnstableNote] = "Kararsız ara ürün: gerçekte yalnızca çok kısa süre " +
                             "var olabilir, şişede saklanamaz.",
         [RecipeBookButtonLabel] = "TARİF DEFTERİ",

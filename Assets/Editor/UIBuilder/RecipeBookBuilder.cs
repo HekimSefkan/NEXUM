@@ -303,6 +303,15 @@ public static class RecipeBookBuilder
             });
         }
 
+        // --- defter imzası (2.6): listenin ALTINDAKİ boş bantta (kaydırma
+        // alanı 0.085'te bitiyor). Yalnızca "Defter İmzası" satın alındıysa
+        // görünür; metni panel yazar (ad + rütbe), kapalı kurulur.
+        GameObject signature = b.Ensure(PanelPath, "SignatureText");
+        b.SetBand(signature, 0.10f, 0.90f, 0.02f, 0.075f);
+        b.EnsureComponent<TextMeshProUGUI>(signature, tmp => ApplyText(tmp, theme,
+            theme.typography.label, theme.palette.textSecondary, TextAlignmentOptions.Center));
+        if (!dryRun && signature != null && signature.activeSelf) signature.SetActive(false);
+
         // --- geri
         GameObject back = b.Ensure(PanelPath, "BackButton");
         b.SetFixed(back, new Vector2(0.12f, 0.955f), new Vector2(120f, 120f));
@@ -325,6 +334,7 @@ public static class RecipeBookBuilder
             panelScript.ringValueText = ringValue != null ? ringValue.GetComponent<TextMeshProUGUI>() : null;
             panelScript.rowContainer = content != null ? content.transform : null;
             panelScript.encyclopedia = Object.FindObjectOfType<EncyclopediaManager>(true);
+            panelScript.signatureText = signature != null ? signature.GetComponent<TextMeshProUGUI>() : null;
         });
 
         // ScrollRect bağları (bileşenler kurulduktan sonra)

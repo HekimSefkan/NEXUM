@@ -713,6 +713,10 @@
             "builder": "RecipeBookGame"
         },
         {
+            "path": "Game::Canvas/SafeAreaRoot/RecipeBookPanel/SignatureText",
+            "builder": "RecipeBookGame"
+        },
+        {
             "path": "Game::Canvas/SafeAreaRoot/RecipeBookPanel/TitleText",
             "builder": "RecipeBookGame"
         },
@@ -1605,6 +1609,10 @@
             "builder": "MenuHub"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/ProfileStrip/ResearchPointsText",
+            "builder": "MenuHub"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/ProfileStrip/StreakBadge",
             "builder": "MenuHub"
         },
@@ -1815,6 +1823,94 @@
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content",
             "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipBalance",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipExamNote",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Catalyst",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Catalyst/BuyButton",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Catalyst/BuyButton/PriceText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Catalyst/DoneText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Catalyst/EffectText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Catalyst/NameText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Reagent",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Reagent/BuyButton",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Reagent/BuyButton/PriceText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Reagent/DoneText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Reagent/EffectText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Reagent/NameText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Signature",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Signature/BuyButton",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Signature/BuyButton/PriceText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Signature/DoneText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Signature/EffectText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Signature/NameText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipTitle",
+            "builder": "LabEquipment"
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/LevelHeader2",
@@ -2267,6 +2363,54 @@
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/TitleText",
             "builder": "MyLab"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmBalance",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmCost",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmEffect",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmName",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmNo",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmNo/Label",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmNote",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmTitle",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmYes",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/UpgradeConfirm/Frame/ConfirmYes/Label",
+            "builder": "LabEquipment"
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/BackgroundTreatment",
@@ -3022,6 +3166,10 @@
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/RecipeBookPanel/Scroll View/Viewport/Content/Row9/LockIcon",
+            "builder": "RecipeBook"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/RecipeBookPanel/SignatureText",
             "builder": "RecipeBook"
         },
         {

@@ -62,6 +62,9 @@ public class MyLabPanel : MonoBehaviour
     [Tooltip("Şişeye dokununca açılacak ansiklopedi (UIBuilder bağlar).")]
     public EncyclopediaManager encyclopedia;
 
+    [Tooltip("Raf listesinin üstündeki Laboratuvar Donanımı bölümü (2.6; UIBuilder bağlar).")]
+    public LabEquipmentSection equipment;
+
     /// <summary>Bir yuvanın sahnedeki parçaları.</summary>
     private class SlotView
     {
@@ -210,6 +213,8 @@ public class MyLabPanel : MonoBehaviour
         if (counterText != null) counterText.text = Loc.Format(CodeStrings.LabCounter, uretilen, toplam);
         if (progressRing != null) progressRing.fillAmount = toplam > 0 ? (float)uretilen / toplam : 0f;
         if (ringValueText != null) ringValueText.text = Loc.Format(CodeStrings.LabRingValue, uretilen, toplam);
+
+        if (equipment != null) equipment.Refresh();
 
         if (yeniler != null) YeniSiseleriOynat(yeniler);
     }

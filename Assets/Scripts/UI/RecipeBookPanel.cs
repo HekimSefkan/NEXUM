@@ -34,6 +34,9 @@ public class RecipeBookPanel : MonoBehaviour
     [Tooltip("Keşfedilen tarife dokununca açılacak ansiklopedi (UIBuilder bağlar).")]
     public EncyclopediaManager encyclopedia;
 
+    [Tooltip("Defter imzası (2.6): ad ve rütbe. Yalnızca imza satın alındıysa görünür.")]
+    public TextMeshProUGUI signatureText;
+
     private readonly List<TextMeshProUGUI> rowTexts = new List<TextMeshProUGUI>();
     private readonly List<Button> rowButtons = new List<Button>();
     private readonly List<GameObject> rowLocks = new List<GameObject>();
@@ -131,6 +134,23 @@ public class RecipeBookPanel : MonoBehaviour
         if (counterText != null) counterText.text = Loc.Format(CodeStrings.RecipeBookCounter, kesfedilen, toplam);
         if (progressRing != null) progressRing.fillAmount = toplam > 0 ? (float)kesfedilen / toplam : 0f;
         if (ringValueText != null) ringValueText.text = Loc.Format(CodeStrings.RecipeBookRingValue, kesfedilen, toplam);
+
+        RefreshSignature();
+    }
+
+    /// <summary>Defter imzası: satın alındıysa "ad - rütbe" yazar, değilse gizler.</summary>
+    private void RefreshSignature()
+    {
+        if (signatureText == null) return;
+
+        bool sahip = UpgradeService.SignatureOwned;
+        signatureText.gameObject.SetActive(sahip);
+        if (!sahip) return;
+
+        string ad = SaveService.Data.playerName;
+        if (string.IsNullOrWhiteSpace(ad)) ad = Loc.Get(CodeStrings.ProfileDefaultName);
+        signatureText.text = Loc.Format(CodeStrings.EquipSignatureLine, ad.Trim(),
+                                        Loc.Get(ProgressionService.RankNameKey));
     }
 
     private void OpenCard(int index)

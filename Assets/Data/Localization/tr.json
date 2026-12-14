@@ -91,6 +91,78 @@
             "value": "Sentez: {0}"
         },
         {
+            "key": "equip.balance",
+            "value": "Araştırma Puanı: {0} RP"
+        },
+        {
+            "key": "equip.catalyst.effect",
+            "value": "Bedava Joker için sentez sayısı: {0}"
+        },
+        {
+            "key": "equip.catalyst.name",
+            "value": "Katalizör Verimi"
+        },
+        {
+            "key": "equip.confirm.balance",
+            "value": "Bakiye: {0} RP"
+        },
+        {
+            "key": "equip.confirm.cost",
+            "value": "Bedel: {0} RP"
+        },
+        {
+            "key": "equip.confirm.no",
+            "value": "VAZGEÇ"
+        },
+        {
+            "key": "equip.confirm.note",
+            "value": "Satın alınan donanım iade edilmez."
+        },
+        {
+            "key": "equip.confirm.title",
+            "value": "SATIN ALINSIN MI?"
+        },
+        {
+            "key": "equip.confirm.yes",
+            "value": "SATIN AL"
+        },
+        {
+            "key": "equip.done",
+            "value": "TAMAM"
+        },
+        {
+            "key": "equip.exam_note",
+            "value": "Sınav modunda donanım çalışmaz."
+        },
+        {
+            "key": "equip.price",
+            "value": "{0} RP"
+        },
+        {
+            "key": "equip.reagent.effect",
+            "value": "Bölüm başında ek taş: {0}"
+        },
+        {
+            "key": "equip.reagent.name",
+            "value": "Fazladan Reaktif"
+        },
+        {
+            "key": "equip.signature.effect",
+            "value": "Tarif defterinin altına adın ve rütben yazılır."
+        },
+        {
+            "key": "equip.signature.name",
+            "value": "Defter İmzası"
+        },
+        {
+            "key": "equip.signature_line",
+            "value": "{0} - {1}"
+        },
+        {
+            "key": "equip.title",
+            "value": "LABORATUVAR DONANIMI"
+        },
+        {
             "key": "feedback.no_reaction",
             "value": "Bu ikisi tepkimeye girmiyor."
         },
@@ -267,6 +339,10 @@
             "value": "{0} / {1} tepkime"
         },
         {
+            "key": "hub.research_points",
+            "value": "{0} RP"
+        },
+        {
             "key": "hub.settings",
             "value": "Ayarlar"
         },
@@ -389,34 +465,6 @@
         {
             "key": "mainmenu.howtoplaypanel.text_tmp",
             "value": "\"Maddelerin gizli dünyasını keşfet, elementleri birleştir ve kendi kimyasal yolculuğunu oluştur.\""
-        },
-        {
-            "key": "mainmenu.level1.text_tmp",
-            "value": "H<sub>2</sub>O"
-        },
-        {
-            "key": "mainmenu.level2.text_tmp",
-            "value": "NaCl"
-        },
-        {
-            "key": "mainmenu.level3.text_tmp",
-            "value": "CO<sub>2</sub>"
-        },
-        {
-            "key": "mainmenu.level4.text_tmp",
-            "value": "F<sub>2</sub>CO<sub>3</sub>\nNH<sub>3</sub>\n"
-        },
-        {
-            "key": "mainmenu.level5.text_tmp",
-            "value": "CaO\nCO<sub>2</sub>\n"
-        },
-        {
-            "key": "mainmenu.level6.text_tmp",
-            "value": "H<sub>2</sub>CO<sub>3</sub>\n"
-        },
-        {
-            "key": "mainmenu.level7.text_tmp",
-            "value": "CaCO<sub>3</sub>\nH<sub>2</sub>CO<sub>3</sub>\n\n\n"
         },
         {
             "key": "mainmenu.levelselectionpanel.text_tmp",

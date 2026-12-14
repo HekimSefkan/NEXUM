@@ -129,6 +129,18 @@ public static class MenuHubBuilder
                                     theme.palette.textPrimary, TextAlignmentOptions.Left);
         LayoutDisi(b, nameText);
 
+        // --- Araştırma Puanı bakiyesi (2.6): şeridin SAĞ ÜSTÜ, adın hizasında.
+        // Ad 420 birim (-280..140); çip 280 birim ve sağ kenardan 150 içeride
+        // (210..490) — ikisi arasında 70 birim boşluk. Rütbe grubu (y -30)
+        // ile aynı sütunda DEĞİL: çip y +28, grup y -30. Gün serisi rozeti
+        // (Faz 3, şimdilik kapalı) sağ kenarda 284..484 ve y 0 ortalı; o açıldığında
+        // çip ile çakışır, 3. faz kabul ölçütüne yazıldı (docs/STATUS.md).
+        GameObject researchChip = b.Ensure(RootPath + "/ProfileStrip", "ResearchPointsText");
+        b.SetFixed(researchChip, new Vector2(1f, 0.5f), new Vector2(280f, 52f), new Vector2(-150f, 28f));
+        Yazi(b, theme, researchChip, theme.typography.label, theme.palette.textPrimary,
+             TextAlignmentOptions.Right);
+        LayoutDisi(b, researchChip);
+
         // --- rütbe + XP (2.1'de AÇILDI)
         // Şerit 1000 geniş (-500..500; kök 1080, dikey düzenin yan dolgusu
         // 2x40). Avatar solda -476..-356, seri rozeti sağda 284..484.
@@ -375,6 +387,7 @@ public static class MenuHubBuilder
             h.rankText = Tmp(rankText);
             h.xpFill = xpFill != null ? xpFill.GetComponent<Image>() : null;
             h.streakBadge = streak;
+            h.researchPointsText = Tmp(researchChip);
             h.heroLabel = heroLabel != null ? heroLabel.GetComponent<LocalizedText>() : null;
             h.heroStatusText = Tmp(heroStatus);
             h.heroStars = heroStars;
