@@ -162,6 +162,8 @@ public static class CodeStrings
     public const string EquipExamNote = "equip.exam_note";
     public const string EquipCatalystName = "equip.catalyst.name";
     public const string EquipCatalystEffect = "equip.catalyst.effect";
+    public const string EquipAssistantName = "equip.assistant.name";
+    public const string EquipAssistantEffect = "equip.assistant.effect";
     public const string EquipReagentName = "equip.reagent.name";
     public const string EquipReagentEffect = "equip.reagent.effect";
     public const string EquipSignatureName = "equip.signature.name";
@@ -374,6 +376,8 @@ public static class CodeStrings
         [EquipExamNote] = "Sınav modunda donanım çalışmaz.",
         [EquipCatalystName] = "Katalizör Verimi",
         [EquipCatalystEffect] = "Bedava Joker için sentez sayısı: {0}",
+        [EquipAssistantName] = "Asistan Ödeneği",
+        [EquipAssistantEffect] = "İpucu taban bedeli: {0} puan",
         [EquipReagentName] = "Fazladan Reaktif",
         [EquipReagentEffect] = "Bölüm başında ek taş: {0}",
         [EquipSignatureName] = "Defter İmzası",

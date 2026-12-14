@@ -259,6 +259,7 @@ public static class LabEquipmentBuilder
         switch (id)
         {
             case UpgradeTable.CatalystId: return "Catalyst";
+            case UpgradeTable.AssistantId: return "Assistant";
             case UpgradeTable.ReagentId: return "Reagent";
             case UpgradeTable.SignatureId: return "Signature";
             default: return "Id" + id;

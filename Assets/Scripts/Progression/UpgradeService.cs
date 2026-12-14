@@ -70,10 +70,14 @@ public static class UpgradeService
         return tier > 0 ? UpgradeTable.ReagentValues[tier - 1] : 0;
     }
 
-    /// <summary>İpucu birim bedeli — satılan yükseltme yok, taban değer.</summary>
-    public static int HintBaseCost
+    /// <summary>
+    /// İpucu birim bedeli (ipucu bedeli = (kullanılan + 1) × bu). Asistan
+    /// ödeneği basamağı bedeli düşürür (taban 25); sınav modunda taban.
+    /// </summary>
+    public static int HintBaseCost(int gameMode)
     {
-        get { return UpgradeTable.BaseHintCost; }
+        int tier = ActiveFor(gameMode) ? TierOf(UpgradeTable.AssistantId) : 0;
+        return tier > 0 ? UpgradeTable.AssistantValues[tier - 1] : UpgradeTable.BaseHintCost;
     }
 
     /// <summary>Bölüm başına geri alma hakkı (taban formül tek yerde).</summary>

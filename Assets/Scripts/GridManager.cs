@@ -156,7 +156,7 @@ public class GridManager : MonoBehaviour
         int startCount = StartingTileCount();
 
         // Taban değerler UpgradeTable'dan (2.6): sahnedeki serileştirilmiş sayı bunu ezmez.
-        baseHintCost = UpgradeService.HintBaseCost;
+        baseHintCost = UpgradeService.HintBaseCost(currentGameMode);
         maxHints = UpgradeTable.MaxHints;
         currentUndoLimit = UpgradeService.UndoLimit(LevelManager.Instance.currentLevelIndex);
         usedUndos = 0;

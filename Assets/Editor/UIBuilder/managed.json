@@ -1837,6 +1837,30 @@
             "builder": "LabEquipment"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Assistant",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Assistant/BuyButton",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Assistant/BuyButton/PriceText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Assistant/DoneText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Assistant/EffectText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Assistant/NameText",
+            "builder": "LabEquipment"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Catalyst",
             "builder": "LabEquipment"
         },

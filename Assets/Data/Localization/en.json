@@ -91,6 +91,14 @@
             "value": "Sentez: {0}"
         },
         {
+            "key": "equip.assistant.effect",
+            "value": "Hint base cost: {0} points"
+        },
+        {
+            "key": "equip.assistant.name",
+            "value": "Assistant Allowance"
+        },
+        {
             "key": "equip.balance",
             "value": "Research Points: {0} RP"
         },

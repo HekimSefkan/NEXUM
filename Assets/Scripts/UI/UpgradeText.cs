@@ -13,6 +13,7 @@ public static class UpgradeText
         switch (id)
         {
             case UpgradeTable.CatalystId: return Loc.Get(CodeStrings.EquipCatalystName);
+            case UpgradeTable.AssistantId: return Loc.Get(CodeStrings.EquipAssistantName);
             case UpgradeTable.ReagentId: return Loc.Get(CodeStrings.EquipReagentName);
             case UpgradeTable.SignatureId: return Loc.Get(CodeStrings.EquipSignatureName);
             default: return string.Empty;
@@ -28,6 +29,7 @@ public static class UpgradeText
         switch (id)
         {
             case UpgradeTable.CatalystId: return UpgradeTable.BaseCatalystLimit;
+            case UpgradeTable.AssistantId: return UpgradeTable.BaseHintCost;
             default: return 0;
         }
     }
@@ -40,8 +42,13 @@ public static class UpgradeText
     {
         if (id == UpgradeTable.SignatureId) return Loc.Get(CodeStrings.EquipSignatureEffect);
 
-        string key = id == UpgradeTable.CatalystId ? CodeStrings.EquipCatalystEffect
-                                                   : CodeStrings.EquipReagentEffect;
+        string key;
+        switch (id)
+        {
+            case UpgradeTable.CatalystId: key = CodeStrings.EquipCatalystEffect; break;
+            case UpgradeTable.AssistantId: key = CodeStrings.EquipAssistantEffect; break;
+            default: key = CodeStrings.EquipReagentEffect; break;
+        }
         string simdi = ValueAt(id, tier).ToString();
 
         if (tier < UpgradeTable.MaxTier(id))

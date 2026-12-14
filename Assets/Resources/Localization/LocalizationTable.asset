@@ -79,6 +79,12 @@ MonoBehaviour:
   - key: encyclopedia.synthesis
     turkish: 'Sentez: {0}'
     english: 'Sentez: {0}'
+  - key: equip.assistant.effect
+    turkish: "\u0130pucu taban bedeli: {0} puan"
+    english: 'Hint base cost: {0} points'
+  - key: equip.assistant.name
+    turkish: "Asistan \xD6dene\u011Fi"
+    english: Assistant Allowance
   - key: equip.balance
     turkish: "Ara\u015Ft\u0131rma Puan\u0131: {0} RP"
     english: 'Research Points: {0} RP'

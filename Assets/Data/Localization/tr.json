@@ -91,6 +91,14 @@
             "value": "Sentez: {0}"
         },
         {
+            "key": "equip.assistant.effect",
+            "value": "İpucu taban bedeli: {0} puan"
+        },
+        {
+            "key": "equip.assistant.name",
+            "value": "Asistan Ödeneği"
+        },
+        {
             "key": "equip.balance",
             "value": "Araştırma Puanı: {0} RP"
         },
