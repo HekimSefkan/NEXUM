@@ -9,7 +9,7 @@ using UnityEngine;
 /// ================================================================
 /// <c>LevelRun.EarnedScore</c> yalnızca ARTAR; geri alma, ipucu ve Joker
 /// harcaması ondan düşmez. XP'nin kalan skordan (<c>GameManager.currentScore</c>,
-/// <c>SaveData.totalScore</c>) beslenmesi, yardım kullanan oyuncuyu iki kez
+/// <c>SaveData.totalScore</c>, 2.6'da kaldırıldı) beslenmesi, yardım kullanan oyuncuyu iki kez
 /// cezalandırırdı.
 ///
 /// ================================================================
@@ -367,7 +367,7 @@ public static class ProgressionService
     ///    bırakıyor), bu yüzden MUHAFAZAKÂR davranılır: son bölüm
     ///    sayılmaz.
     ///  - <b>Puan payı VERİLMEZ.</b> Bölüm başına kazanılan puan hiç
-    ///    kaydedilmedi; <c>totalScore</c> KALAN skorların toplamıdır
+    ///    kaydedilmedi; <c>totalScore</c> (2.6'da kaldırıldı) KALAN skorların toplamıydı
     ///    (docs/STATS_INVENTORY.md) ve XP kuralı kalan skordan beslenmeyi
     ///    yasaklıyor. Bu yüzden her tamamlanan bölüm yalnızca
     ///    <c>LevelClearXp</c> öder ve <c>levelXpGranted[i]</c> o tutara

@@ -94,6 +94,11 @@ public static class NexumDeviceShot
 
         /// <summary>Vitrin kaydırmasının oranı (0 en üst, 1 en dip).</summary>
         public float labKaydirma;
+
+        // 2.6: Laboratuvar Donanımı (Laboratuvarım'ın en üstü).
+        //   0 yok, 1 ORTA hâl (katalizör 1. basamak alınmış, bakiye var),
+        //   2 satın alma ONAY KARTI açık (katalizör 2. basamak için)
+        public int donanim;
     }
 
     public static readonly Ekran[] Ekranlar =
@@ -346,6 +351,22 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/LevelSelectionPanel", "SafeAreaRoot/MentorPickerPanel" },
                     lab = 2 },
 
+        new Ekran { ad = "donanim", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MyLabPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel",
+                                   "SafeAreaRoot/LevelSelectionPanel", "SafeAreaRoot/MentorPickerPanel" },
+                    lab = 1, donanim = 1 },
+
+        new Ekran { ad = "donanim-onay", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MyLabPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel",
+                                   "SafeAreaRoot/LevelSelectionPanel", "SafeAreaRoot/MentorPickerPanel" },
+                    lab = 1, donanim = 2 },
+
         new Ekran { ad = "laboratuvarim-alt-raflar", scene = "Assets/Scenes/MainMenu.unity",
                     ac = new[] { "SafeAreaRoot/MyLabPanel" },
                     kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
@@ -396,6 +417,7 @@ public static class NexumDeviceShot
                 if (e.hub > 0) HubuDoldur(e.hub == 2);
                 if (e.profil > 0) ProfiliDoldur(e);
                 if (e.lab > 0) LaboratuvariDoldur(e);
+                if (e.donanim > 0) DonanimiDoldur(e);
                 if (e.kutlama) KutlamayiDoldur();
                 BilgiKartiniAyarla(canvasGo.transform, e.bilgiKartlariKapali);
 
@@ -642,6 +664,7 @@ public static class NexumDeviceShot
         try
         {
             SaveService.Data.xp = 620;      // 3. rütbe (Laborant) ortası
+            SaveService.Data.researchPoints = 245;   // 2.6: şeritteki RP çipi
             hub.Apply();
             Debug.Log($"{Tag}_HUB: tumBayraklar={tumBayraklar}, " +
                       $"XP={ProgressionService.Xp} rutbe={ProgressionService.RankIndex} " +
@@ -778,6 +801,42 @@ public static class NexumDeviceShot
                       $"{Collection.TotalCount} kararsiz=" +
                       string.Join(",", Collection.Slots().Where(x => x.unstable)
                                                  .Select(x => x.tileName)));
+        }
+        finally
+        {
+            SaveService.ImportRaw(yedek);
+        }
+    }
+
+    /// <summary>
+    /// LABORATUVAR DONANIMI (2.6): bölümün ORTA hâli ve onay kartı.
+    ///
+    /// Görüntü GERÇEK KOD YOLUNDAN çıkar: satın alma
+    /// <c>UpgradeService.TryPurchase</c> ile yapılır, bölüm
+    /// <c>LabEquipmentSection.Refresh</c> ile, kart
+    /// <c>RequestPurchase</c> ile açılır. Yalnızca girdiler temsilîdir
+    /// (bakiye, alınmış ilk katalizör basamağı); kayıt sonra geri yüklenir.
+    /// </summary>
+    public static void DonanimiDoldur(Ekran e)
+    {
+        LabEquipmentSection bolum = Object.FindObjectOfType<LabEquipmentSection>(true);
+        if (bolum == null) { Debug.LogError($"{Tag}: LabEquipmentSection yok"); return; }
+
+        string yedek = SaveService.ExportRaw();
+        try
+        {
+            SaveService.ImportRaw(null);
+            SaveService.Data.recipeBackfillDone = 1;
+            SaveService.Data.playerName = "Kimyager";
+            SaveService.Data.researchPoints = 100 + 260;   // ilk basamak alındıktan sonra 260 kalsın
+            UpgradeService.TryPurchase(UpgradeTable.CatalystId);
+
+            bolum.Refresh();
+            if (e.donanim == 2) bolum.RequestPurchase(UpgradeTable.CatalystId);
+
+            Debug.Log($"{Tag}_DONANIM: senaryo={e.donanim} bakiye={ResearchService.Balance} " +
+                      $"katalizorBasamak={UpgradeService.TierOf(UpgradeTable.CatalystId)} " +
+                      $"kartAcik={bolum.IsConfirmOpen}");
         }
         finally
         {
