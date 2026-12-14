@@ -29,6 +29,20 @@ IKI BOT
   alma, oyundaki gibi cuzdani anlik goruntunun degerine doner ve SONRA 50
   duser. Ipucu ve geri alma etkisi bunun uzerinden olculur.
 
+ASISTAN ODENEGI: OLCUT BUTCE ORANIDIR
+--------------------------------------
+Referans bot ipucu KULLANMAZ; yardimli bot da nadiren kullanir (oyun basina
+~0,0-0,2). Ipucu bedelini dusuren bir yukseltmenin kazanma oranina ya da hamle
+sayisina etkisi bu botlarda tanim geregi ~0 cikar; ilk olcum bu yuzden
+yukseltmeyi yanlis "etkisiz" saymisti. Dogru olcut, yardimin bolum butcesine
+oranidir (docs/ECONOMY_PROPOSAL.md 1.4): her basamak icin L1-L7'de
+  "ilk ipucu bedeli / kazanilan puan"  ve
+  "3 ipucunun toplami / kazanilan puan".
+Kazanilan puan, ResearchTable.MeasuredLevelScores'tan (Tools/sim_xp.py olcumu)
+okunur. Asistan basamagi, en az bir bolumde 3 ipucunun toplam orani >= 5 puan
+dusuyorsa OLCULEBILIR sayilir. Kazanma orani yine raporlanir ama karar
+olcutu degildir.
+
 MODEL SINIRLARI (rapora yazilir)
 --------------------------------
 * Yapay oyuncu sezgiseldir; mutlak oran degil, senaryolar arasi FARK anlamlidir.
@@ -57,6 +71,7 @@ import sim_core_loop as sim
 ROOT = sim.ROOT
 UPG_PATH = os.environ.get("NEXUM_UPGRADES") or os.path.join(
     ROOT, "Assets", "Scripts", "Progression", "UpgradeTable.cs")
+RES_PATH = os.path.join(ROOT, "Assets", "Scripts", "Progression", "ResearchTable.cs")
 STAR_PATH = os.path.join(ROOT, "Assets", "Scripts", "Progression", "StarRules.cs")
 OUT_PATH = os.path.join(ROOT, "docs", "upgrade_measurements.json")
 
@@ -101,6 +116,30 @@ def load_table():
         reagent=dict(prices=_arr(text, "ReagentPrices"), values=_arr(text, "ReagentValues")),
         signature=dict(prices=_arr(text, "SignaturePrices")),
     )
+
+
+def load_earned():
+    """Bolum basina olculen kazanilan puan (ResearchTable.MeasuredLevelScores)."""
+    text = open(RES_PATH, encoding="utf-8").read()
+    return _arr(text, "MeasuredLevelScores")
+
+
+BUDGET_DROP_PP = 5.0   # asistan basamagi icin "olculebilir" esigi (3 ipucu orani, puan)
+
+
+def budget_rows(table, earned):
+    """Her ipucu taban bedeli icin ilk ipucu ve 3 ipucunun toplaminin butce orani (%)."""
+    n = table["max_hints"]
+    toplam_katsayi = sum(range(1, n + 1))          # (1+2+3) x taban
+    rows = []
+    bases = [("TABAN", table["base_hint"])] + [
+        ("A%d" % (i + 1), v) for i, v in enumerate(table["assistant"]["values"])]
+    for name, base in bases:
+        rows.append(dict(name=name, hintBase=base,
+                         hintCosts=[base * (k + 1) for k in range(n)],
+                         first=[round(100.0 * base / e, 1) for e in earned],
+                         three=[round(100.0 * base * toplam_katsayi / e, 1) for e in earned]))
+    return rows
 
 
 def load_move_limits():
@@ -492,20 +531,48 @@ def main():
     # olculebilir = referans botta bir bolumde kazanma >= +2 puan YA DA
     # kazanan oyunun ortalama hamlesi >= 1 hamle dusuyor.
     base_w, _, base_m = row(scs[0], "referans")
+    earned = load_earned()
+    brows = budget_rows(table, earned)
+    report["budget"] = dict(earned=earned, maxHints=table["max_hints"], rows=brows,
+                            dropThresholdPp=BUDGET_DROP_PP)
+    brow = {r["name"]: r for r in brows}
     effects = []
     for spec in scs[1:-1]:
         w, _, m = row(spec, "referans")
         dw = max(a - b for a, b in zip(w, base_w))
         dm = max(b - a for a, b in zip(m, base_m))
-        effects.append(dict(name=names[sc_spec_key(spec)], maxWinGainPp=round(dw, 1),
-                            maxMoveDrop=round(dm, 1), measurable=bool(dw >= 2.0 or dm >= 1.0)))
+        nm = names[sc_spec_key(spec)]
+        if spec["assistant"] > 0:
+            # asistan: karar olcutu BUTCE ORANI (kazanma orani yalniz bilgi)
+            b0, b1 = brow["TABAN"], brow[nm]
+            drop = max(a - b for a, b in zip(b0["three"], b1["three"]))
+            effects.append(dict(name=nm, maxWinGainPp=round(dw, 1), maxMoveDrop=round(dm, 1),
+                                measurable=bool(drop >= BUDGET_DROP_PP),
+                                basis="butce", maxBudgetDropPp=round(drop, 1)))
+        else:
+            effects.append(dict(name=nm, maxWinGainPp=round(dw, 1),
+                                maxMoveDrop=round(dm, 1), measurable=bool(dw >= 2.0 or dm >= 1.0),
+                                basis="oyun", maxBudgetDropPp=0.0))
     report["tierEffects"] = effects
     report["listTotalRp"] = sum(sum(table[k]["prices"]) for k in
                                 ("assistant", "spare", "catalyst", "reagent", "signature"))
     print("liste toplami: %d RP" % report["listTotalRp"])
+    print()
+    print("--- ASISTAN: yardimin bolum butcesine orani (%) ---")
+    print("%-8s %-6s %s" % ("basamak", "olcut", "   ".join("   L%d" % (i + 1) for i in range(len(earned)))))
+    print("%-8s %-6s %s" % ("", "puan", "   ".join("%5d" % e for e in earned)))
+    for r in brows:
+        print("%-8s %-6s %s" % (r["name"] + "(%d)" % r["hintBase"], "ilk", "  ".join("%5.1f" % v for v in r["first"])))
+        print("%-8s %-6s %s" % ("", "3 ipucu", "  ".join("%5.1f" % v for v in r["three"])))
+    print()
     for e in effects:
-        print("  %-8s en cok kazanma +%.1f pp, en cok hamle dususu %.1f -> %s" % (
-            e["name"], e["maxWinGainPp"], e["maxMoveDrop"], "OLCULEBILIR" if e["measurable"] else "OLCULEMEZ"))
+        if e.get("basis") == "butce":
+            print("  %-8s 3 ipucu orani en cok -%.1f pp (esik %.0f) [butce olcutu] -> %s" % (
+                e["name"], e["maxBudgetDropPp"], BUDGET_DROP_PP,
+                "OLCULEBILIR" if e["measurable"] else "OLCULEMEZ"))
+        else:
+            print("  %-8s en cok kazanma +%.1f pp, en cok hamle dususu %.1f -> %s" % (
+                e["name"], e["maxWinGainPp"], e["maxMoveDrop"], "OLCULEBILIR" if e["measurable"] else "OLCULEMEZ"))
     print()
     print("TUM YUKSELTMELER ACIK: en yuksek *2 orani = %.1f%% (sinir %%90)" % mx)
 

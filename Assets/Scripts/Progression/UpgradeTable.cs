@@ -18,13 +18,20 @@
 ///
 /// SATILANLAR
 ///   Katalizör verimi  5 → 4 → 3   (bedava Joker eşiği düşer)
+///   Asistan ödeneği   ipucu taban bedeli 25 → 20 → 15
 ///   Fazladan reaktif  +1 başlangıç taşı
 ///   Defter imzası     (kozmetik: tarif defterinin altında ad + rütbe)
 ///
+/// ASİSTAN ÖDENEĞİNİN ÖLÇÜTÜ BÜTÇE ORANIDIR (PR #38 eki)
+///   Referans bot ipucu kullanmaz; kazanma oranıyla ölçmek bu yükseltmeyi
+///   tanım gereği "etkisiz" gösterirdi (ilk ölçümde öyle çıktı ve yanlıştı).
+///   Doğru ölçüt, yardımın bölüm bütçesine oranıdır (ECONOMY_PROPOSAL §1.4):
+///   "ilk ipucu bedeli / kazanılan puan" ve "3 ipucunun toplamı / kazanılan
+///   puan". <c>sim_upgrades.py</c> bunu her basamak için L1–L7'de hesaplar.
+///   İlk basamak listenin EN UCUZ maddesidir (<c>UpgradeTests</c> korur):
+///   iade yok, ilk seçim bilgisiz yapılıyor, yanlış ilk seçim pahalı olmamalı.
+///
 /// ÖLÇÜMLE ELENENLER (docs/ECONOMY_PROPOSAL.md §2.3 tablosu)
-///   Asistan ödeneği (ipucu 25 → 20 → 15; hatta ipucu hakkı 3 → 6):
-///     kazanma oranı ve hamle sayısında ±1 puan gürültüsünün ALTINDA;
-///     ipucu oyuncunun geri-al cüzdanını yiyor, ucuzlatınca bile fark yok.
 ///   Yedek numune (+1 / +2 / +3 / +20 geri alma):
 ///     geri almanın kendisi ≈ +5 puan değerli, ama sınır nadiren dolduğu
 ///     için EK hak yalnızca +0,5–1,6 puan.
@@ -58,11 +65,18 @@ public static class UpgradeTable
     // ===================================================== SATILANLAR
 
     /// <summary>Katalizör verimi: her basamağın BEDAVA Joker eşiği.</summary>
-    public static readonly int[] CatalystPrices = { 100, 230 };
+    public static readonly int[] CatalystPrices = { 80, 180 };
     public static readonly int[] CatalystValues = { 4, 3 };
 
+    /// <summary>
+    /// Asistan ödeneği: her basamağın İPUCU TABAN bedeli (ipucu bedeli =
+    /// (kullanılan + 1) × taban). İlk basamak listenin en ucuz maddesi.
+    /// </summary>
+    public static readonly int[] AssistantPrices = { 40, 80 };
+    public static readonly int[] AssistantValues = { 20, 15 };
+
     /// <summary>Fazladan reaktif: her basamakta toplam EK başlangıç taşı.</summary>
-    public static readonly int[] ReagentPrices = { 170 };
+    public static readonly int[] ReagentPrices = { 130 };
     public static readonly int[] ReagentValues = { 1 };
 
     /// <summary>Defter imzası (kozmetik; oyuna etkisi YOK, bu yüzden ölçüm yok).</summary>
@@ -71,12 +85,18 @@ public static class UpgradeTable
     // ===================================================== KİMLİKLER
 
     /// <summary>Yükseltme kimliği = <c>SaveData.upgradeTiers</c> indeksi.</summary>
+    /// <remarks>
+    /// Kimlikler EKRAN SIRASIDIR. PR #38 ekinde asistan araya girdi
+    /// (reaktif 1 → 2, imza 2 → 3); birleşmemiş dalda alınmış basamaklar
+    /// yalnızca geliştirici kayıtlarındadır (geliştirici panelinden sıfırlanır).
+    /// </remarks>
     public const int CatalystId = 0;
-    public const int ReagentId = 1;
-    public const int SignatureId = 2;
+    public const int AssistantId = 1;
+    public const int ReagentId = 2;
+    public const int SignatureId = 3;
 
     /// <summary>Kimlik sayısı; <c>upgradeTiers</c> uzunluğu.</summary>
-    public const int Count = 3;
+    public const int Count = 4;
 
     /// <summary><c>SaveData.gameMode</c>: 1 = sınav (yükseltmeler kapalı).</summary>
     public const int ExamGameMode = 1;
@@ -86,6 +106,7 @@ public static class UpgradeTable
         switch (id)
         {
             case CatalystId: return CatalystPrices;
+            case AssistantId: return AssistantPrices;
             case ReagentId: return ReagentPrices;
             case SignatureId: return SignaturePrices;
             default: return new int[0];
@@ -98,6 +119,7 @@ public static class UpgradeTable
         switch (id)
         {
             case CatalystId: return CatalystValues;
+            case AssistantId: return AssistantValues;
             case ReagentId: return ReagentValues;
             default: return new int[0];
         }
