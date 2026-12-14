@@ -161,6 +161,7 @@ public static class Badges
 
         list.Add(key);
         SaveService.MarkDirty();
+        ResearchService.AwardBadge(key);   // RP (2.6): rozet ayni listeden turetilir
         UnityEngine.Debug.Log($"{Tag}: kazanildi -> {key}");
         return true;
     }

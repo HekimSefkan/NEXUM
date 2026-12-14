@@ -168,7 +168,6 @@ public class DevPanelTests
         d.totalAccidents = 3;
         d.quizCorrect = 7;
         d.quizAttempts = 9;
-        d.totalScore = 1234;
         d.discoveredRecipes = new List<string> { "H+H" };
         SaveService.MarkDirty();
 
@@ -185,7 +184,6 @@ public class DevPanelTests
         Assert.AreEqual(3, d.totalAccidents, "TotalAccidents oynadı");
         Assert.AreEqual(7, d.quizCorrect, "QuizCorrect oynadı");
         Assert.AreEqual(9, d.quizAttempts, "QuizAttempts oynadı");
-        Assert.AreEqual(1234, d.totalScore, "TotalScore oynadı");
         Assert.AreEqual(1, d.discoveredRecipes.Count, "discoveredRecipes oynadı");
     }
 

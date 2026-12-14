@@ -185,6 +185,7 @@ public static class ProgressionService
         SaveService.MarkDirty();
 
         Add(verilen);
+        ResearchService.AwardLevel(levelIndex, odenmis, hak);   // RP: ayni defter (2.6)
         Debug.Log($"{Tag}: bolum {levelIndex} -> kazanilan puan {earnedScore}, hak {hak}, " +
                   $"odenmis {odenmis}, verilen {verilen}, toplam XP {Xp}");
         return verilen;
@@ -232,6 +233,7 @@ public static class ProgressionService
         int verilen = Add(ProgressionTable.RecipeXp);
         if (verilen > 0)
         {
+            ResearchService.AwardRecipe(recipeKey);
             Debug.Log($"{Tag}: tarif kesfi {recipeKey} -> +{verilen} XP, toplam {Xp}");
         }
         return verilen;
@@ -251,6 +253,7 @@ public static class ProgressionService
         if (newStarCount <= 0) return 0;
 
         int verilen = Add(newStarCount * ProgressionTable.StarXp);
+        ResearchService.AwardStars(newStarCount);
         Debug.Log($"{Tag}: {newStarCount} yeni yildiz -> +{verilen} XP, toplam {Xp}");
         return verilen;
     }
@@ -302,6 +305,7 @@ public static class ProgressionService
         SaveService.MarkDirty();
 
         int verilen = Add(ProgressionTable.QuizXp);
+        ResearchService.AwardQuiz(questionName);
         Debug.Log($"{Tag}: quiz {questionName} dogru -> +{verilen} XP " +
                   $"({d.quizXpPaid}/{bankSize}), toplam {Xp}");
         return verilen;

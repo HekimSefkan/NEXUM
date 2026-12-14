@@ -63,6 +63,11 @@ public static class ProgressionBootstrap
         List<string> yeni = Badges.Evaluate(RecipeCount(), false);
         if (yeni.Count > 0) Debug.Log($"{Tag}: acilista {yeni.Count} rozet -> " +
                                       string.Join(", ", yeni));
+
+        // 4) Arastirma Puani (2.6): defterlerin TUMU yazildiktan SONRA. Bakiye
+        //    kayitli defterlerden kurulur; yukaridaki canli yoldan yazilan RP
+        //    mutlak degerle ezilir, yani iki kez sayilmaz.
+        ResearchService.RunBackfillOnce(RecipeCount());
     }
 
     public static int LevelCount()

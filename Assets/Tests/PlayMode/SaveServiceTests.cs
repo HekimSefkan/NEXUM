@@ -96,7 +96,6 @@ public class SaveServiceTests
         Kontrol("gameMode", 1, d.gameMode);
         Kontrol("unlockedLevel", 4, d.unlockedLevel);
         Kontrol("maxLevelUnlocked", 5, d.maxLevelUnlocked);
-        Kontrol("totalScore", 12345, d.totalScore);
         Kontrol("totalSynthesis", 678, d.totalSynthesis);
         Kontrol("totalAccidents", 9, d.totalAccidents);
         Kontrol("quizCorrect", 11, d.quizCorrect);
@@ -120,7 +119,7 @@ public class SaveServiceTests
         Debug.Log($"{Tag}_GOC: ikinci yuklemede totalSynthesis={ikinciOkuma} (goc tekrarlanmamali)");
         if (ikinciOkuma != 678) hatalar.Add($"göç tekrarlandı: {ikinciOkuma}");
 
-        Debug.Log($"{Tag}_GOC_SONUC: 19 alan kontrol edildi, hata {hatalar.Count}");
+        Debug.Log($"{Tag}_GOC_SONUC: 18 alan kontrol edildi (eski TotalScore anahtarı okunmaz: 2.6'da kaldırıldı), hata {hatalar.Count}");
         EskiAnahtarlariSil();
 
         Assert.IsEmpty(hatalar, string.Join(" | ", hatalar));
@@ -142,7 +141,6 @@ public class SaveServiceTests
 
         Assert.AreEqual("", d.playerName, "ad boş olmalı");
         Assert.AreEqual(0, d.totalSynthesis);
-        Assert.AreEqual(0, d.totalScore);
         Assert.AreEqual(1, d.musicOn, "ses varsayılanı açık");
         Assert.AreEqual(1, d.sfxOn);
         Assert.AreEqual(1, d.mentorHintsOn);

@@ -50,8 +50,19 @@ public class GridManager : MonoBehaviour
     // Gösterge artık ceza değil ÖDÜL biriktirir: her sentez şarjı doldurur,
     // dolunca oyuncuya bedava bir Joker (parçalama) hakkı verilir.
     // Melez spawn kuralı geldikten sonra entropi ceza taşına gerek kalmadı.
-    public const int CatalystChargeLimit = 5;
+    // Taban eşik TEK kaynaktan (UpgradeTable); yükseltmeli eşik CatalystLimit'ten (2.6).
+    public const int CatalystChargeLimit = UpgradeTable.BaseCatalystLimit;
     private int catalystCharge = 0;
+
+    /// <summary>Bu oyundaki bedava Joker eşiği: taban 5, katalizör verimi alındıysa düşer; sınav modunda taban.</summary>
+    public int CatalystLimit { get { return UpgradeService.CatalystLimit(currentGameMode); } }
+
+    /// <summary>Bölüm başlangıç taşı + fazladan reaktif (sınav modunda eklenmez).</summary>
+    private int StartingTileCount()
+    {
+        int taban = LevelManager.Instance.levels[LevelManager.Instance.currentLevelIndex].startingTileCount;
+        return taban + UpgradeService.ExtraStartingTiles(currentGameMode);
+    }
 
     /// <summary>Bedava (puan harcamayan) Joker hakkı.</summary>
     public int freeJokerCharges = 0;
@@ -141,14 +152,16 @@ public class GridManager : MonoBehaviour
             cells.Add(child);
         }
         
-        int startCount = LevelManager.Instance.levels[LevelManager.Instance.currentLevelIndex].startingTileCount;
+        currentGameMode = SaveService.Data.gameMode;
+        int startCount = StartingTileCount();
 
-        currentUndoLimit = 2 + (LevelManager.Instance.currentLevelIndex / 2); 
+        // Taban değerler UpgradeTable'dan (2.6): sahnedeki serileştirilmiş sayı bunu ezmez.
+        baseHintCost = UpgradeService.HintBaseCost;
+        maxHints = UpgradeTable.MaxHints;
+        currentUndoLimit = UpgradeService.UndoLimit(LevelManager.Instance.currentLevelIndex);
         usedUndos = 0;
         historyStack.Clear(); 
         usedHints = 0; 
-        
-        currentGameMode = SaveService.Data.gameMode;
 
         for (int i = 0; i < startCount; i++)
         {
@@ -313,9 +326,10 @@ public class GridManager : MonoBehaviour
         catalystCharge += syntheses;
         bool rewarded = false;
 
-        while (catalystCharge >= CatalystChargeLimit)
+        int limit = CatalystLimit;
+        while (catalystCharge >= limit)
         {
-            catalystCharge -= CatalystChargeLimit;
+            catalystCharge -= limit;
             freeJokerCharges++;
             rewarded = true;
         }
@@ -712,7 +726,7 @@ public class GridManager : MonoBehaviour
 
         yield return new WaitForSeconds(ReshuffleFadeDuration);
 
-        int startCount = LevelManager.Instance.levels[LevelManager.Instance.currentLevelIndex].startingTileCount;
+        int startCount = StartingTileCount();
         for (int i = 0; i < startCount; i++) SpawnTile();
 
         IsReshuffling = false;
@@ -772,8 +786,9 @@ public class GridManager : MonoBehaviour
         if (isWin)
         {
             hasWon = true;
-            GameManager scorer = FindObjectOfType<GameManager>();
-            if (scorer != null) SaveService.AddLevelScore(scorer.currentScore);
+            // Toplam skor (TotalScore) 2.6'da kaldırıldı: yazıldığı hâlde hiçbir
+            // ekranda gösterilmiyor, hiçbir şey harcamıyordu. Kalıcı para birimi
+            // artık Araştırma Puanı (ShowWinScreen -> ProgressionService).
             UIManager.Instance.ShowWinScreen();
         }
     }
