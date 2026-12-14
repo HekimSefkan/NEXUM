@@ -453,7 +453,7 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
      hem `ResearchSources` bayrak tablosuna yazılır. Çiftlik korumaları
      XP'ninkiyle ORTAK (bölüm "en iyi sonuç", tarif/soru bir kez, yıldız
      yalnızca yeni bit, rozet bir kez).
-  2. **Arz tavanı 576 RP, liste 550 RP (%95,5).** Tavan HESAPLANIR
+  2. **Arz tavanı 576 RP, liste 560 RP (%97,2).** Tavan HESAPLANIR
      (`ResearchTable.SupplyCeiling`); liste arzın %90–%100'ü olmak zorunda
      (`ResearchTests.ListeArzinYuzde90ileYuzde100Arasinda`). Yeni kaynak
      ya da yeni madde bu aralığı bozarsa ikisi BİRLİKTE güncellenir.
@@ -462,7 +462,13 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
      ölçüm CANLI `UpgradeTable` ile aynı olmak zorunda
      (`UpgradeTests.OlcumDosyasi_CanliTabloyla_AyniTablo`), tüm
      yükseltmeler açıkken ★2 oranı %90'ı geçemez. Tablo değişirse araç
-     yeniden koşturulur.
+     yeniden koşturulur. **Asistan ödeneği (ipucu 25 → 20 → 15) kazanma
+     oranıyla DEĞİL bütçe oranıyla ölçülür** (referans bot ipucu
+     kullanmaz; "ilk ipucu / kazanılan puan" ve "3 ipucunun toplamı /
+     kazanılan puan", L1–L7); **ilk basamağı listenin en ucuz maddesidir**
+     (`UpgradeTests.AsistanIlkBasamagi_ListeninEnUcuzMaddesi`).
+     Yükseltme kimlikleri ekran sırasıdır: katalizör 0, asistan 1,
+     reaktif 2, imza 3 (`UpgradeTable`).
   4. **İade YOK; satın alma ONAY KARTINDAN geçer.** Fiyat butonu satın
      almaz, kart açar; vazgeç ve geri tuşu hiçbir şey harcamaz.
   5. **Sınav modunda yükseltmeler KAPALI** ve bu tek kapıda

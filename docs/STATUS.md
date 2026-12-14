@@ -7,14 +7,17 @@
 > bakiye + harcanan = türetilen, her kaynakta ve karışık akışta ölçülü
 > (`ResearchTests`). Kaynaklar: bölüm 15 + puan payı (bölüm tavanlı),
 > tarif 8, quiz 3, yıldız 3, rozet 20; günlük bulmaca ve ansiklopedi
-> bayrakları KAPALI. **Yeni arz tavanı 576 RP; yükseltme listesi 550 RP
-> (%95,5).** Üç yükseltme: Katalizör Verimi (2 basamak: 5 → 4 → 3,
-> 100/230 RP), Fazladan Reaktif (1 basamak, +1 başlangıç taşı, 170 RP),
-> Defter İmzası (kozmetik, 50 RP). **Her basamak simülasyonla ölçüldü**
-> (`docs/upgrade_measurements.json`): C1 +7,2 pp, C2 +16,2 pp kazanma,
-> R1 −3,6 hamle; tüm yükseltmeler açıkken ★2 en çok %86,2 (sınır %90).
-> Asistan ödeneği ve yedek numune ölçülebilir etki vermediği için
-> SATILMIYOR. İade yok; **sınav modunda yükseltmeler kapalı**
+> bayrakları KAPALI. **Yeni arz tavanı 576 RP; yükseltme listesi 560 RP
+> (%97,2).** Dört yükseltme: Asistan Ödeneği (2 basamak: ipucu taban
+> bedeli 25 → 20 → 15, 40/80 RP — listenin en ucuz maddesi), Katalizör
+> Verimi (2 basamak: 5 → 4 → 3, 80/180 RP), Fazladan Reaktif (1 basamak,
+> +1 başlangıç taşı, 130 RP), Defter İmzası (kozmetik, 50 RP). **Her
+> basamak simülasyonla ölçüldü** (`docs/upgrade_measurements.json`): C1
+> +7,2 pp, C2 +16,2 pp kazanma, R1 −3,6 hamle; **asistan bütçe oranıyla**
+> (referans bot ipucu kullanmaz, kazanma oranı ölçüt olamaz): L4–L7'de 3
+> ipucunun bölüm bütçesindeki payı A2'de −15 ile −29 puan; tüm yükseltmeler
+> açıkken ★2 en çok %86,2 (sınır %90). Yedek numune ölçülebilir etki
+> vermediği için SATILMIYOR. İade yok; **sınav modunda yükseltmeler kapalı**
 > (`UpgradeService.ActiveFor`). `totalScore` KALDIRILDI (`saveVersion` 7).
 > Ekran: Laboratuvarım → "Laboratuvar Donanımı" (onay kartıyla satın
 > alma), profil şeridinde RP çipi, tarif defterinde imza. **Ölçüm:**
@@ -26,7 +29,7 @@
 >
 > **FAZ 3 KABUL KRİTERİ (bağlayıcı): günlük bulmaca turu RP ARZINI ve
 > YENİ HARCAMA YERLERİNİ BİRLİKTE getirmek zorunda.** Liste bugünkü arza
-> sığıyor (550/576); tamamlayan oyuncuda RP susar. Yalnızca günlük
+> sığıyor (560/576); tamamlayan oyuncuda RP susar. Yalnızca günlük
 > bulmaca (10 RP/gün, `ResearchSources.DailyPuzzle`) eklenirse ölü para
 > birimini daha hızlı biriktiririz. Faz 3 turu ölçümlü yeni madde(ler)
 > (`UpgradeTable` + `sim_upgrades.py`) olmadan RP kaynağını açamaz.
