@@ -130,7 +130,6 @@ public class SaveData
     // public List<string> discoveredRecipes;      // keşfedilen tarifler
     // (collection alanı 2.4'te REDDEDİLDİ: koleksiyon ikinci bir üretim
     //  kaydı tutmaz, discoveredRecipes'ten türetilir — bkz. Collection)
-    // public int researchPoints;                  // araştırma puanı ekonomisi
     // public List<string> encyclopediaRead;       // okunmuş ansiklopedi kartları
     // public List<string> dailyPuzzleHistory;     // günlük bulmaca geçmişi
     // ======================================================================
