@@ -828,7 +828,7 @@ public static class NexumDeviceShot
             SaveService.ImportRaw(null);
             SaveService.Data.recipeBackfillDone = 1;
             SaveService.Data.playerName = "Kimyager";
-            SaveService.Data.researchPoints = 100 + 260;   // ilk basamak alındıktan sonra 260 kalsın
+            SaveService.Data.researchPoints = UpgradeTable.CatalystPrices[0] + 260;   // ilk basamak alındıktan sonra 260 kalsın
             UpgradeService.TryPurchase(UpgradeTable.CatalystId);
 
             bolum.Refresh();

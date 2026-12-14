@@ -80,8 +80,8 @@ MonoBehaviour:
     turkish: 'Sentez: {0}'
     english: 'Sentez: {0}'
   - key: equip.assistant.effect
-    turkish: "\u0130pucu taban bedeli: {0} puan"
-    english: 'Hint base cost: {0} points'
+    turkish: "\u0130pucu taban bedeli: {0}"
+    english: 'Hint base cost: {0}'
   - key: equip.assistant.name
     turkish: "Asistan \xD6dene\u011Fi"
     english: Assistant Allowance

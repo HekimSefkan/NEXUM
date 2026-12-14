@@ -377,7 +377,7 @@ public static class CodeStrings
         [EquipCatalystName] = "Katalizör Verimi",
         [EquipCatalystEffect] = "Bedava Joker için sentez sayısı: {0}",
         [EquipAssistantName] = "Asistan Ödeneği",
-        [EquipAssistantEffect] = "İpucu taban bedeli: {0} puan",
+        [EquipAssistantEffect] = "İpucu taban bedeli: {0}",
         [EquipReagentName] = "Fazladan Reaktif",
         [EquipReagentEffect] = "Bölüm başında ek taş: {0}",
         [EquipSignatureName] = "Defter İmzası",

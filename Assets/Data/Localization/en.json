@@ -92,7 +92,7 @@
         },
         {
             "key": "equip.assistant.effect",
-            "value": "Hint base cost: {0} points"
+            "value": "Hint base cost: {0}"
         },
         {
             "key": "equip.assistant.name",

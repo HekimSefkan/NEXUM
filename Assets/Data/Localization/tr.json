@@ -92,7 +92,7 @@
         },
         {
             "key": "equip.assistant.effect",
-            "value": "İpucu taban bedeli: {0} puan"
+            "value": "İpucu taban bedeli: {0}"
         },
         {
             "key": "equip.assistant.name",
