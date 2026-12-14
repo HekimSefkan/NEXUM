@@ -346,14 +346,16 @@ public class ResearchTests
     public void Onarim_BozukRpVeBasamaklariKirpiliyor()
     {
         SaveService.ImportRaw("{\"saveVersion\":7,\"researchPoints\":-50,\"rpBackfillDone\":9," +
-                              "\"upgradeTiers\":[99,-3,2]}");
+                              "\"upgradeTiers\":[99,-3,9,7]}");
         SaveData d = SaveService.Data;
         Assert.GreaterOrEqual(d.researchPoints, 0);
         Assert.That(d.rpBackfillDone, Is.InRange(0, 1));
 
         Assert.AreEqual(UpgradeTable.MaxTier(UpgradeTable.CatalystId),
                         UpgradeService.TierOf(UpgradeTable.CatalystId), "tablonun üstü kırpılmalı");
-        Assert.AreEqual(0, UpgradeService.TierOf(UpgradeTable.ReagentId), "negatif basamak 0 olmalı");
+        Assert.AreEqual(0, UpgradeService.TierOf(UpgradeTable.AssistantId), "negatif basamak 0 olmalı");
+        Assert.AreEqual(UpgradeTable.MaxTier(UpgradeTable.ReagentId),
+                        UpgradeService.TierOf(UpgradeTable.ReagentId), "tablonun üstü kırpılmalı");
         Assert.AreEqual(UpgradeTable.MaxTier(UpgradeTable.SignatureId),
                         UpgradeService.TierOf(UpgradeTable.SignatureId));
     }
