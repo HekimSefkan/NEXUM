@@ -57,7 +57,7 @@ public static class PuzzleHudBuilder
     private static readonly Vector2 RightSize = new Vector2(300f, 44f);
     private static readonly Vector2 RightValueSize = new Vector2(300f, 60f);
 
-    private static readonly Vector2 HiddenRecipeSize = new Vector2(960f, 80f);
+    private static readonly Vector2 HiddenRecipeSize = new Vector2(960f, 100f);
     private const float HiddenRecipeY = -540f;
 
     // Sonuç kartı (kart yarı yüksekliği 380).
@@ -142,8 +142,9 @@ public static class PuzzleHudBuilder
                                  theme.typography.title, theme.palette.primaryBright, TextAlignmentOptions.Center);
         GameObject rType = Metin(b, CardPath, "TypeText", new Vector2(680f, 64f), new Vector2(0f, TypeY),
                                  theme.typography.subtitle, theme.palette.textPrimary, TextAlignmentOptions.Center);
+        // Kartın zemini textSecondary için fazla AÇIK (ContrastTests 4,39:1 ölçtü, sınır 4,5): beyaz.
         GameObject rLabel = Metin(b, CardPath, "MovesLabel", new Vector2(680f, 44f), new Vector2(0f, MovesLabelY),
-                                  theme.typography.label, theme.palette.textSecondary, TextAlignmentOptions.Center);
+                                  theme.typography.label, theme.palette.textPrimary, TextAlignmentOptions.Center);
         Localized(b, rLabel, CodeStrings.PuzzleMovesLabel);
         GameObject rMoves = Metin(b, CardPath, "MovesText", new Vector2(680f, 92f), new Vector2(0f, MovesValueY),
                                   theme.typography.value, theme.palette.warning, TextAlignmentOptions.Center);

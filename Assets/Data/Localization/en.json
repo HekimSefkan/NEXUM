@@ -720,7 +720,7 @@
         },
         {
             "key": "puzzle.accident_prompt",
-            "value": "Deney kaydındaki bir satır kimyasal olarak imkânsız. Hangisi?"
+            "value": "Deney kaydındaki bir satır kimyasal olarak yanlış. Hangisi?"
         },
         {
             "key": "puzzle.attempts_label",

@@ -581,9 +581,9 @@ MonoBehaviour:
     turkish: '{0} elementi girdilerde yok; yoktan var olmaz.'
     english: '{0} elementi girdilerde yok; yoktan var olmaz.'
   - key: puzzle.accident_prompt
-    turkish: "Deney kayd\u0131ndaki bir sat\u0131r kimyasal olarak imk\xE2ns\u0131z.
+    turkish: "Deney kayd\u0131ndaki bir sat\u0131r kimyasal olarak yanl\u0131\u015F.
       Hangisi?"
-    english: "Deney kayd\u0131ndaki bir sat\u0131r kimyasal olarak imk\xE2ns\u0131z.
+    english: "Deney kayd\u0131ndaki bir sat\u0131r kimyasal olarak yanl\u0131\u015F.
       Hangisi?"
   - key: puzzle.attempts_label
     turkish: DENEME

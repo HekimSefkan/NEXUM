@@ -123,6 +123,7 @@ public class PuzzlePanel : MonoBehaviour
             }
         }
 
+        if (card != null) card.SetActive(true);
         gameObject.SetActive(true);
         Appear(card);
         return true;
@@ -194,6 +195,8 @@ public class PuzzlePanel : MonoBehaviour
         if (resultAnswerText != null) resultAnswerText.text = AnswerLine();
         if (feedbackText != null) feedbackText.text = "";
 
+        // Ana kart kapanır: iki kartın dokunma alanları aynı anda ekranda durmaz.
+        if (card != null) { card.transform.DOKill(true); card.SetActive(false); }
         if (resultRoot != null) resultRoot.SetActive(true);
         Appear(resultCard);
     }

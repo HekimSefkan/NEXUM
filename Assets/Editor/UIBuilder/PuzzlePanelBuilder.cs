@@ -58,14 +58,14 @@ public static class PuzzlePanelBuilder
     private const float FeedbackY = -495f;
     private const float CloseY = -640f;
 
-    // Sonuç kartı (yarı yükseklik 320)
-    private static readonly Vector2 ResultCardSize = new Vector2(760f, 640f);
-    private const float RTitleY = 225f;
-    private const float RTypeY = 140f;
-    private const float RAttemptLabelY = 75f;
-    private const float RAttemptValueY = 10f;
+    // Sonuç kartı (yarı yükseklik 350)
+    private static readonly Vector2 ResultCardSize = new Vector2(760f, 700f);
+    private const float RTitleY = 255f;
+    private const float RTypeY = 170f;
+    private const float RAttemptLabelY = 110f;
+    private const float RAttemptValueY = 40f;
     private const float RAnswerY = -85f;
-    private const float RButtonY = -215f;
+    private const float RButtonY = -250f;
 
     private const float ScrimAlpha = 0.72f;
 
@@ -97,8 +97,9 @@ public static class PuzzlePanelBuilder
 
         GameObject title = Metin(b, CardPath, "TitleText", new Vector2(840f, 90f), TitleY,
                                  theme.typography.title, theme.palette.primaryBright);
+        // Kartın zemini textSecondary için fazla AÇIK (ContrastTests 3,87:1 ölçtü): beyaz.
         GameObject number = Metin(b, CardPath, "NumberText", new Vector2(840f, 44f), NumberY,
-                                  theme.typography.label, theme.palette.textSecondary);
+                                  theme.typography.label, theme.palette.textPrimary);
         GameObject prompt = Metin(b, CardPath, "PromptText", new Vector2(840f, 130f), PromptY,
                                   theme.typography.body, theme.palette.textPrimary);
         GameObject clue = Metin(b, CardPath, "ClueText", new Vector2(840f, 80f), ClueY,
@@ -123,7 +124,7 @@ public static class PuzzlePanelBuilder
             Button btn = b.EnsureComponent<Button>(opt, button => button.transition = Selectable.Transition.ColorTint);
 
             GameObject label = b.Ensure(CardPath + "/" + ad, "Label");
-            b.SetFixed(label, UITokens.Center, new Vector2(OptionSize.x - 60f, 80f), Vector2.zero);
+            b.SetFixed(label, UITokens.Center, new Vector2(OptionSize.x - 60f, 100f), Vector2.zero);   // 80'de denklem satırı %89 doldurdu (PuzzleFitTests)
             b.EnsureComponent<TextMeshProUGUI>(label, tmp => Yazi(tmp, theme.typography.body,
                                                                   theme.palette.textPrimary, true));
             TouchArea(b, CardPath + "/" + ad, OptionSize);
@@ -141,7 +142,9 @@ public static class PuzzlePanelBuilder
         // ------------------------------------------------------------ sonuç kartı
         GameObject result = b.Ensure(PanelPath, "Result");
         b.SetStretch(result, UITokens.Zero, UITokens.One);
-        b.EnsureComponent<Image>(result, image => Perde(image, theme));
+        // Kap yalnızca bir kapsayıcı: perde panelin kendisinde (ikinci perde alfayı
+        // iki katına çıkarırdı). Çizim ve raycast bileşeni TAŞIMAZ.
+        b.RemoveComponent<Image>(result);
 
         GameObject rCard = b.Ensure(ResultPath, "Card");
         b.SetFixed(rCard, UITokens.Center, ResultCardSize, Vector2.zero);
@@ -152,11 +155,11 @@ public static class PuzzlePanelBuilder
         GameObject rType = Metin(b, ResultCardPath, "TypeText", new Vector2(680f, 64f), RTypeY,
                                  theme.typography.subtitle, theme.palette.textPrimary);
         GameObject rAttemptLabel = Metin(b, ResultCardPath, "AttemptsLabel", new Vector2(680f, 44f), RAttemptLabelY,
-                                         theme.typography.label, theme.palette.textSecondary);
+                                         theme.typography.label, theme.palette.textPrimary);
         b.EnsureComponent<LocalizedText>(rAttemptLabel, loc => loc.key = CodeStrings.PuzzleAttemptsLabel);
         GameObject rAttempts = Metin(b, ResultCardPath, "AttemptsText", new Vector2(680f, 92f), RAttemptValueY,
                                      theme.typography.value, theme.palette.warning);
-        GameObject rAnswer = Metin(b, ResultCardPath, "AnswerText", new Vector2(680f, 110f), RAnswerY,
+        GameObject rAnswer = Metin(b, ResultCardPath, "AnswerText", new Vector2(680f, 150f), RAnswerY,
                                    theme.typography.label, theme.palette.textPrimary);
         GameObject rClose = Buton(b, theme, ResultCardPath, "CloseButton", new Vector2(0f, RButtonY),
                                   CodeStrings.PuzzleClose, MenuRoleBuilder.PrimaryPath);
