@@ -59,6 +59,110 @@
             "value": "Üç Yıldızlı Bölüm"
         },
         {
+            "key": "calendar.day_locked",
+            "value": "This day is not available yet"
+        },
+        {
+            "key": "calendar.freeze_ready",
+            "value": "Frozen Sample ready"
+        },
+        {
+            "key": "calendar.freeze_used",
+            "value": "Frozen Sample used this month"
+        },
+        {
+            "key": "calendar.longest",
+            "value": "Longest streak: {0} days"
+        },
+        {
+            "key": "calendar.month.1",
+            "value": "January"
+        },
+        {
+            "key": "calendar.month.10",
+            "value": "October"
+        },
+        {
+            "key": "calendar.month.11",
+            "value": "November"
+        },
+        {
+            "key": "calendar.month.12",
+            "value": "December"
+        },
+        {
+            "key": "calendar.month.2",
+            "value": "February"
+        },
+        {
+            "key": "calendar.month.3",
+            "value": "March"
+        },
+        {
+            "key": "calendar.month.4",
+            "value": "April"
+        },
+        {
+            "key": "calendar.month.5",
+            "value": "May"
+        },
+        {
+            "key": "calendar.month.6",
+            "value": "June"
+        },
+        {
+            "key": "calendar.month.7",
+            "value": "July"
+        },
+        {
+            "key": "calendar.month.8",
+            "value": "August"
+        },
+        {
+            "key": "calendar.month.9",
+            "value": "September"
+        },
+        {
+            "key": "calendar.month_year",
+            "value": "{0} {1}"
+        },
+        {
+            "key": "calendar.solved_count",
+            "value": "{0} puzzles solved"
+        },
+        {
+            "key": "calendar.title",
+            "value": "PUZZLE CALENDAR"
+        },
+        {
+            "key": "calendar.weekday.1",
+            "value": "Mon"
+        },
+        {
+            "key": "calendar.weekday.2",
+            "value": "Tue"
+        },
+        {
+            "key": "calendar.weekday.3",
+            "value": "Wed"
+        },
+        {
+            "key": "calendar.weekday.4",
+            "value": "Thu"
+        },
+        {
+            "key": "calendar.weekday.5",
+            "value": "Fri"
+        },
+        {
+            "key": "calendar.weekday.6",
+            "value": "Sat"
+        },
+        {
+            "key": "calendar.weekday.7",
+            "value": "Sun"
+        },
+        {
             "key": "catalyst.charge_label",
             "value": "KATALİZÖR ŞARJI {0}/{1}"
         },
@@ -81,6 +185,30 @@
         {
             "key": "combo.single",
             "value": "SUCCESSFUL SYNTHESIS!"
+        },
+        {
+            "key": "daily.calendar",
+            "value": "CALENDAR"
+        },
+        {
+            "key": "daily.freeze_notice",
+            "value": "Frozen Sample saved your streak"
+        },
+        {
+            "key": "daily.play",
+            "value": "PLAY"
+        },
+        {
+            "key": "daily.status_solved",
+            "value": "Solved today"
+        },
+        {
+            "key": "daily.streak_days",
+            "value": "{0}-day streak"
+        },
+        {
+            "key": "daily.streak_none",
+            "value": "Start a streak"
         },
         {
             "key": "encyclopedia.basic_element",

@@ -59,6 +59,110 @@
             "value": "Üç Yıldızlı Bölüm"
         },
         {
+            "key": "calendar.day_locked",
+            "value": "Bu gün henüz açılamaz"
+        },
+        {
+            "key": "calendar.freeze_ready",
+            "value": "Donmuş Numune hazır"
+        },
+        {
+            "key": "calendar.freeze_used",
+            "value": "Donmuş Numune bu ay kullanıldı"
+        },
+        {
+            "key": "calendar.longest",
+            "value": "En uzun seri: {0} gün"
+        },
+        {
+            "key": "calendar.month.1",
+            "value": "Ocak"
+        },
+        {
+            "key": "calendar.month.10",
+            "value": "Ekim"
+        },
+        {
+            "key": "calendar.month.11",
+            "value": "Kasım"
+        },
+        {
+            "key": "calendar.month.12",
+            "value": "Aralık"
+        },
+        {
+            "key": "calendar.month.2",
+            "value": "Şubat"
+        },
+        {
+            "key": "calendar.month.3",
+            "value": "Mart"
+        },
+        {
+            "key": "calendar.month.4",
+            "value": "Nisan"
+        },
+        {
+            "key": "calendar.month.5",
+            "value": "Mayıs"
+        },
+        {
+            "key": "calendar.month.6",
+            "value": "Haziran"
+        },
+        {
+            "key": "calendar.month.7",
+            "value": "Temmuz"
+        },
+        {
+            "key": "calendar.month.8",
+            "value": "Ağustos"
+        },
+        {
+            "key": "calendar.month.9",
+            "value": "Eylül"
+        },
+        {
+            "key": "calendar.month_year",
+            "value": "{0} {1}"
+        },
+        {
+            "key": "calendar.solved_count",
+            "value": "{0} bulmaca çözüldü"
+        },
+        {
+            "key": "calendar.title",
+            "value": "BULMACA TAKVİMİ"
+        },
+        {
+            "key": "calendar.weekday.1",
+            "value": "Pzt"
+        },
+        {
+            "key": "calendar.weekday.2",
+            "value": "Sal"
+        },
+        {
+            "key": "calendar.weekday.3",
+            "value": "Çar"
+        },
+        {
+            "key": "calendar.weekday.4",
+            "value": "Per"
+        },
+        {
+            "key": "calendar.weekday.5",
+            "value": "Cum"
+        },
+        {
+            "key": "calendar.weekday.6",
+            "value": "Cmt"
+        },
+        {
+            "key": "calendar.weekday.7",
+            "value": "Paz"
+        },
+        {
             "key": "catalyst.charge_label",
             "value": "KATALİZÖR ŞARJI {0}/{1}"
         },
@@ -81,6 +185,30 @@
         {
             "key": "combo.single",
             "value": "BAŞARILI SENTEZ!"
+        },
+        {
+            "key": "daily.calendar",
+            "value": "TAKVİM"
+        },
+        {
+            "key": "daily.freeze_notice",
+            "value": "Donmuş Numune serini korudu"
+        },
+        {
+            "key": "daily.play",
+            "value": "OYNA"
+        },
+        {
+            "key": "daily.status_solved",
+            "value": "Bugün çözüldü"
+        },
+        {
+            "key": "daily.streak_days",
+            "value": "{0} gün seri"
+        },
+        {
+            "key": "daily.streak_none",
+            "value": "Seriye başla"
         },
         {
             "key": "encyclopedia.basic_element",

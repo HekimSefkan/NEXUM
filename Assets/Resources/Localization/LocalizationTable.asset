@@ -55,6 +55,84 @@ MonoBehaviour:
   - key: badge.three_stars
     turkish: "\xDC\xE7 Y\u0131ld\u0131zl\u0131 B\xF6l\xFCm"
     english: "\xDC\xE7 Y\u0131ld\u0131zl\u0131 B\xF6l\xFCm"
+  - key: calendar.day_locked
+    turkish: "Bu g\xFCn hen\xFCz a\xE7\u0131lamaz"
+    english: This day is not available yet
+  - key: calendar.freeze_ready
+    turkish: "Donmu\u015F Numune haz\u0131r"
+    english: Frozen Sample ready
+  - key: calendar.freeze_used
+    turkish: "Donmu\u015F Numune bu ay kullan\u0131ld\u0131"
+    english: Frozen Sample used this month
+  - key: calendar.longest
+    turkish: "En uzun seri: {0} g\xFCn"
+    english: 'Longest streak: {0} days'
+  - key: calendar.month.1
+    turkish: Ocak
+    english: January
+  - key: calendar.month.10
+    turkish: Ekim
+    english: October
+  - key: calendar.month.11
+    turkish: "Kas\u0131m"
+    english: November
+  - key: calendar.month.12
+    turkish: "Aral\u0131k"
+    english: December
+  - key: calendar.month.2
+    turkish: "\u015Eubat"
+    english: February
+  - key: calendar.month.3
+    turkish: Mart
+    english: March
+  - key: calendar.month.4
+    turkish: Nisan
+    english: April
+  - key: calendar.month.5
+    turkish: "May\u0131s"
+    english: May
+  - key: calendar.month.6
+    turkish: Haziran
+    english: June
+  - key: calendar.month.7
+    turkish: Temmuz
+    english: July
+  - key: calendar.month.8
+    turkish: "A\u011Fustos"
+    english: August
+  - key: calendar.month.9
+    turkish: "Eyl\xFCl"
+    english: September
+  - key: calendar.month_year
+    turkish: '{0} {1}'
+    english: '{0} {1}'
+  - key: calendar.solved_count
+    turkish: "{0} bulmaca \xE7\xF6z\xFCld\xFC"
+    english: '{0} puzzles solved'
+  - key: calendar.title
+    turkish: "BULMACA TAKV\u0130M\u0130"
+    english: PUZZLE CALENDAR
+  - key: calendar.weekday.1
+    turkish: Pzt
+    english: Mon
+  - key: calendar.weekday.2
+    turkish: Sal
+    english: Tue
+  - key: calendar.weekday.3
+    turkish: "\xC7ar"
+    english: Wed
+  - key: calendar.weekday.4
+    turkish: Per
+    english: Thu
+  - key: calendar.weekday.5
+    turkish: Cum
+    english: Fri
+  - key: calendar.weekday.6
+    turkish: Cmt
+    english: Sat
+  - key: calendar.weekday.7
+    turkish: Paz
+    english: Sun
   - key: catalyst.charge_label
     turkish: "KATAL\u0130Z\xD6R \u015EARJI {0}/{1}"
     english: "KATAL\u0130Z\xD6R \u015EARJI {0}/{1}"
@@ -73,6 +151,24 @@ MonoBehaviour:
   - key: combo.single
     turkish: "BA\u015EARILI SENTEZ!"
     english: SUCCESSFUL SYNTHESIS!
+  - key: daily.calendar
+    turkish: "TAKV\u0130M"
+    english: CALENDAR
+  - key: daily.freeze_notice
+    turkish: "Donmu\u015F Numune serini korudu"
+    english: Frozen Sample saved your streak
+  - key: daily.play
+    turkish: OYNA
+    english: PLAY
+  - key: daily.status_solved
+    turkish: "Bug\xFCn \xE7\xF6z\xFCld\xFC"
+    english: Solved today
+  - key: daily.streak_days
+    turkish: "{0} g\xFCn seri"
+    english: '{0}-day streak'
+  - key: daily.streak_none
+    turkish: "Seriye ba\u015Fla"
+    english: Start a streak
   - key: encyclopedia.basic_element
     turkish: Temel element
     english: Temel element
