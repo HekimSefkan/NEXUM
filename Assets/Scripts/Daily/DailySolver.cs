@@ -174,7 +174,7 @@ namespace Nexum.Daily
             for (int i = 0; i < 12; i++) a = (a << 5) | (ulong)cells[i];
             ulong b = 0;
             for (int i = 12; i < 16; i++) b = (b << 5) | (ulong)cells[i];
-            for (int j = 0; j < g; j++) b = (b << 3) | (ulong)(cnt[j] & 7);
+            for (int j = 0; j < g; j++) b = (b << 3) | (ulong)(uint)(cnt[j] & 7);
             k.A = a;
             k.B = b;
             return k;
