@@ -38,6 +38,18 @@ public static class NexumDeviceShot
         new Vector2Int(1440, 1920),
     };
 
+    /// <summary>
+    /// CLAUDE.md'nin dört canvas boyutu: 1080x1920 / ~1080x2114 / ~1080x2300 / 1440x1920.
+    /// <c>NEXUM_SHOT_BOYUT=4</c> ile seçilir (varsayılan iki boyut; eski görüntüler değişmez).
+    /// </summary>
+    private static readonly Vector2Int[] DortBoyut =
+    {
+        new Vector2Int(1080, 1920),
+        new Vector2Int(1080, 2114),
+        new Vector2Int(1080, 2300),
+        new Vector2Int(1440, 1920),
+    };
+
     public struct Ekran
     {
         public string ad;
@@ -100,6 +112,17 @@ public static class NexumDeviceShot
         //   0 yok, 1 ORTA hâl (katalizör 1. basamak alınmış, bakiye var),
         //   2 satın alma ONAY KARTI açık (katalizör 2. basamak için)
         public int donanim;
+
+        // 3.3: günlük takvim paneli. 0 yok
+        //   1 DOLU (epoch sonrası: çözülmüş / kaçırılmış / bugün / kilitli, numune kullanılmış)
+        //   2 BOŞ (epoch sonrası, hiç çözüm yok)
+        //   3 epoch ÖNCESİ (bugünün ayı, geçmiş kilitli)
+        //   4 geliştirici panelinden SAHTE SAAT (+1 ay), panelin kendi yolu
+        public int takvim;
+
+        // 3.3: hub günlük kartı. 0 kayıt temiz + gerçek saat · 1 çözülmemiş, seri yok ·
+        //   2 çözülmüş, 4 günlük seri · 3 Donmuş Numune bildirimi
+        public int hubGunluk;
 
         // 3.2: bulmaca ekranları. 0 yok · 1 Hedefli sentez · 2 Eksik tarif · 3 Zincir
         //      4 Formül bilmecesi · 5 Kazayı bul
@@ -334,6 +357,78 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/MentorPickerPanel" },
                     profil = 2, profilKaydirma = 1f },
 
+        new Ekran { ad = "profil-seri", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ProfilePanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    profil = 2, profilKaydirma = 1f },
+
+        new Ekran { ad = "profil-seri-bos", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ProfilePanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    profil = 1, profilKaydirma = 1f },
+
+        new Ekran { ad = "takvim-dolu", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/CalendarPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    takvim = 1 },
+
+        new Ekran { ad = "takvim-bos", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/CalendarPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    takvim = 2 },
+
+        new Ekran { ad = "takvim-epoch-oncesi", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/CalendarPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    takvim = 3 },
+
+        new Ekran { ad = "takvim-saat-kaydirilmis", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/CalendarPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    takvim = 4 },
+
+        new Ekran { ad = "ana-menu-gunluk-cozulmedi", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    hub = 1, hubGunluk = 1 },
+
+        new Ekran { ad = "ana-menu-gunluk-cozuldu", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    hub = 1, hubGunluk = 2 },
+
+        new Ekran { ad = "ana-menu-numune", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    hub = 1, hubGunluk = 3 },
+
         new Ekran { ad = "mentor-secici", scene = "Assets/Scenes/MainMenu.unity",
                     ac = new[] { "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/MentorPickerPanel" },
                     kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
@@ -462,12 +557,28 @@ public static class NexumDeviceShot
         // NEXUM_SHOT=bolum-haritasi ... -executeMethod NexumDeviceShot.Run
         string suzgec = System.Environment.GetEnvironmentVariable("NEXUM_SHOT");
 
+        // 3.3: dil ve boyut seçimi. NEXUM_SHOT_DIL=tr|en|both (varsayılan: kayıttaki dil,
+        // dosya adına sonek EKLENMEZ), NEXUM_SHOT_BOYUT=4 (dört canvas boyutu).
+        string dilSecimi = System.Environment.GetEnvironmentVariable("NEXUM_SHOT_DIL");
+        Vector2Int[] boyutlar = System.Environment.GetEnvironmentVariable("NEXUM_SHOT_BOYUT") == "4"
+            ? DortBoyut : Boyutlar;
+        string kayitYedegi = SaveService.ExportRaw();
+        Loc.Language eskiDil = Loc.Current;
+        Loc.Language[] diller =
+            dilSecimi == "both" ? new[] { Loc.Language.Turkish, Loc.Language.English }
+            : dilSecimi == "en" ? new[] { Loc.Language.English }
+            : dilSecimi == "tr" ? new[] { Loc.Language.Turkish }
+            : new[] { Loc.Current };
+        bool dilSoneki = !string.IsNullOrEmpty(dilSecimi);
+
         foreach (Ekran e in Ekranlar)
         {
             if (!string.IsNullOrEmpty(suzgec) && !e.ad.Contains(suzgec)) continue;
 
-            foreach (Vector2Int boy in Boyutlar)
+            foreach (Loc.Language dil in diller)
+            foreach (Vector2Int boy in boyutlar)
             {
+                Loc.SetLanguage(dil);
                 Scene scene = EditorSceneManager.OpenScene(e.scene, OpenSceneMode.Single);
                 GameObject canvasGo = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "Canvas");
                 if (canvasGo == null)
@@ -483,15 +594,17 @@ public static class NexumDeviceShot
                 if (e.quiz > 0) QuiziDoldur(canvasGo.transform, e.quiz == 2);
                 if (e.sonucKarti > 0) SonucKartiniDoldur(e.sonucKarti == 1, e.yildiz);
                 if (e.harita > 0) HaritayiDoldur(e);
-                if (e.hub > 0) HubuDoldur(e.hub == 2);
+                if (e.hub > 0) HubuDoldur(e.hub == 2, e.hubGunluk);
                 if (e.profil > 0) ProfiliDoldur(e);
+                if (e.takvim > 0) TakvimiDoldur(e);
                 if (e.lab > 0) LaboratuvariDoldur(e);
                 if (e.donanim > 0) DonanimiDoldur(e);
                 if (e.kutlama) KutlamayiDoldur();
                 if (e.bulmaca > 0) BulmacaDoldur(scene, canvasGo.transform, e);
                 BilgiKartiniAyarla(canvasGo.transform, e.bilgiKartlariKapali);
 
-                string yol = $"{OutDir}/{e.ad}_{boy.x}x{boy.y}.png";
+                string dilEki = dilSoneki ? (dil == Loc.Language.English ? "-en" : "-tr") : "";
+                string yol = $"{OutDir}/{e.ad}{dilEki}_{boy.x}x{boy.y}.png";
                 Ekran ekran = e;
                 Transform kok = canvasGo.transform;
                 System.Action son = null;
@@ -514,6 +627,10 @@ public static class NexumDeviceShot
                 if (Cek(canvasGo, boy, yol, son)) alinan++;
             }
         }
+
+        Loc.SetLanguage(eskiDil);
+        SaveService.ImportRaw(kayitYedegi);
+        DailyClock.Current = new SystemDailyClock();
 
         PuzzleMode.End();   // edit mode'da kurulan önizleme durumu kalmasın
         TahtaKesiti();
@@ -719,7 +836,7 @@ public static class NexumDeviceShot
     /// boş ve yıldızlar açık görünüyordu. GERÇEK KOD YOLU çağrılır;
     /// burada yalnızca bayraklar kurulur.
     /// </summary>
-    public static void HubuDoldur(bool tumBayraklar)
+    public static void HubuDoldur(bool tumBayraklar, int gunluk = 0)
     {
         MenuHub hub = Object.FindObjectOfType<MenuHub>(true);
         if (hub == null) { Debug.LogError($"{Tag}: MenuHub yok"); return; }
@@ -734,8 +851,14 @@ public static class NexumDeviceShot
         string yedek = SaveService.ExportRaw();
         try
         {
+            // 3.3: günlük alanlar TEMİZ başlar (editör kaydında artık seri kalmasın);
+            // senaryolar sabit bir saatle kurulur, render her çalıştırmada aynı çıkar.
+            GunlukKaydiTemizle();
+            if (gunluk > 0) GunlukHubDurumu(gunluk);
+
             SaveService.Data.xp = 620;      // 3. rütbe (Laborant) ortası
             SaveService.Data.researchPoints = 245;   // 2.6: şeritteki RP çipi
+            if (gunluk == 3) SahteSaat(D(2027, 3, 12));   // iki gün sonra: Numune devreye girer
             hub.Apply();
             Debug.Log($"{Tag}_HUB: tumBayraklar={tumBayraklar}, " +
                       $"XP={ProgressionService.Xp} rutbe={ProgressionService.RankIndex} " +
@@ -744,11 +867,131 @@ public static class NexumDeviceShot
         finally
         {
             HubFeatures.Varsayilana();   // sonraki ekranı etkilemesin
+            DailyClock.Current = new SystemDailyClock();
         }
 
         // Kayıt geri yüklenir AMA şerit ekranda dolu kalır: Apply bir daha
         // çağrılmıyor, yani metin ve çubuk render anına kadar duruyor.
         SaveService.ImportRaw(yedek);
+    }
+
+    // ------------------------------------------------------ günlük seri (3.3)
+
+    private static DailyDate D(int y, int m, int d) { return new DailyDate(y, m, d); }
+
+    /// <summary>Sabit saat: yerel gün + öğlen UTC. Yalnızca ileri gidilirse geri alma koruması tetiklenmez.</summary>
+    private static void SahteSaat(DailyDate gun)
+    {
+        DailyClock.Current = new FixedDailyClock(gun, (long)gun.UnixDays * 86400L + 43200L);
+    }
+
+    /// <summary>O günün saatinde bulmacayı çözer (sıralı çağrılmalı: saat yalnız ileri gider).</summary>
+    private static void GunuCoz(DailyDate gun)
+    {
+        SahteSaat(gun);
+        DailyProgress.RecordSolved(gun);
+    }
+
+    private static void GunlukKaydiTemizle()
+    {
+        SaveData d = SaveService.Data;
+        d.dailySolvedDays.Clear();
+        d.streakCurrent = 0;
+        d.streakLongest = 0;
+        d.streakLastDay = "";
+        d.freezeUsedMonths.Clear();
+        d.latestUtcSeconds = 0;
+        d.freezeNoticePending = 0;
+    }
+
+    /// <summary>Hub günlük kart senaryoları. 1 çözülmemiş · 2 çözülmüş, 4 günlük seri · 3 numune.</summary>
+    private static void GunlukHubDurumu(int senaryo)
+    {
+        DailyDate bugun = D(2027, 3, 10);
+        if (senaryo == 1) { SahteSaat(bugun); return; }
+        if (senaryo == 2)
+        {
+            for (int i = 3; i >= 0; i--) GunuCoz(bugun.AddDays(-i));
+            return;
+        }
+
+        // 3: dün çözüldü, bugün (ve bu ay ilk kez) bir gün atlandı -> Numune seriyi korur.
+        GunuCoz(D(2027, 3, 9));
+        GunuCoz(D(2027, 3, 10));
+        // 11'i atla; saat 12'ye çevrilince (hub Apply öncesi) Numune devreye girer.
+    }
+
+    /// <summary>
+    /// İlerlemiş oyuncunun karışık geçmişi: 5 günlük seri, tek gün atlanıp Numune,
+    /// iki gün atlanıp kırılma, yeniden 6 gün, bir gün daha Numune ihtiyacı (kullanılmış
+    /// ay) ve son 6 gün; bugün çözülmemiş.
+    /// </summary>
+    private static void ProfilSeriGecmisi()
+    {
+        DailyDate bugun = D(2027, 3, 10);
+        int[] cozulen = { -24, -23, -22, -21, -20, -18, -17, -16, -13, -12, -11, -10, -9, -8, -6, -5, -4, -3, -2, -1 };
+        foreach (int ofset in cozulen) GunuCoz(bugun.AddDays(ofset));
+        SahteSaat(bugun);
+        DailyProgress.Refresh();
+    }
+
+    /// <summary>
+    /// TAKVİM PANELİ (3.3). Panel OnEnable'ı edit mode'da çalışmaz; aynı yol
+    /// yansımayla çağrılır (ay bugüne kurulur, seri uzlaştırılır, hücreler çizilir).
+    /// Kayıt geçici: ekran alındıktan sonra geri yüklenir.
+    /// </summary>
+    public static void TakvimiDoldur(Ekran e)
+    {
+        CalendarPanel panel = Object.FindObjectOfType<CalendarPanel>(true);
+        if (panel == null) { Debug.LogError($"{Tag}: CalendarPanel yok"); return; }
+
+        string yedek = SaveService.ExportRaw();
+        try
+        {
+            SaveService.ImportRaw(null);
+            GunlukKaydiTemizle();
+
+            switch (e.takvim)
+            {
+                case 1:
+                {
+                    // Mart 2027: 1-3 çözüldü (seri 3), 4 atlandı -> Numune korudu, 5-6 çözüldü,
+                    // 7 atlandı (Numune bu ay bitti) -> seri kırıldı, 8-9 çözüldü (seri 2), bugün 10.
+                    foreach (int g in new[] { 1, 2, 3, 5, 6, 8, 9 }) GunuCoz(D(2027, 3, g));
+                    SahteSaat(D(2027, 3, 10));
+                    break;
+                }
+                case 2:
+                    SahteSaat(D(2027, 3, 10));
+                    break;
+                case 3:
+                    SahteSaat(D(2026, 12, 15));
+                    break;
+                default:
+                    DevPanel.SaatiGercegeDondur();
+                    DevPanel.SaatiAyKaydir(1);    // panelin kendi yolu: bugün + 1 ay
+                    break;
+            }
+
+            System.Reflection.MethodInfo ac = typeof(CalendarPanel).GetMethod(
+                "OnEnable", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            ac.Invoke(panel, null);
+
+            Debug.Log($"{Tag}_TAKVIM: senaryo={e.takvim} bugun={DailyClock.LocalToday} " +
+                      $"ay={panel.ViewMonth}/{panel.ViewYear} seri={DailyProgress.CurrentStreak} " +
+                      $"en uzun={DailyProgress.LongestStreak} cozulen={DailyProgress.SolvedCount} " +
+                      $"numune hazir={DailyProgress.FreezeAvailableThisMonth}");
+
+            System.Reflection.MethodInfo kapat = typeof(CalendarPanel).GetMethod(
+                "OnDisable", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            kapat.Invoke(panel, null);
+        }
+        finally
+        {
+            DevPanel.SaatiGercegeDondur();
+            DailyClock.Current = new SystemDailyClock();
+            SaveService.ImportRaw(yedek);
+        }
     }
 
     /// <summary>
@@ -808,6 +1051,12 @@ public static class NexumDeviceShot
                 }
             }
 
+            // 3.3: seri takvimi. YENİ oyuncuda boş durum, İLERLEMİŞ oyuncuda karışık
+            // bir geçmiş (seri, atlanan gün, Numune, kırılma). Saat sabit.
+            GunlukKaydiTemizle();
+            if (e.profil == 2) ProfilSeriGecmisi();
+            else SahteSaat(D(2027, 3, 10));
+
             if (profile != null) profile.LoadProfileData();
             view.Apply();
 
@@ -825,6 +1074,7 @@ public static class NexumDeviceShot
         finally
         {
             SaveService.ImportRaw(yedek);
+            DailyClock.Current = new SystemDailyClock();
         }
 
         // Kaydırma BURADA yapılmaz: canvas hâlâ batch mode'un 640×480'i,
