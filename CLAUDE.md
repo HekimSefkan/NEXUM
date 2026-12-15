@@ -110,6 +110,9 @@ NEXUM stuff/         Ham kaynaklar, APK, PDF'ler (git'te ignore edilir, Unity d�
 | `UI/CalendarModel` | Takvim aritmetiği, SAF: ay ızgarası (Pzt başlangıçlı 7×6), ay gezinme sınırları (alt: epoch ayı, üst: bugünün ayı) |
 | `UI/CalendarPanel` | Takvim paneli (yalnız MainMenu): beş gün durumu, ay gezinmesi, özet satırları; dokununca `DailyLauncher.Open`, kilitli günde neden yazar |
 | `Editor/UIBuilder/CalendarBuilder` | Takvim panelini kurar (yalnızca MainMenu; `Scenes` parametre) |
+| `Progression/DailyRewardTable` | Günlük ödül tabloları, TEK kaynak: XP (haftanın gününe göre), RP, kilometre taşı, ×10 rozeti, numune fiyatı/tavanı |
+| `Core/DailyRewards` | Günlük çözüm köprüsü: `Solved` = takvim (`RecordSolved`) + ödül (`ProgressionService.AwardDaily`) + rozet + ay işareti; sonuç kartı metni (`RewardText`) |
+| `Tools/sim_daily.py` | Günlük ödül benzetimi (30/90 gün, dört oyuncu); tabloları C# kaynağından okur, çıktı `docs/daily_rewards_sim.md` |
 
 ## Durum notu
 Projenin bugünkü hâli, tamamlananlar ve açık maddeler (teknik / kapsam dışı oyun mantığı / yayın) **`docs/STATUS.md`** içindedir. Yeni bir oturuma bu dosyayla başlanır; ara verilip dönüldüğünde önce orası okunur ve tur sonunda güncellenir.
@@ -493,7 +496,7 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
   6. **Panel yalnızca MainMenu'de** (`LabEquipmentBuilder.Scenes`);
      oyun içinden açma yolu YOK — satın alma oyun içi karar değil.
      Oyun içinden girişi eklenirse Game sahnesine de kurulur.
-  7. **Faz 3 şartı:** günlük bulmaca RP arzını ve yeni harcama yerlerini
+  7. **Faz 3 şartı (3.4'te arz ve numune alımı geldi; yeni harcama yerleri Faz 4):** günlük bulmaca RP arzını ve yeni harcama yerlerini
      BİRLİKTE getirmek zorunda (`docs/STATUS.md`).
   Ölçüm: `ResearchTests`, `UpgradeTests`, `LabEquipmentTests`,
   `BackButtonTests`.
@@ -583,8 +586,8 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
   6. RP kaynağı bayrağı (`ResearchSources.DailyPuzzle`) KAPALI; ekran, kayıt,
      seri ve RP arzı sonraki adımda, harcama yerleriyle BİRLİKTE gelir.
 - **Bulmaca oyun ekranları (3.2, UYGULANDI):** ayrıntı `docs/DAILY_PUZZLE.md` §11.
-  1. **Bulmaca modu kayda HİÇBİR ŞEY yazmaz** (ömür boyu sayaç, tarif keşfi, XP, RP,
-     yıldız, rozet, kaza sayacı, açılan bölüm). Kapı:
+  1. **Bulmaca modu kayda YALNIZ günlük + ödül alanlarını yazar** (3.3 ve 3.4 istisnaları;
+     ömür boyu sayaç, tarif keşfi, yıldız, kaza sayacı, açılan bölüm, bölüm XP'si YAZILMAZ). Kapı:
      `PuzzleModeTests.Izolasyon_BesTur_Cozulunce_KayitBirebirAyniKalir`. **Oyun
      koduna eklenen her yeni kayıt yazıcısı `PuzzleMode.Active` altında da düşünülür.**
   2. **Yeni sahne yok:** ızgara türleri Game'de, `PuzzleMode.Active` koruyucuları
@@ -593,7 +596,7 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
      davranışı DEĞİŞTİRMEZ (regresyon: `BulmacadanCikinca_NormalBolum_EskisiGibi`).
   3. **Izgarasız türler yalnızca MainMenu'de** (`PuzzlePanel`) ve bugün yalnızca
      geliştirici panelinden; hub kartı 3.3. Game'e eklenirse `PuzzlePanelBuilder.Scenes`'e yazılır.
-  4. **Ödüller 3.4'te:** bu adım ekonomiye dokunmaz (`ResearchSources.DailyPuzzle` kapalı).
+  4. **Ödüller 3.4'te geldi** (aşağıdaki 3.4 maddesi): bulmaca modu artık ödül alanlarını da yazabilir.
 - **Günlük seri, takvim, Donmuş Numune (3.3, UYGULANDI):** ayrıntı `docs/DAILY_PUZZLE.md` §13.
   1. **Kayıt v8** (`saveVersion` 8): `dailySolvedDays`, `streakCurrent`, `streakLongest`,
      `streakLastDay`, `freezeUsedMonths`, `latestUtcSeconds`, `freezeNoticePending`. Eski kayıtlara
@@ -626,6 +629,25 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
      seriyi sıfırla, Numune hakkını yenile. Sahte saat geri koruma kuralını DELMEZ.
   Ölçüm: `DailyStreakTests` (24), `CalendarPanelTests`, `ProfileStreakTests`, `BackNavigationTests`,
   `MenuHubTests` (günlük kart), `DevPanelTests`, `PuzzleModeTests` (izolasyon).
+- **Günlük ödüller, RP harcaması, Donmuş Numune alımı (3.4, UYGULANDI):** ayrıntı `docs/DAILY_PUZZLE.md` §14.
+  1. **Tek tablo `DailyRewardTable`:** canlı XP 15/15/20/20/25/25/30 (bulmacanın KENDİ gününün haftanın günü), +3 RP;
+     arşiv yarım XP, 0 RP. Kilometre taşı 7/30/100 gün → 10/25/50 RP (genel rozet RP'si 20'nin YERİNE); ×10 rozeti 0 RP.
+  2. **Her tarih bir kez:** `dailyRewardDays` defteri; canlı olanlar ayrıca `dailyRewardLiveDays`. **Saat geri alınmışsa
+     ödül, rozet, ay işareti yok ve defter TÜKETİLMEZ.** Gelecek gün ödenmez.
+  3. **RP'nin ikinci defteri yok:** günlük RP = `dailyRewardLiveDays.Count × 3` türetilir; numune harcaması
+     `freezePurchased × 30`. Değişmez `bakiye + harcanan = Derive` (`DailyRewardTests`).
+  4. **Günlük rozetler SONLU arz tavanına sayılmaz** (`Badges.FiniteAvailableCount`): tavan 576, liste 560 (%97,2) aynı.
+  5. **Çağrı sırası:** önce `DailyProgress.RecordSolved`, sonra ödül (`DailyRewards.Solved` ikisini yapar). İki çözüm
+     yolu (`PuzzleMode.Evaluate`, `PuzzlePanel.Choose`) buradan geçer; yeni bir çözüm yolu da geçer.
+  6. **Donmuş Numune:** 30 RP, en fazla 2 stok (`freezeStock`), onay kartı, iade yok; `UpgradeTable` DIŞINDA ayrı satır
+     (`LabEquipmentSection.FreezeRowId`). Kullanım sırası: önce ayın bedava hakkı, sonra stok (`DailyStreak.Reconcile`).
+  7. **Ay tamamlama:** ayın oynanabilir (epoch sonrası) bütün günleri çözülünce `completedMonths`; takvim başlığında
+     "TAMAMLANDI" METNİ (yeni sprite değil). XP/RP vermez; özel ansiklopedi kartı Faz 4.
+  8. **Kayıt v9:** `dailyRewardDays`, `dailyRewardLiveDays`, `completedMonths`, `freezeStock`, `freezePurchased`;
+     geriye dönük ödeme YOK. **Yeni bir günlük/ödül alanı eklenirse** bulmaca izolasyon testinin maskesine de yazılır.
+  9. **Bilinen sınır:** liste (560 RP) bitince RP yalnız numuneye harcanır; Faz 4 yeni harcama yerleri getirmek zorunda.
+  Ölçüm: `DailyRewardTests`, `PuzzleModeTests` (izolasyon), `ResearchTests`, `BadgeTests`, `LabEquipmentTests`;
+  benzetim `python Tools/sim_daily.py [tohum]`.
 - **Referans bot (`sim_core_loop.REFERANS_BOT`):** bütün ölçüm araçları
   **aynı** botu kullanır — bugünkü kurallar (melez doğma, duvara kadar
   kayma, entropi cezası) + **katalizörün BEDAVA Joker hakkı**; ücretli
