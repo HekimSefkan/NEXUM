@@ -2569,6 +2569,54 @@
             "builder": "MenuHub"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/DailyCalendarButton",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/DailyCalendarButton/Label",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/DailyCalendarButton/TouchArea",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/DailyPlayButton",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/DailyPlayButton/Label",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/DailyPlayButton/TouchArea",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/Label",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/NoticeText",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/StatusText",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/StreakText",
+            "builder": "MenuHub"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/TypeText",
+            "builder": "MenuHub"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DualRow",
             "builder": "MenuHub"
         },

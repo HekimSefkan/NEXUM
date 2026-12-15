@@ -59,6 +59,7 @@ public static class NexumValidation
         "UIManager.NextLevel",
         "MenuHub.StartNextLevel",
         "MenuHub.HeroTap",                  // kart: sıradaki bölümü başlatır ya da haritayı açar
+        "MenuHub.PlayDaily",                // günlük bulmaca: ızgara türünde Game'i yükler (3.3)
         "LevelPreviewCard.StartLevel",      // önizleme kartındaki BAŞLA
     };
 
