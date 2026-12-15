@@ -111,6 +111,8 @@ public static class NexumDeviceShot
         // 2.6: Laboratuvar Donanımı (Laboratuvarım'ın en üstü).
         //   0 yok, 1 ORTA hâl (katalizör 1. basamak alınmış, bakiye var),
         //   2 satın alma ONAY KARTI açık (katalizör 2. basamak için)
+        //   3 Donmuş Numune satın alma ONAY KARTI açık (3.4)
+        //   4 Donmuş Numune satırı: bir adet satın alınmış (stok 1 / 2), liste kaydırılmış
         public int donanim;
 
         // 3.3: günlük takvim paneli. 0 yok
@@ -118,6 +120,7 @@ public static class NexumDeviceShot
         //   2 BOŞ (epoch sonrası, hiç çözüm yok)
         //   3 epoch ÖNCESİ (bugünün ayı, geçmiş kilitli)
         //   4 geliştirici panelinden SAHTE SAAT (+1 ay), panelin kendi yolu
+        //   5 ayın BÜTÜN günleri çözülmüş: ay başlığında TAMAMLANDI işareti (3.4)
         public int takvim;
 
         // 3.3: hub günlük kartı. 0 kayıt temiz + gerçek saat · 1 çözülmemiş, seri yok ·
@@ -130,6 +133,10 @@ public static class NexumDeviceShot
 
         // 3.2: 0 oynanıyor · 1 çözüldü · 2 başarısız (hamle bitti) · 3 yanlış cevap (ızgarasız)
         public int bulmacaDurum;
+
+        // 3.4: çözüm ekranlarında (bulmacaDurum 1) EN KÖTÜ ödül metni: ay bu çözümle
+        // tamamlanır, ×10 rozeti de kazanılır -> ödül satırı + rozet + ay (üç satır).
+        public bool odulAyDolu;
     }
 
     public static readonly Ekran[] Ekranlar =
@@ -405,6 +412,21 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
                     takvim = 4 },
 
+        new Ekran { ad = "takvim-ay-tamam", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/CalendarPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
+                    takvim = 5 },
+
+        new Ekran { ad = "bulmaca-formul-cozuldu", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    hub = 1, bulmaca = 4, bulmacaDurum = 1, odulAyDolu = true },
+
         new Ekran { ad = "ana-menu-gunluk-cozulmedi", scene = "Assets/Scenes/MainMenu.unity",
                     ac = new[] { "SafeAreaRoot/MainMenuPanel" },
                     kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
@@ -470,6 +492,22 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/LevelSelectionPanel", "SafeAreaRoot/MentorPickerPanel" },
                     lab = 1, donanim = 2 },
 
+        new Ekran { ad = "donanim-numune", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MyLabPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel",
+                                   "SafeAreaRoot/LevelSelectionPanel", "SafeAreaRoot/MentorPickerPanel" },
+                    lab = 1, donanim = 4, labKaydirma = 0.18f },
+
+        new Ekran { ad = "donanim-numune-onay", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MyLabPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/EncyclopediaPanel",
+                                   "SafeAreaRoot/LevelSelectionPanel", "SafeAreaRoot/MentorPickerPanel" },
+                    lab = 1, donanim = 3 },
+
         new Ekran { ad = "laboratuvarim-alt-raflar", scene = "Assets/Scenes/MainMenu.unity",
                     ac = new[] { "SafeAreaRoot/MyLabPanel" },
                     kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
@@ -514,6 +552,14 @@ public static class NexumDeviceShot
                                    "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 3, bulmacaDurum = 1 },
+        new Ekran { ad = "bulmaca-cozuldu-ay-rozet", scene = "Assets/Scenes/Game.unity",
+                    ac = new string[0],
+                    kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
+                                   "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
+                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 3, bulmacaDurum = 1,
+                    odulAyDolu = true },
         new Ekran { ad = "bulmaca-basarisiz", scene = "Assets/Scenes/Game.unity",
                     ac = new string[0],
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
@@ -967,6 +1013,15 @@ public static class NexumDeviceShot
                 case 3:
                     SahteSaat(D(2026, 12, 15));
                     break;
+                case 5:
+                {
+                    // Ocak 2027'nin 1-30'u çözülmüş (takvim), son gün (bugün) GERÇEK yoldan çözülür:
+                    // DailyRewards.Solved ay işaretini kendisi yazar.
+                    for (int g = 1; g <= 30; g++) SaveService.Data.dailySolvedDays.Add(D(2027, 1, g).ToString());
+                    SahteSaat(D(2027, 1, 31));
+                    DailyRewards.Solved(D(2027, 1, 31).ToString());
+                    break;
+                }
                 default:
                     DevPanel.SaatiGercegeDondur();
                     DevPanel.SaatiAyKaydir(1);    // panelin kendi yolu: bugün + 1 ay
@@ -1154,6 +1209,13 @@ public static class NexumDeviceShot
 
             bolum.Refresh();
             if (e.donanim == 2) bolum.RequestPurchase(UpgradeTable.CatalystId);
+            if (e.donanim == 4)
+            {
+                SaveService.Data.researchPoints += DailyRewardTable.FreezePrice;
+                UpgradeService.TryBuyFreeze();
+                bolum.Refresh();
+            }
+            if (e.donanim == 3) bolum.RequestPurchase(LabEquipmentSection.FreezeRowId);
 
             Debug.Log($"{Tag}_DONANIM: senaryo={e.donanim} bakiye={ResearchService.Balance} " +
                       $"katalizorBasamak={UpgradeService.TierOf(UpgradeTable.CatalystId)} " +
@@ -1516,10 +1578,49 @@ public static class NexumDeviceShot
         if (r == null) { Debug.LogError($"{Tag}: bulmaca bulunamadı {tur}"); return; }
         Nexum.Daily.DailyPuzzle p = r.Puzzle;
 
-        if (e.bulmaca <= 3) GridBulmacasiniDoldur(p, e);
-        else BilgiBulmacasiniDoldur(p, e);
+        // 3.4: çözüm ekranlarında ödül satırı GERÇEK koddan gelir (DailyRewards.Solved):
+        // geçici kayıt + sabit saat (bulmacanın günü = bugün -> canlı ödül), sonra geri yüklenir.
+        string odulYedegi = SaveService.ExportRaw();
+        try
+        {
+            if (e.bulmacaDurum == 1) OdulHazirla(p, e.odulAyDolu);
+
+            if (e.bulmaca <= 3) GridBulmacasiniDoldur(p, e);
+            else BilgiBulmacasiniDoldur(p, e);
+        }
+        finally
+        {
+            SaveService.ImportRaw(odulYedegi);
+            DailyClock.Current = new SystemDailyClock();
+        }
 
         Debug.Log($"{Tag}_BULMACA: {p.Summary()} durum={e.bulmacaDurum}");
+    }
+
+    /// <summary>
+    /// Çözüm ekranı için temiz kayıt + bulmacanın günü "bugün". <paramref name="ayDolu"/>:
+    /// ayın diğer günleri takvimde çözülmüş sayılır; bu çözüm ayı tamamlar ve ×10 rozetini
+    /// kazandırır (sonuç kartının EN UZUN metni).
+    /// </summary>
+    private static void OdulHazirla(Nexum.Daily.DailyPuzzle p, bool ayDolu)
+    {
+        SaveService.ImportRaw(null);
+        SaveService.Data.recipeBackfillDone = 1;
+        GunlukKaydiTemizle();
+
+        DailyDate gun;
+        DailyDate.TryParse(p.Date, out gun);
+        if (ayDolu)
+        {
+            int say = DailyDate.DaysInMonth(gun.Year, gun.Month);
+            for (int g = 1; g <= say; g++)
+            {
+                DailyDate t = new DailyDate(gun.Year, gun.Month, g);
+                if (t.UnixDays == gun.UnixDays || t.UnixDays < DailyCalendar.Epoch.UnixDays) continue;
+                SaveService.Data.dailySolvedDays.Add(t.ToString());
+            }
+        }
+        SahteSaat(gun);
     }
 
     private static void GridBulmacasiniDoldur(Nexum.Daily.DailyPuzzle p, Ekran e)
@@ -1530,6 +1631,7 @@ public static class NexumDeviceShot
         int hamle = e.bulmacaDurum == 1 ? p.ShortestSolution
                   : e.bulmacaDurum == 2 ? p.MoveLimit
                   : Mathf.Max(1, p.ShortestSolution / 2);
+        if (durum == PuzzleMode.State.Solved) DailyRewards.Solved(p.Date);
         PuzzleMode.EditorPreview(p, durum,
             e.bulmacaDurum == 2 ? PuzzleMode.FailReason.OutOfMoves : PuzzleMode.FailReason.None, hamle);
 
