@@ -11,8 +11,9 @@ using UnityEngine;
 ///  1. <b>Katalog:</b> <see cref="RecipeCatalog"/> asset'inden düz veriyi
 ///     çıkarır. Kimya bilgisi başka bir yerde YAZILMAZ — tarifler, formüller
 ///     ve kararsız bayrağı katalogdan gelir.
-///  2. <b>Saat:</b> cihazın YEREL takvim gününü okuyan TEK yer
-///     <see cref="Today"/>'dir. Üreteç yalnızca <see cref="DailyDate"/> alır.
+///  2. <b>Saat:</b> yerel gün <see cref="Today"/>'den okunur; cihaz saatine
+///     dokunan TEK sınıf <see cref="DailyClock"/>'tur. Üreteç yalnızca
+///     <see cref="DailyDate"/> alır.
 ///
 /// Bulmaca KAYDEDİLMEZ; her çağrıda tarihten üretilir.
 /// </summary>
@@ -20,11 +21,13 @@ public static class DailyService
 {
     private static DailyCatalog cached;
 
-    /// <summary>Cihazın yerel takvim günü (saat dilimi: cihazın ayarı).</summary>
+    /// <summary>
+    /// Cihazın yerel takvim günü (saat dilimi: cihazın ayarı). Saat tek
+    /// arayüzden gelir (<see cref="DailyClock"/>): testler sahte saat verir.
+    /// </summary>
     public static DailyDate Today()
     {
-        DateTime now = DateTime.Now;
-        return new DailyDate(now.Year, now.Month, now.Day);
+        return DailyClock.LocalToday;
     }
 
     public static DailyCatalog Catalog()

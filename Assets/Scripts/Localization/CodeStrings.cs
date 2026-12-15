@@ -139,11 +139,17 @@ public static class CodeStrings
     /// <summary>Mentor seçiciyi değiştirmeden kapatma.</summary>
     public const string ProfileMentorKeep = "profile.mentor_keep";
 
-    /// <summary>Seri takvimi başlığı (Faz 3; bugün gizli).</summary>
+    /// <summary>Seri takvimi başlığı (3.3'te AÇILDI).</summary>
     public const string ProfileStreakTitle = "profile.streak_title";
 
-    /// <summary>Seri takviminin BOŞ durumu (Faz 3; bugün gizli).</summary>
+    /// <summary>Seri takviminin BOŞ durumu (hiç bulmaca çözülmediyse).</summary>
     public const string ProfileStreakEmpty = "profile.streak_empty";
+
+    /// <summary>Hub şerit rozeti: kısa, {0} şu anki seri (3.3). Dar kutu: ana kalıp sığmıyor.</summary>
+    public const string HubStreakBadge = "hub.streak_badge";
+
+    /// <summary>Seri özeti: {0} şu anki, {1} en uzun seri (profil, 3.3).</summary>
+    public const string ProfileStreakSummary = "profile.streak_summary";
 
     /// <summary>Laboratuvarım girişi ve panel başlığı (2.4). TEK ANAHTAR:
     /// profildeki bölüm başlığı ile vitrinin başlığı aynı şeyi söylüyor.</summary>
@@ -367,6 +373,23 @@ public static class CodeStrings
     public const string PuzzleAccidentAnswer = "puzzle.accident_answer";
     public const string PuzzleAccidentMissing = "puzzle.accident_missing";
 
+    // Günlük bulmaca: hub kartı, takvim, Katalizör Serisi, Donmuş Numune (3.3)
+    public const string DailyStatusSolved = "daily.status_solved";
+    public const string DailyStreakDays = "daily.streak_days";
+    public const string DailyStreakNone = "daily.streak_none";
+    public const string DailyPlay = "daily.play";
+    public const string DailyCalendar = "daily.calendar";
+    public const string DailyFreezeNotice = "daily.freeze_notice";
+    public const string CalendarTitle = "calendar.title";
+    public const string CalendarMonthYear = "calendar.month_year";
+    public const string CalendarSolvedCount = "calendar.solved_count";
+    public const string CalendarLongest = "calendar.longest";
+    public const string CalendarFreezeReady = "calendar.freeze_ready";
+    public const string CalendarFreezeUsed = "calendar.freeze_used";
+    public const string CalendarDayLocked = "calendar.day_locked";
+    public const string CalendarWeekdayPrefix = "calendar.weekday.";   // + 1..7 (Pzt..Paz)
+    public const string CalendarMonthPrefix = "calendar.month.";       // + 1..12
+
     public static readonly Dictionary<string, string> All = new Dictionary<string, string>
     {
         [HintExamMode] = "<color=red>SINAV MODU AKTİF!</color>\nSınav modunda laboratuvar asistanından yardım alamazsın. Kendi bilgine güvenmelisin Baş Kimyager!",
@@ -495,6 +518,8 @@ public static class CodeStrings
         [ProfileMentorKeep] = "Vazgeç",
         [ProfileStreakTitle] = "SON 30 GÜN",
         [ProfileStreakEmpty] = "Seri henüz başlamadı",
+        [ProfileStreakSummary] = "Seri: {0} gün, en uzun: {1} gün",
+        [HubStreakBadge] = "Seri {0}",
         [ProfileLabTitle] = "LABORATUVARIM",
 
         [RegNoMentorChosen] = "<color=#ADB5BD>Mentor seçilmedi...</color>",
@@ -619,10 +644,43 @@ public static class CodeStrings
         [PuzzleAttemptsLabel] = "DENEME",
         [PuzzleFormulaPrompt] = "Hangi bileşik?",
         [PuzzleFormulaClue] = "Atom sayıları: {0}",
-        [PuzzleAccidentPrompt] = "Deney kaydındaki bir satır kimyasal olarak yanlış. Hangisi?",
+        [PuzzleAccidentPrompt] = "Deney kaydındaki bir satır kimyasal olarak imkânsız. Hangisi?",
         [PuzzleWrong] = "Olmadı, tekrar dene",
         [PuzzleFormulaAnswer] = "Doğru: {0}",
         [PuzzleAccidentAnswer] = "Doğrusu: {0}",
         [PuzzleAccidentMissing] = "{0} elementi girdilerde yok; yoktan var olmaz.",
+
+        [DailyStatusSolved] = "Bugün çözüldü",
+        [DailyStreakDays] = "{0} gün seri",
+        [DailyStreakNone] = "Seriye başla",
+        [DailyPlay] = "OYNA",
+        [DailyCalendar] = "TAKVİM",
+        [DailyFreezeNotice] = "Donmuş Numune serini korudu",
+        [CalendarTitle] = "BULMACA TAKVİMİ",
+        [CalendarMonthYear] = "{0} {1}",
+        [CalendarSolvedCount] = "{0} bulmaca çözüldü",
+        [CalendarLongest] = "En uzun seri: {0} gün",
+        [CalendarFreezeReady] = "Donmuş Numune hazır",
+        [CalendarFreezeUsed] = "Donmuş Numune bu ay kullanıldı",
+        [CalendarDayLocked] = "Bu gün henüz açılamaz",
+        [CalendarWeekdayPrefix + "1"] = "Pzt",
+        [CalendarWeekdayPrefix + "2"] = "Sal",
+        [CalendarWeekdayPrefix + "3"] = "Çar",
+        [CalendarWeekdayPrefix + "4"] = "Per",
+        [CalendarWeekdayPrefix + "5"] = "Cum",
+        [CalendarWeekdayPrefix + "6"] = "Cmt",
+        [CalendarWeekdayPrefix + "7"] = "Paz",
+        [CalendarMonthPrefix + "1"] = "Ocak",
+        [CalendarMonthPrefix + "2"] = "Şubat",
+        [CalendarMonthPrefix + "3"] = "Mart",
+        [CalendarMonthPrefix + "4"] = "Nisan",
+        [CalendarMonthPrefix + "5"] = "Mayıs",
+        [CalendarMonthPrefix + "6"] = "Haziran",
+        [CalendarMonthPrefix + "7"] = "Temmuz",
+        [CalendarMonthPrefix + "8"] = "Ağustos",
+        [CalendarMonthPrefix + "9"] = "Eylül",
+        [CalendarMonthPrefix + "10"] = "Ekim",
+        [CalendarMonthPrefix + "11"] = "Kasım",
+        [CalendarMonthPrefix + "12"] = "Aralık",
     };
 }

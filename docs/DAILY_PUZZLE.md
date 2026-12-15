@@ -216,7 +216,7 @@ ya da temiz ağaçta kapıyı kıran bir değişiklikle): bkz. PR açıklaması.
 
 ## 11. Bulmaca oyun ekranları (Faz 3 / 3.2)
 
-Hub kartı **GİZLİ** (3.3'te açılır). Ekranlara yalnızca geliştirici panelinden girilir.
+Hub kartı 3.3'te AÇILDI (§13). Izgarasız türlere artık hub OYNA'dan da girilir.
 
 ### Nasıl çalışır
 
@@ -308,7 +308,48 @@ mevcut `ContrastTests` / `AtlasCoversAllDisplayedTextTests` / `WiredButtonTests`
 
 ## 12. Sonraki adımlar (bu PR'ın dışı)
 
-- Hub kartı ve takvim girişi (3.3), ödüller/kayıt/seri (3.4).
-- Kayıt (tamamlanan günler, seri), RP arzı + harcama yerleri birlikte.
+- Ödüller (RP, rozet), RP arzı + yeni harcama yerleri BİRLİKTE (3.4).
 - Dört korunumsuz tarifin düzeltilmesi (oyun dengesi kararı; ayrı onay).
 - Sürüm 2'de dondurulmuş katalog kopyası.
+- İngilizce: `puzzle.*` ve çoğu `hub.*` anahtarı hâlâ Türkçe (Faz 6 çeviri turu).
+
+## 13. Seri, takvim, Donmuş Numune, hub kartı (Faz 3 / 3.3)
+
+**Kayıt (v8).** `dailySolvedDays`, `streakCurrent`, `streakLongest`, `streakLastDay`,
+`freezeUsedMonths`, `latestUtcSeconds`, `freezeNoticePending`. Geriye dönük doldurma yok.
+Seri ve takvim TEK kayıttan okunur.
+
+**Seri kuralı (`Daily/DailyStreak`, SAF C#).** Yalnızca BUGÜNÜN bulmacası BUGÜN çözülünce
+ilerler; arşiv çözümü takvimi doldurur, seriyi ilerletmez. Bir gün atlandıysa ve atlanan
+günün ayının Donmuş Numune hakkı varsa Numune otomatik devreye girer (ayda bir, birikmez,
+bilgi hub'da bir kez); ≥2 gün atlama ya da hak yok = seri 0, en uzun seri kalır; seri
+yokken Numune yakılmaz.
+
+**Saat.** `IDailyClock` tek kapı; cihaz saatini yalnızca `SystemDailyClock` okur. Saat görülen
+en ileri UTC'nin 1 saatten fazla gerisindeyse seri ilerlemez ve Numune kullanılmaz (takvim
+yine dolar). Geliştirici panelindeki sahte saat bu korumayı DELMEZ.
+
+**Takvim (`UI/CalendarPanel`, yalnız MainMenu).** Beş durum: çözüldü / kaçırıldı / bugün /
+bugün çözüldü / kilitli. Pzt başlangıçlı 7×6 ızgara. Epoch (2027-01-01) öncesinde yalnızca
+bugünün ayı görünür, geçmiş günler kilitli, gezinme kapalı. Dokununca `DailyLauncher.Open`;
+kilitli günde neden yazar.
+
+**Hub.** Günlük kart KENDİ tam genişlik satırında (OYNA + TAKVİM). Yükseklikler: günlük 210,
+ikili 170, mod 160, bilgi 170, aralık 20, üst pay 50; hepsi açıkken toplam ≤ 1920. Üstteki
+şeritte kısa "Seri N" rozeti. Numune bildirimi tür/durum satırlarının yerine bir kez geçer.
+
+**Profil.** `HubFeatures.Streak` AÇIK. "SON 30 GÜN" ızgarası (son hücre = bugün) + özet satırı;
+hiç çözüm yoksa "Seri henüz başlamadı".
+
+**Geri tuşu.** `MainMenuManager.GoBack()` açan ekrana döner (`openedFrom`). Önceki hata:
+hub'dan açılan Laboratuvarım'ın ekrandaki geri butonu `BackToMainMenu` çağırıyordu.
+
+**Font kapısı.** Sözlükteki her karakter üç Oxanium atlasında olmalı (`NexumFontGate`).
+`â î û Â Î Û` atlasa eklendi; "imkânsız" yazımı geri getirildi.
+
+**Ölçüm.** Tam süit grafikli, doğrulayıcı OK 0 uyarı, kurucu taraması 0 sapma. Negatif
+kontroller (temiz ağaçta, her biri geri alındı): Numune korumasını kaldırmak 8 test düşürdü;
+saat geri alma kontrolünü kaldırmak 5; geri tuşu düzeltmesini geri almak 3; atlas dışı karakter
+(U+2603) hem doğrulayıcıyı (FAIL) hem `AtlasCoversAllDisplayedTextTests`'i düşürdü.
+Render'lar: `docs/device-shots/takvim-*`, `ana-menu-gunluk-*`, `ana-menu-numune-*`,
+`profil-seri-*` (tr + en, dört canvas boyutu).

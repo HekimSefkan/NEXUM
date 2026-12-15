@@ -60,6 +60,7 @@ public static class NexumFontGate
         List<string> dokum = new List<string>();
 
         DenetleRoller(sorunlar, dokum);
+        DenetleSozlukKarakterleri(sorunlar);
 
         foreach (EditorBuildSettingsScene s in EditorBuildSettings.scenes)
         {
@@ -92,6 +93,66 @@ public static class NexumFontGate
         foreach (string s in dokum) Debug.Log($"{Tag}_SATIR: {s}");
         foreach (string s in sorunlar) Debug.LogError($"{Tag}_SORUN: {s}");
         Debug.Log(sorunlar.Count == 0 ? $"{Tag}: OK" : $"{Tag}: FAIL");
+    }
+
+    /// <summary>
+    /// SÖZLÜKTEKİ (tr + en) HER KARAKTER OXANIUM ATLASLARINDA OLMALI (3.3).
+    ///
+    /// Eksik karakter sessizce dinamik fallback'e düşer (ekranda başka bir
+    /// fontun harfi ya da kutu). <c>AtlasCoversAllDisplayedTextTests</c> bunu
+    /// çalışan sahnede ölçer; bu kapı SAHNE AÇMADAN, batch validator'da ve
+    /// metin eklendiği anda yakalar. İhlal FAIL.
+    ///
+    /// Kural: karakter, üç Oxanium atlasının (Regular/Medium/SemiBold) HER
+    /// BİRİNDE bulunmalı — roller üçünü de kullanıyor.
+    /// </summary>
+    public static void DenetleSozlukKarakterleri(List<string> sorunlar)
+    {
+        string[] atlasYollari =
+        {
+            "Assets/Fonts/Oxanium-Regular SDF.asset",
+            "Assets/Fonts/Oxanium-Medium SDF.asset",
+            "Assets/Fonts/Oxanium-SemiBold SDF.asset",
+        };
+
+        List<HashSet<uint>> atlaslar = new List<HashSet<uint>>();
+        List<string> adlar = new List<string>();
+        foreach (string yol in atlasYollari)
+        {
+            TMP_FontAsset a = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(yol);
+            if (a == null) { sorunlar.Add("font atlası yok: " + yol); continue; }
+            atlaslar.Add(new HashSet<uint>(a.characterTable.Select(c => c.unicode)));
+            adlar.Add(a.name);
+        }
+        if (atlaslar.Count == 0) return;
+
+        Dictionary<char, string> eksik = new Dictionary<char, string>();
+        foreach (KeyValuePair<string, string> s in NexumTextSources.SozlukMetinleri())
+        {
+            string temiz = NexumTextSources.EtiketsizMetin(s.Key);
+            foreach (char c in temiz)
+            {
+                if (char.IsControl(c) || c == '\u200B' || c == '\uFEFF') continue;
+                // Alt simge karakterleri kuralla yasak (<sub> kullanılır); ayrı kapı
+                // onları yakalar, burada çifte rapor üretme.
+                if (c >= '\u2080' && c <= '\u2089') continue;
+                if (eksik.ContainsKey(c)) continue;
+
+                for (int i = 0; i < atlaslar.Count; i++)
+                {
+                    if (atlaslar[i].Contains(c)) continue;
+                    string kisa = temiz.Length > 40 ? temiz.Substring(0, 40) + "…" : temiz;
+                    eksik[c] = $"{adlar[i]} atlasında yok — {s.Value}: \"{kisa}\"";
+                    break;
+                }
+            }
+        }
+
+        foreach (KeyValuePair<char, string> kv in eksik)
+        {
+            sorunlar.Add($"sözlük karakteri '{kv.Key}' (U+{(int)kv.Key:X4}): {kv.Value}. " +
+                         "NEXUM → Font Atlaslarını Üret; fontun kendisinde de yoksa metni değiştir.");
+        }
     }
 
     /// <summary>Tema rollerinin fontu izinli aileden mi?</summary>

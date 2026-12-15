@@ -140,6 +140,20 @@ public class UIBuilder
         return new UIBuilder(builderName, scenePath, dryRun);
     }
 
+    /// <summary>Kurucu dry-run'da mı? (Obje durumunu elle değiştiren yardımcılar bakar.)</summary>
+    public bool IsDryRun { get { return dryRun; } }
+
+    /// <summary>
+    /// Bileşen alanı OLMAYAN bir değişikliği (ör. objenin açık/kapalı hâli)
+    /// "güncellendi" olarak kaydeder. Bu olmadan <c>SetActive</c> hiçbir
+    /// sayaca girmiyor, başka değişiklik yoksa sahne KAYDEDİLMİYOR ve aynı
+    /// bayrak her koşuda yeniden çevriliyordu (3.3'te hub rozetinde bulundu).
+    /// </summary>
+    public void NoteUpdate(string label)
+    {
+        updated.Add(label);
+    }
+
     /// <summary>Komut satırında <c>-dryRun</c> var mı?</summary>
     public static bool DryRunRequested
     {

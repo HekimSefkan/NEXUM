@@ -33,6 +33,9 @@ public class MenuHub : MonoBehaviour
     [Tooltip("Gün serisi rozeti (Faz 3): HubFeatures.Streak ile yönetilir.")]
     public GameObject streakBadge;
 
+    [Tooltip("Rozetin metni: şu anki seri (3.3).")]
+    public TextMeshProUGUI streakBadgeText;
+
     [Tooltip("Araştırma Puanı bakiye çipi (2.6). Bakiye ResearchService'ten.")]
     public TextMeshProUGUI researchPointsText;
 
@@ -59,8 +62,21 @@ public class MenuHub : MonoBehaviour
     [Header("İkili kart")]
     public GameObject levelSelectCard;
     public TextMeshProUGUI levelSelectStatusText;
-    [Tooltip("Günlük bulmaca (Faz 3): HubFeatures.DailyPuzzle ile yönetilir.")]
+    [Tooltip("Günlük bulmaca (Faz 3): HubFeatures.DailyPuzzle ile yönetilir. " +
+             "Kendi satırında, TAM GENİŞLİK (3.3).")]
     public GameObject dailyPuzzleCard;
+
+    [Tooltip("Bugünün bulmaca türü (3.3).")]
+    public TextMeshProUGUI dailyTypeText;
+
+    [Tooltip("\"Bugün çözülmedi / çözüldü\" (3.3).")]
+    public TextMeshProUGUI dailyStatusText;
+
+    [Tooltip("\"3 gün seri\" ya da \"Seriye başla\" (3.3).")]
+    public TextMeshProUGUI dailyStreakText;
+
+    [Tooltip("\"Donmuş Numune serini korudu\" bilgisi; tür ve durum satırlarının YERİNE gösterilir.")]
+    public TextMeshProUGUI dailyNoticeText;
 
     [Header("Mod satırı (Faz 5)")]
     public GameObject modeRow;
@@ -87,9 +103,31 @@ public class MenuHub : MonoBehaviour
     public Sprite soundOnSprite;
     public Sprite soundOffSprite;
 
+    /// <summary>
+    /// "Donmuş Numune serini korudu" bilgisi bu hub açıkken gösteriliyor mu?
+    /// Bilgi BİR KEZ gösterilir: kayıttaki bekleyen bayrak ilk <see cref="Apply"/>'da
+    /// tüketilir, hub kapanınca ekrandan da düşer.
+    /// </summary>
+    public bool FreezeNoticeVisible { get; private set; }
+
     private void OnEnable()
     {
         Apply();
+    }
+
+    private void OnDisable()
+    {
+        FreezeNoticeVisible = false;
+    }
+
+    /// <summary>
+    /// Kartın OYNA düğmesi: bugünün bulmacasını açar. Izgara türleri Game
+    /// sahnesini yükler (bulmaca modu), ızgarasız türler PuzzlePanel'i açar
+    /// (sahne yüklenmez). Sahne yükleyen metot: <c>NexumValidation.SceneLoadMethods</c>.
+    /// </summary>
+    public void PlayDaily()
+    {
+        DailyLauncher.OpenToday();
     }
 
     /// <summary>Görünürlük + durum satırları. Panel açıldığında çalışır.</summary>
@@ -253,6 +291,57 @@ public class MenuHub : MonoBehaviour
 
         ApplyRank();
         ApplyHeroStars();
+        ApplyDaily();
+    }
+
+    /// <summary>
+    /// GÜNLÜK BULMACA KARTI (3.3): bugünün türü, çözüldü mü, seri. Hepsi
+    /// GERÇEK KAYITTAN (<see cref="DailyProgress"/>); sahte değer yok.
+    ///
+    /// Önce saat gözlenir ve gün uzlaştırılır (<see cref="DailyProgress.Refresh"/>):
+    /// bir gün atlanıp Donmuş Numune devreye girdiyse bilgi, tür ve durum
+    /// satırlarının YERİNE bir kez yazılır.
+    /// </summary>
+    private void ApplyDaily()
+    {
+        if (!HubFeatures.DailyPuzzle && !HubFeatures.Streak) return;
+
+        DailyProgress.Refresh();
+        if (DailyProgress.ConsumeFreezeNotice()) FreezeNoticeVisible = true;
+
+        if (dailyTypeText != null)
+            dailyTypeText.text = PuzzleMode.TypeName(DailyLauncher.TodayType());
+
+        if (dailyStatusText != null)
+        {
+            dailyStatusText.text = Loc.Get(DailyProgress.TodaySolved
+                ? CodeStrings.DailyStatusSolved
+                : CodeStrings.MenuDailyPuzzleUndone);
+        }
+
+        // Şerit rozeti: aynı kayıt, aynı kalıp (ikinci bir seri hesabı yok)
+        if (streakBadgeText != null)
+        {
+            int rozetSeri = DailyProgress.CurrentStreak;
+            streakBadgeText.text = Loc.Format(CodeStrings.HubStreakBadge, rozetSeri);
+        }
+
+        if (dailyStreakText != null)
+        {
+            int seri = DailyProgress.CurrentStreak;
+            dailyStreakText.text = seri > 0
+                ? Loc.Format(CodeStrings.DailyStreakDays, seri)
+                : Loc.Get(CodeStrings.DailyStreakNone);
+        }
+
+        if (dailyNoticeText != null)
+        {
+            dailyNoticeText.text = Loc.Get(CodeStrings.DailyFreezeNotice);
+            Set(dailyNoticeText.gameObject, FreezeNoticeVisible);
+        }
+
+        if (dailyTypeText != null) Set(dailyTypeText.gameObject, !FreezeNoticeVisible);
+        if (dailyStatusText != null) Set(dailyStatusText.gameObject, !FreezeNoticeVisible);
     }
 
     /// <summary>

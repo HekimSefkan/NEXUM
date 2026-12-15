@@ -16,8 +16,9 @@ using UnityEngine.SceneManagement;
 ///  - hedefler bulmacanın hedefleridir (bölüm hedefi yerine),
 ///  - oyun modu ayardan bağımsız Normal'dir (serbest modda kazanma yok, sınavda x2),
 ///  - geri al / ipucu / Joker kapalı (bedel ve yardım bayrağı yazmaz),
-///  - <b>KAYDA HİÇBİR ŞEY YAZILMAZ</b>: ömür boyu sayaçlar, tarif keşfi, XP, RP,
-///    yıldız, rozet, kaza sayacı. Ödüller 3.4'te tasarlanacak.
+///  - <b>KAYDA YALNIZCA GÜNLÜK ALANLAR YAZILIR</b> (3.3: çözülen günler, seri,
+///    numune — <c>DailyProgress</c>); ömür boyu sayaçlar, tarif keşfi, XP, RP,
+///    yıldız, rozet, kaza sayacı yine dokunulmaz. Ödüller 3.4'te tasarlanacak.
 ///
 /// <b>Ömür.</b> Mod yalnızca Game sahnesinde yaşar: başka bir sahne yüklenince
 /// (<c>AppBootstrap</c>) kapanır. "Tekrar dene" aynı sahneyi yeniden yükler ve
@@ -238,6 +239,13 @@ public static class PuzzleMode
             solvedPending = false;
             Current = State.Solved;
             Reason = FailReason.None;
+
+            // 3.3: kayda YALNIZCA günlük takvim/seri alanları yazılır
+            // (DailyProgress). XP, RP, keşif, totalSynthesis ve yıldızlar
+            // yine dokunulmaz; ödüller 3.4'te. Tekrar oynanan çözülmüş gün
+            // ikinci kez bir şey değiştirmez (kümeler, seri aynı gün tek kez).
+            DailyProgress.RecordSolved(Puzzle.Date);
+
             if (Changed != null) Changed();
             Debug.Log($"{Tag}: ÇÖZÜLDÜ {Puzzle.Date} {Puzzle.Type} hamle {MovesUsed}/{Puzzle.MoveLimit} deneme {Attempt}");
             return;

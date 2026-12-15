@@ -229,17 +229,13 @@ namespace Nexum.Core
                 return true;
             }
 
-            // Laboratuvarım PROFİLDEN açılıyor: geri tuşu da profile döner,
-            // ana menüye değil. Panelin kendi geri butonuyla aynı yer.
-            if (menu.IsMyLabOpen)
-            {
-                menu.OpenProfile();
-                return true;
-            }
-
+            // Açık panelden, onu AÇAN ekrana dön (3.3). Vitrin hub kartından da
+            // profilden de açılabiliyor; "her zaman profil" demek hub'dan
+            // girenleri hiç gitmedikleri ekrana atıyordu. Kaynak
+            // MainMenuManager'da tutulur, panelin ekrandaki geri butonuyla aynı yer.
             if (!menu.IsAtMainMenuRoot)
             {
-                menu.BackToMainMenu();
+                menu.GoBack();
                 return true;
             }
 

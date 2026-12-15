@@ -102,6 +102,36 @@ public class SaveData
              "(yalnızca SONA eklenir). 0 = hiç alınmadı. İADE YOKTUR.")]
     public List<int> upgradeTiers = new List<int>();
 
+    // --- Günlük bulmaca (Faz 3 / 3.3) ------------------------------------
+    // Bulmacanın KENDİSİ kaydedilmez (tarihten üretilir); burada yalnızca
+    // takvimin ve serinin muhasebesi durur. Bulmaca modu kayda YALNIZCA bu
+    // alanlardan yazar — XP, RP, keşif, totalSynthesis ve yıldızlara dokunmaz.
+    [Tooltip("Çözülen bulmaca günleri (YEREL takvim günü, \"yyyy-MM-dd\"). Arşivden " +
+             "çözülen geçmiş gün de buraya girer: takvimi doldurur, seriyi ETKİLEMEZ.")]
+    public List<string> dailySolvedDays = new List<string>();
+
+    [Tooltip("Katalizör Serisi: şu anki üst üste gün sayısı. Yalnızca o günün " +
+             "bulmacasını o gün çözmek artırır.")]
+    public int streakCurrent;
+
+    [Tooltip("Ulaşılmış en uzun seri. Seri sıfırlanınca KORUNUR.")]
+    public int streakLongest;
+
+    [Tooltip("Serinin son işlediği gün (yerel, \"yyyy-MM-dd\"; boş = hiç başlamadı). " +
+             "Donmuş Numune bir günü kapatırsa o gün buraya yazılır.")]
+    public string streakLastDay = "";
+
+    [Tooltip("Donmuş Numune'nin kullanıldığı aylar (\"yyyy-MM\"). Her takvim ayı 1 hak, " +
+             "birikmez; ay, ATLANAN günün ayıdır.")]
+    public List<string> freezeUsedMonths = new List<string>();
+
+    [Tooltip("Görülen en ileri UTC zamanı (Unix saniye). Saat geri alınırsa " +
+             "(1 saatten fazla) seri ilerlemez ve numune harcanmaz.")]
+    public long latestUtcSeconds;
+
+    [Tooltip("Numune serini korudu ve bilgi henüz gösterilmedi (1 = bekliyor).")]
+    public int freezeNoticePending;
+
     // --- İstatistik -------------------------------------------------------
     // totalScore 2.6'da KALDIRILDI: hiçbir ekranda gösterilmiyordu, hiçbir
     // şey harcamıyordu ve anlamı yanlıştı (KALAN skorların toplamı). Yerini
@@ -125,13 +155,12 @@ public class SaveData
     // listeleniyor; eklendiklerinde CurrentVersion artırılıp Upgrade'e
     // karşılık gelen adım yazılacak.
     //
-    // public int streakDays;                      // üst üste oynanan gün sayısı
-    // public string lastPlayedDate;               // seri hesabı için (ISO 8601)
+    // (gün serisi ve çözülen gün listesi 3.3'te EKLENDİ: streakCurrent,
+    //  dailySolvedDays ...)
     // public List<string> discoveredRecipes;      // keşfedilen tarifler
     // (collection alanı 2.4'te REDDEDİLDİ: koleksiyon ikinci bir üretim
     //  kaydı tutmaz, discoveredRecipes'ten türetilir — bkz. Collection)
     // public List<string> encyclopediaRead;       // okunmuş ansiklopedi kartları
-    // public List<string> dailyPuzzleHistory;     // günlük bulmaca geçmişi
     // ======================================================================
 }
 
@@ -148,7 +177,7 @@ public class SaveData
 public static class SaveService
 {
     public const string SaveKey = "NEXUM_SAVE";
-    public const int CurrentVersion = 7;
+    public const int CurrentVersion = 8;
     private const string Tag = "NEXUM_SAVE";
 
     /// <summary>Ad listelerinde kabul edilen en fazla girdi (bozuk veri koruması).</summary>
@@ -156,6 +185,16 @@ public static class SaveService
 
     /// <summary>Sayı listelerinde kabul edilen en fazla girdi (bozuk veri koruması).</summary>
     private const int IntListMax = 64;
+
+    /// <summary>
+    /// Çözülen gün listesinin sınırı (bozuk veri koruması): on yıl. Liste
+    /// ömür boyu BÜYÜR (günde en çok bir girdi), bu yüzden ad listelerinin
+    /// 256'lık sınırı burada işe yaramaz.
+    /// </summary>
+    private const int DailyListMax = 3700;
+
+    /// <summary>Donmuş Numune ay listesi sınırı: on yıl, ayda bir.</summary>
+    private const int FreezeListMax = 120;
 
     /// <summary>
     /// <c>rankCelebrated</c> için akıl dışı değer sınırı. Gerçek sınır rütbe
@@ -324,6 +363,19 @@ public static class SaveService
         repaired += RepairIntList(ref d.levelStars, "levelStars");
         repaired += RepairIntList(ref d.levelBestMoves, "levelBestMoves");
         repaired += RepairIntList(ref d.upgradeTiers, "upgradeTiers");
+        repaired += RepairNameList(ref d.dailySolvedDays, "dailySolvedDays", DailyListMax);
+        repaired += RepairNameList(ref d.freezeUsedMonths, "freezeUsedMonths", FreezeListMax);
+        if (d.streakLastDay == null) { d.streakLastDay = ""; Log("streakLastDay"); repaired++; }
+        repaired += ClampMin(ref d.streakCurrent, 0, "streakCurrent");
+        repaired += ClampMin(ref d.streakLongest, 0, "streakLongest");
+        repaired += ClampRange(ref d.freezeNoticePending, 0, 1, "freezeNoticePending");
+        if (d.latestUtcSeconds < 0) { Log("latestUtcSeconds = " + d.latestUtcSeconds); d.latestUtcSeconds = 0; repaired++; }
+        if (d.streakLongest < d.streakCurrent)
+        {
+            Log($"streakLongest ({d.streakLongest}) < streakCurrent ({d.streakCurrent})");
+            d.streakLongest = d.streakCurrent;
+            repaired++;
+        }
 
         repaired += ClampMin(ref d.avatarIndex, 0, "avatarIndex");
         repaired += ClampMin(ref d.selectedLevel, 0, "selectedLevel");
@@ -373,6 +425,11 @@ public static class SaveService
     /// </summary>
     private static int RepairNameList(ref List<string> list, string field)
     {
+        return RepairNameList(ref list, field, NameListMax);
+    }
+
+    private static int RepairNameList(ref List<string> list, string field, int max)
+    {
         if (list == null)
         {
             list = new List<string>();
@@ -389,7 +446,7 @@ public static class SaveService
             if (string.IsNullOrWhiteSpace(s)) continue;
             if (!seen.Add(s)) continue;
             temiz.Add(s);
-            if (temiz.Count >= NameListMax) break;
+            if (temiz.Count >= max) break;
         }
 
         if (temiz.Count == before) return 0;
@@ -579,6 +636,21 @@ public static class SaveService
             if (d.upgradeTiers == null) d.upgradeTiers = new List<int>();
             d.rpBackfillDone = 0;     // ilk fırsatta hesaplansın
             d.saveVersion = 7;
+            steps++;
+        }
+
+        // Sürüm 8: günlük bulmaca takvimi ve Katalizör Serisi (Faz 3 / 3.3).
+        // Eski kayıtta çözülen gün, seri ve numune kaydı yok. GERİYE DÖNÜK
+        // DOLDURMA YOK ve bu bilerek: bulmaca bu sürümden ÖNCE ekranlara
+        // bağlı değildi (yalnızca geliştirici paneli), yani hiçbir oyuncunun
+        // gerçek bir geçmişi yok; uydurmak seri rozetini sahte yapardı.
+        // Boş liste "henüz çözülmedi" ile aynı davranır.
+        if (d.saveVersion < 8)
+        {
+            if (d.dailySolvedDays == null) d.dailySolvedDays = new List<string>();
+            if (d.freezeUsedMonths == null) d.freezeUsedMonths = new List<string>();
+            if (d.streakLastDay == null) d.streakLastDay = "";
+            d.saveVersion = 8;
             steps++;
         }
 

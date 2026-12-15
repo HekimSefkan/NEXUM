@@ -1,9 +1,25 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 15 Aralık 2026 · **Dal:** `daily-screens` (Faz 3 / 3.2)
+**Tarih:** 15 Aralık 2026 · **Dal:** `daily-calendar` (Faz 3 / 3.3)
+
+> **FAZ 3 / 3.3 — SERİ, TAKVİM, DONMUŞ NUMUNE, HUB KARTI (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
+> Hub'a Günlük Bulmaca kartı AÇILDI (OYNA + TAKVİM, kendi tam genişlik satırı); üst şeritte
+> "Seri N" rozeti; profilde "SON 30 GÜN" ızgarası. Seri çekirdeği saf C# (`DailyStreak`),
+> saat tek kapıdan (`IDailyClock`), kayıt v8. Yalnızca bugünün bulmacası bugün çözülünce seri
+> ilerler; tek gün atlama ayda bir Donmuş Numune ile korunur; saat geri alınırsa seri ilerlemez.
+> Takvim paneli (yalnız MainMenu) beş durum + ay gezinmesi; epoch öncesi yalnızca bugünün ayı.
+> **Hata düzeltmesi:** hub'dan açılan panellerin ekrandaki geri butonu artık açan ekrana döner
+> (`GoBack`); Laboratuvarım hub girişi kökten ana menüye atıyordu. **Font:** Oxanium atlasına
+> `â î û Â Î Û` + sözlük karakter kapısı (FAIL). **Altyapı:** `UIBuilder.NoteUpdate` — görünürlük
+> bayrağı çevirmek artık "güncellendi" sayılıyor. Geliştirici paneli: sahte saat, seriyi sıfırla,
+> Numune yenile. **Ödül/RP YOK** (3.4). **Ölçüm:** tam PlayMode süiti (grafikli) bkz. PR gövdesi,
+> doğrulayıcı OK 0 uyarı, kurucu taraması 0 sapma; negatif kontroller 4/4 düştü. Ayrıntı ve
+> verilen kararlar: `docs/DAILY_PUZZLE.md` §13. **Açık:** İngilizce `puzzle.*`/çoğu `hub.*`
+> Türkçe (Faz 6); hub satır yükseklikleri yeniden kesildi (cihazda bakılacak).
+> **Sonraki:** 3.4 ödül + RP arzı/harcama yerleri.
 
 > **FAZ 3 / 3.2 — BULMACA OYUN EKRANLARI (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
-> Hub kartı GİZLİ; ekranlara yalnızca geliştirici panelinden girilir (logoya 5 dokunuş →
+> (3.2 anında hub kartı gizliydi; 3.3'te açıldı.) Ekranlara geliştirici panelinden de girilir (logoya 5 dokunuş →
 > GÜNLÜK BULMACA). Izgara türleri (Hedefli sentez, Eksik tarif, Zincir) Game sahnesinde
 > **bulmaca modunda** (`PuzzleMode`; yeni sahne yok): sabit tahta, doğma/entropi/geri al/
 > ipucu kapalı, üst bant (tür, no/tarih, hamle "kullandığın / sınır"), Eksik tarifte

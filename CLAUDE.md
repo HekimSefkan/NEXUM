@@ -103,6 +103,13 @@ NEXUM stuff/         Ham kaynaklar, APK, PDF'ler (git'te ignore edilir, Unity d�
 | `Puzzle/PuzzleHud` · `Puzzle/PuzzleResultPanel` | Game'de üst bant (tür, no/tarih, hamle, eksik tarif satırı) ve sonuç kartı (TEKRAR DENE / ANA MENÜ) |
 | `Puzzle/PuzzlePanel` | MainMenu'de Formül bilmecesi + Kazayı bul paneli (yalnızca geliştirici panelinden açılır) |
 | `Editor/UIBuilder/PuzzleHudBuilder` · `PuzzlePanelBuilder` | Game'e üst bant + sonuç kartı; MainMenu'ye ızgarasız panel (kurucu sahneleri parametre alır) |
+| `Daily/DailyStreak` | Seri çekirdeği, SAF C#: ilerleme (yalnız bugünün bulmacası bugün), tek gün atlama + Donmuş Numune, ≥2 gün atlama = seri biter, saat geri alma koruması (`RollbackToleranceSeconds`); takvimi doldurur ama seriyi ilerletmez |
+| `Core/DailyClock` | Saat arayüzü (`IDailyClock`): yerel gün + UTC saniyesi TEK kapıdan; `SystemDailyClock` cihaz saatini okuyan TEK sınıf; `ShiftedDailyClock` (geliştirici paneli), `FixedDailyClock` (testler) |
+| `Core/DailyProgress` | Kayıt köprüsü: seri/takvim/Numune durumu (`StateOf`, `CurrentStreak`, `RecordSolved`, `Refresh`, `ConsumeFreezeNotice`); `Changed` olayı; çözülen günler `SaveData.dailySolvedDays`'tan okunur, ikinci kayıt yok |
+| `Puzzle/DailyLauncher` | Bir günün bulmacasını açar: ızgara türü → `PuzzleMode.Launch` (Game), ızgarasız → `PuzzlePanel` (MainMenu); hub OYNA ve takvim hücresi aynı yoldan |
+| `UI/CalendarModel` | Takvim aritmetiği, SAF: ay ızgarası (Pzt başlangıçlı 7×6), ay gezinme sınırları (alt: epoch ayı, üst: bugünün ayı) |
+| `UI/CalendarPanel` | Takvim paneli (yalnız MainMenu): beş gün durumu, ay gezinmesi, özet satırları; dokununca `DailyLauncher.Open`, kilitli günde neden yazar |
+| `Editor/UIBuilder/CalendarBuilder` | Takvim panelini kurar (yalnızca MainMenu; `Scenes` parametre) |
 
 ## Durum notu
 Projenin bugünkü hâli, tamamlananlar ve açık maddeler (teknik / kapsam dışı oyun mantığı / yayın) **`docs/STATUS.md`** içindedir. Yeni bir oturuma bu dosyayla başlanır; ara verilip dönüldüğünde önce orası okunur ve tur sonunda güncellenir.
@@ -587,6 +594,38 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
   3. **Izgarasız türler yalnızca MainMenu'de** (`PuzzlePanel`) ve bugün yalnızca
      geliştirici panelinden; hub kartı 3.3. Game'e eklenirse `PuzzlePanelBuilder.Scenes`'e yazılır.
   4. **Ödüller 3.4'te:** bu adım ekonomiye dokunmaz (`ResearchSources.DailyPuzzle` kapalı).
+- **Günlük seri, takvim, Donmuş Numune (3.3, UYGULANDI):** ayrıntı `docs/DAILY_PUZZLE.md` §13.
+  1. **Kayıt v8** (`saveVersion` 8): `dailySolvedDays`, `streakCurrent`, `streakLongest`,
+     `streakLastDay`, `freezeUsedMonths`, `latestUtcSeconds`, `freezeNoticePending`. Eski kayıtlara
+     geriye dönük doldurma YOK (gerçek geçmiş yoktu). Seri ve takvim TEK kayıttan okunur; "seri"
+     için ikinci bir sayaç yazılmaz.
+  2. **Bulmaca modu izolasyonunun istisnası:** bulmaca modu kayda hiçbir şey yazmaz (3.2) —
+     YALNIZ bu yedi günlük alan hariç (`PuzzleModeTests` izolasyon testi bu alanları maskeler ve
+     kalanın birebir aynı kaldığını ölçer). Yeni bir günlük alan eklenirse maskeye de yazılır.
+  3. **Seri kuralı:** yalnızca BUGÜNÜN bulmacası BUGÜN çözülünce ilerler; arşivden çözüm takvimi
+     doldurur, seriyi ilerletmez. Tek gün atlanıp o günün ayının Numune hakkı varsa Numune otomatik
+     devreye girer (`freezeNoticePending` → hub bilgisi bir kez); ≥2 gün atlama ya da hak yok =
+     seri 0, en uzun seri KALIR; seri yokken Numune YAKILMAZ.
+  4. **Saat arayüzü:** oyunun "şimdi"si yalnızca `DailyClock` üzerinden (yerel gün + UTC). Cihaz saatini
+     `SystemDailyClock` dışında kimse okumaz. Saat `MaxSeenUtc`'nin 1 saatten fazla gerisindeyse seri
+     ilerlemez, Numune kullanılmaz (takvim yine dolar). Gelecek gün oynanamaz ve kaydedilmez.
+  5. **Geri tuşu açan ekrana döner:** `MainMenuManager.GoBack()` + `openedFrom`; birden fazla yerden
+     açılan her panelin ekrandaki geri butonu `BackToMainMenu` değil `GoBack` çağırır. Tarama testi
+     (`BackNavigationTests`) her `Open*` girişini hem geri tuşuyla hem ekrandaki butonla ölçer; yeni
+     panel eklenirse kendiliğinden kapsanır.
+  6. **Hub satır bütçesi:** hepsi açıkken toplam ≤ 1920 (`MenuHubTests.GizliGirisBoslukBirakmiyor`).
+     Günlük kart KENDİ tam genişlik satırı (OYNA + TAKVİM iki 144 dokunma alanı + üç metin satırı yarım
+     karta sığmıyor); kartın kendisi düğme DEĞİL (iç içe dokunma alanları kesişirdi). Yükseklikler:
+     günlük 210, ikili 170, mod 160, bilgi 170, aralık 20, üst pay 50.
+  7. **UIBuilder `SetActive` değişikliği de "güncellendi" sayılır** (`UIBuilder.NoteUpdate`): aksi hâlde
+     başka değişiklik yoksa sahne kaydedilmiyor ve bayrak her koşuda yeniden çevriliyordu.
+  8. **Font kapısı:** sözlükteki (tr + en) her karakter üç Oxanium atlasında olmalı, yoksa
+     `NexumValidation` FAIL (`NexumFontGate.DenetleSozlukKarakterleri`). Şapkalı ünlüler
+     `â î û Â Î Û` atlasta (`NexumFontAtlas.BaseSet`).
+  9. **Geliştirici paneli (yalnız DEVELOPMENT_BUILD/Editor):** sahte saat (±1 gün/ay, gerçeğe dön),
+     seriyi sıfırla, Numune hakkını yenile. Sahte saat geri koruma kuralını DELMEZ.
+  Ölçüm: `DailyStreakTests` (24), `CalendarPanelTests`, `ProfileStreakTests`, `BackNavigationTests`,
+  `MenuHubTests` (günlük kart), `DevPanelTests`, `PuzzleModeTests` (izolasyon).
 - **Referans bot (`sim_core_loop.REFERANS_BOT`):** bütün ölçüm araçları
   **aynı** botu kullanır — bugünkü kurallar (melez doğma, duvara kadar
   kayma, entropi cezası) + **katalizörün BEDAVA Joker hakkı**; ücretli

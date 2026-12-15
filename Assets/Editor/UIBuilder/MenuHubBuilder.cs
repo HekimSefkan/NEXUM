@@ -50,16 +50,25 @@ public static class MenuHubBuilder
     private const string TrackPath = "Assets/Art/UI/progress_track_normal.png";
 
     // --- dikey ritim ------------------------------------------------------
-    // Hepsi açıkken toplam: 130+150+300+230+180+190+170+190 = 1540, 7 aralık
-    // x24 = 168, dolgu 2x60 = 120 -> 1828 < 1920. Kaydırma GEREKMEZ.
-    // Bugünkü bayraklarla mod satırı düşer: 1828-180-24 = 1624.
-    // (2.4: LabRow eklendi; ölçüm MenuHubTests.GizliGirisBoslukBirakmiyor.)
+    // Hepsi açıkken toplam: 130+150+300+210+170+160+170+170+190 = 1650, 8 aralık
+    // x20 = 160, dolgu 2x50 = 100 -> 1910 < 1920. Kaydırma GEREKMEZ.
+    // Bugünkü bayraklarla mod satırı düşer: 1910-160-20 = 1730.
+    // (2.4: LabRow eklendi; 3.3: günlük bulmaca KENDİ SATIRINA taşındı — iki
+    //  düğmeli (OYNA + TAKVİM) kart yarım genişliğe sığmıyor; bütçe için
+    //  ikili/mod/bilgi satırları, aralık ve dolgu kısıldı. Ölçüm:
+    //  MenuHubTests.GizliGirisBoslukBirakmiyor.)
     private const float LogoH = 130f;
     private const float ProfileH = 150f;
     private const float HeroH = 300f;
-    private const float DualH = 230f;
-    private const float ModeH = 180f;
-    private const float InfoH = 190f;
+
+    /// <summary>
+    /// Günlük bulmaca kartı (3.3). 210: iç yükseklik 154 (kenarlık 2x28);
+    /// başlık/tür/durum satırları 56+42+42 ve 96 birimlik düğmeler sığıyor.
+    /// </summary>
+    private const float DailyH = 210f;
+    private const float DualH = 170f;
+    private const float ModeH = 160f;
+    private const float InfoH = 170f;
 
     /// <summary>
     /// Laboratuvarım satırı. 170: etiket (56 @ +26) ve durum (42 @ -32)
@@ -69,9 +78,9 @@ public static class MenuHubBuilder
     private const float LabH = 170f;
 
     private const float IconsH = 190f;
-    private const float RowSpacing = 24f;
+    private const float RowSpacing = 20f;
     private const float SidePad = 40f;
-    private const float TopPad = 60f;
+    private const float TopPad = 50f;
 
     private static readonly Vector2 IconSize = new Vector2(132f, 132f);
 
@@ -199,7 +208,7 @@ public static class MenuHubBuilder
 
         GameObject streak = b.Ensure(RootPath + "/ProfileStrip", "StreakBadge");
         b.SetFixed(streak, new Vector2(1f, 0.5f), new Vector2(200f, 72f), new Vector2(-116f, -36f));
-        Gizle(b, streak);
+        Gorunurluk(b, streak, HubFeatures.Streak);
         b.EnsureComponent<Image>(streak, i =>
         {
             i.sprite = LoadSprite(StripFramePath);
@@ -208,7 +217,7 @@ public static class MenuHubBuilder
             i.color = Color.white;
             i.raycastTarget = false;
         });
-        Metin(b, theme, streak, "StreakText", new Vector2(180f, 44f), Vector2.zero,
+        GameObject streakText = Metin(b, theme, streak, "StreakText", new Vector2(180f, 44f), Vector2.zero,
               theme.typography.label, theme.palette.warning, TextAlignmentOptions.Center);
 
         // --- 3) kahraman kart: mevcut OYNA eylemi
@@ -251,17 +260,100 @@ public static class MenuHubBuilder
             Gorunurluk(b, heroStars, HubFeatures.Stars);
         }
 
-        // --- 4) ikili kart
+        // --- 4) ikili kart: artık TEK kart (Bölüm Seçimi, tam genişlik)
         GameObject dual = Satir(b, theme, "DualRow", DualH, null);
         Yatay(b, dual, 24f);
-
-        GameObject daily = Kart(b, theme, dual, "DailyPuzzleCard", CodeStrings.MenuDailyPuzzle, null);
-        // Satır 920 geniş, iki kart + 24 aralık -> 448x230
-        Gizle(b, daily, new Vector2(448f, 230f));
 
         GameObject levelCard = Kart(b, theme, dual, "LevelSelectCard",
                                     CodeStrings.MenuLevelSelect, CodeStrings.HubLevelStatus);
         GameObject levelStatus = b.FindObject(Yol(dual) + "/LevelSelectCard/StatusText");
+
+        // --- 4b) GÜNLÜK BULMACA KARTI (3.3): kendi satırı, TAM GENİŞLİK
+        //
+        // Kart iki düğme (OYNA, TAKVİM) taşıyor ve yarım genişlikteki yuvaya
+        // (448x230) sığmıyor: iki 144'lük dokunma alanı + üç metin satırı
+        // için en az ~1000 birim gerek. Eski gizli kart (DualRow altında)
+        // DEVRALINIR ve kendi satırına taşınır (fileID korunur); düğmeli
+        // kart olduğu için kartın KENDİSİ düğme DEĞİL (iç içe iki düğmenin
+        // dokunma alanları kesişirdi, TouchTargetTests).
+        GameObject daily = Devral(b, "DailyPuzzleCard");
+        GameObject dailyType = null, dailyStatus = null, dailyStreak = null, dailyNotice = null;
+        GameObject dailyPlay = null, dailyCalendar = null;
+        if (daily != null)
+        {
+            Tasi(daily, root);
+
+            // Yeni yol kayıtta yok: taşınan kart yeni yolunda devralınır
+            // (eski yol kaydı kalır, zararsız).
+            GameObject tasinan = b.Ensure(RootPath, "DailyPuzzleCard", adopt: true);
+            if (tasinan != null) daily = tasinan;
+
+            Yukseklik(b, daily, DailyH);
+
+            // Kart artık düğme DEĞİL. Eski düğme kartına NexumTouchTargets'ın
+            // eklediği TouchArea kaldı: kartın tamamını kaplıyor ve çocuk
+            // düğmelerin dokunma alanıyla kesişiyordu (MenuHubFitTests).
+            if (daily.transform.Find("TouchArea") != null)
+            {
+                b.Ensure(Yol(daily), "TouchArea", adopt: true);
+                b.Remove(Yol(daily), "TouchArea");
+            }
+
+            b.RemoveComponent<Button>(daily);
+            // TEK yapılandırma: Cerceve (raycast açık) + ardından kapatma iki ayrı
+            // "güncellendi" raporluyordu (kök neden; kontrol gevşetilmedi).
+            b.EnsureComponent<Image>(daily, i =>
+            {
+                i.sprite = LoadSprite(CardFramePath);
+                i.type = Image.Type.Sliced;
+                i.fillCenter = true;
+                i.color = Color.white;
+                i.preserveAspect = false;
+                i.raycastTarget = false;   // kart düğme değil; düğmeler çocukta
+            });
+
+            // Kartın içinde: üst satırda başlık + seri, altta tür/durum ve düğmeler.
+            GameObject dailyLabel = DevralCocuk(b, daily, "Label");
+            if (dailyLabel != null)
+            {
+                b.SetFixed(dailyLabel, UITokens.Center, new Vector2(520f, 56f), new Vector2(-212f, 49f));
+                Yazi(b, theme, dailyLabel, theme.typography.subtitle, theme.palette.textPrimary,
+                     TextAlignmentOptions.Left);
+                Yerellestir(b, dailyLabel, CodeStrings.MenuDailyPuzzle);
+            }
+
+            dailyStreak = Metin(b, theme, daily, "StreakText", new Vector2(400f, 42f),
+                                new Vector2(272f, 49f), theme.typography.label,
+                                theme.palette.warning, TextAlignmentOptions.Right);
+            dailyType = Metin(b, theme, daily, "TypeText", new Vector2(440f, 42f),
+                              new Vector2(-252f, -6f), theme.typography.label,
+                              theme.palette.primaryBright, TextAlignmentOptions.Left);
+            dailyStatus = Metin(b, theme, daily, "StatusText", new Vector2(440f, 42f),
+                                new Vector2(-252f, -50f), theme.typography.label,
+                                theme.palette.textPrimary, TextAlignmentOptions.Left);
+
+            // Numune bilgisi tür+durum satırlarının YERİNE (iki satırlık kutu)
+            dailyNotice = Metin(b, theme, daily, "NoticeText", new Vector2(440f, 92f),
+                                new Vector2(-252f, -28f), theme.typography.label,
+                                theme.palette.success, TextAlignmentOptions.Left);
+            Gizle(b, dailyNotice);
+
+            dailyPlay = Dugme(b, theme, daily, "DailyPlayButton", new Vector2(106f, -28f),
+                              CodeStrings.DailyPlay, MenuRoleBuilder.PrimaryPath);
+            dailyCalendar = Dugme(b, theme, daily, "DailyCalendarButton", new Vector2(358f, -28f),
+                                  CodeStrings.DailyCalendar, MenuRoleBuilder.SecondaryPath);
+
+            // SIRA: kahraman kart · günlük bulmaca · ikili kart. b.Ensure/Tasi
+            // objeyi sona koyar; satır elle yerleştirilir (ikinci koşuda doğru).
+            if (dual != null)
+            {
+                int dualIndex = dual.transform.GetSiblingIndex();
+                int hedef = daily.transform.GetSiblingIndex() < dualIndex ? dualIndex - 1 : dualIndex;
+                if (daily.transform.GetSiblingIndex() != hedef) daily.transform.SetSiblingIndex(hedef);
+            }
+
+            Gorunurluk(b, daily, HubFeatures.DailyPuzzle);
+        }
 
         // --- 5) mod satırı (Faz 5, üçü de gizli)
         GameObject modes = Satir(b, theme, "ModeRow", ModeH, null);
@@ -271,15 +363,15 @@ public static class MenuHubBuilder
         // ("KAYNAMA NOKTASI" tek satırda kartı 380'de taşırıyordu).
         // 40 puntoda "HAFTANIN DENEYİ" iki satırda %146 dolduruyordu
         // (ölçüldü). Mod kartlarının etiketi 30 punto, kutu 250x120.
-        Vector2 modEtiket = new Vector2(250f, 120f);
+        Vector2 modEtiket = new Vector2(250f, 100f);   // 3.3: satır 160 (iç yükseklik 104)
         GameObject boiling = Kart(b, theme, modes, "BoilingPointCard",
                                   CodeStrings.MenuBoilingPoint, null, modEtiket, true);
         GameObject endless = Kart(b, theme, modes, "EndlessLabCard",
                                   CodeStrings.MenuEndlessLab, null, modEtiket, true);
         GameObject weekly = Kart(b, theme, modes, "WeeklyExperimentCard",
                                  CodeStrings.MenuWeeklyExperiment, null, modEtiket, true);
-        // Üç kart + iki 20 aralık -> 293x180
-        Vector2 modOlcu = new Vector2(293f, 180f);
+        // Üç kart + iki 20 aralık -> 293x160
+        Vector2 modOlcu = new Vector2(293f, 160f);
         Gizle(b, boiling, modOlcu); Gizle(b, endless, modOlcu); Gizle(b, weekly, modOlcu);
         Gizle(b, modes);
 
@@ -389,6 +481,7 @@ public static class MenuHubBuilder
             h.rankText = Tmp(rankText);
             h.xpFill = xpFill != null ? xpFill.GetComponent<Image>() : null;
             h.streakBadge = streak;
+            h.streakBadgeText = Tmp(streakText);
             h.researchPointsText = Tmp(researchChip);
             h.heroLabel = heroLabel != null ? heroLabel.GetComponent<LocalizedText>() : null;
             h.heroStatusText = Tmp(heroStatus);
@@ -399,6 +492,10 @@ public static class MenuHubBuilder
             h.levelSelectCard = levelCard;
             h.levelSelectStatusText = Tmp(levelStatus);
             h.dailyPuzzleCard = daily;
+            h.dailyTypeText = Tmp(dailyType);
+            h.dailyStatusText = Tmp(dailyStatus);
+            h.dailyStreakText = Tmp(dailyStreak);
+            h.dailyNoticeText = Tmp(dailyNotice);
             h.modeRow = modes;
             h.boilingPointCard = boiling;
             h.endlessLabCard = endless;
@@ -457,6 +554,16 @@ public static class MenuHubBuilder
             // "paneli aç" bir sahne yüklemesi DEĞİL (CLAUDE.md panel erişimi).
             Button labButton = lab != null ? lab.GetComponent<Button>() : null;
             if (menu != null && labButton != null) Bagla(labButton, menu, menu.OpenMyLab);
+
+            // GÜNLÜK BULMACA: OYNA bugünün bulmacasını açar; TAKVİM paneli AÇAR
+            // (CalendarBuilder kurar, sahne YÜKLENMEZ). TAKVİM doğrudan
+            // MainMenuManager'a bağlı: açan ekran hub, geri tuşu ona döner
+            // (BackNavigationTests her giriş noktasını bu bağdan tarar).
+            Button dailyPlayButton = dailyPlay != null ? dailyPlay.GetComponent<Button>() : null;
+            if (hub != null && dailyPlayButton != null) Bagla(dailyPlayButton, hub, hub.PlayDaily);
+
+            Button dailyCalendarButton = dailyCalendar != null ? dailyCalendar.GetComponent<Button>() : null;
+            if (menu != null && dailyCalendarButton != null) Bagla(dailyCalendarButton, menu, menu.OpenCalendar);
 
             Button soundButton = sound != null ? sound.GetComponent<Button>() : null;
             if (hub != null && soundButton != null) Bagla(soundButton, hub, hub.ToggleMute);
@@ -529,6 +636,52 @@ public static class MenuHubBuilder
         }
 
         return card;
+    }
+
+    /// <summary>
+    /// Kart içindeki metin düğmesi (OYNA / TAKVİM): kit çerçevesi, ortalı
+    /// etiket, altında 144'lük saydam dokunma alanı (grafik BÜYÜTÜLMEZ).
+    /// </summary>
+    private static readonly Vector2 DugmeBoyutu = new Vector2(228f, 96f);
+
+    private static GameObject Dugme(UIBuilder b, NexumTheme theme, GameObject card, string ad,
+                                    Vector2 pos, string locKey, string cerceve)
+    {
+        GameObject btn = b.Ensure(Yol(card), ad);
+        if (btn == null) return null;
+
+        b.SetFixed(btn, UITokens.Center, DugmeBoyutu, pos);
+        b.EnsureComponent<Image>(btn, i =>
+        {
+            i.sprite = LoadSprite(cerceve);
+            i.type = Image.Type.Sliced;
+            i.fillCenter = true;
+            i.color = Color.white;
+            i.preserveAspect = false;
+            i.raycastTarget = true;
+        });
+        b.EnsureComponent<Button>(btn, button => button.transition = Selectable.Transition.ColorTint);
+        LayoutDisi(b, btn);
+
+        GameObject label = b.Ensure(Yol(btn), "Label");
+        b.SetFixed(label, UITokens.Center, new Vector2(DugmeBoyutu.x - 24f, 56f), Vector2.zero);
+        Yazi(b, theme, label, theme.typography.label, theme.palette.textPrimary,
+             TextAlignmentOptions.Center);
+        Yerellestir(b, label, locKey);
+
+        GameObject touch = b.Ensure(Yol(btn), "TouchArea");
+        b.SetFixed(touch, UITokens.Center,
+                   new Vector2(Mathf.Max(DugmeBoyutu.x, UITokens.TouchMin),
+                               Mathf.Max(DugmeBoyutu.y, UITokens.TouchMin)),
+                   Vector2.zero);
+        b.EnsureComponent<Image>(touch, i =>
+        {
+            i.sprite = null;
+            i.color = new Color(1f, 1f, 1f, 0f);
+            i.raycastTarget = true;
+        });
+        if (touch != null && touch.transform.GetSiblingIndex() != 0) touch.transform.SetSiblingIndex(0);
+        return btn;
     }
 
     /// <summary>İkon şeridindeki dairesel buton + altında etiket.</summary>
@@ -715,7 +868,11 @@ public static class MenuHubBuilder
             if (rt != null && rt.sizeDelta != etkinOlcu) rt.sizeDelta = etkinOlcu;
         }
 
-        if (go.activeSelf != gorunur) go.SetActive(gorunur);
+        if (go.activeSelf != gorunur)
+        {
+            b.NoteUpdate(Yol(go) + " :: aktif=" + gorunur);
+            if (!b.IsDryRun) go.SetActive(gorunur);
+        }
     }
 
     private static void Cerceve(UIBuilder b, GameObject go, string path)

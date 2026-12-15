@@ -22,11 +22,12 @@ using UnityEngine.UI;
 ///
 /// <b>Yanlış cevap:</b> sınırsız tekrar, ceza yok, KAYDA yazılmaz. Doğru cevap
 /// ölçülü bir sonuç kartı açar (parlama yok, tek seferlik ölçek tween'i).
-/// <b>Bu panel kayda HİÇBİR ŞEY yazar</b> (XP, RP, rozet, seri yok); ödüller 3.4.
+/// <b>Bu panel kayda YALNIZCA günlük alanları yazar</b> (3.3: çözülen gün + seri,
+/// <c>DailyProgress</c>); XP, RP, rozet yok, ödüller 3.4.
 ///
-/// <b>Panel erişimi (CLAUDE.md):</b> bugün yalnızca MainMenu'ye kurulu ve oraya
-/// yalnızca geliştirici panelinden (<c>DevPanel</c>) açılır; hub kartı 3.3'te
-/// açılacak. Oyun sahnesinden açma yolu yoktur ve bu bilerek: ızgarasız türlerin
+/// <b>Panel erişimi (CLAUDE.md):</b> yalnızca MainMenu'ye kurulu; oraya hub kartının
+/// OYNA düğmesinden, takvim gününden (<c>DailyLauncher</c>) ve geliştirici panelinden
+/// açılır. Oyun sahnesinden açma yolu yoktur ve bu bilerek: ızgarasız türlerin
 /// oyun sahnesiyle işi yok. Oyun içinden girişi eklenirse Game sahnesine de kurulur.
 /// </summary>
 public class PuzzlePanel : MonoBehaviour
@@ -177,6 +178,7 @@ public class PuzzlePanel : MonoBehaviour
         if (index == CorrectIndex)
         {
             Solved = true;
+            DailyProgress.RecordSolved(Puzzle.Date);   // yalnızca günlük alanlar (3.3)
             ShowResult();
             return;
         }
