@@ -93,6 +93,14 @@ namespace Nexum.Core
             UIManager ui = UIManager.Instance;
             if (ui == null) return false;
 
+            // 0) Bulmaca sonuç kartı (3.2): açıkken geri tuşu ana menüye döner
+            PuzzleResultPanel puzzleResult = PuzzleResultPanel.Instance;
+            if (puzzleResult != null && puzzleResult.IsOpen)
+            {
+                puzzleResult.Exit();
+                return true;
+            }
+
             // 1) Quiz: hak zaten tüketildi, geri basınca oyun sonu ekranına dönülür
             if (IsOpen(ui.quizPanel))
             {
@@ -162,6 +170,14 @@ namespace Nexum.Core
 
             // Panel geçişi sürerken basışı yok say (tween yarıda kalmasın)
             if (menu.IsSwitching) return true;
+
+            // Izgarasız bulmaca paneli (3.2) HER ŞEYİN ÜSTÜNDE açılır: önce o kapanır
+            PuzzlePanel puzzlePanel = PuzzlePanel.Instance;
+            if (puzzlePanel != null && puzzlePanel.IsOpen)
+            {
+                puzzlePanel.Close();
+                return true;
+            }
 
             // İç içe paneller: önce en üstteki kapanır
             MentorPicker picker = Object.FindObjectOfType<MentorPicker>(true);

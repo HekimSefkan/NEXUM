@@ -711,6 +711,90 @@
             "value": "{0} / {1} XP"
         },
         {
+            "key": "puzzle.accident_answer",
+            "value": "Doğrusu: {0}"
+        },
+        {
+            "key": "puzzle.accident_missing",
+            "value": "{0} elementi girdilerde yok; yoktan var olmaz."
+        },
+        {
+            "key": "puzzle.accident_prompt",
+            "value": "Deney kaydındaki bir satır kimyasal olarak yanlış. Hangisi?"
+        },
+        {
+            "key": "puzzle.attempts_label",
+            "value": "DENEME"
+        },
+        {
+            "key": "puzzle.close",
+            "value": "KAPAT"
+        },
+        {
+            "key": "puzzle.formula_answer",
+            "value": "Doğru: {0}"
+        },
+        {
+            "key": "puzzle.formula_clue",
+            "value": "Atom sayıları: {0}"
+        },
+        {
+            "key": "puzzle.formula_prompt",
+            "value": "Hangi bileşik?"
+        },
+        {
+            "key": "puzzle.hidden_recipe",
+            "value": "Eksik tarif: {0}"
+        },
+        {
+            "key": "puzzle.moves_label",
+            "value": "HAMLE"
+        },
+        {
+            "key": "puzzle.number_date",
+            "value": "No {0}  {1}"
+        },
+        {
+            "key": "puzzle.out_of_moves_title",
+            "value": "HAMLE BİTTİ"
+        },
+        {
+            "key": "puzzle.retry",
+            "value": "TEKRAR DENE"
+        },
+        {
+            "key": "puzzle.solved_title",
+            "value": "ÇÖZÜLDÜ"
+        },
+        {
+            "key": "puzzle.stuck_title",
+            "value": "TAHTA KİLİTLENDİ"
+        },
+        {
+            "key": "puzzle.type.accident",
+            "value": "Kazayı bul"
+        },
+        {
+            "key": "puzzle.type.chain",
+            "value": "Zincir"
+        },
+        {
+            "key": "puzzle.type.formula",
+            "value": "Formül bilmecesi"
+        },
+        {
+            "key": "puzzle.type.missing",
+            "value": "Eksik tarif"
+        },
+        {
+            "key": "puzzle.type.target",
+            "value": "Hedefli sentez"
+        },
+        {
+            "key": "puzzle.wrong",
+            "value": "Olmadı, tekrar dene"
+        },
+        {
             "key": "quiz.continue_hint",
             "value": "Devam etmek için ekrana dokun"
         },
@@ -1180,6 +1264,27 @@
         "profile.streak_empty",
         "profile.streak_title",
         "profile.xp_progress",
+        "puzzle.accident_answer",
+        "puzzle.accident_missing",
+        "puzzle.accident_prompt",
+        "puzzle.attempts_label",
+        "puzzle.close",
+        "puzzle.formula_answer",
+        "puzzle.formula_clue",
+        "puzzle.formula_prompt",
+        "puzzle.hidden_recipe",
+        "puzzle.moves_label",
+        "puzzle.number_date",
+        "puzzle.out_of_moves_title",
+        "puzzle.retry",
+        "puzzle.solved_title",
+        "puzzle.stuck_title",
+        "puzzle.type.accident",
+        "puzzle.type.chain",
+        "puzzle.type.formula",
+        "puzzle.type.missing",
+        "puzzle.type.target",
+        "puzzle.wrong",
         "quiz.continue_hint",
         "quiz.correct",
         "quiz.correct_explained",

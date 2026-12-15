@@ -153,24 +153,88 @@ public class GridManager : MonoBehaviour
         }
         
         currentGameMode = SaveService.Data.gameMode;
+        // Bulmaca modu (3.2): oyun modu ayardan bağımsız Normal; serbest modda
+        // kazanma yok, sınavda puan x2 olurdu.
+        if (PuzzleMode.Active) currentGameMode = 0;
         int startCount = StartingTileCount();
 
         // Taban değerler UpgradeTable'dan (2.6): sahnedeki serileştirilmiş sayı bunu ezmez.
         baseHintCost = UpgradeService.HintBaseCost(currentGameMode);
         maxHints = UpgradeTable.MaxHints;
-        currentUndoLimit = UpgradeService.UndoLimit(LevelManager.Instance.currentLevelIndex);
+        currentUndoLimit = PuzzleMode.Active ? 0 : UpgradeService.UndoLimit(LevelManager.Instance.currentLevelIndex);
         usedUndos = 0;
         historyStack.Clear(); 
         usedHints = 0; 
 
-        for (int i = 0; i < startCount; i++)
+        if (PuzzleMode.Active)
         {
-            SpawnTile();
+            PlacePuzzleBoard();
+        }
+        else
+        {
+            for (int i = 0; i < startCount; i++)
+            {
+                SpawnTile();
+            }
         }
 
         catalystCharge = 0;
         freeJokerCharges = 0;
         if (UIManager.Instance != null) UIManager.Instance.UpdateCatalystMeter(0, 0);
+    }
+
+    /// <summary>
+    /// Bulmaca modu: tahta üreteçten gelen SABİT tahtadır, rastgele taş doğmaz.
+    /// Taşlar hücrelere belirir (spawn animasyonuyla aynı süre, parlama yok).
+    /// </summary>
+    private void PlacePuzzleBoard()
+    {
+        PuzzleMode.BeginPlay();
+
+        string[] board = PuzzleMode.Puzzle.Board;
+        for (int i = 0; i < 16 && i < cells.Count && i < board.Length; i++)
+        {
+            if (string.IsNullOrEmpty(board[i])) continue;
+
+            GameObject prefab = FindPrefabByName(board[i]);
+            if (prefab == null)
+            {
+                Debug.LogError("NEXUM_PUZZLE: tahtadaki taşın prefab'ı yok -> " + board[i]);
+                continue;
+            }
+
+            GameObject tile = Instantiate(prefab, cells[i]);
+            tile.transform.localScale = Vector3.zero;
+            tile.transform.DOScale(Vector3.one, SpawnDelay).SetEase(Ease.OutBack);
+        }
+    }
+
+    private System.Collections.IEnumerator PuzzleLockCheckNextFrame()
+    {
+        yield return null;
+        if (PuzzleMode.Active && PuzzleMode.Current == PuzzleMode.State.Playing)
+        {
+            PuzzleMode.Evaluate(PuzzleBoardLocked());
+        }
+    }
+
+    /// <summary>
+    /// Bulmaca modu: tahta kilitli mi (dolu ve hiçbir komşu çifti birleşmiyor)?
+    /// CheckGameOver ile AYNI ölçüt; yalnızca oyun sonu ekranını açmaz.
+    /// </summary>
+    public bool PuzzleBoardLocked()
+    {
+        foreach (Transform cell in cells) if (cell.childCount == 0) return false;
+
+        for (int i = 0; i < 16; i++)
+        {
+            Transform currentTile = cells[i].GetChild(0);
+            if ((i + 1) % 4 != 0 && cells[i + 1].childCount > 0
+                && mergeDictionary.ContainsKey(GetMergeKey(currentTile.name, cells[i + 1].GetChild(0).name))) return false;
+            if (i + 4 < 16 && cells[i + 4].childCount > 0
+                && mergeDictionary.ContainsKey(GetMergeKey(currentTile.name, cells[i + 4].GetChild(0).name))) return false;
+        }
+        return true;
     }
 
     private void BuildDictionary()
@@ -556,26 +620,33 @@ public class GridManager : MonoBehaviour
                         ReactionEquationDisplay.Instance.Show(recipe, cells[targetIndex].position);
                     }
 
-                    // Tarif defteri: bu birleşme ilk kezse keşfedilmiş sayılır
-                    string recipeKey = RecipeCatalog.MakeKey(recipe.element1.name, recipe.element2.name);
-                    if (RecipeBook.Discover(recipeKey))
+                    // Tarif defteri: bu birleşme ilk kezse keşfedilmiş sayılır.
+                    // Bulmaca modunda kayda HİÇBİR şey yazılmaz (3.2).
+                    if (!PuzzleMode.Active)
                     {
-                        LevelRun.NoteDiscovery(recipeKey);
+                        string recipeKey = RecipeCatalog.MakeKey(recipe.element1.name, recipe.element2.name);
+                        if (RecipeBook.Discover(recipeKey))
+                        {
+                            LevelRun.NoteDiscovery(recipeKey);
 
-                        // XP: keşif KESİNLEŞMİŞ bir olaydır (discoveredRecipes
-                        // geri alınmıyor), bu yüzden burada hemen ödenir ve
-                        // geri alma onu geri yazmaz.
-                        ProgressionService.AwardRecipeDiscovery(recipeKey);
-                        UIManager.Instance.ShowSystemMessage(Loc.Get(CodeStrings.RecipeDiscovered), 1.6f);
+                            // XP: keşif KESİNLEŞMİŞ bir olaydır (discoveredRecipes
+                            // geri alınmıyor), bu yüzden burada hemen ödenir ve
+                            // geri alma onu geri yazmaz.
+                            ProgressionService.AwardRecipeDiscovery(recipeKey);
+                            UIManager.Instance.ShowSystemMessage(Loc.Get(CodeStrings.RecipeDiscovered), 1.6f);
 
-                        // Keşif, birleşmenin üstüne yazılır (aynı süre).
-                        if (mergedVisual != null) mergedVisual.PlayDiscovered(MergePopDuration);
+                            // Keşif, birleşmenin üstüne yazılır (aynı süre).
+                            if (mergedVisual != null) mergedVisual.PlayDiscovered(MergePopDuration);
+                        }
                     }
 
                     actionHappened = true;
                     currentCombo++;
-                    SaveService.Data.totalSynthesis++;
-                    SaveService.MarkDirty();
+                    if (!PuzzleMode.Active)
+                    {
+                        SaveService.Data.totalSynthesis++;
+                        SaveService.MarkDirty();
+                    }
                     lastMergePosition = cells[targetIndex].position;
                     passMovedSomething = true;
                 }
@@ -609,13 +680,18 @@ public class GridManager : MonoBehaviour
                 Destroy(fx, 1.5f); 
             }
 
-            RequestSpawn(direction);
-            movesSinceSpawn = 0;
-            AddCatalystCharge(currentCombo);
+            // Bulmaca modunda doğma ve katalizör şarjı yok (sabit tahta).
+            if (!PuzzleMode.Active)
+            {
+                RequestSpawn(direction);
+                movesSinceSpawn = 0;
+                AddCatalystCharge(currentCombo);
+            }
             
             if (currentCombo > 0)
             {
-                UIManager.Instance.ShowComboText(currentCombo, lastMergePosition);
+                // Bulmaca modunda kombo yazısı yok: üst bant o şeridi kullanıyor (3.2).
+                if (!PuzzleMode.Active) UIManager.Instance.ShowComboText(currentCombo, lastMergePosition);
                 
                 if (currentCombo >= 2) 
                 {
@@ -646,11 +722,14 @@ public class GridManager : MonoBehaviour
             // Melez spawn: birleşme olmasa da her 2 hamlede bir yeni taş gelir.
             // Her modda geçerlidir; tahtanın hiç dolmadan sonsuza kadar
             // kaydırılabilmesini engeller.
-            movesSinceSpawn++;
-            if (movesSinceSpawn >= MergelessMovesPerSpawn)
+            if (!PuzzleMode.Active)
             {
-                RequestSpawn(direction);
-                movesSinceSpawn = 0;
+                movesSinceSpawn++;
+                if (movesSinceSpawn >= MergelessMovesPerSpawn)
+                {
+                    RequestSpawn(direction);
+                    movesSinceSpawn = 0;
+                }
             }
 
             // Entropi ceza taşı kaldırıldı: melez spawn kuralı zaten birleşmesiz
@@ -667,8 +746,19 @@ public class GridManager : MonoBehaviour
         // Hamle sayacı anlık görüntüyle AYNI koşula bağlı: tahtayı
         // değiştirmeyen kaydırma ne yığına girer ne sayılır.
         if (actionHappened || moveHappened) LevelRun.CountMove();
+        if (PuzzleMode.Active && (actionHappened || moveHappened)) PuzzleMode.NoteMove();
 
-        if (pendingSpawns > 0)
+        if (PuzzleMode.Active)
+        {
+            // Sabit tahta: yeni taş doğmaz; hamle sınırı dolduysa ya da tahta
+            // kilitlendiyse bulmaca başarısız (çözüldüyse hiçbir şey yapılmaz).
+            PuzzleMode.Evaluate(false);
+
+            // Kilit ölçütü tahtayı OKUR: yok edilen taşlar kare sonuna kadar
+            // hücrede durduğu için bir kare sonra bakılır.
+            if (PuzzleMode.Current == PuzzleMode.State.Playing) StartCoroutine(PuzzleLockCheckNextFrame());
+        }
+        else if (pendingSpawns > 0)
         {
             // Yeni taş, kayma ve birleşme animasyonları bittikten sonra doğar.
             // Oyun sonu kontrolü de o zaman yapılır (yeni taş tahtayı doldurabilir).
@@ -786,6 +876,12 @@ public class GridManager : MonoBehaviour
         if (isWin)
         {
             hasWon = true;
+            if (PuzzleMode.Active)
+            {
+                // Bulmaca çözüldü: bölüm ödülleri, XP, yıldız, açılan bölüm YOK.
+                PuzzleMode.NoteSolved();
+                return;
+            }
             // Toplam skor (TotalScore) 2.6'da kaldırıldı: yazıldığı hâlde hiçbir
             // ekranda gösterilmiyor, hiçbir şey harcamıyordu. Kalıcı para birimi
             // artık Araştırma Puanı (ShowWinScreen -> ProgressionService).
@@ -820,6 +916,8 @@ public class GridManager : MonoBehaviour
 
     public void ExecuteUndo()
     {
+        if (PuzzleMode.Active) return;   // bulmaca modunda geri alma yok (3.2)
+
         GameManager gm = FindObjectOfType<GameManager>();
 
         if (historyStack.Count == 0)
@@ -897,6 +995,8 @@ public class GridManager : MonoBehaviour
 
     public void RequestHint()
     {
+        if (PuzzleMode.Active) return;   // bulmaca modunda ipucu yok (3.2)
+
         if (currentGameMode == 1)
         {
             UIManager.Instance.ShowHintMessage(Loc.Get(CodeStrings.HintExamMode));

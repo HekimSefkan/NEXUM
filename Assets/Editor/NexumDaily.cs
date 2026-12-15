@@ -83,6 +83,7 @@ public static class NexumDaily
         int cozulemeyen = 0, dogrulamaHatasi = 0, maxDeneme = 0;
         long maxMs = 0, toplamMs = 0;
         long dugum = 0;
+        int enUzunKayit = 0, enUzunIpucu = 0;
         HashSet<string> icerik = new HashSet<string>();
 
         for (int i = 0; i < ReportDays; i++)
@@ -105,6 +106,8 @@ public static class NexumDaily
             dugum += r.Nodes;
 
             DailyPuzzle p = r.Puzzle;
+            enUzunKayit = Math.Max(enUzunKayit, p.Log.Count);
+            enUzunIpucu = Math.Max(enUzunIpucu, p.Clue.Count);
             tur[(int)p.Type]++;
             zorluk[p.Difficulty]++;
             sZorluk[p.Difficulty].Add(p.ShortestSolution);
@@ -123,6 +126,8 @@ public static class NexumDaily
                   $"doğrulama_hatası={dogrulamaHatasi} benzersiz_içerik={icerik.Count}");
         Debug.Log($"{Tag}_REPORT: süre toplam={toplamMs}ms gün_başı_ort={(toplamMs / (double)ReportDays):F2}ms " +
                   $"en_kötü={maxMs}ms en_çok_tohum={maxDeneme} düğüm={dugum}");
+        // 3.2: ızgarasız panelin yuva sayısı bu iki değerden kurulur
+        Debug.Log($"{Tag}_REPORT: en_uzun_kaza_kaydı={enUzunKayit} en_uzun_formül_ipucu={enUzunIpucu}");
         string[] turAd = Enum.GetNames(typeof(DailyPuzzleType));
         for (int t = 0; t < tur.Length; t++)
         {

@@ -1,6 +1,20 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 15 Aralık 2026 · **Dal:** `daily-core` (Faz 3 / 3.1)
+**Tarih:** 15 Aralık 2026 · **Dal:** `daily-screens` (Faz 3 / 3.2)
+
+> **FAZ 3 / 3.2 — BULMACA OYUN EKRANLARI (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
+> Hub kartı GİZLİ; ekranlara yalnızca geliştirici panelinden girilir (logoya 5 dokunuş →
+> GÜNLÜK BULMACA). Izgara türleri (Hedefli sentez, Eksik tarif, Zincir) Game sahnesinde
+> **bulmaca modunda** (`PuzzleMode`; yeni sahne yok): sabit tahta, doğma/entropi/geri al/
+> ipucu kapalı, üst bant (tür, no/tarih, hamle "kullandığın / sınır"), Eksik tarifte
+> "? + ? → ?" satırı, çözülünce ölçülü kutlama + sonuç kartı, başarısızlıkta sınırsız
+> TEKRAR DENE. Izgarasız türler (Formül bilmecesi, Kazayı bul) MainMenu'de `PuzzlePanel`.
+> **Bulmaca modu kayda HİÇBİR ŞEY yazmaz** (ödüller 3.4). **Ölçüm:** tam PlayMode süiti
+> (grafikli) 394/394 (385 + 9 yeni), doğrulayıcı OK 0 uyarı, kurucu taraması 21 kurucu 0
+> sapma; negatif kontroller 4/4 düştü (keşif+`totalSynthesis` koruması, melez doğma
+> koruması, kazandıran hamlenin sayılması, sahne değişince modun kapanması). Render'lar:
+> `docs/device-shots/bulmaca-*`. Ayrıntı ve verilen kararlar: `docs/DAILY_PUZZLE.md` §11.
+> **Sonraki:** 3.3 hub kartı/takvim, 3.4 ödül + kayıt + seri + RP arzı/harcama yerleri.
 
 > **FAZ 3 / 3.1 — GÜNLÜK BULMACA ALTYAPISI (PR açık, MERGE EDİLMEDİ; görsel yok).**
 > Tarihten üretilen, kaydedilmeyen bulmaca çekirdeği: saf C# `Nexum.Daily`
