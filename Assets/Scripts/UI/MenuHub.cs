@@ -33,6 +33,9 @@ public class MenuHub : MonoBehaviour
     [Tooltip("Gün serisi rozeti (Faz 3): HubFeatures.Streak ile yönetilir.")]
     public GameObject streakBadge;
 
+    [Tooltip("Araştırma Puanı bakiye çipi (2.6). Bakiye ResearchService'ten.")]
+    public TextMeshProUGUI researchPointsText;
+
     [Header("Kahraman kart")]
     [Tooltip("Kartın büyük etiketinin sözlük bağı. Metni LocalizedText " +
              "yazar (tek yazıcı), ANAHTARI bu script seçer: her bölüm üç " +
@@ -217,6 +220,11 @@ public class MenuHub : MonoBehaviour
             playerNameText.text = string.IsNullOrWhiteSpace(ad)
                 ? Loc.Get(CodeStrings.ProfileDefaultName)
                 : ad.Trim();
+        }
+
+        if (researchPointsText != null)
+        {
+            researchPointsText.text = Loc.Format(CodeStrings.HubResearchPoints, ResearchService.Balance);
         }
 
         ApplyHero();

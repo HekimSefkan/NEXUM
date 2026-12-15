@@ -728,8 +728,13 @@ public class UIManager : MonoBehaviour
     // (Eskiden entropi cezasını gösteriyordu; ceza sistemi kaldırıldı.)
     public void UpdateCatalystMeter(int charge, int freeJokers)
     {
-        int limit = GridManager.CatalystChargeLimit;
-        int step = Mathf.Clamp(charge, 0, pressureSteps.Length - 1);
+        // Eşik yükseltmeyle düşebilir (2.6): gösterge basamağı doluluk ORANINDAN seçilir,
+        // yoksa eşik 3 iken şarj en çok 2 olur ve gösterge hiç dolmazdı.
+        int limit = GridManager.Instance != null ? GridManager.Instance.CatalystLimit
+                                                  : GridManager.CatalystChargeLimit;
+        int sonBasamak = pressureSteps.Length - 1;
+        int step = Mathf.Clamp(Mathf.RoundToInt(charge / (float)Mathf.Max(1, limit) * sonBasamak),
+                               0, sonBasamak);
 
         if (pressureLiquidFill != null)
         {

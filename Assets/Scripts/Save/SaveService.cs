@@ -88,8 +88,25 @@ public class SaveData
     [Tooltip("Görüldü kaydının geriye dönük doldurması bir kez çalışır.")]
     public int seenBackfillDone;
 
+    // --- Araştırma Puanı (Faz 2 / 2.6) -----------------------------------
+    [Tooltip("Araştırma Puanı BAKİYESİ (harcanabilir). Kazanç kaynakları XP ile " +
+             "AYNI olaylar ve AYNI defterlerdir (ResearchService); burada ikinci bir " +
+             "çiftlik defteri YOKTUR. Bakiye + harcananlar, defterlerden türetilen " +
+             "toplam kazanca eşit olmak zorundadır (ResearchTests).")]
+    public int researchPoints;
+
+    [Tooltip("Araştırma Puanı'nın geriye dönük hesabı bir kez çalışır.")]
+    public int rpBackfillDone;
+
+    [Tooltip("Satın alınmış yükseltme basamakları. İndeks = UpgradeTable.All sırası " +
+             "(yalnızca SONA eklenir). 0 = hiç alınmadı. İADE YOKTUR.")]
+    public List<int> upgradeTiers = new List<int>();
+
     // --- İstatistik -------------------------------------------------------
-    public int totalScore;
+    // totalScore 2.6'da KALDIRILDI: hiçbir ekranda gösterilmiyordu, hiçbir
+    // şey harcamıyordu ve anlamı yanlıştı (KALAN skorların toplamı). Yerini
+    // Araştırma Puanı aldı. Eski kayıttaki alan JsonUtility tarafından
+    // yok sayılır ve bir sonraki yazışta düşer.
     public int totalSynthesis;
     public int totalAccidents;
     public int quizCorrect;
@@ -113,7 +130,6 @@ public class SaveData
     // public List<string> discoveredRecipes;      // keşfedilen tarifler
     // (collection alanı 2.4'te REDDEDİLDİ: koleksiyon ikinci bir üretim
     //  kaydı tutmaz, discoveredRecipes'ten türetilir — bkz. Collection)
-    // public int researchPoints;                  // araştırma puanı ekonomisi
     // public List<string> encyclopediaRead;       // okunmuş ansiklopedi kartları
     // public List<string> dailyPuzzleHistory;     // günlük bulmaca geçmişi
     // ======================================================================
@@ -132,7 +148,7 @@ public class SaveData
 public static class SaveService
 {
     public const string SaveKey = "NEXUM_SAVE";
-    public const int CurrentVersion = 6;
+    public const int CurrentVersion = 7;
     private const string Tag = "NEXUM_SAVE";
 
     /// <summary>Ad listelerinde kabul edilen en fazla girdi (bozuk veri koruması).</summary>
@@ -307,6 +323,7 @@ public static class SaveService
         repaired += RepairIntList(ref d.levelXpGranted, "levelXpGranted");
         repaired += RepairIntList(ref d.levelStars, "levelStars");
         repaired += RepairIntList(ref d.levelBestMoves, "levelBestMoves");
+        repaired += RepairIntList(ref d.upgradeTiers, "upgradeTiers");
 
         repaired += ClampMin(ref d.avatarIndex, 0, "avatarIndex");
         repaired += ClampMin(ref d.selectedLevel, 0, "selectedLevel");
@@ -324,7 +341,8 @@ public static class SaveService
         repaired += ClampRange(ref d.starBackfillDone, 0, 1, "starBackfillDone");
         repaired += ClampRange(ref d.seenBackfillDone, 0, 1, "seenBackfillDone");
         repaired += RepairStarMasks(d);
-        repaired += ClampMin(ref d.totalScore, 0, "totalScore");
+        repaired += ClampMin(ref d.researchPoints, 0, "researchPoints");
+        repaired += ClampRange(ref d.rpBackfillDone, 0, 1, "rpBackfillDone");
         repaired += ClampMin(ref d.totalSynthesis, 0, "totalSynthesis");
         repaired += ClampMin(ref d.totalAccidents, 0, "totalAccidents");
         repaired += ClampMin(ref d.quizCorrect, 0, "quizCorrect");
@@ -547,6 +565,23 @@ public static class SaveService
             steps++;
         }
 
+        // Sürüm 7: Araştırma Puanı ve yükseltmeler (Faz 2 / 2.6). Eski kayıtta
+        // bakiye ve basamak listesi yok. GERİYE DÖNÜK HESAP BURADA YAPILMAZ:
+        // kazanç tabloları Nexum.Progression'da, kayıt katmanı hiçbir
+        // derlemeye bağlı değil (XP, yıldız ve tarif defteriyle aynı desen).
+        // Bakiyeyi ResearchService.RunBackfillOnce KAYITLI DEFTERLERDEN
+        // (bölüm XP defteri, keşif kümesi, quiz sayacı, yıldız maskeleri,
+        // rozetler) türetir; ProgressionBootstrap sırayı kurar. Uydurulan
+        // hiçbir şey yok: defterde olmayan, bakiyeye de girmez.
+        // totalScore bu adımda terk edilir (alan kalktı).
+        if (d.saveVersion < 7)
+        {
+            if (d.upgradeTiers == null) d.upgradeTiers = new List<int>();
+            d.rpBackfillDone = 0;     // ilk fırsatta hesaplansın
+            d.saveVersion = 7;
+            steps++;
+        }
+
         return steps;
     }
 
@@ -560,7 +595,6 @@ public static class SaveService
     private const string LegacyGameMode = "SelectedGameMode";
     private const string LegacyUnlockedLevel = "UnlockedLevel";
     private const string LegacyMaxLevelUnlocked = "MaxLevelUnlocked";
-    private const string LegacyTotalScore = "TotalScore";
     private const string LegacyTotalSynthesis = "TotalSynthesis";
     private const string LegacyTotalAccidents = "TotalAccidents";
     private const string LegacyQuizCorrect = "QuizCorrect";
@@ -593,7 +627,6 @@ public static class SaveService
         d.unlockedLevel = PlayerPrefs.GetInt(LegacyUnlockedLevel, d.unlockedLevel);
         d.maxLevelUnlocked = PlayerPrefs.GetInt(LegacyMaxLevelUnlocked, d.maxLevelUnlocked);
 
-        d.totalScore = PlayerPrefs.GetInt(LegacyTotalScore, d.totalScore);
         d.totalSynthesis = PlayerPrefs.GetInt(LegacyTotalSynthesis, d.totalSynthesis);
         d.totalAccidents = PlayerPrefs.GetInt(LegacyTotalAccidents, d.totalAccidents);
         d.quizCorrect = PlayerPrefs.GetInt(LegacyQuizCorrect, d.quizCorrect);
@@ -627,14 +660,6 @@ public static class SaveService
     {
         if (Data.tutorialReadLevels.Contains(levelIndex)) return;
         Data.tutorialReadLevels.Add(levelIndex);
-        MarkDirty();
-    }
-
-    /// <summary>Bölüm kazanılınca o bölümün skoru toplama eklenir.</summary>
-    public static void AddLevelScore(int score)
-    {
-        if (score <= 0) return;
-        Data.totalScore += score;
         MarkDirty();
     }
 

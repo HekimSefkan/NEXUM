@@ -79,6 +79,66 @@ MonoBehaviour:
   - key: encyclopedia.synthesis
     turkish: 'Sentez: {0}'
     english: 'Sentez: {0}'
+  - key: equip.assistant.effect
+    turkish: "\u0130pucu taban bedeli: {0}"
+    english: 'Hint base cost: {0}'
+  - key: equip.assistant.name
+    turkish: "Asistan \xD6dene\u011Fi"
+    english: Assistant Allowance
+  - key: equip.balance
+    turkish: "Ara\u015Ft\u0131rma Puan\u0131: {0} RP"
+    english: 'Research Points: {0} RP'
+  - key: equip.catalyst.effect
+    turkish: "Bedava Joker i\xE7in sentez say\u0131s\u0131: {0}"
+    english: 'Syntheses per free Joker: {0}'
+  - key: equip.catalyst.name
+    turkish: "Kataliz\xF6r Verimi"
+    english: Catalyst Efficiency
+  - key: equip.confirm.balance
+    turkish: 'Bakiye: {0} RP'
+    english: 'Balance: {0} RP'
+  - key: equip.confirm.cost
+    turkish: 'Bedel: {0} RP'
+    english: 'Cost: {0} RP'
+  - key: equip.confirm.no
+    turkish: "VAZGE\xC7"
+    english: CANCEL
+  - key: equip.confirm.note
+    turkish: "Sat\u0131n al\u0131nan donan\u0131m iade edilmez."
+    english: Purchased equipment cannot be refunded.
+  - key: equip.confirm.title
+    turkish: SATIN ALINSIN MI?
+    english: BUY THIS?
+  - key: equip.confirm.yes
+    turkish: SATIN AL
+    english: BUY
+  - key: equip.done
+    turkish: TAMAM
+    english: DONE
+  - key: equip.exam_note
+    turkish: "S\u0131nav modunda donan\u0131m \xE7al\u0131\u015Fmaz."
+    english: Equipment is disabled in Exam mode.
+  - key: equip.price
+    turkish: '{0} RP'
+    english: '{0} RP'
+  - key: equip.reagent.effect
+    turkish: "B\xF6l\xFCm ba\u015F\u0131nda ek ta\u015F: {0}"
+    english: 'Extra starting tiles per level: {0}'
+  - key: equip.reagent.name
+    turkish: Fazladan Reaktif
+    english: Extra Reagent
+  - key: equip.signature.effect
+    turkish: "Tarif defterinin alt\u0131na ad\u0131n ve r\xFCtben yaz\u0131l\u0131r."
+    english: Adds your name and rank to the recipe book.
+  - key: equip.signature.name
+    turkish: "Defter \u0130mzas\u0131"
+    english: Notebook Signature
+  - key: equip.signature_line
+    turkish: '{0} - {1}'
+    english: '{0} - {1}'
+  - key: equip.title
+    turkish: LABORATUVAR DONANIMI
+    english: LAB EQUIPMENT
   - key: feedback.no_reaction
     turkish: Bu ikisi tepkimeye girmiyor.
     english: These two don't react.
@@ -233,6 +293,9 @@ MonoBehaviour:
   - key: hub.recipe_status
     turkish: '{0} / {1} tepkime'
     english: '{0} / {1} tepkime'
+  - key: hub.research_points
+    turkish: '{0} RP'
+    english: '{0} RP'
   - key: hub.settings
     turkish: Ayarlar
     english: Ayarlar
@@ -330,59 +393,6 @@ MonoBehaviour:
       birle\u015Ftir ve kendi kimyasal yolculu\u011Funu olu\u015Ftur.\""
     english: "\"Maddelerin gizli d\xFCnyas\u0131n\u0131 ke\u015Ffet, elementleri
       birle\u015Ftir ve kendi kimyasal yolculu\u011Funu olu\u015Ftur.\""
-  - key: mainmenu.level1.text_tmp
-    turkish: H<sub>2</sub>O
-    english: H<sub>2</sub>O
-  - key: mainmenu.level2.text_tmp
-    turkish: NaCl
-    english: NaCl
-  - key: mainmenu.level3.text_tmp
-    turkish: CO<sub>2</sub>
-    english: CO<sub>2</sub>
-  - key: mainmenu.level4.text_tmp
-    turkish: 'F<sub>2</sub>CO<sub>3</sub>
-
-      NH<sub>3</sub>
-
-'
-    english: 'F<sub>2</sub>CO<sub>3</sub>
-
-      NH<sub>3</sub>
-
-'
-  - key: mainmenu.level5.text_tmp
-    turkish: 'CaO
-
-      CO<sub>2</sub>
-
-'
-    english: 'CaO
-
-      CO<sub>2</sub>
-
-'
-  - key: mainmenu.level6.text_tmp
-    turkish: 'H<sub>2</sub>CO<sub>3</sub>
-
-'
-    english: 'H<sub>2</sub>CO<sub>3</sub>
-
-'
-  - key: mainmenu.level7.text_tmp
-    turkish: 'CaCO<sub>3</sub>
-
-      H<sub>2</sub>CO<sub>3</sub>
-
-
-
-'
-    english: 'CaCO<sub>3</sub>
-
-      H<sub>2</sub>CO<sub>3</sub>
-
-
-
-'
   - key: mainmenu.levelselectionpanel.text_tmp
     turkish: "<size=120%><b>ATOM\u0130K YOLCULUK</b></size>\\n<size=80%>Hedef: Temel
       bile\u015Fik sentezlerini \xF6\u011Fren</size>"

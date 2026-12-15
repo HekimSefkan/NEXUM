@@ -9,7 +9,7 @@ using UnityEngine;
 /// ================================================================
 /// <c>LevelRun.EarnedScore</c> yalnızca ARTAR; geri alma, ipucu ve Joker
 /// harcaması ondan düşmez. XP'nin kalan skordan (<c>GameManager.currentScore</c>,
-/// <c>SaveData.totalScore</c>) beslenmesi, yardım kullanan oyuncuyu iki kez
+/// <c>SaveData.totalScore</c>, 2.6'da kaldırıldı) beslenmesi, yardım kullanan oyuncuyu iki kez
 /// cezalandırırdı.
 ///
 /// ================================================================
@@ -185,6 +185,7 @@ public static class ProgressionService
         SaveService.MarkDirty();
 
         Add(verilen);
+        ResearchService.AwardLevel(levelIndex, odenmis, hak);   // RP: ayni defter (2.6)
         Debug.Log($"{Tag}: bolum {levelIndex} -> kazanilan puan {earnedScore}, hak {hak}, " +
                   $"odenmis {odenmis}, verilen {verilen}, toplam XP {Xp}");
         return verilen;
@@ -232,6 +233,7 @@ public static class ProgressionService
         int verilen = Add(ProgressionTable.RecipeXp);
         if (verilen > 0)
         {
+            ResearchService.AwardRecipe(recipeKey);
             Debug.Log($"{Tag}: tarif kesfi {recipeKey} -> +{verilen} XP, toplam {Xp}");
         }
         return verilen;
@@ -251,6 +253,7 @@ public static class ProgressionService
         if (newStarCount <= 0) return 0;
 
         int verilen = Add(newStarCount * ProgressionTable.StarXp);
+        ResearchService.AwardStars(newStarCount);
         Debug.Log($"{Tag}: {newStarCount} yeni yildiz -> +{verilen} XP, toplam {Xp}");
         return verilen;
     }
@@ -302,6 +305,7 @@ public static class ProgressionService
         SaveService.MarkDirty();
 
         int verilen = Add(ProgressionTable.QuizXp);
+        ResearchService.AwardQuiz(questionName);
         Debug.Log($"{Tag}: quiz {questionName} dogru -> +{verilen} XP " +
                   $"({d.quizXpPaid}/{bankSize}), toplam {Xp}");
         return verilen;
@@ -363,7 +367,7 @@ public static class ProgressionService
     ///    bırakıyor), bu yüzden MUHAFAZAKÂR davranılır: son bölüm
     ///    sayılmaz.
     ///  - <b>Puan payı VERİLMEZ.</b> Bölüm başına kazanılan puan hiç
-    ///    kaydedilmedi; <c>totalScore</c> KALAN skorların toplamıdır
+    ///    kaydedilmedi; <c>totalScore</c> (2.6'da kaldırıldı) KALAN skorların toplamıydı
     ///    (docs/STATS_INVENTORY.md) ve XP kuralı kalan skordan beslenmeyi
     ///    yasaklıyor. Bu yüzden her tamamlanan bölüm yalnızca
     ///    <c>LevelClearXp</c> öder ve <c>levelXpGranted[i]</c> o tutara

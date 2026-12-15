@@ -20,7 +20,7 @@ hiç gösterilmiyor) · **YANLIŞ** (ikisi de var, değer hatalı).
 | `maxLevelUnlocked` | `UIManager.ShowWinScreen`, `RegistrationManager` | Profil → **AÇILAN BÖLÜM**; `RecipeBook` geriye dönük doldurma | **YANLIŞ → onarıldı** |
 | `unlockedLevel` | `UIManager.ShowWinScreen` | Bölüm haritası kilitleri (`LevelMenuManager`) | **YANLIŞ → onarıldı** |
 | `discoveredRecipes` | `RecipeBook.Discover` (ilk birleşmede) | Tarif defteri: satırlar + sayaç + ilerleme halkası | CANLI |
-| `totalScore` | `SaveService.AddLevelScore` (`GridManager`, bölüm kazanılınca) | **hiçbir yerde** | ÖLÜ-KAYIT |
+| ~~`totalScore`~~ | ~~`SaveService.AddLevelScore`~~ | — | **2.6'da KALDIRILDI** (`saveVersion` 7); yerine `researchPoints` |
 
 ### `maxLevelUnlocked` / `unlockedLevel` neden YANLIŞ'tı
 
@@ -35,14 +35,13 @@ Onarım iki yerde:
 - **Eski kayıtlarda:** `StatsIntegrity.Repair` açılışta kırpıyor
   (`RecipeCatalog.levels.Count` üzerinden; bu asset iki sahneden de okunur).
 
-### `totalScore` neden bağlanmadı
+### `totalScore` neden KALDIRILDI (2.6)
 
-Gösterilecek yeri yok: bölüm sonu paneli yalnızca başlık + iki buton,
-profil kartlarının dördü de dolu. Yeni kart eklemek profil ekranını yeniden
-tasarlamak olurdu — bu Faz 2'nin işi. **Faz 2 için not:** değer
-`GameManager.currentScore`'un kazanma anındaki hâli, yani *kalan* skor;
-geri alma ve Joker'e harcanan puanlar sayılmıyor. Gösterilmeye başlanacaksa
-önce "kazanılan toplam" anlamına çevrilmeli.
+Hiçbir ekran göstermiyor, hiçbir şey harcamıyordu ve anlamı yanlıştı
+(bölüm sonundaki KALAN skorların toplamı; geri alma ve Joker'e harcanan
+puanlar sayılmıyordu). Kalıcı para birimi rolünü **Araştırma Puanı**
+aldı (`docs/ECONOMY_PROPOSAL.md`). Eski kayıttaki alan göçte atılır;
+`ResearchTests.Goc_SurumAltidanYediye_*` kaydın artık `totalScore` içermediğini ölçer.
 
 ## Ayarlar (istatistik değil, ama tarandı)
 

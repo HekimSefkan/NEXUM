@@ -168,7 +168,6 @@ public class DevPanelTests
         d.totalAccidents = 3;
         d.quizCorrect = 7;
         d.quizAttempts = 9;
-        d.totalScore = 1234;
         d.discoveredRecipes = new List<string> { "H+H" };
         SaveService.MarkDirty();
 
@@ -185,7 +184,6 @@ public class DevPanelTests
         Assert.AreEqual(3, d.totalAccidents, "TotalAccidents oynadı");
         Assert.AreEqual(7, d.quizCorrect, "QuizCorrect oynadı");
         Assert.AreEqual(9, d.quizAttempts, "QuizAttempts oynadı");
-        Assert.AreEqual(1234, d.totalScore, "TotalScore oynadı");
         Assert.AreEqual(1, d.discoveredRecipes.Count, "discoveredRecipes oynadı");
     }
 
@@ -406,5 +404,39 @@ public class DevPanelTests
         Assert.AreEqual(vitrin, Reflect.Prop<int>("Collection", "ProducedCount"),
             "mühür sıfırlama vitrini boşalttı");
         Assert.AreEqual(250, d.xp, "mühür sıfırlama XP'yi oynattı");
+    }
+
+    /// <summary>
+    /// 2.6: RP yazmak ve yükseltmeleri sıfırlamak DEFTERLERE dokunmaz:
+    /// XP defterleri ve yıldız maskeleri aynı kalır, yalnızca bakiye ve
+    /// basamaklar değişir. Sıfırlamadan sonra bakiye + harcanan değişmezi
+    /// korunur (RP'nin ikinci defteri yok).
+    /// </summary>
+    [Test]
+    public void RpAraclari_DefterlereDokunmaz_DegismezKorunur()
+    {
+        SaveService.Data.levelXpGranted = new System.Collections.Generic.List<int> { 90, 0, 0 };
+        SaveService.Data.levelStars = new System.Collections.Generic.List<int> { 1, 0, 0 };
+        int xp = SaveService.Data.xp;
+
+        Cagir("RpYaz", 500);
+        Assert.AreEqual(500, ResearchService.Balance);
+        Assert.AreEqual(UpgradeService.PurchaseResult.Ok, UpgradeService.TryPurchase(UpgradeTable.CatalystId));
+        Assert.Greater(UpgradeService.TierOf(UpgradeTable.CatalystId), 0);
+
+        Cagir("YukseltmeleriSifirla");
+        Assert.AreEqual(0, UpgradeService.TierOf(UpgradeTable.CatalystId), "basamak sıfırlanmadı");
+        Assert.AreEqual(0, UpgradeService.SpentTotal());
+
+        int tarif = Reflect.Call<int>("ProgressionBootstrap", "RecipeCount");
+        Assert.AreEqual(ResearchService.Derive(tarif), ResearchService.Balance + UpgradeService.SpentTotal(),
+            "sıfırlama sonrası bakiye + harcanan defterlerden türeyene eşit değil");
+
+        Assert.AreEqual(xp, SaveService.Data.xp, "RP aracı XP'ye dokundu");
+        Assert.AreEqual(90, SaveService.Data.levelXpGranted[0], "RP aracı bölüm XP defterine dokundu");
+        Assert.AreEqual(1, SaveService.Data.levelStars[0], "RP aracı yıldız maskesine dokundu");
+
+        Cagir("RpYaz", -40);
+        Assert.AreEqual(0, ResearchService.Balance, "negatif RP yazılabildi");
     }
 }

@@ -243,6 +243,40 @@ public class BackButtonTests
         Assert.IsEmpty(emailText, "E-posta alanı isim hatasıyla kirlenmemeli");
     }
 
+    /// <summary>
+    /// 2.6: DONANIM ONAY KARTINDAN GERİ, KARTI KAPATIR VE HİÇBİR ŞEY HARCAMAZ.
+    /// Kart Laboratuvarım'ın İÇİNDE açılan bir modal; zincire eklenmezse geri
+    /// tuşu kartı atlayıp vitrini (ve profili) kapatırdı.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator DonanimOnayKartindanGeri_KartiKapatirHarcamaz()
+    {
+        SaveService.Data.researchPoints = 500;
+
+        Call(menu, "OpenProfile");
+        yield return new WaitForSeconds(1f);
+        Call(menu, "OpenMyLab");
+        yield return new WaitForSeconds(1f);
+        Assert.IsTrue((bool)Prop(menu, "IsMyLabOpen"), "vitrin açılmadı");
+
+        MonoBehaviour donanim = Object.FindObjectsOfType<MonoBehaviour>(true)
+            .FirstOrDefault(m => m != null && m.GetType().Name == "LabEquipmentSection");
+        Assert.IsNotNull(donanim, "LabEquipmentSection yok");
+
+        donanim.GetType().GetMethod("RequestPurchase").Invoke(donanim, new object[] { 0 });
+        Assert.IsTrue((bool)Prop(donanim, "IsConfirmOpen"), "onay kartı açılmadı");
+
+        bool quit = Back();
+        yield return null;
+
+        Assert.IsFalse(quit);
+        Assert.IsFalse((bool)Prop(donanim, "IsConfirmOpen"), "geri tuşu kartı kapatmadı");
+        Assert.IsTrue((bool)Prop(menu, "IsMyLabOpen"), "kart açıkken geri vitrini de kapattı");
+        Assert.AreEqual(500, SaveService.Data.researchPoints, "geri tuşu puan harcadı");
+        Assert.AreEqual(0, SaveService.Data.upgradeTiers.Count == 0 ? 0 : SaveService.Data.upgradeTiers[0],
+                        "geri tuşu yükseltme verdi");
+    }
+
     [UnityTest]
     public IEnumerator KokteCiftBasisCikisIster()
     {

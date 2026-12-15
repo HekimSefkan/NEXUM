@@ -204,6 +204,15 @@ namespace Nexum.Core
                 return true;
             }
 
+            // Donanım onay kartı (2.6): Laboratuvarım'ın İÇİNDE açılan modal;
+            // geri tuşu önce kartı kapatır, hiçbir şey harcanmaz.
+            LabEquipmentSection donanim = Object.FindObjectOfType<LabEquipmentSection>(true);
+            if (donanim != null && donanim.IsConfirmOpen)
+            {
+                donanim.CloseConfirm();
+                return true;
+            }
+
             // Laboratuvarım PROFİLDEN açılıyor: geri tuşu da profile döner,
             // ana menüye değil. Panelin kendi geri butonuyla aynı yer.
             if (menu.IsMyLabOpen)

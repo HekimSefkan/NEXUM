@@ -294,22 +294,22 @@ public class CoreLoopTests
         Assert.AreEqual(oncekiSentez, sentez, "toplam sentez geri alınmalı");
     }
 
-    // Bölüm kazanılınca o bölümün skoru toplam skora bir kez eklenmeli.
+    // Bölüm kazanılınca bölümün XP'si ve Araştırma Puanı defterlere BİR KEZ yazılmalı
+    // (eski TotalScore sınaması 2.6'da bununla değişti: TotalScore kaldırıldı).
     [UnityTest]
-    public IEnumerator KazaninceToplamSkorBirikir()
+    public IEnumerator KazaninceBolumOdulu_BirKezYazilir()
     {
         MonoBehaviour gm = Object.FindObjectsOfType<MonoBehaviour>()
             .FirstOrDefault(m => m.GetType().Name == "GameManager");
         Assert.IsNotNull(gm, "GameManager yok");
 
-        SaveService.Data.totalScore = 100;
+        SaveService.Data.levelXpGranted.Clear();
+        int bakiye0 = ResearchService.Balance;
         Field(grid, "currentGameMode").SetValue(grid, 0);   // Normal mod: puan x1
         Field(gm, "currentScore").SetValue(gm, 0);
         SetSingleGoal("Tile_H2", 1);
 
-        int odul = RecipeScore("Tile_H", "Tile_H");
-
-        // İki H2 üretilir ama kazanma (ve toplama ekleme) yalnızca ilkinde olur
+        // İki H2 üretilir ama kazanma (ve ödül) yalnızca ilkinde olur
         SetBoard(new[]
         {
             "H", "H", "", "",
@@ -320,9 +320,19 @@ public class CoreLoopTests
         Shift("left");
         yield return null;
 
-        int toplam = SaveService.Data.totalScore;
-        Debug.Log($"NEXUM_TOTALSCORE_TEST: toplam={toplam} (beklenen {100 + odul})");
-        Assert.AreEqual(100 + odul, toplam, "kazanma anindaki skor toplama bir kez eklenmeli");
+        int idx = SaveService.Data.selectedLevel;
+        int verilen = ProgressionService.GrantedForLevel(idx);
+        int rp = ResearchService.Balance - bakiye0;
+        Debug.Log($"NEXUM_WINREWARD_TEST: bolum {idx} XP defteri={verilen}, RP +{rp}");
+
+        Assert.GreaterOrEqual(verilen, ProgressionTable.LevelClearXp, "bolum XP defteri yazilmali");
+        Assert.GreaterOrEqual(rp, ResearchTable.LevelRp(idx, verilen), "bolum RP'si defterle birlikte yazilmali");
+
+        // İkinci birleşme kazanmayı TEKRAR tetiklemez: defter ve bakiye oynamaz.
+        int bakiye1 = ResearchService.Balance;
+        yield return null;
+        Assert.AreEqual(verilen, ProgressionService.GrantedForLevel(idx), "ikinci odeme yazilmamali");
+        Assert.AreEqual(bakiye1, ResearchService.Balance, "RP ikinci kez yazilmamali");
     }
 
     // Taşlar bir hücre değil, duvara ya da önlerindeki engele kadar kaymalı.

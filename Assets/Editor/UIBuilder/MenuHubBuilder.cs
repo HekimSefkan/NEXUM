@@ -129,6 +129,20 @@ public static class MenuHubBuilder
                                     theme.palette.textPrimary, TextAlignmentOptions.Left);
         LayoutDisi(b, nameText);
 
+        // --- Araştırma Puanı bakiyesi (2.6): şeridin SAĞ ÜSTÜ, adın hizasında.
+        // Ad 420 birim (-280..140); çip 280 birim ve sağ kenardan 180 içeride
+        // (180..460; çerçeve kenarından 40 pay — 150'de metin çerçeveye
+        // yapışıyordu, cihaz görüntüsünde görüldü) — ikisi arasında 40 birim boşluk. Rütbe grubu (y -30)
+        // ile aynı sütunda DEĞİL: çip y +28 (2..54), grup y -30.
+        // Gün serisi rozeti (Faz 3, şimdilik gizli) çipin ALTINA alındı
+        // (y -36, -72..0): gizli de olsa çakışma ölçülüyor ve açıldığında
+        // çip ile yerleşim yeniden pazarlık edilmesin.
+        GameObject researchChip = b.Ensure(RootPath + "/ProfileStrip", "ResearchPointsText");
+        b.SetFixed(researchChip, new Vector2(1f, 0.5f), new Vector2(280f, 52f), new Vector2(-180f, 28f));
+        Yazi(b, theme, researchChip, theme.typography.label, theme.palette.textPrimary,
+             TextAlignmentOptions.Right);
+        LayoutDisi(b, researchChip);
+
         // --- rütbe + XP (2.1'de AÇILDI)
         // Şerit 1000 geniş (-500..500; kök 1080, dikey düzenin yan dolgusu
         // 2x40). Avatar solda -476..-356, seri rozeti sağda 284..484.
@@ -184,7 +198,7 @@ public static class MenuHubBuilder
         });
 
         GameObject streak = b.Ensure(RootPath + "/ProfileStrip", "StreakBadge");
-        b.SetFixed(streak, new Vector2(1f, 0.5f), new Vector2(200f, 72f), new Vector2(-116f, 0f));
+        b.SetFixed(streak, new Vector2(1f, 0.5f), new Vector2(200f, 72f), new Vector2(-116f, -36f));
         Gizle(b, streak);
         b.EnsureComponent<Image>(streak, i =>
         {
@@ -375,6 +389,7 @@ public static class MenuHubBuilder
             h.rankText = Tmp(rankText);
             h.xpFill = xpFill != null ? xpFill.GetComponent<Image>() : null;
             h.streakBadge = streak;
+            h.researchPointsText = Tmp(researchChip);
             h.heroLabel = heroLabel != null ? heroLabel.GetComponent<LocalizedText>() : null;
             h.heroStatusText = Tmp(heroStatus);
             h.heroStars = heroStars;

@@ -8,6 +8,12 @@ Projeye dışarıdan giren her şey burada. Yeni bir paket/varlık eklenmeden
 | DOTween (Demigiant) | depoda gelen sürüm | [DOTween lisansı](http://dotween.demigiant.com/license.php) | `Assets/Plugins/Demigiant` | projenin başından beri var |
 | NativeShare (yasirkula) | **v1.5.5** | **MIT** | GitHub sürüm dosyası | **~30 KB** (ayrıntı aşağıda) |
 
+## Kaldırılan varlıklar
+
+| Varlık | Durum | Not |
+|---|---|---|
+| `Assets/Art/Figures/hint_assistant.png` (Vecteezy, varlık no 65428683) | **kaldırıldı — lisans doğrulanamadı** | Karakter görseli 2d-3c/3'te sahneden çıkmıştı, o günden beri hiçbir sahne, prefab, atlas ya da kod onu kullanmıyordu. Lisansı (Free = atıf zorunlu / Pro = değil) kanıtlanamadığı için dosya ve `.meta`'sı silindi (2.6 eki, PR #38). Geçmişte `git log -- Assets/Art/Figures/hint_assistant.png` ile görülür. Yeniden kullanılacaksa önce lisans kanıtı bu tabloya yazılır. |
+
 ---
 
 ## NativeShare — v1.5.5

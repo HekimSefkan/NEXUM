@@ -184,8 +184,10 @@ liste de güncellenir; iki yerin ayrışmaması için liste tek kaynaktan
 
 ---
 
-## ⚠️ Varlık lisansı — kapatılmadan yayın yok
+## Varlık lisansı — KAPANDI (kaldırıldı)
 
-`Assets/Art/Figures/hint_assistant.png` Vecteezy kaynaklı (varlık no
-65428683) ve lisansı **doğrulanmadı**. Free License atıf zorunlu kılıyor,
-Pro License kılmıyor. Ayrıntı ve yapılacaklar: `docs/ASSET_LICENSES.md` §4.
+`Assets/Art/Figures/hint_assistant.png` Vecteezy kaynaklıydı (varlık no
+65428683) ve lisansı doğrulanamadı; görsel 3c/3'ten beri kullanılmıyordu,
+bu yüzden dosya ve `.meta`'sı **silindi** (PR #38). Yayın için bu varlıktan
+doğan atıf ya da lisans işi kalmadı. Ayrıntı: `docs/ASSET_LICENSES.md`
+"Kaldırılan varlıklar".
