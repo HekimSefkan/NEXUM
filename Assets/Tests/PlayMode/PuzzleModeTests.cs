@@ -46,6 +46,7 @@ public class PuzzleModeTests
     public IEnumerator TearDown()
     {
         Reflect.Call("PuzzleMode", "End");
+        Reflect.SetField("DailyClock", "current", null);
         SaveService.ImportRaw(saveBackup);
         yield return null;
     }
@@ -135,7 +136,27 @@ public class PuzzleModeTests
         yield return null;
     }
 
-    private static string SaveJson() { return JsonUtility.ToJson(SaveService.Data); }
+    private static string SaveJson() { return Mask(JsonUtility.ToJson(SaveService.Data)); }
+
+    /// <summary>
+    /// 3.3'ten itibaren bulmaca modu kayda YALNIZCA günlük alanları yazabilir
+    /// (çözülen günler, seri, numune, görülen en ileri UTC). Karşılaştırmadan
+    /// önce bu yedi alan sıfırlanır: geri kalan HER ŞEY birebir aynı olmalı.
+    /// Alan listesi tek yerde (<c>DailyFields</c>); birisi bulmaca moduna başka
+    /// bir kayıt yazdırırsa JSON farklı çıkar ve test düşer.
+    /// </summary>
+    private static string Mask(string json)
+    {
+        SaveData d = JsonUtility.FromJson<SaveData>(json);
+        d.dailySolvedDays = new List<string>();
+        d.streakCurrent = 0;
+        d.streakLongest = 0;
+        d.streakLastDay = "";
+        d.freezeUsedMonths = new List<string>();
+        d.latestUtcSeen = 0;
+        d.freezeNoticePending = 0;
+        return JsonUtility.ToJson(d);
+    }
 
     // ===================================================== 1. gerçek sahnede çözüm
 
@@ -307,8 +328,15 @@ public class PuzzleModeTests
         yield return null;
         yield return new WaitForSeconds(0.8f);
 
+        // Sahte saat: bulmaca günleri epoch sonrası, yani "bugün" onların ilerisinde
+        // olmalı ki arşiv çözümü deftere işlensin (günlük alanlar GERÇEKTEN yazılsın).
+        DailyDate bugun = Epoch().AddDays(500);
+        Reflect.SetField("DailyClock", "current",
+            System.Activator.CreateInstance(Reflect.Type("FixedDailyClock"), bugun,
+                                            (long)bugun.UnixDays * 86400L + 43200L));
+
         string jsonOnce = SaveJson();
-        string hamOnce = SaveService.ExportRaw();
+        string hamOnce = Mask(SaveService.ExportRaw());
 
         // --- üç ızgara türü
         foreach (DailyPuzzleType tur in new[] { DailyPuzzleType.TargetSynthesis, DailyPuzzleType.MissingRecipe, DailyPuzzleType.Chain })
@@ -319,7 +347,7 @@ public class PuzzleModeTests
             Assert.AreEqual("Solved", State(), tur.ToString());
             yield return new WaitForSeconds(0.8f);
             Assert.AreEqual(jsonOnce, SaveJson(), $"{tur}: bellekteki kayıt değişti");
-            Assert.AreEqual(hamOnce, SaveService.ExportRaw(), $"{tur}: diskteki kayıt değişti");
+            Assert.AreEqual(hamOnce, Mask(SaveService.ExportRaw()), $"{tur}: diskteki kayıt değişti");
         }
 
         // --- bir başarısızlık + tekrar dene
@@ -332,7 +360,7 @@ public class PuzzleModeTests
             yield return null;
             yield return new WaitForSeconds(0.8f);
             Assert.AreEqual(jsonOnce, SaveJson(), "başarısızlık/tekrar: bellekteki kayıt değişti");
-            Assert.AreEqual(hamOnce, SaveService.ExportRaw(), "başarısızlık/tekrar: diskteki kayıt değişti");
+            Assert.AreEqual(hamOnce, Mask(SaveService.ExportRaw()), "başarısızlık/tekrar: diskteki kayıt değişti");
         }
 
         // --- iki ızgarasız tür (ana menüdeki panel): yanlış + doğru cevap
@@ -356,9 +384,15 @@ public class PuzzleModeTests
             yield return new WaitForSeconds(0.4f);
 
             Assert.AreEqual(jsonOnce, SaveJson(), $"{tur}: bellekteki kayıt değişti");
-            Assert.AreEqual(hamOnce, SaveService.ExportRaw(), $"{tur}: diskteki kayıt değişti");
+            Assert.AreEqual(hamOnce, Mask(SaveService.ExportRaw()), $"{tur}: diskteki kayıt değişti");
             Reflect.Call(panel, "Close");
         }
+
+        // Günlük alanlar GERÇEKTEN yazıldı (maske boşuna her şeyi yutmuyor):
+        // beş tür çözüldü -> beş arşiv günü takvimde; arşiv olduğu için seri 0.
+        Assert.AreEqual(5, SaveService.Data.dailySolvedDays.Count, "beş çözüm takvime işlenmeli");
+        Assert.AreEqual(0, SaveService.Data.streakCurrent, "arşiv çözümü seriyi artırmaz");
+        Assert.AreNotEqual(0L, SaveService.Data.latestUtcSeen);
     }
 
     // ===================================================== 4. regresyon
