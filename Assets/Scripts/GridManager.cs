@@ -209,6 +209,15 @@ public class GridManager : MonoBehaviour
         }
     }
 
+    private System.Collections.IEnumerator PuzzleLockCheckNextFrame()
+    {
+        yield return null;
+        if (PuzzleMode.Active && PuzzleMode.Current == PuzzleMode.State.Playing)
+        {
+            PuzzleMode.Evaluate(PuzzleBoardLocked());
+        }
+    }
+
     /// <summary>
     /// Bulmaca modu: tahta kilitli mi (dolu ve hiçbir komşu çifti birleşmiyor)?
     /// CheckGameOver ile AYNI ölçüt; yalnızca oyun sonu ekranını açmaz.
@@ -743,7 +752,11 @@ public class GridManager : MonoBehaviour
         {
             // Sabit tahta: yeni taş doğmaz; hamle sınırı dolduysa ya da tahta
             // kilitlendiyse bulmaca başarısız (çözüldüyse hiçbir şey yapılmaz).
-            PuzzleMode.Evaluate(PuzzleBoardLocked());
+            PuzzleMode.Evaluate(false);
+
+            // Kilit ölçütü tahtayı OKUR: yok edilen taşlar kare sonuna kadar
+            // hücrede durduğu için bir kare sonra bakılır.
+            if (PuzzleMode.Current == PuzzleMode.State.Playing) StartCoroutine(PuzzleLockCheckNextFrame());
         }
         else if (pendingSpawns > 0)
         {

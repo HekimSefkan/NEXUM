@@ -362,6 +362,62 @@ public static class DevPanel
         return true;
     }
 
+    // ---- Bulmaca ekranları (3.2): hub kartı 3.3'te açılacak; ekranlara
+    // YALNIZCA buradan girilir. Bulmaca modu kayda hiçbir şey yazmaz.
+
+    // Izgarasız tür Game sahnesindeyken istenirse ana menü yüklenir ve panel
+    // sahne gelince açılır (panel yalnızca MainMenu'de kurulu).
+    private static DailyPuzzle bekleyenBulmaca;
+
+    /// <summary>
+    /// Seçilen tarihin bulmacasını OYNANIR hâlde açar: ızgara türü Game
+    /// sahnesini bulmaca modunda yükler, ızgarasız tür MainMenu'deki paneli açar.
+    /// </summary>
+    public static bool BulmacaAc(string tarih, out string mesaj)
+    {
+        DailyDate d;
+        if (!DailyDate.TryParse(tarih == null ? null : tarih.Trim(), out d))
+        {
+            mesaj = "tarih geçersiz — yyyy-aa-gg bekleniyor";
+            return false;
+        }
+
+        DailyPuzzle p = DailyService.Generate(d).Puzzle;
+        mesaj = p.Summary();
+
+        if (PuzzleMode.IsGridType(p.Type))
+        {
+            bekleyenBulmaca = null;
+            return PuzzleMode.Launch(p);
+        }
+
+        PuzzlePanel panel = PuzzlePanel.Instance;
+        if (panel != null) return panel.Open(p);
+
+        // Game sahnesindeyiz: menüye git, panel orada açılsın
+        bekleyenBulmaca = p;
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        mesaj += "  (ana menü yükleniyor)";
+        return true;
+    }
+
+    /// <summary>
+    /// Verilen tarihten SONRAKİ, istenen türdeki ilk günü bulur (en çok 60 gün
+    /// ileri). Bulamazsa tarihi olduğu gibi döndürür.
+    /// </summary>
+    public static string BulmacaTuruBul(string tarih, DailyPuzzleType tur)
+    {
+        DailyDate d;
+        if (!DailyDate.TryParse(tarih == null ? null : tarih.Trim(), out d)) d = DailyService.Today();
+
+        for (int i = 1; i <= 60; i++)
+        {
+            DailyDate aday = d.AddDays(i);
+            if (DailyService.Generate(aday).Puzzle.Type == tur) return aday.ToString();
+        }
+        return d.ToString();
+    }
+
     private static string GunlukBulmacaMetni(DailyResult r, long ms, List<string> sorun)
     {
         DailyPuzzle p = r.Puzzle;
@@ -465,6 +521,14 @@ public static class DevPanel
 
         private void Update()
         {
+            // Game'den ana menüye yönlendirilen ızgarasız bulmaca: panel gelince aç
+            if (bekleyenBulmaca != null && PuzzlePanel.Instance != null)
+            {
+                DailyPuzzle p = bekleyenBulmaca;
+                bekleyenBulmaca = null;
+                PuzzlePanel.Instance.Open(p);
+            }
+
             if (!Input.GetMouseButtonDown(0)) return;
 
             if (logo == null) logo = LogoyuBul();
@@ -731,6 +795,33 @@ public static class DevPanel
                 string rapor;
                 DevPanel.GunlukBulmaca(gunlukTarih, out rapor);
                 gunlukRapor = rapor;
+            }
+            GUILayout.EndHorizontal();
+
+            // 3.2: bulmaca EKRANLARI. Önce türe git, sonra AÇ.
+            GUILayout.Label("BULMACA EKRANI (3.2): seçili günden sonraki ilk … gününe git, sonra AÇ");
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Hedefli", GUILayout.Height(34f))) gunlukTarih = DevPanel.BulmacaTuruBul(gunlukTarih, DailyPuzzleType.TargetSynthesis);
+            if (GUILayout.Button("Eksik", GUILayout.Height(34f))) gunlukTarih = DevPanel.BulmacaTuruBul(gunlukTarih, DailyPuzzleType.MissingRecipe);
+            if (GUILayout.Button("Zincir", GUILayout.Height(34f))) gunlukTarih = DevPanel.BulmacaTuruBul(gunlukTarih, DailyPuzzleType.Chain);
+            if (GUILayout.Button("Formül", GUILayout.Height(34f))) gunlukTarih = DevPanel.BulmacaTuruBul(gunlukTarih, DailyPuzzleType.FormulaRiddle);
+            if (GUILayout.Button("Kaza", GUILayout.Height(34f))) gunlukTarih = DevPanel.BulmacaTuruBul(gunlukTarih, DailyPuzzleType.FindTheAccident);
+            GUILayout.EndHorizontal();
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("BUGÜNÜN BULMACASINI AÇ", GUILayout.Height(44f)))
+            {
+                gunlukTarih = DailyService.Today().ToString();
+                string mesaj;
+                DevPanel.BulmacaAc(gunlukTarih, out mesaj);
+                gunlukRapor = mesaj;
+                Kapat();
+            }
+            if (GUILayout.Button("SEÇİLİ GÜNÜ AÇ", GUILayout.Height(44f)))
+            {
+                string mesaj;
+                if (DevPanel.BulmacaAc(gunlukTarih, out mesaj)) Kapat();
+                gunlukRapor = mesaj;
             }
             GUILayout.EndHorizontal();
 
