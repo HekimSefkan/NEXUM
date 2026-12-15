@@ -1,6 +1,28 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 14 Aralık 2026 · **Dal:** `economy` (Faz 2 / 2.6)
+**Tarih:** 15 Aralık 2026 · **Dal:** `daily-core` (Faz 3 / 3.1)
+
+> **FAZ 3 / 3.1 — GÜNLÜK BULMACA ALTYAPISI (PR açık, MERGE EDİLMEDİ; görsel yok).**
+> Tarihten üretilen, kaydedilmeyen bulmaca çekirdeği: saf C# `Nexum.Daily`
+> derlemesi (motora ve oyun derlemelerine bağlı DEĞİL → kişisel zorluk ayarı
+> ve `UnityEngine.Random` derlenemez). Yerel gün → FNV-1a 64 → PCG32; üreteç
+> sürümü 1; epoch 2027-01-01. Beş tür (Hedefli sentez · Eksik tarif · Formül
+> bilmecesi · Kazayı bul · Zincir), zorluk yalnızca haftanın gününden
+> (Pzt 1 … Paz 5), hamle sınırı = BFS en kısa çözüm + pay (6/5/4/3/2).
+> **730 gün: %100 çözülebilir, 730 benzersiz içerik, gün başına ort. 0,25 ms
+> (en kötü 15 ms).** Altın dosya `docs/daily_golden.txt` (60 tarih + katalog
+> parmak izi). **BULGU:** katalogdaki 4 tarif atom sayısını korumuyor
+> (C₂+O₂→CO, Cl₂+Na→NaCl, H₂+N₂→NH₃, NH₃+O₂→NO); oyuna dokunulmadı, bilgi
+> türlerinden (Formül bilmecesi, Kazayı bul) dışlandı — düzeltmek oyun
+> dengesini değiştirir, ayrı onay ister. **Ölçüm:** tam PlayMode süiti
+> (grafikli) 385/385 (355 + 30 yeni), doğrulayıcı OK 0 uyarı (yeni kapı:
+> önümüzdeki 60 gün üretilir ve doğrulanır, altın dosya tutarlı), benzetim
+> gerçek oyunla hücre hücre aynı (480 kaydırma, 0 fark). Ayrıntı ve verilen
+> kararlar: `docs/DAILY_PUZZLE.md`; örnekler: `docs/DAILY_SAMPLES.md`.
+> **Sonraki:** günlük bulmaca ekranı + kayıt/seri + RP arzı ve harcama
+> yerleri BİRLİKTE (Faz 3 kabul kriteri aşağıda aynen geçerli).
+> RP kaynağı bayrağı (`ResearchSources.DailyPuzzle`) bu adımda KAPALI kaldı.
+
 
 > **FAZ 2 / 2.6 — ARAŞTIRMA PUANI EKONOMİSİ (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
 > RP, XP'nin defterlerinden **türetilir** (ikinci defter yok):
