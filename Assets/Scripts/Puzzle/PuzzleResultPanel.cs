@@ -34,7 +34,6 @@ public class PuzzleResultPanel : MonoBehaviour
     public GameObject card;
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI typeText;
-    public TextMeshProUGUI movesLabelText;
     public TextMeshProUGUI movesText;
 
     [Header("Süre (temadan)")]
@@ -59,7 +58,6 @@ public class PuzzleResultPanel : MonoBehaviour
 
         if (titleText != null) titleText.text = Loc.Get(title);
         if (typeText != null) typeText.text = PuzzleMode.TypeName(p.Type);
-        if (movesLabelText != null) movesLabelText.text = Loc.Get(CodeStrings.PuzzleMovesLabel);
         if (movesText != null) movesText.text = MoveCount.UsedOfLimit(PuzzleMode.MovesUsed, p.MoveLimit);
 
         gameObject.SetActive(true);

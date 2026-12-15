@@ -26,7 +26,6 @@ public class PuzzleHud : MonoBehaviour
 
     public TextMeshProUGUI typeText;
     public TextMeshProUGUI numberText;
-    public TextMeshProUGUI movesLabelText;
     public TextMeshProUGUI movesText;
 
     [Tooltip("Eksik tarif satırı: yalnızca o türde açılır.")]
@@ -84,7 +83,6 @@ public class PuzzleHud : MonoBehaviour
 
         if (typeText != null) typeText.text = PuzzleMode.TypeName(p.Type);
         if (numberText != null) numberText.text = Loc.Format(CodeStrings.PuzzleNumberDate, p.Number, p.Date);
-        if (movesLabelText != null) movesLabelText.text = Loc.Get(CodeStrings.PuzzleMovesLabel);
 
         bool eksikTarif = p.Type == DailyPuzzleType.MissingRecipe;
         if (hiddenRecipeText != null)

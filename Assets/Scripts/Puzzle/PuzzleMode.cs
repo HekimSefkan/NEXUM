@@ -48,6 +48,11 @@ public static class PuzzleMode
 
     private static List<LevelGoal> goals;
 
+    // Hedefler tamamlandı ama hamle henüz sayılmadı: kazanma kontrolü Shift'in
+    // ORTASINDA çalışır, hamle döngü bittikten sonra sayılır. Çözüldü kararı
+    // Evaluate'te verilir ki kazandıran hamle de sayıya girsin.
+    private static bool solvedPending;
+
     // ------------------------------------------------------------ türler
 
     /// <summary>Izgara üzerinde oynanan türler. Öteki ikisi ızgarasız paneldir.</summary>
@@ -119,6 +124,7 @@ public static class PuzzleMode
         Current = State.Idle;
         Reason = FailReason.None;
         MovesUsed = 0;
+        solvedPending = false;
         goals = null;
         if (Changed != null) Changed();
     }
@@ -129,6 +135,7 @@ public static class PuzzleMode
         Current = State.Playing;
         Reason = FailReason.None;
         MovesUsed = 0;
+        solvedPending = false;
         if (Changed != null) Changed();
     }
 
@@ -189,14 +196,14 @@ public static class PuzzleMode
         if (Changed != null) Changed();
     }
 
-    /// <summary>Tüm hedefler tamam (GridManager.CheckWinCondition).</summary>
+    /// <summary>
+    /// Tüm hedefler tamam (GridManager.CheckWinCondition). Karar hamle
+    /// sayıldıktan sonra <see cref="Evaluate"/>'te kesinleşir.
+    /// </summary>
     public static void NoteSolved()
     {
         if (!Active || Current != State.Playing) return;
-        Current = State.Solved;
-        Reason = FailReason.None;
-        if (Changed != null) Changed();
-        Debug.Log($"{Tag}: ÇÖZÜLDÜ {Puzzle.Date} {Puzzle.Type} hamle {MovesUsed}/{Puzzle.MoveLimit} deneme {Attempt}");
+        solvedPending = true;
     }
 
     /// <summary>
@@ -207,6 +214,16 @@ public static class PuzzleMode
     public static void Evaluate(bool boardLocked)
     {
         if (!Active || Current != State.Playing) return;
+
+        if (solvedPending)
+        {
+            solvedPending = false;
+            Current = State.Solved;
+            Reason = FailReason.None;
+            if (Changed != null) Changed();
+            Debug.Log($"{Tag}: ÇÖZÜLDÜ {Puzzle.Date} {Puzzle.Type} hamle {MovesUsed}/{Puzzle.MoveLimit} deneme {Attempt}");
+            return;
+        }
 
         if (MovesUsed >= Puzzle.MoveLimit) Fail(FailReason.OutOfMoves);
         else if (boardLocked) Fail(FailReason.Stuck);

@@ -257,6 +257,54 @@
             "builder": "RecipeBookPauseEntry"
         },
         {
+            "path": "Game::Canvas/PuzzleResultPanel",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/MenuButton",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/MenuButton/Label",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/MenuButton/TouchArea",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/MovesLabel",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/MovesText",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/RetryButton",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/RetryButton/Label",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/RetryButton/TouchArea",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/TitleText",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/TypeText",
+            "builder": "PuzzleHud"
+        },
+        {
             "path": "Game::Canvas/RankUpPanel",
             "builder": "RankUpGame"
         },
@@ -339,6 +387,34 @@
         {
             "path": "Game::Canvas/SafeAreaRoot/PressureMeter/ReadyGlow",
             "builder": "RecipeBookPauseEntry"
+        },
+        {
+            "path": "Game::Canvas/SafeAreaRoot/PuzzleHud",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/SafeAreaRoot/PuzzleHud/HiddenRecipeText",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/SafeAreaRoot/PuzzleHud/PuzzleBar",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/SafeAreaRoot/PuzzleHud/PuzzleBar/MovesLabel",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/SafeAreaRoot/PuzzleHud/PuzzleBar/MovesText",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/SafeAreaRoot/PuzzleHud/PuzzleBar/NumberText",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/SafeAreaRoot/PuzzleHud/PuzzleBar/TypeText",
+            "builder": "PuzzleHud"
         },
         {
             "path": "Game::Canvas/SafeAreaRoot/ReactionEquations",

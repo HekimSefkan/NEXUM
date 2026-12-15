@@ -681,7 +681,8 @@ public class GridManager : MonoBehaviour
             
             if (currentCombo > 0)
             {
-                UIManager.Instance.ShowComboText(currentCombo, lastMergePosition);
+                // Bulmaca modunda kombo yazısı yok: üst bant o şeridi kullanıyor (3.2).
+                if (!PuzzleMode.Active) UIManager.Instance.ShowComboText(currentCombo, lastMergePosition);
                 
                 if (currentCombo >= 2) 
                 {
