@@ -347,8 +347,8 @@ public class LabEquipmentTests
             Loc.SetLanguage(Loc.Language.English);
             string en = Loc.Get(anahtar);
 
-            string harfler = System.Text.RegularExpressions.Regex.Replace(tr, @"\{\d\}|RP|[\s\-]", "");
-            if (harfler.Length == 0) continue;   // yalnızca yer tutucu: iki dilde aynı
+            string harfler = System.Text.RegularExpressions.Regex.Replace(tr, @"\{\d\}|RP|[\s\-/]", "");
+            if (harfler.Length == 0) continue;   // yalnızca yer tutucu ve noktalama ("{0} / {1}"): iki dilde aynı
 
             olculen++;
             if (en == tr) esit.Add(f.Name + " = \"" + tr + "\"");
