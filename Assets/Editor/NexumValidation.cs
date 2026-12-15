@@ -191,9 +191,10 @@ public static class NexumValidation
         List<string> sorunlar = new List<string>();
 
         NexumFontGate.DenetleRoller(sorunlar, dokum);
+        NexumFontGate.DenetleSozlukKarakterleri(sorunlar);   // 3.3: tr + en sözlük karakterleri atlasta
 
         foreach (string satir in dokum) Debug.Log($"{NexumFontGate.Tag}_SATIR: {satir}");
-        Debug.Log($"{NexumFontGate.Tag}: tema rolü sorunu {sorunlar.Count}");
+        Debug.Log($"{NexumFontGate.Tag}: tema rolü + sözlük karakteri sorunu {sorunlar.Count}");
 
         foreach (string s in sorunlar) problems.Add("Font kapısı -> " + s);
     }

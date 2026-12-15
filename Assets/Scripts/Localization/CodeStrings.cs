@@ -644,7 +644,7 @@ public static class CodeStrings
         [PuzzleAttemptsLabel] = "DENEME",
         [PuzzleFormulaPrompt] = "Hangi bileşik?",
         [PuzzleFormulaClue] = "Atom sayıları: {0}",
-        [PuzzleAccidentPrompt] = "Deney kaydındaki bir satır kimyasal olarak yanlış. Hangisi?",
+        [PuzzleAccidentPrompt] = "Deney kaydındaki bir satır kimyasal olarak imkânsız. Hangisi?",
         [PuzzleWrong] = "Olmadı, tekrar dene",
         [PuzzleFormulaAnswer] = "Doğru: {0}",
         [PuzzleAccidentAnswer] = "Doğrusu: {0}",

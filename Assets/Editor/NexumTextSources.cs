@@ -29,6 +29,38 @@ public static class NexumTextSources
     private static readonly Regex Etiket = new Regex("<[^<>]{1,64}>", RegexOptions.Compiled);
 
     /// <summary>
+    /// Sözlük (tr + en) değerleri: (metin, kaynak dosya). Ham JSON kaçışları
+    /// çözülür; TMP etiketleri BURADA ayıklanmaz. Font kapısı bunu tek başına
+    /// kullanır (<see cref="NexumFontGate.DenetleSozlukKarakterleri"/>).
+    /// </summary>
+    public static List<KeyValuePair<string, string>> SozlukMetinleri()
+    {
+        List<KeyValuePair<string, string>> liste = new List<KeyValuePair<string, string>>();
+
+        foreach (string yol in new[] { "Assets/Data/Localization/tr.json",
+                                       "Assets/Data/Localization/en.json" })
+        {
+            if (!File.Exists(yol)) continue;
+            foreach (Match m in Regex.Matches(File.ReadAllText(yol), "\"value\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""))
+            {
+                string ham = m.Groups[1].Value
+                    .Replace("\\n", "\n").Replace("\\\"", "\"").Replace("\\\\", "\\");
+                ham = Regex.Replace(ham, @"\\u([0-9a-fA-F]{4})",
+                    g => ((char)System.Convert.ToInt32(g.Groups[1].Value, 16)).ToString());
+                liste.Add(new KeyValuePair<string, string>(ham, Path.GetFileName(yol)));
+            }
+        }
+
+        return liste;
+    }
+
+    /// <summary>TMP etiketlerini ayıklar (glif olarak çizilmezler).</summary>
+    public static string EtiketsizMetin(string metin)
+    {
+        return string.IsNullOrEmpty(metin) ? "" : Etiket.Replace(metin, "");
+    }
+
+    /// <summary>
     /// Benzersiz karakter kümesi. <paramref name="ornek"/> her karakter için
     /// nerede geçtiğini verir (rapor ve test mesajı için).
     /// </summary>
@@ -59,19 +91,7 @@ public static class NexumTextSources
         }
 
         // --- sözlük (iki dil, tüm değerler)
-        foreach (string yol in new[] { "Assets/Data/Localization/tr.json",
-                                       "Assets/Data/Localization/en.json" })
-        {
-            if (!File.Exists(yol)) continue;
-            foreach (Match m in Regex.Matches(File.ReadAllText(yol), "\"value\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""))
-            {
-                string ham = m.Groups[1].Value
-                    .Replace("\\n", "\n").Replace("\\\"", "\"").Replace("\\\\", "\\");
-                ham = Regex.Replace(ham, @"\\u([0-9a-fA-F]{4})",
-                    g => ((char)System.Convert.ToInt32(g.Groups[1].Value, 16)).ToString());
-                Ekle(ham, Path.GetFileName(yol));
-            }
-        }
+        foreach (KeyValuePair<string, string> s in SozlukMetinleri()) Ekle(s.Key, s.Value);
 
         // --- element / bileşik verileri
         foreach (string guid in AssetDatabase.FindAssets("t:ElementData"))

@@ -52,6 +52,10 @@ public static class NexumFontAtlas
             StringBuilder sb = new StringBuilder();
             for (int c = 0x20; c <= 0x7E; c++) sb.Append((char)c);   // ASCII
             sb.Append("çÇğĞıİöÖşŞüÜ");                               // Türkçe
+            // Şapkalı ünlüler (3.3): "imkân", "hâl", "kâr", "hilâl" gibi Türkçe
+            // yazımlarda geçer. Metinde henüz yoksa da atlasta HAZIR bulunsun;
+            // biri sonradan yazıldığında sessizce fallback'e düşmesin.
+            sb.Append("âîûÂÎÛ");
             // ′ (U+2032) ve ″ (U+2033) BILEREK YOK: Oxanium TTF'inde
             // bulunmuyorlar (ölçüldü). Tabana konurlarsa atlas her koşuda
             // "eklenemeyen glif" raporlar ve idempotans bozulur.
