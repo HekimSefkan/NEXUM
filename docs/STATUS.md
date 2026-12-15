@@ -461,6 +461,13 @@ Bu belge projeye ara verirken bırakılan durumu özetler. Ayrıntılı kurallar
 
 ### (b) Oyun mantığı
 
+**FAZ 4 — KİMYA DOĞRULUĞU TURU (karar: 15 Aralık 2026, henüz yapılmadı):**
+- **Atom sayısını korumayan 4 tarif:** C₂ + O₂ → CO, Cl₂ + Na → NaCl, H₂ + N₂ → NH₃, NH₃ + O₂ → NO. **Kararsız ara ürünler (NH, C₂, Fe₂) ile birlikte TEK turda** ele alınacak; ayrı ayrı düzeltilmez.
+- **Zincirleme etkiler (tur bunların hepsini kapsamak zorunda):** L4 hedef yolu (NH₃); taş seviyeleri; denge (`Tools/sim_balance.py`, `docs/BALANCE_ANALYSIS.md`) ve yıldız hamle sınırlarının yeniden kalibresi; XP/RP tahminleri (arz tavanı ve yükseltme listesi oranı); günlük bulmaca üreteci — katalog değişince geçmiş bulmacalar değişmesin diye **dondurulmuş katalogla üreteç sürüm 2** (sürüm 1 eski kataloğu taşır; `docs/DAILY_PUZZLE.md` 7).
+- **Kabul edilen eksik (Faz 4'te çözülene kadar):** tarif defteri bugün bu dört tarifi denklem gibi gösteriyor; atom sayısı tutmayan denklemler öğretici bir eksik olarak kabul edildi. Günlük bulmacanın bilgi türleri (Formül bilmecesi, Kazayı bul) bu dört tarifi ve kararsız ara ürünleri zaten dışlıyor.
+- **Bulmaca numarasının başlangıç tarihi yayın gününe çekilecek (Faz 7).** Yalnız numara değişir; içerik tarihten üretildiği için aynı kalır. *Not (3.1 uygulaması):* tür takvimi bulmaca numarasından türüyor (`DailySchedule.TypeFor`), yani başlangıç tarihi kayarsa günün TÜRÜ de kayar; içerik tohumu tarihten geldiği için tahta/hedef aynı kalsa bile tür değişirse bulmaca değişir. Bu, Faz 7'den önce karara bağlanmalı: ya tür takvimi tarihten (sabit eski epoch'tan) hesaplanır ya da değişiklik üreteç sürümü artırılarak yapılır.
+
+
 **13. turda kapandı (dal: `core-loop`, PR açık — cihaz testi bekliyor):**
 - **Kayma** — taşlar duvara / engele kadar kayıyor; aynı hamlede üretilen bileşik ikinci kez birleşmiyor.
 - **Spawn** — melez kural: birleşmesiz her 2 hamlede bir taş, her modda. Entropi ceza taşı yalnızca Normal + Sınav modunda.
