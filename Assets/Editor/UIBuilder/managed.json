@@ -1073,6 +1073,26 @@
             "builder": "Calendar"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Backdrop/BackgroundTreatment",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Backdrop/BackgroundTreatment/Darken",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Backdrop/BackgroundTreatment/Grid",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Backdrop/BackgroundTreatment/PanelStrip",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Backdrop/BackgroundTreatment/Vignette",
+            "builder": "Background"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/FreezeText",
             "builder": "Calendar"
         },
