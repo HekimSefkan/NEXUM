@@ -1057,6 +1057,942 @@
             "builder": "Background"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/BackButton",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/BackButton/TouchArea",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Backdrop",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/FreezeText",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day00",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day00/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day00/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day00/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day00/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day01",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day01/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day01/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day01/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day01/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day02",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day02/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day02/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day02/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day02/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day03",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day03/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day03/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day03/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day03/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day04",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day04/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day04/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day04/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day04/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day05",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day05/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day05/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day05/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day05/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day06",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day06/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day06/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day06/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day06/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day07",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day07/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day07/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day07/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day07/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day08",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day08/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day08/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day08/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day08/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day09",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day09/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day09/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day09/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day09/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day10",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day10/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day10/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day10/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day10/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day11",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day11/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day11/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day11/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day11/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day12",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day12/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day12/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day12/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day12/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day13",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day13/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day13/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day13/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day13/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day14",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day14/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day14/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day14/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day14/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day15",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day15/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day15/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day15/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day15/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day16",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day16/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day16/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day16/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day16/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day17",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day17/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day17/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day17/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day17/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day18",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day18/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day18/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day18/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day18/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day19",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day19/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day19/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day19/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day19/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day20",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day20/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day20/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day20/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day20/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day21",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day21/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day21/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day21/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day21/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day22",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day22/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day22/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day22/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day22/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day23",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day23/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day23/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day23/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day23/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day24",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day24/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day24/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day24/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day24/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day25",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day25/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day25/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day25/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day25/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day26",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day26/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day26/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day26/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day26/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day27",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day27/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day27/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day27/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day27/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day28",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day28/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day28/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day28/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day28/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day29",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day29/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day29/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day29/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day29/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day30",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day30/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day30/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day30/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day30/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day31",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day31/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day31/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day31/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day31/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day32",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day32/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day32/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day32/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day32/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day33",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day33/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day33/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day33/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day33/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day34",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day34/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day34/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day34/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day34/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day35",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day35/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day35/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day35/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day35/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day36",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day36/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day36/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day36/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day36/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day37",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day37/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day37/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day37/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day37/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day38",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day38/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day38/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day38/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day38/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day39",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day39/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day39/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day39/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day39/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day40",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day40/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day40/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day40/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day40/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day41",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day41/Face",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day41/LockIcon",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day41/Number",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Grid/Day41/Ring",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/LongestText",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/MessageText",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/MonthText",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/NextButton",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/NextButton/TouchArea",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/PrevButton",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/PrevButton/TouchArea",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/SolvedText",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/StreakText",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/TitleText",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Weekdays",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Weekdays/Weekday1",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Weekdays/Weekday2",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Weekdays/Weekday3",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Weekdays/Weekday4",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Weekdays/Weekday5",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Weekdays/Weekday6",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/Weekdays/Weekday7",
+            "builder": "Calendar"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/EncyclopediaPanel/BG/BackgroundTreatment",
             "builder": "Background"
         },

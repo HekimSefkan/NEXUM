@@ -15,6 +15,7 @@ public class MainMenuManager : MonoBehaviour
     public GameObject settingsPanel; 
     public GameObject recipeBookPanel;   // tarif defteri (UIBuilder bağlar)
     public GameObject myLabPanel;        // Laboratuvarım vitrini (UIBuilder bağlar)
+    public GameObject calendarPanel;     // Günlük bulmaca takvimi (UIBuilder bağlar, 3.3)
 
     private GameObject currentPanel;
 
@@ -45,6 +46,7 @@ public class MainMenuManager : MonoBehaviour
         encyclopediaPanel.SetActive(false);
         if (recipeBookPanel != null) recipeBookPanel.SetActive(false);
         if (myLabPanel != null) myLabPanel.SetActive(false);
+        if (calendarPanel != null) calendarPanel.SetActive(false);
         howToPlayPanel.SetActive(false);
         profilePanel.SetActive(false);
         if(settingsPanel != null) settingsPanel.SetActive(false); 
@@ -145,6 +147,15 @@ public class MainMenuManager : MonoBehaviour
     /// YÜKLENMEZ, panel değişir.
     /// </summary>
     public void OpenMyLab() { SwitchPanel(myLabPanel); }
+
+    /// <summary>
+    /// Günlük bulmaca takvimi (3.3). Hub kartının TAKVİM butonundan açılır;
+    /// SAHNE YÜKLENMEZ, panel değişir. Geri tuşu açan ekrana (hub) döner.
+    /// </summary>
+    public void OpenCalendar() { SwitchPanel(calendarPanel); }
+
+    /// <summary>Takvimde miyiz? (geri tuşu testleri için)</summary>
+    public bool IsCalendarOpen { get { return calendarPanel != null && currentPanel == calendarPanel; } }
 
     /// <summary>Vitrinde miyiz? (geri tuşu zinciri için)</summary>
     public bool IsMyLabOpen { get { return myLabPanel != null && currentPanel == myLabPanel; } }
