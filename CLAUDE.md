@@ -98,6 +98,11 @@ NEXUM stuff/         Ham kaynaklar, APK, PDF'ler (git'te ignore edilir, Unity d�
 | `Daily/*` (`Nexum.Daily` asmdef) | Günlük bulmaca çekirdeği, SAF C# (motor/oyun derlemesine bağlı değil): `DailyDate` takvim, `DailyHash` FNV-1a, `DailyRng` PCG32, `DailyCatalog` tarif/taş görünümü, `DailyBoard` kaydırma benzetimi, `DailySolver` BFS, `DailyGenerator`, `DailyVerifier`, `DailyTables` (tek tablo kaynağı), `DailyGolden`, `DailySourceGuard` |
 | `Core/DailyService` | Günlük bulmaca köprüsü: yerel günü OKUYAN tek yer (`Today`), `RecipeCatalog` → `DailyCatalog` |
 | `Editor/NexumDaily` | Altın dosya / örnek yazımı, 730 gün raporu, doğrulayıcı kapısı (`NexumValidation.CheckDailyPuzzles`) |
+| `Daily/DailyChoices` | Izgarasız türlerin seçenekleri (Formül bilmecesi çeldiricileri, Kazayı bul açıklaması); deterministik, katalogdan, üreteç çıktısına dokunmaz |
+| `Puzzle/PuzzleMode` | Bulmaca modu (statik): Game sahnesinde sabit tahta, hamle sayacı, çözüldü/başarısız kararı; kayda HİÇBİR ŞEY yazmaz; Game dışı sahnede `AppBootstrap` kapatır |
+| `Puzzle/PuzzleHud` · `Puzzle/PuzzleResultPanel` | Game'de üst bant (tür, no/tarih, hamle, eksik tarif satırı) ve sonuç kartı (TEKRAR DENE / ANA MENÜ) |
+| `Puzzle/PuzzlePanel` | MainMenu'de Formül bilmecesi + Kazayı bul paneli (yalnızca geliştirici panelinden açılır) |
+| `Editor/UIBuilder/PuzzleHudBuilder` · `PuzzlePanelBuilder` | Game'e üst bant + sonuç kartı; MainMenu'ye ızgarasız panel (kurucu sahneleri parametre alır) |
 
 ## Durum notu
 Projenin bugünkü hâli, tamamlananlar ve açık maddeler (teknik / kapsam dışı oyun mantığı / yayın) **`docs/STATUS.md`** içindedir. Yeni bir oturuma bu dosyayla başlanır; ara verilip dönüldüğünde önce orası okunur ve tur sonunda güncellenir.
@@ -570,6 +575,18 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
      `DailyParityTests` bunu yakalar (üreteç sürümü de artırılır).
   6. RP kaynağı bayrağı (`ResearchSources.DailyPuzzle`) KAPALI; ekran, kayıt,
      seri ve RP arzı sonraki adımda, harcama yerleriyle BİRLİKTE gelir.
+- **Bulmaca oyun ekranları (3.2, UYGULANDI):** ayrıntı `docs/DAILY_PUZZLE.md` §11.
+  1. **Bulmaca modu kayda HİÇBİR ŞEY yazmaz** (ömür boyu sayaç, tarif keşfi, XP, RP,
+     yıldız, rozet, kaza sayacı, açılan bölüm). Kapı:
+     `PuzzleModeTests.Izolasyon_BesTur_Cozulunce_KayitBirebirAyniKalir`. **Oyun
+     koduna eklenen her yeni kayıt yazıcısı `PuzzleMode.Active` altında da düşünülür.**
+  2. **Yeni sahne yok:** ızgara türleri Game'de, `PuzzleMode.Active` koruyucuları
+     arkasında; modu yalnızca Game sahnesinde yaşar (`AppBootstrap` başka sahnede
+     kapatır). `GridManager`/`LevelManager`/`UIManager`'daki koruyucular normal bölümde
+     davranışı DEĞİŞTİRMEZ (regresyon: `BulmacadanCikinca_NormalBolum_EskisiGibi`).
+  3. **Izgarasız türler yalnızca MainMenu'de** (`PuzzlePanel`) ve bugün yalnızca
+     geliştirici panelinden; hub kartı 3.3. Game'e eklenirse `PuzzlePanelBuilder.Scenes`'e yazılır.
+  4. **Ödüller 3.4'te:** bu adım ekonomiye dokunmaz (`ResearchSources.DailyPuzzle` kapalı).
 - **Referans bot (`sim_core_loop.REFERANS_BOT`):** bütün ölçüm araçları
   **aynı** botu kullanır — bugünkü kurallar (melez doğma, duvara kadar
   kayma, entropi cezası) + **katalizörün BEDAVA Joker hakkı**; ücretli

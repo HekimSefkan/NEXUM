@@ -1,6 +1,6 @@
-# Günlük bulmaca altyapısı (Faz 3 / 3.1)
+# Günlük bulmaca (Faz 3 / 3.1 altyapı · 3.2 oyun ekranları → §11)
 
-Bu adım **görsel içermez**: bulmacayı üreten, doğrulayan ve ölçen çekirdek.
+3.1 **görsel içermez**: bulmacayı üreten, doğrulayan ve ölçen çekirdek.
 Ekran, kayıt, seri (streak), ödül ve RP bağlantısı sonraki adımların işidir.
 Oyun mantığına (`GridManager` ve dahası) **dokunulmadı**; günlük bulmaca
 oyunun kaydırma kuralını yalnızca **kopyalayıp** kendi benzetiminde kullanır
@@ -214,9 +214,101 @@ ya da temiz ağaçta kapıyı kıran bir değişiklikle): bkz. PR açıklaması.
     günlük bulmaca RP arzı ve yeni harcama yerleri bir sonraki adımın işi
     (`docs/ECONOMY_PROPOSAL.md`, 2.6 "Faz 3 şartı"). Bu adım ekonomiye dokunmaz.
 
-## 11. Sonraki adımlar (bu PR'ın dışı)
+## 11. Bulmaca oyun ekranları (Faz 3 / 3.2)
 
-- Günlük bulmaca **ekranı** (görsel, giriş noktaları, Game sahnesine de kurulum kuralı).
+Hub kartı **GİZLİ** (3.3'te açılır). Ekranlara yalnızca geliştirici panelinden girilir.
+
+### Nasıl çalışır
+
+| Tür | Nerede | Nasıl |
+|---|---|---|
+| Hedefli sentez · Eksik tarif · Zincir | **Game sahnesi, bulmaca modunda** (yeni sahne yok) | `PuzzleMode` açılır, `Game` yüklenir; tahta üreteçten gelen SABİT tahta, hedefler bulmacanın hedefleri |
+| Formül bilmecesi · Kazayı bul | **MainMenu**'de `PuzzlePanel` | seçenekli panel; seçenekler `DailyChoices`'ten (deterministik, katalogdan) |
+
+**Bulmaca modu** (`Assets/Scripts/Puzzle/PuzzleMode.cs`) yalnızca Game sahnesinde yaşar;
+başka sahne yüklenince `AppBootstrap` kapatır. Açıkken: doğma ve melez doğma yok,
+katalizör şarjı yok, geri al / ipucu / Joker yok, oyun modu ayardan bağımsız Normal.
+Hamle sayacı "kullandığın / sınır" (`MoveCount`, tek biçim) ve **kazandıran hamle de sayılır**
+(kazanma kontrolü `Shift`'in ortasında çalışır; karar `PuzzleMode.Evaluate`'te, hamle
+sayıldıktan sonra verilir). Hamle sınırı dolunca ya da tahta kilitlenince (dolu + birleşme
+yok; kilit ölçütü yok edilen taşlar yüzünden bir kare sonra bakılır) başarısız.
+
+**Oyun koduna dokunuşlar (hepsi `PuzzleMode.Active` koruyucusu arkasında; normal bölümde
+davranış birebir aynı):** `GridManager` (Start'ta sabit tahta, Shift'te doğma/katalizör/
+keşif/`totalSynthesis`/kombo yazısı kapalı, kazanmada `NoteSolved`, undo/ipucu çağrıları
+yok sayılır), `LevelManager.Awake` (hedefler yalnızca BELLEKTE değişir; sahne yeniden
+yüklenince asıl hedefler döner), `UIManager` (deney föyü açılmaz, hedef kutuları
+serbest-mod ayarı yüzünden gizlenmez), `BackButtonHandler` (sonuç kartı / panel).
+
+**İzolasyon (en kritik kural):** bulmaca modu kayda HİÇBİR ŞEY yazmaz: ömür boyu sayaçlar,
+tarif keşfi, XP, RP, yıldız, rozet, kaza sayacı, açılan bölüm. Ölçüm:
+`PuzzleModeTests.Izolasyon_BesTur_Cozulunce_KayitBirebirAyniKalir` — beş türün hepsi
+çözülür (ızgara türleri gerçek sahnede çözümle, ızgarasızlar panelde yanlış + doğru
+cevapla), bir başarısızlık + tekrar dene yapılır; bellekteki kayıt JSON'u ve diskteki ham
+metin birebir aynı kalır. Ödüller 3.4'te tasarlanacak.
+
+### Ekranlar
+
+- **Üst bant** (`PuzzleHud`, Game'de `Canvas/SafeAreaRoot/PuzzleHud`): tür adı, "No N tarih",
+  "HAMLE" + "kullandığın / sınır". ScoreButton'ın satırında durur; skor, geri al, ipucu,
+  Joker ve basınç göstergesi bulmacada gizlenir. Eksik tarif türünde tahtanın altında tarif
+  defterindeki dille "Eksik tarif: ? + ? → ?" (`ReactionText`).
+- **Sonuç kartı** (`PuzzleResultPanel`, Canvas'ın son çocuğu): ÇÖZÜLDÜ / HAMLE BİTTİ /
+  TAHTA KİLİTLENDİ; tür, hamle/sınır; TEKRAR DENE ve ANA MENÜ. **Ölçülü kutlama:** sabit
+  alfalı düz perde, tek seferlik kart ölçek tween'i (süre temadan), parlama yok.
+- **TEKRAR DENE:** aynı sahne yeniden yüklenir, tahta baştan kurulur, sayaç sıfırlanır;
+  sınırsız, ceza yok, kayda yazılmaz.
+- **Izgarasız panel** (`PuzzlePanel`): Formül bilmecesi = atom sayıları ipucu + 4 seçenek
+  (1 doğru + 3 kararlı çeldirici; çeldiricinin atom sayımı ipucundan FARKLI → ipucu doğru
+  okununca tek seçenek uyar). Kazayı bul = deney kaydı satırları denklem olarak; hatalı
+  satıra dokunulur. Yanlış cevap: sınırsız tekrar, ceza yok. Doğru cevap: sonuç kartı
+  (tür, deneme sayısı, doğru cevap — hata satırında hangi elementin girdilerde olmadığı).
+  **Bilgi yalnızca katalogdan:** formüller taş sembolleri (`<sub>`), denklemler
+  `ReactionText`, açıklamalar katalogdaki tariften; hiçbir kimya metni uydurulmadı.
+
+### Geliştirici panelinden açma
+
+Logoya 5 kez dokun (3 sn içinde) → **GÜNLÜK BULMACA** bölümü: tarih kutusu, **Hedefli /
+Eksik / Zincir / Formül / Kaza** (seçili günden sonraki ilk o türün gününe atlar),
+**BUGÜNÜN BULMACASINI AÇ**, **SEÇİLİ GÜNÜ AÇ**. Izgara türleri Game'i bulmaca modunda yükler;
+ızgarasız türler MainMenu'deki paneli açar (Game'deyken önce menüye gidilir).
+
+### Verilen kararlar
+
+1. **Sahne yok, mod var:** ızgara türleri aynı Game sahnesinde; `PuzzleMode` statik durum,
+   sahne yeniden yükleme = tekrar dene. Gerekçe: ikinci bir sahne tahta/giriş/animasyon
+   kodunu ikiye bölerdi ve "benzetim = gerçek oyun" (§9) eşliğini zayıflatırdı.
+2. **Izgarasız türler MainMenu'de, brifteki gibi** (3.1'de bunları Game'de kurmayı
+   düşünmüştüm; brif MainMenu dedi). Panel erişim kararı: yalnızca MainMenu (Game'de işi
+   yok), bugün yalnızca geliştirici panelinden; hub girişi 3.3'te. Oyun içinden giriş
+   eklenirse `PuzzlePanelBuilder.Scenes`'e Game eklenir.
+3. **Hedefler bellekte değişir:** `levels[i].levelGoals` bulmaca hedefleriyle değiştirilir
+   (sahne dosyası değişmez), böylece hedef kutuları ve kazanma kontrolü hiç dokunulmadan
+   çalışır.
+4. **Kazanma kararı hamle sayıldıktan sonra** (`solvedPending`); son izinli hamlede hedef
+   tamamlanırsa bulmaca ÇÖZÜLMÜŞTÜR.
+5. **Kombo yazısı bulmacada kapalı** (üst bant aynı şeridi kullanıyor); kombo sesi/titreşim kalır.
+6. **Başarısızlık ölçütleri:** hamle sınırı dolu VEYA tahta dolu + birleşme yok. Boş
+   hücreli ama hiçbir hamlenin değişiklik yapmadığı nadir durum ayrı yakalanmaz (oyuncu
+   TEKRAR DENE'yi duraklat menüsünden de bulur).
+7. **Izgarasız türlerde hamle sınırı ve üretilen tahta kullanılmaz** (üreteç çıktısı aynı
+   kaldı); sonuç kartı hamle yerine deneme sayısını gösterir.
+8. **Çeldirici seçimi** `DailyChoices` içinde, üreteç özetine/altın dosyaya dokunmaz;
+   tohum = bulmaca özeti + üreteç sürümü.
+9. **Yeni metinler** `CodeStrings` + `tr.json/en.json` (İngilizce şimdilik Türkçe tohum,
+   Faz 6). "imkânsız" → "yanlış": `â` glifi font atlasında yok (atlas kapsam testi yakaladı).
+
+### Kapılar (3.2)
+
+`PuzzleModeTests` (gerçek sahnede 3 tür × 3 çözüm, izolasyon, başarısızlık + tekrar dene,
+normal bölüme dönüş, 730 günde seçenek/kayıt kontrolleri), `PuzzleFitTests` (4 canvas ×
+tr+en %85 doluluk + genişlik, güvenli alan, çakışma, dokunma alanı ≥144 ve kesişmeme),
+mevcut `ContrastTests` / `AtlasCoversAllDisplayedTextTests` / `WiredButtonTests` /
+`TouchTargetTests`, doğrulayıcı, kurucu sapma taraması.
+
+## 12. Sonraki adımlar (bu PR'ın dışı)
+
+- Hub kartı ve takvim girişi (3.3), ödüller/kayıt/seri (3.4).
 - Kayıt (tamamlanan günler, seri), RP arzı + harcama yerleri birlikte.
 - Dört korunumsuz tarifin düzeltilmesi (oyun dengesi kararı; ayrı onay).
 - Sürüm 2'de dondurulmuş katalog kopyası.
