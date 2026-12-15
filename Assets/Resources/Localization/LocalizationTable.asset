@@ -574,6 +574,71 @@ MonoBehaviour:
   - key: profile.xp_progress
     turkish: '{0} / {1} XP'
     english: '{0} / {1} XP'
+  - key: puzzle.accident_answer
+    turkish: "Do\u011Frusu: {0}"
+    english: "Do\u011Frusu: {0}"
+  - key: puzzle.accident_missing
+    turkish: '{0} elementi girdilerde yok; yoktan var olmaz.'
+    english: '{0} elementi girdilerde yok; yoktan var olmaz.'
+  - key: puzzle.accident_prompt
+    turkish: "Deney kayd\u0131ndaki bir sat\u0131r kimyasal olarak imk\xE2ns\u0131z.
+      Hangisi?"
+    english: "Deney kayd\u0131ndaki bir sat\u0131r kimyasal olarak imk\xE2ns\u0131z.
+      Hangisi?"
+  - key: puzzle.attempts_label
+    turkish: DENEME
+    english: DENEME
+  - key: puzzle.close
+    turkish: KAPAT
+    english: KAPAT
+  - key: puzzle.formula_answer
+    turkish: "Do\u011Fru: {0}"
+    english: "Do\u011Fru: {0}"
+  - key: puzzle.formula_clue
+    turkish: "Atom say\u0131lar\u0131: {0}"
+    english: "Atom say\u0131lar\u0131: {0}"
+  - key: puzzle.formula_prompt
+    turkish: "Hangi bile\u015Fik?"
+    english: "Hangi bile\u015Fik?"
+  - key: puzzle.hidden_recipe
+    turkish: 'Eksik tarif: {0}'
+    english: 'Eksik tarif: {0}'
+  - key: puzzle.moves_label
+    turkish: HAMLE
+    english: HAMLE
+  - key: puzzle.number_date
+    turkish: No {0}  {1}
+    english: No {0}  {1}
+  - key: puzzle.out_of_moves_title
+    turkish: "HAMLE B\u0130TT\u0130"
+    english: "HAMLE B\u0130TT\u0130"
+  - key: puzzle.retry
+    turkish: TEKRAR DENE
+    english: TEKRAR DENE
+  - key: puzzle.solved_title
+    turkish: "\xC7\xD6Z\xDCLD\xDC"
+    english: "\xC7\xD6Z\xDCLD\xDC"
+  - key: puzzle.stuck_title
+    turkish: "TAHTA K\u0130L\u0130TLEND\u0130"
+    english: "TAHTA K\u0130L\u0130TLEND\u0130"
+  - key: puzzle.type.accident
+    turkish: "Kazay\u0131 bul"
+    english: "Kazay\u0131 bul"
+  - key: puzzle.type.chain
+    turkish: Zincir
+    english: Zincir
+  - key: puzzle.type.formula
+    turkish: "Form\xFCl bilmecesi"
+    english: "Form\xFCl bilmecesi"
+  - key: puzzle.type.missing
+    turkish: Eksik tarif
+    english: Eksik tarif
+  - key: puzzle.type.target
+    turkish: Hedefli sentez
+    english: Hedefli sentez
+  - key: puzzle.wrong
+    turkish: "Olmad\u0131, tekrar dene"
+    english: "Olmad\u0131, tekrar dene"
   - key: quiz.continue_hint
     turkish: "Devam etmek i\xE7in ekrana dokun"
     english: "Devam etmek i\xE7in ekrana dokun"
