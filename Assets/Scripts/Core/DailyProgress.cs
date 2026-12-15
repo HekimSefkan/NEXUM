@@ -47,7 +47,7 @@ public static class DailyProgress
 
         l.Current = d.streakCurrent;
         l.Longest = d.streakLongest;
-        l.MaxSeenUtc = d.latestUtcSeen;
+        l.MaxSeenUtc = d.latestUtcSeconds;
         l.FreezeNoticePending = d.freezeNoticePending == 1;
 
         DailyDate last;
@@ -80,7 +80,7 @@ public static class DailyProgress
 
         degisti |= Set(ref d.streakCurrent, l.Current);
         degisti |= Set(ref d.streakLongest, l.Longest);
-        degisti |= Set(ref d.latestUtcSeen, l.MaxSeenUtc);
+        degisti |= Set(ref d.latestUtcSeconds, l.MaxSeenUtc);
         degisti |= Set(ref d.freezeNoticePending, l.FreezeNoticePending ? 1 : 0);
 
         string son = l.HasLast ? l.Last.ToString() : "";

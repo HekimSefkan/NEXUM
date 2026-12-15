@@ -153,7 +153,7 @@ public class PuzzleModeTests
         d.streakLongest = 0;
         d.streakLastDay = "";
         d.freezeUsedMonths = new List<string>();
-        d.latestUtcSeen = 0;
+        d.latestUtcSeconds = 0;
         d.freezeNoticePending = 0;
         return JsonUtility.ToJson(d);
     }
@@ -392,7 +392,7 @@ public class PuzzleModeTests
         // beş tür çözüldü -> beş arşiv günü takvimde; arşiv olduğu için seri 0.
         Assert.AreEqual(5, SaveService.Data.dailySolvedDays.Count, "beş çözüm takvime işlenmeli");
         Assert.AreEqual(0, SaveService.Data.streakCurrent, "arşiv çözümü seriyi artırmaz");
-        Assert.AreNotEqual(0L, SaveService.Data.latestUtcSeen);
+        Assert.AreNotEqual(0L, SaveService.Data.latestUtcSeconds);
     }
 
     // ===================================================== 4. regresyon

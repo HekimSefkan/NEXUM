@@ -127,7 +127,7 @@ public class SaveData
 
     [Tooltip("Görülen en ileri UTC zamanı (Unix saniye). Saat geri alınırsa " +
              "(1 saatten fazla) seri ilerlemez ve numune harcanmaz.")]
-    public long latestUtcSeen;
+    public long latestUtcSeconds;
 
     [Tooltip("Numune serini korudu ve bilgi henüz gösterilmedi (1 = bekliyor).")]
     public int freezeNoticePending;
@@ -369,7 +369,7 @@ public static class SaveService
         repaired += ClampMin(ref d.streakCurrent, 0, "streakCurrent");
         repaired += ClampMin(ref d.streakLongest, 0, "streakLongest");
         repaired += ClampRange(ref d.freezeNoticePending, 0, 1, "freezeNoticePending");
-        if (d.latestUtcSeen < 0) { Log("latestUtcSeen = " + d.latestUtcSeen); d.latestUtcSeen = 0; repaired++; }
+        if (d.latestUtcSeconds < 0) { Log("latestUtcSeconds = " + d.latestUtcSeconds); d.latestUtcSeconds = 0; repaired++; }
         if (d.streakLongest < d.streakCurrent)
         {
             Log($"streakLongest ({d.streakLongest}) < streakCurrent ({d.streakCurrent})");

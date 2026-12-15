@@ -370,7 +370,7 @@ public class DailyStreakTests
         Assert.AreEqual(2, d.streakLongest);
         Assert.AreEqual("2027-01-11", d.streakLastDay);
         CollectionAssert.AreEquivalent(new[] { "2027-01-10", "2027-01-11" }, d.dailySolvedDays);
-        Assert.AreEqual(Utc(D(2027, 1, 11)), d.latestUtcSeen);
+        Assert.AreEqual(Utc(D(2027, 1, 11)), d.latestUtcSeconds);
     }
 
     [Test]
@@ -399,7 +399,7 @@ public class DailyStreakTests
     {
         UseClock(D(2027, 1, 10), Utc(D(2027, 1, 10)));
         Solve(D(2027, 1, 10));
-        long enIleri = SaveService.Data.latestUtcSeen;
+        long enIleri = SaveService.Data.latestUtcSeconds;
 
         // Kullanıcı saati 5 gün geri çekti, sonra "bugün"ün bulmacasını çözdü
         SetClock(D(2027, 1, 5), Utc(D(2027, 1, 5)));
@@ -413,7 +413,7 @@ public class DailyStreakTests
         Assert.AreEqual("2027-01-10", d.streakLastDay);
         Assert.AreEqual(0, d.freezeUsedMonths.Count, "numune harcanmamalı");
         CollectionAssert.Contains(d.dailySolvedDays, "2027-01-05", "takvim yine dolar");
-        Assert.AreEqual(enIleri, d.latestUtcSeen, "en ileri zaman geri çekilmez");
+        Assert.AreEqual(enIleri, d.latestUtcSeconds, "en ileri zaman geri çekilmez");
     }
 
     [Test]
@@ -524,7 +524,7 @@ public class DailyStreakTests
         Assert.AreEqual(0, d.streakCurrent);
         Assert.AreEqual(0, d.streakLongest);
         Assert.AreEqual("", d.streakLastDay);
-        Assert.AreEqual(0, d.latestUtcSeen);
+        Assert.AreEqual(0, d.latestUtcSeconds);
         Assert.AreEqual(0, d.freezeNoticePending);
     }
 
@@ -534,7 +534,7 @@ public class DailyStreakTests
         SaveService.ImportRaw(
             "{\"saveVersion\":8,\"dailySolvedDays\":[\"2027-01-10\",\"2027-01-11\"]," +
             "\"streakCurrent\":2,\"streakLongest\":9,\"streakLastDay\":\"2027-01-11\"," +
-            "\"freezeUsedMonths\":[\"2027-01\"],\"latestUtcSeen\":1800000000,\"freezeNoticePending\":1}");
+            "\"freezeUsedMonths\":[\"2027-01\"],\"latestUtcSeconds\":1800000000,\"freezeNoticePending\":1}");
 
         SaveData d = SaveService.Data;
         Assert.AreEqual(2, d.dailySolvedDays.Count);
@@ -542,7 +542,7 @@ public class DailyStreakTests
         Assert.AreEqual(9, d.streakLongest);
         Assert.AreEqual("2027-01-11", d.streakLastDay);
         CollectionAssert.AreEqual(new[] { "2027-01" }, d.freezeUsedMonths);
-        Assert.AreEqual(1800000000L, d.latestUtcSeen);
+        Assert.AreEqual(1800000000L, d.latestUtcSeconds);
         Assert.AreEqual(1, d.freezeNoticePending);
     }
 
@@ -551,12 +551,12 @@ public class DailyStreakTests
     {
         SaveService.ImportRaw(
             "{\"saveVersion\":8,\"dailySolvedDays\":[\"2027-01-10\",\"\",\"2027-01-10\"]," +
-            "\"streakCurrent\":-4,\"streakLongest\":-1,\"latestUtcSeen\":-7,\"freezeNoticePending\":5}");
+            "\"streakCurrent\":-4,\"streakLongest\":-1,\"latestUtcSeconds\":-7,\"freezeNoticePending\":5}");
 
         SaveData d = SaveService.Data;
         Assert.AreEqual(0, d.streakCurrent);
         Assert.AreEqual(0, d.streakLongest);
-        Assert.AreEqual(0, d.latestUtcSeen);
+        Assert.AreEqual(0, d.latestUtcSeconds);
         Assert.AreEqual(1, d.freezeNoticePending, "0/1 aralığına kırpılır");
         CollectionAssert.AreEqual(new[] { "2027-01-10" }, d.dailySolvedDays, "boş ve yinelenen girdi atılır");
 
