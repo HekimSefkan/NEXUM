@@ -31,12 +31,28 @@
             "value": "21 tepkimenin hepsini keşfet"
         },
         {
+            "key": "badge.how.daily_puzzle_10",
+            "value": "Solve 10 daily puzzles"
+        },
+        {
             "key": "badge.how.first_synthesis",
             "value": "İlk birleştirmeni yap"
         },
         {
             "key": "badge.how.flawless_level",
             "value": "Bir bölümü kaza yapmadan bitir"
+        },
+        {
+            "key": "badge.how.streak_100",
+            "value": "Solve the daily puzzle 100 days in a row"
+        },
+        {
+            "key": "badge.how.streak_30",
+            "value": "Solve the daily puzzle 30 days in a row"
+        },
+        {
+            "key": "badge.how.streak_7",
+            "value": "Solve the daily puzzle 7 days in a row"
         },
         {
             "key": "badge.how.three_stars",
@@ -65,6 +81,10 @@
         {
             "key": "calendar.freeze_ready",
             "value": "Frozen Sample ready"
+        },
+        {
+            "key": "calendar.freeze_stock",
+            "value": "Spare: {0}"
         },
         {
             "key": "calendar.freeze_used",
@@ -121,6 +141,10 @@
         {
             "key": "calendar.month.9",
             "value": "September"
+        },
+        {
+            "key": "calendar.month_done",
+            "value": "COMPLETE"
         },
         {
             "key": "calendar.month_year",
@@ -199,6 +223,22 @@
             "value": "PLAY"
         },
         {
+            "key": "daily.reward_badge",
+            "value": "New badge: {0}"
+        },
+        {
+            "key": "daily.reward_month",
+            "value": "{0} complete"
+        },
+        {
+            "key": "daily.reward_xp",
+            "value": "+{0} XP"
+        },
+        {
+            "key": "daily.reward_xp_rp",
+            "value": "+{0} XP · +{1} RP"
+        },
+        {
             "key": "daily.status_solved",
             "value": "Solved today"
         },
@@ -269,6 +309,22 @@
         {
             "key": "equip.exam_note",
             "value": "Equipment is disabled in Exam mode."
+        },
+        {
+            "key": "equip.freeze.effect",
+            "value": "Protects your streak when you skip a day. Spare: {0}"
+        },
+        {
+            "key": "equip.freeze.full",
+            "value": "FULL"
+        },
+        {
+            "key": "equip.freeze.name",
+            "value": "Frozen Sample"
+        },
+        {
+            "key": "equip.freeze.stock",
+            "value": "{0} / {1}"
         },
         {
             "key": "equip.price",
@@ -1311,8 +1367,11 @@
         "catalyst.ready_message",
         "combo.chain",
         "combo.double",
+        "daily.reward_xp",
+        "daily.reward_xp_rp",
         "encyclopedia.basic_element",
         "encyclopedia.synthesis",
+        "equip.freeze.stock",
         "game.cancelbutton.text_tmp",
         "game.cancelbutton.text_tmp_2",
         "game.closehintbutton.text_tmp",

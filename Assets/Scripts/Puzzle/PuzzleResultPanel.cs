@@ -14,7 +14,9 @@ using UnityEngine;
 /// tam ekran parlama, hale ya da yanıp sönme YOK. Başarısızlıkta aynı kart,
 /// başlık değişir (ceza yok, sınırsız tekrar).
 ///
-/// <b>Kayda yazmaz:</b> XP, RP, yıldız, rozet, açılan bölüm yok; ödüller 3.4.
+/// <b>Ödül satırı (3.4):</b> çözümde kazanılan XP/RP, yeni rozet ve tamamlanan ay
+/// (<see cref="DailyRewards"/>); ödül yoksa satır çıkmaz. Yazılan şeyleri bu panel
+/// DEĞİL <c>PuzzleMode.Evaluate</c> yazar, panel yalnızca gösterir.
 /// </summary>
 public class PuzzleResultPanel : MonoBehaviour
 {
@@ -35,6 +37,9 @@ public class PuzzleResultPanel : MonoBehaviour
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI typeText;
     public TextMeshProUGUI movesText;
+
+    [Tooltip("Ödül satırı (3.4): \"+20 XP · +3 RP\", yeni rozet, tamamlanan ay. Ödül yoksa ya da başarısızlıkta gizli.")]
+    public TextMeshProUGUI rewardText;
 
     [Header("Süre (temadan)")]
     public float appearDuration = 0.3f;
@@ -59,6 +64,14 @@ public class PuzzleResultPanel : MonoBehaviour
         if (titleText != null) titleText.text = Loc.Get(title);
         if (typeText != null) typeText.text = PuzzleMode.TypeName(p.Type);
         if (movesText != null) movesText.text = MoveCount.UsedOfLimit(PuzzleMode.MovesUsed, p.MoveLimit);
+
+        // Ödül yalnızca ÇÖZÜMDE gösterilir; başarısızlıkta ya da ödül yoksa satır çıkmaz.
+        if (rewardText != null)
+        {
+            string odul = solved ? DailyRewards.RewardText(DailyRewards.Last) : string.Empty;
+            rewardText.gameObject.SetActive(odul.Length > 0);
+            rewardText.text = odul;
+        }
 
         gameObject.SetActive(true);
 

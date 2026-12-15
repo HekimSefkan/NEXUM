@@ -17,8 +17,9 @@ using UnityEngine.SceneManagement;
 ///  - oyun modu ayardan bağımsız Normal'dir (serbest modda kazanma yok, sınavda x2),
 ///  - geri al / ipucu / Joker kapalı (bedel ve yardım bayrağı yazmaz),
 ///  - <b>KAYDA YALNIZCA GÜNLÜK ALANLAR YAZILIR</b> (3.3: çözülen günler, seri,
-///    numune — <c>DailyProgress</c>); ömür boyu sayaçlar, tarif keşfi, XP, RP,
-///    yıldız, rozet, kaza sayacı yine dokunulmaz. Ödüller 3.4'te tasarlanacak.
+///    numune — <c>DailyProgress</c>; 3.4: günlük ödül defterleri, XP, RP ve
+///    günlük rozetler — <c>DailyRewards</c>). Ömür boyu sayaçlar, tarif keşfi,
+///    <c>totalSynthesis</c>, yıldız, bölüm verisi, kaza sayacı yine dokunulmaz.
 ///
 /// <b>Ömür.</b> Mod yalnızca Game sahnesinde yaşar: başka bir sahne yüklenince
 /// (<c>AppBootstrap</c>) kapanır. "Tekrar dene" aynı sahneyi yeniden yükler ve
@@ -240,11 +241,12 @@ public static class PuzzleMode
             Current = State.Solved;
             Reason = FailReason.None;
 
-            // 3.3: kayda YALNIZCA günlük takvim/seri alanları yazılır
-            // (DailyProgress). XP, RP, keşif, totalSynthesis ve yıldızlar
-            // yine dokunulmaz; ödüller 3.4'te. Tekrar oynanan çözülmüş gün
-            // ikinci kez bir şey değiştirmez (kümeler, seri aynı gün tek kez).
-            DailyProgress.RecordSolved(Puzzle.Date);
+            // 3.3/3.4: kayda YALNIZCA günlük alanlar yazılır: takvim/seri/numune
+            // (DailyProgress) ve ödül defterleri, XP, RP, günlük rozetler
+            // (DailyRewards). Keşif, totalSynthesis, yıldızlar ve bölüm verisi
+            // yine dokunulmaz. Tekrar oynanan çözülmüş gün ikinci kez bir şey
+            // değiştirmez (kümeler, seri ve ödül defteri tarih başına tek kez).
+            DailyRewards.Solved(Puzzle.Date);
 
             if (Changed != null) Changed();
             Debug.Log($"{Tag}: ÇÖZÜLDÜ {Puzzle.Date} {Puzzle.Type} hamle {MovesUsed}/{Puzzle.MoveLimit} deneme {Attempt}");

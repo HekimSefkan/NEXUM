@@ -123,6 +123,10 @@ public static class CodeStrings
     public const string BadgeHowAllReactions = "badge.how.all_reactions";
     public const string BadgeHowFlawlessLevel = "badge.how.flawless_level";
     public const string BadgeHowThreeStars = "badge.how.three_stars";
+    public const string BadgeHowStreak7 = "badge.how.streak_7";
+    public const string BadgeHowStreak30 = "badge.how.streak_30";
+    public const string BadgeHowStreak100 = "badge.how.streak_100";
+    public const string BadgeHowDailyPuzzle10 = "badge.how.daily_puzzle_10";
 
     public const string ProfileMentorTitle = "profile.mentor_title";
     public const string ProfileMentorChange = "profile.mentor_change";
@@ -183,6 +187,10 @@ public static class CodeStrings
     public const string EquipConfirmYes = "equip.confirm.yes";
     public const string EquipConfirmNo = "equip.confirm.no";
     public const string EquipSignatureLine = "equip.signature_line";
+    public const string EquipFreezeName = "equip.freeze.name";
+    public const string EquipFreezeEffect = "equip.freeze.effect";
+    public const string EquipFreezeStock = "equip.freeze.stock";
+    public const string EquipFreezeFull = "equip.freeze.full";
     public const string HubResearchPoints = "hub.research_points";
 
     /// <summary>
@@ -387,6 +395,14 @@ public static class CodeStrings
     public const string CalendarFreezeReady = "calendar.freeze_ready";
     public const string CalendarFreezeUsed = "calendar.freeze_used";
     public const string CalendarDayLocked = "calendar.day_locked";
+    public const string CalendarMonthDone = "calendar.month_done";
+    public const string CalendarFreezeStock = "calendar.freeze_stock";
+
+    // Günlük bulmaca ödülleri (3.4)
+    public const string DailyRewardXp = "daily.reward_xp";
+    public const string DailyRewardXpRp = "daily.reward_xp_rp";
+    public const string DailyRewardBadge = "daily.reward_badge";
+    public const string DailyRewardMonth = "daily.reward_month";
     public const string CalendarWeekdayPrefix = "calendar.weekday.";   // + 1..7 (Pzt..Paz)
     public const string CalendarMonthPrefix = "calendar.month.";       // + 1..12
 
@@ -446,6 +462,10 @@ public static class CodeStrings
         [EquipConfirmYes] = "SATIN AL",
         [EquipConfirmNo] = "VAZGEÇ",
         [EquipSignatureLine] = "{0} - {1}",
+        [EquipFreezeName] = "Donmuş Numune",
+        [EquipFreezeEffect] = "Atladığın bir günde serini korur. Yedek: {0}",
+        [EquipFreezeStock] = "{0} / {1}",
+        [EquipFreezeFull] = "DOLU",
         [HubResearchPoints] = "{0} RP",
         [LabUnstableNote] = "Kararsız ara ürün: gerçekte yalnızca çok kısa süre " +
                             "var olabilir, şişede saklanamaz.",
@@ -510,6 +530,10 @@ public static class CodeStrings
         [BadgeHowFirstSynthesis] = "İlk birleştirmeni yap",
         [BadgeHowAllReactions] = "21 tepkimenin hepsini keşfet",
         [BadgeHowFlawlessLevel] = "Bir bölümü kaza yapmadan bitir",
+        [BadgeHowStreak7] = "Günlük bulmacayı 7 gün üst üste çöz",
+        [BadgeHowStreak30] = "Günlük bulmacayı 30 gün üst üste çöz",
+        [BadgeHowStreak100] = "Günlük bulmacayı 100 gün üst üste çöz",
+        [BadgeHowDailyPuzzle10] = "10 günlük bulmaca çöz",
         [BadgeHowThreeStars] = "Bir bölümde üç yıldızı da al",
 
         [ProfileMentorLine] = "Mentor: {0}",
@@ -663,6 +687,12 @@ public static class CodeStrings
         [CalendarFreezeReady] = "Donmuş Numune hazır",
         [CalendarFreezeUsed] = "Donmuş Numune bu ay kullanıldı",
         [CalendarDayLocked] = "Bu gün henüz açılamaz",
+        [CalendarMonthDone] = "TAMAMLANDI",
+        [CalendarFreezeStock] = "Yedek: {0}",
+        [DailyRewardXp] = "+{0} XP",
+        [DailyRewardXpRp] = "+{0} XP · +{1} RP",
+        [DailyRewardBadge] = "Yeni rozet: {0}",
+        [DailyRewardMonth] = "{0} tamamlandı",
         [CalendarWeekdayPrefix + "1"] = "Pzt",
         [CalendarWeekdayPrefix + "2"] = "Sal",
         [CalendarWeekdayPrefix + "3"] = "Çar",

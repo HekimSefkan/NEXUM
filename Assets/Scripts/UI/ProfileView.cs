@@ -355,6 +355,10 @@ public class ProfileView : MonoBehaviour
             case Badges.AllReactions: return CodeStrings.BadgeHowAllReactions;
             case Badges.FlawlessLevel: return CodeStrings.BadgeHowFlawlessLevel;
             case Badges.ThreeStars: return CodeStrings.BadgeHowThreeStars;
+            case Badges.Streak7: return CodeStrings.BadgeHowStreak7;
+            case Badges.Streak30: return CodeStrings.BadgeHowStreak30;
+            case Badges.Streak100: return CodeStrings.BadgeHowStreak100;
+            case Badges.DailyPuzzle10: return CodeStrings.BadgeHowDailyPuzzle10;
         }
 
         Debug.LogError($"{Tag}: \"{badgeKey}\" kazanilabilir ama nasil kazanilacagi yazili degil");

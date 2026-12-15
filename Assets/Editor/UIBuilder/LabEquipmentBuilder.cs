@@ -11,7 +11,7 @@ using UnityEngine.UI;
 /// Yapı (MyLabPanel altında):
 ///   Scroll View/Viewport/Content/EquipSection        (Content'in İLK çocuğu)
 ///     EquipTitle · EquipBalance · EquipExamNote
-///     EquipRow_Catalyst / EquipRow_Reagent / EquipRow_Signature
+///     EquipRow_Catalyst / _Assistant / _Reagent / _Signature / _Freeze (3.4)
 ///       NameText · EffectText · BuyButton(PriceText) · DoneText
 ///   UpgradeConfirm                                   (tam ekran perde, kapalı)
 ///     Frame: ConfirmTitle · ConfirmName · ConfirmEffect · ConfirmCost ·
@@ -151,6 +151,11 @@ public static class LabEquipmentBuilder
             imlec += theme.spacing.md;
         }
 
+        // Donmuş Numune (3.4): yükseltme değil tüketim malzemesi; aynı ekranda,
+        // yükseltmelerin ARDINDAN, aynı satır ve onay kartıyla.
+        rows.Add(KurSatir(b, theme, LabEquipmentSection.FreezeRowId, w, ref imlec));
+        imlec += theme.spacing.md;
+
         float toplam = imlec;
         b.SetFixed(section, UstOrta, new Vector2(w, toplam));
         b.EnsureComponent<LayoutElement>(section, el =>
@@ -262,6 +267,7 @@ public static class LabEquipmentBuilder
             case UpgradeTable.AssistantId: return "Assistant";
             case UpgradeTable.ReagentId: return "Reagent";
             case UpgradeTable.SignatureId: return "Signature";
+            case LabEquipmentSection.FreezeRowId: return "Freeze";
             default: return "Id" + id;
         }
     }

@@ -31,12 +31,28 @@
             "value": "21 tepkimenin hepsini keşfet"
         },
         {
+            "key": "badge.how.daily_puzzle_10",
+            "value": "10 günlük bulmaca çöz"
+        },
+        {
             "key": "badge.how.first_synthesis",
             "value": "İlk birleştirmeni yap"
         },
         {
             "key": "badge.how.flawless_level",
             "value": "Bir bölümü kaza yapmadan bitir"
+        },
+        {
+            "key": "badge.how.streak_100",
+            "value": "Günlük bulmacayı 100 gün üst üste çöz"
+        },
+        {
+            "key": "badge.how.streak_30",
+            "value": "Günlük bulmacayı 30 gün üst üste çöz"
+        },
+        {
+            "key": "badge.how.streak_7",
+            "value": "Günlük bulmacayı 7 gün üst üste çöz"
         },
         {
             "key": "badge.how.three_stars",
@@ -65,6 +81,10 @@
         {
             "key": "calendar.freeze_ready",
             "value": "Donmuş Numune hazır"
+        },
+        {
+            "key": "calendar.freeze_stock",
+            "value": "Yedek: {0}"
         },
         {
             "key": "calendar.freeze_used",
@@ -121,6 +141,10 @@
         {
             "key": "calendar.month.9",
             "value": "Eylül"
+        },
+        {
+            "key": "calendar.month_done",
+            "value": "TAMAMLANDI"
         },
         {
             "key": "calendar.month_year",
@@ -199,6 +223,22 @@
             "value": "OYNA"
         },
         {
+            "key": "daily.reward_badge",
+            "value": "Yeni rozet: {0}"
+        },
+        {
+            "key": "daily.reward_month",
+            "value": "{0} tamamlandı"
+        },
+        {
+            "key": "daily.reward_xp",
+            "value": "+{0} XP"
+        },
+        {
+            "key": "daily.reward_xp_rp",
+            "value": "+{0} XP · +{1} RP"
+        },
+        {
             "key": "daily.status_solved",
             "value": "Bugün çözüldü"
         },
@@ -269,6 +309,22 @@
         {
             "key": "equip.exam_note",
             "value": "Sınav modunda donanım çalışmaz."
+        },
+        {
+            "key": "equip.freeze.effect",
+            "value": "Atladığın bir günde serini korur. Yedek: {0}"
+        },
+        {
+            "key": "equip.freeze.full",
+            "value": "DOLU"
+        },
+        {
+            "key": "equip.freeze.name",
+            "value": "Donmuş Numune"
+        },
+        {
+            "key": "equip.freeze.stock",
+            "value": "{0} / {1}"
         },
         {
             "key": "equip.price",

@@ -297,6 +297,10 @@
             "builder": "PuzzleHud"
         },
         {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/RewardText",
+            "builder": "PuzzleHud"
+        },
+        {
             "path": "Game::Canvas/PuzzleResultPanel/Card/TitleText",
             "builder": "PuzzleHud"
         },
@@ -994,6 +998,10 @@
         },
         {
             "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/CloseButton/TouchArea",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/RewardText",
             "builder": "PuzzlePanel"
         },
         {
@@ -1946,6 +1954,10 @@
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/MessageText",
+            "builder": "Calendar"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/CalendarPanel/MonthDoneText",
             "builder": "Calendar"
         },
         {
@@ -3106,6 +3118,30 @@
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Catalyst/NameText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Freeze",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Freeze/BuyButton",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Freeze/BuyButton/PriceText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Freeze/DoneText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Freeze/EffectText",
+            "builder": "LabEquipment"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MyLabPanel/Scroll View/Viewport/Content/EquipSection/EquipRow_Freeze/NameText",
             "builder": "LabEquipment"
         },
         {

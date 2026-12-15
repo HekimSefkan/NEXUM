@@ -59,13 +59,17 @@ public static class PuzzlePanelBuilder
     private const float CloseY = -640f;
 
     // Sonuç kartı (yarı yükseklik 350)
-    private static readonly Vector2 ResultCardSize = new Vector2(760f, 700f);
-    private const float RTitleY = 255f;
-    private const float RTypeY = 170f;
-    private const float RAttemptLabelY = 110f;
-    private const float RAttemptValueY = 40f;
-    private const float RAnswerY = -85f;
-    private const float RButtonY = -250f;
+    // 3.4: ödül bloğu (140 birim, üç satır) deneme sayısı ile cevap arasına girdi;
+    // kart 700 -> 860, üstteki parçalar +80, alttakiler -80 kaydı.
+    private static readonly Vector2 ResultCardSize = new Vector2(760f, 860f);
+    private static readonly Vector2 RewardSize = new Vector2(680f, 140f);
+    private const float RTitleY = 335f;
+    private const float RTypeY = 250f;
+    private const float RAttemptLabelY = 190f;
+    private const float RAttemptValueY = 120f;
+    private const float RRewardY = -8f;
+    private const float RAnswerY = -165f;
+    private const float RButtonY = -330f;
 
     private const float ScrimAlpha = 0.72f;
 
@@ -159,6 +163,8 @@ public static class PuzzlePanelBuilder
         b.EnsureComponent<LocalizedText>(rAttemptLabel, loc => loc.key = CodeStrings.PuzzleAttemptsLabel);
         GameObject rAttempts = Metin(b, ResultCardPath, "AttemptsText", new Vector2(680f, 92f), RAttemptValueY,
                                      theme.typography.value, theme.palette.warning);
+        GameObject rReward = Metin(b, ResultCardPath, "RewardText", RewardSize, RRewardY,
+                                   theme.typography.label, theme.palette.success);
         GameObject rAnswer = Metin(b, ResultCardPath, "AnswerText", new Vector2(680f, 150f), RAnswerY,
                                    theme.typography.label, theme.palette.textPrimary);
         GameObject rClose = Buton(b, theme, ResultCardPath, "CloseButton", new Vector2(0f, RButtonY),
@@ -181,6 +187,7 @@ public static class PuzzlePanelBuilder
             c.resultTypeText = Tmp(rType);
             c.resultAttemptsText = Tmp(rAttempts);
             c.resultAnswerText = Tmp(rAnswer);
+            c.resultRewardText = Tmp(rReward);
             c.appearDuration = theme.motion.durationMedium;
         });
 

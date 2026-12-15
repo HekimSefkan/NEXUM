@@ -23,6 +23,15 @@ public class LabEquipmentSection : MonoBehaviour
 {
     private const string Tag = "NEXUM_EQUIP";
 
+    /// <summary>
+    /// Donmuş Numune satırının kimliği (3.4): yükseltme kimliklerinin
+    /// (<c>UpgradeTable</c>) HEMEN ARDINDAN. Numune bir yükseltme değil
+    /// tüketim malzemesi (stoklanır, kullanılınca biter); bu yüzden
+    /// <c>UpgradeTable.Count</c> ve <c>upgradeTiers</c> dışında kalır ama
+    /// aynı ekranda, aynı onay kartıyla ve aynı "iade yok" kuralıyla alınır.
+    /// </summary>
+    public const int FreezeRowId = UpgradeTable.Count;
+
     [System.Serializable]
     public class Row
     {
@@ -83,6 +92,12 @@ public class LabEquipmentSection : MonoBehaviour
         {
             if (r == null) continue;
 
+            if (r.id == FreezeRowId)
+            {
+                RefreshFreezeRow(r, bakiye);
+                continue;
+            }
+
             int tier = UpgradeService.TierOf(r.id);
             int fiyat = UpgradeService.NextPrice(r.id);
             bool tamam = fiyat < 0;
@@ -107,13 +122,47 @@ public class LabEquipmentSection : MonoBehaviour
         }
     }
 
+    private static void RefreshFreezeRow(Row r, int bakiye)
+    {
+        int fiyat = UpgradeService.FreezeNextPrice();
+        bool dolu = fiyat < 0;
+
+        if (r.nameText != null) r.nameText.text = Loc.Get(CodeStrings.EquipFreezeName);
+        if (r.effectText != null)
+        {
+            r.effectText.text = Loc.Format(CodeStrings.EquipFreezeEffect, StockText());
+        }
+
+        if (r.doneText != null)
+        {
+            r.doneText.gameObject.SetActive(dolu);
+            r.doneText.text = Loc.Get(CodeStrings.EquipFreezeFull);
+        }
+
+        if (r.buyButton != null)
+        {
+            r.buyButton.gameObject.SetActive(!dolu);
+            r.buyButton.interactable = !dolu && bakiye >= fiyat;
+        }
+
+        if (r.priceText != null && !dolu)
+            r.priceText.text = Loc.Format(CodeStrings.EquipPrice, fiyat);
+    }
+
+    private static string StockText()
+    {
+        return Loc.Format(CodeStrings.EquipFreezeStock, UpgradeService.FreezeStock,
+                          DailyRewardTable.FreezeStockMax);
+    }
+
     /// <summary>
     /// Fiyat butonu: SATIN ALMAZ, onay kartını açar. Alınamayan (bakiye
     /// yetmiyor ya da son basamak) bir satır için kart açılmaz.
     /// </summary>
     public void RequestPurchase(int id)
     {
-        int fiyat = UpgradeService.NextPrice(id);
+        bool numune = id == FreezeRowId;
+        int fiyat = numune ? UpgradeService.FreezeNextPrice() : UpgradeService.NextPrice(id);
         if (fiyat < 0 || ResearchService.Balance < fiyat) return;
 
         if (confirmRoot == null)
@@ -124,9 +173,18 @@ public class LabEquipmentSection : MonoBehaviour
 
         pendingId = id;
 
-        int tier = UpgradeService.TierOf(id);
-        if (confirmNameText != null) confirmNameText.text = UpgradeText.Name(id);
-        if (confirmEffectText != null) confirmEffectText.text = UpgradeText.Effect(id, tier);
+        int tier = numune ? 0 : UpgradeService.TierOf(id);
+        if (confirmNameText != null)
+            confirmNameText.text = numune ? Loc.Get(CodeStrings.EquipFreezeName) : UpgradeText.Name(id);
+        if (confirmEffectText != null)
+        {
+            // Numune: "Yedek: 0 → 1" (mevcut → satın alma sonrası), ok ReactionText'ten.
+            confirmEffectText.text = numune
+                ? Loc.Format(CodeStrings.EquipFreezeEffect,
+                             ReactionText.Equation(UpgradeService.FreezeStock.ToString(),
+                                                   (UpgradeService.FreezeStock + 1).ToString()))
+                : UpgradeText.Effect(id, tier);
+        }
         if (confirmCostText != null) confirmCostText.text = Loc.Format(CodeStrings.EquipConfirmCost, fiyat);
 
         int bakiye = ResearchService.Balance;
@@ -145,6 +203,15 @@ public class LabEquipmentSection : MonoBehaviour
         int id = pendingId;
         CloseConfirm();
         if (id < 0) return;
+
+        if (id == FreezeRowId)
+        {
+            UpgradeService.FreezePurchaseResult numune = UpgradeService.TryBuyFreeze();
+            if (numune != UpgradeService.FreezePurchaseResult.Ok)
+                Debug.Log($"{Tag}: numune alinmadi ({numune})");
+            Refresh();
+            return;
+        }
 
         UpgradeService.PurchaseResult sonuc = UpgradeService.TryPurchase(id);
         if (sonuc != UpgradeService.PurchaseResult.Ok)
