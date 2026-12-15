@@ -47,12 +47,22 @@ public class PuzzleHud : MonoBehaviour
     {
         if (!PuzzleMode.Active) return;
 
-        if (bar != null) bar.SetActive(true);
-        FillStatic();
-        Refresh();
+        Populate();
         PuzzleMode.Changed += OnChanged;
         shown = true;
         HideNormalHud();
+    }
+
+    /// <summary>
+    /// Bandı açar ve metinleri doldurur. Start çağırır; cihaz görüntüsü aracı
+    /// (edit mode, Start çalışmaz) aynı yolu kullanır — görüntüdeki bant,
+    /// oyuncunun göreceği bandın ta kendisi.
+    /// </summary>
+    public void Populate()
+    {
+        if (bar != null) bar.SetActive(true);
+        FillStatic();
+        Refresh();
     }
 
     private void OnDestroy()

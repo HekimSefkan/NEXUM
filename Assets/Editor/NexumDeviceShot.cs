@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Nexum.Daily;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -99,6 +100,13 @@ public static class NexumDeviceShot
         //   0 yok, 1 ORTA hâl (katalizör 1. basamak alınmış, bakiye var),
         //   2 satın alma ONAY KARTI açık (katalizör 2. basamak için)
         public int donanim;
+
+        // 3.2: bulmaca ekranları. 0 yok · 1 Hedefli sentez · 2 Eksik tarif · 3 Zincir
+        //      4 Formül bilmecesi · 5 Kazayı bul
+        public int bulmaca;
+
+        // 3.2: 0 oynanıyor · 1 çözüldü · 2 başarısız (hamle bitti) · 3 yanlış cevap (ızgarasız)
+        public int bulmacaDurum;
     }
 
     public static readonly Ekran[] Ekranlar =
@@ -381,6 +389,67 @@ public static class NexumDeviceShot
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
                                    "AssistantPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true },
+
+        // --- 3.2 bulmaca ekranları: beş tür + çözüldü + başarısız (+ ızgarasız yanlış cevap)
+        new Ekran { ad = "bulmaca-hedefli", scene = "Assets/Scenes/Game.unity",
+                    ac = new string[0],
+                    kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
+                                   "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
+                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 1 },
+        new Ekran { ad = "bulmaca-eksik-tarif", scene = "Assets/Scenes/Game.unity",
+                    ac = new string[0],
+                    kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
+                                   "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
+                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 2 },
+        new Ekran { ad = "bulmaca-zincir", scene = "Assets/Scenes/Game.unity",
+                    ac = new string[0],
+                    kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
+                                   "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
+                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 3 },
+        new Ekran { ad = "bulmaca-cozuldu", scene = "Assets/Scenes/Game.unity",
+                    ac = new string[0],
+                    kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
+                                   "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
+                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 3, bulmacaDurum = 1 },
+        new Ekran { ad = "bulmaca-basarisiz", scene = "Assets/Scenes/Game.unity",
+                    ac = new string[0],
+                    kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
+                                   "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
+                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 1, bulmacaDurum = 2 },
+        new Ekran { ad = "bulmaca-formul", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    hub = 1, bulmaca = 4 },
+        new Ekran { ad = "bulmaca-formul-yanlis", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    hub = 1, bulmaca = 4, bulmacaDurum = 3 },
+        new Ekran { ad = "bulmaca-kaza", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    hub = 1, bulmaca = 5 },
+        new Ekran { ad = "bulmaca-kaza-cozuldu", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    hub = 1, bulmaca = 5, bulmacaDurum = 1 },
     };
 
     [MenuItem("NEXUM/Gerçek Ekran Görüntüsü Al")]
@@ -419,6 +488,7 @@ public static class NexumDeviceShot
                 if (e.lab > 0) LaboratuvariDoldur(e);
                 if (e.donanim > 0) DonanimiDoldur(e);
                 if (e.kutlama) KutlamayiDoldur();
+                if (e.bulmaca > 0) BulmacaDoldur(scene, canvasGo.transform, e);
                 BilgiKartiniAyarla(canvasGo.transform, e.bilgiKartlariKapali);
 
                 string yol = $"{OutDir}/{e.ad}_{boy.x}x{boy.y}.png";
@@ -445,6 +515,7 @@ public static class NexumDeviceShot
             }
         }
 
+        PuzzleMode.End();   // edit mode'da kurulan önizleme durumu kalmasın
         TahtaKesiti();
         PaylasimGorseli();
         Debug.Log($"{Tag}: {alinan} görüntü -> {OutDir}");
@@ -1163,6 +1234,140 @@ public static class NexumDeviceShot
 
             TMPro.TMP_Text sayac = kutu.transform.Find("CountText").GetComponent<TMPro.TMP_Text>();
             if (sayac != null) sayac.text = "0 / " + hedef.targetAmount;
+        }
+    }
+
+    // ===================================================== 3.2 bulmaca ekranları
+
+    /// <summary>
+    /// Bulmaca ekranını GERÇEK bileşenlerle doldurur: üst bant
+    /// <c>PuzzleHud.Populate</c>, sonuç kartı <c>PuzzleResultPanel.Show</c>,
+    /// ızgarasız panel <c>PuzzlePanel.Open/Choose</c> — görüntüdeki metin ve
+    /// yerleşim cihazdakinin ta kendisi. Tahta ve hedefler bulmacanın kendi
+    /// tahtası/hedefleri.
+    /// </summary>
+    public static void BulmacaDoldur(Scene scene, Transform canvas, Ekran e)
+    {
+        DailyPuzzleType tur = e.bulmaca == 1 ? DailyPuzzleType.TargetSynthesis
+                            : e.bulmaca == 2 ? DailyPuzzleType.MissingRecipe
+                            : e.bulmaca == 3 ? DailyPuzzleType.Chain
+                            : e.bulmaca == 4 ? DailyPuzzleType.FormulaRiddle
+                            : DailyPuzzleType.FindTheAccident;
+
+        DailyCatalog cat = DailyService.Catalog();
+        Nexum.Daily.DailyResult r = null;
+        Nexum.Daily.DailyDate d;
+        Nexum.Daily.DailyDate.TryParse("2027-01-01", out d);
+        for (int i = 0; i < 60 && r == null; i++)
+        {
+            Nexum.Daily.DailyResult aday = Nexum.Daily.DailyGenerator.Generate(d.AddDays(i), cat);
+            if (aday.Puzzle.Type == tur) r = aday;
+        }
+        if (r == null) { Debug.LogError($"{Tag}: bulmaca bulunamadı {tur}"); return; }
+        Nexum.Daily.DailyPuzzle p = r.Puzzle;
+
+        if (e.bulmaca <= 3) GridBulmacasiniDoldur(p, e);
+        else BilgiBulmacasiniDoldur(p, e);
+
+        Debug.Log($"{Tag}_BULMACA: {p.Summary()} durum={e.bulmacaDurum}");
+    }
+
+    private static void GridBulmacasiniDoldur(Nexum.Daily.DailyPuzzle p, Ekran e)
+    {
+        PuzzleMode.State durum = e.bulmacaDurum == 1 ? PuzzleMode.State.Solved
+                               : e.bulmacaDurum == 2 ? PuzzleMode.State.Failed
+                               : PuzzleMode.State.Playing;
+        int hamle = e.bulmacaDurum == 1 ? p.ShortestSolution
+                  : e.bulmacaDurum == 2 ? p.MoveLimit
+                  : Mathf.Max(1, p.ShortestSolution / 2);
+        PuzzleMode.EditorPreview(p, durum,
+            e.bulmacaDurum == 2 ? PuzzleMode.FailReason.OutOfMoves : PuzzleMode.FailReason.None, hamle);
+
+        // Tahta: bulmacanın kendi tahtası
+        Transform board = Object.FindObjectsOfType<RectTransform>(true).FirstOrDefault(r => r.name == "GridBoard");
+        for (int i = 0; board != null && i < board.childCount && i < p.Board.Length; i++)
+        {
+            Transform hucre = board.GetChild(i);
+            for (int j = hucre.childCount - 1; j >= 0; j--) Object.DestroyImmediate(hucre.GetChild(j).gameObject);
+            if (string.IsNullOrEmpty(p.Board[i])) continue;
+
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/" + p.Board[i] + ".prefab");
+            if (prefab == null) continue;
+            GameObject tas = (GameObject)PrefabUtility.InstantiatePrefab(prefab, hucre);
+            tas.transform.localScale = Vector3.one;
+            tas.transform.localPosition = Vector3.zero;
+        }
+
+        // Hedefler: bulmacanın hedefleri ("kazanılan / istenen")
+        Transform goals = Object.FindObjectsOfType<RectTransform>(true).FirstOrDefault(r => r.name == "GoalsContainer");
+        GameObject kutuPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/GoalTilePrefab.prefab");
+        if (goals != null && kutuPrefab != null)
+        {
+            for (int i = goals.childCount - 1; i >= 0; i--) Object.DestroyImmediate(goals.GetChild(i).gameObject);
+            foreach (Nexum.Daily.DailyGoalEntry g in p.Goals)
+            {
+                GameObject hedef = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/" + g.Tile + ".prefab");
+                if (hedef == null) continue;
+
+                GameObject kutu = (GameObject)PrefabUtility.InstantiatePrefab(kutuPrefab, goals);
+                RectTransform slot = kutu.transform.Find("TileSlot") as RectTransform;
+                if (slot == null) continue;
+                GameObject tas = (GameObject)PrefabUtility.InstantiatePrefab(hedef, slot);
+                RectTransform rt = tas.GetComponent<RectTransform>();
+                if (rt != null)
+                {
+                    rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+                    rt.sizeDelta = new Vector2(200f, 200f);
+                    rt.anchoredPosition = Vector2.zero;
+                    float olcek = slot.rect.width / 200f;
+                    rt.localScale = new Vector3(olcek, olcek, 1f);
+                }
+                TMPro.TMP_Text sayac = kutu.transform.Find("CountText").GetComponent<TMPro.TMP_Text>();
+                if (sayac != null) sayac.text = (e.bulmacaDurum == 1 ? g.Amount : 0) + " / " + g.Amount;
+            }
+        }
+
+        // Üst bant + normal HUD'un gizlenmesi: PuzzleHud'un kendi yolu
+        PuzzleHud hud = Object.FindObjectOfType<PuzzleHud>(true);
+        if (hud == null) { Debug.LogError($"{Tag}: PuzzleHud yok"); return; }
+        hud.Populate();
+        foreach (GameObject go in hud.hiddenInPuzzle) if (go != null) go.SetActive(false);
+
+        // Sonuç kartı (çözüldü / başarısız)
+        if (e.bulmacaDurum == 1 || e.bulmacaDurum == 2)
+        {
+            PuzzleResultPanel panel = Object.FindObjectOfType<PuzzleResultPanel>(true);
+            if (panel == null) { Debug.LogError($"{Tag}: PuzzleResultPanel yok"); return; }
+            panel.gameObject.SetActive(true);
+            panel.Show();
+            if (panel.card != null)
+            {
+                DG.Tweening.DOTween.Kill(panel.card.transform);
+                panel.card.transform.localScale = Vector3.one;
+            }
+        }
+    }
+
+    private static void BilgiBulmacasiniDoldur(Nexum.Daily.DailyPuzzle p, Ekran e)
+    {
+        PuzzlePanel panel = Object.FindObjectOfType<PuzzlePanel>(true);
+        if (panel == null) { Debug.LogError($"{Tag}: PuzzlePanel yok"); return; }
+
+        panel.gameObject.SetActive(true);
+        panel.Open(p);
+
+        if (e.bulmacaDurum == 3) panel.Choose((panel.CorrectIndex + 1) % panel.OptionCount);
+        if (e.bulmacaDurum == 1)
+        {
+            panel.Choose((panel.CorrectIndex + 1) % panel.OptionCount);   // bir yanlış, sonra doğru: deneme 2
+            panel.Choose(panel.CorrectIndex);
+        }
+
+        foreach (GameObject kart in new[] { panel.card, panel.resultCard })
+        {
+            if (kart == null) continue;
+            DG.Tweening.DOTween.Kill(kart.transform);
+            kart.transform.localScale = Vector3.one;
         }
     }
 

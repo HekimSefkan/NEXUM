@@ -139,6 +139,24 @@ public static class PuzzleMode
         if (Changed != null) Changed();
     }
 
+#if UNITY_EDITOR
+    /// <summary>
+    /// YALNIZCA cihaz görüntüsü aracı (edit mode, oyun çalışmıyor): ekranı
+    /// belirli bir durumda göstermek için durumu doğrudan kurar. Oyun kodu
+    /// çağırmaz; yayın derlemesinde yoktur.
+    /// </summary>
+    public static void EditorPreview(DailyPuzzle puzzle, State state, FailReason reason, int movesUsed)
+    {
+        Active = true;
+        Puzzle = puzzle;
+        Attempt = 1;
+        Current = state;
+        Reason = reason;
+        MovesUsed = movesUsed;
+        solvedPending = false;
+    }
+#endif
+
     // ------------------------------------------------------------ hedefler
 
     /// <summary>
