@@ -289,9 +289,28 @@ public static class MenuHubBuilder
             if (tasinan != null) daily = tasinan;
 
             Yukseklik(b, daily, DailyH);
-            Cerceve(b, daily, CardFramePath);
+
+            // Kart artık düğme DEĞİL. Eski düğme kartına NexumTouchTargets'ın
+            // eklediği TouchArea kaldı: kartın tamamını kaplıyor ve çocuk
+            // düğmelerin dokunma alanıyla kesişiyordu (MenuHubFitTests).
+            if (daily.transform.Find("TouchArea") != null)
+            {
+                b.Ensure(Yol(daily), "TouchArea", adopt: true);
+                b.Remove(Yol(daily), "TouchArea");
+            }
+
             b.RemoveComponent<Button>(daily);
-            b.EnsureComponent<Image>(daily, i => i.raycastTarget = false);
+            // TEK yapılandırma: Cerceve (raycast açık) + ardından kapatma iki ayrı
+            // "güncellendi" raporluyordu (kök neden; kontrol gevşetilmedi).
+            b.EnsureComponent<Image>(daily, i =>
+            {
+                i.sprite = LoadSprite(CardFramePath);
+                i.type = Image.Type.Sliced;
+                i.fillCenter = true;
+                i.color = Color.white;
+                i.preserveAspect = false;
+                i.raycastTarget = false;   // kart düğme değil; düğmeler çocukta
+            });
 
             // Kartın içinde: üst satırda başlık + seri, altta tür/durum ve düğmeler.
             GameObject dailyLabel = DevralCocuk(b, daily, "Label");

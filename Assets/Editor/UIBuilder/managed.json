@@ -2613,6 +2613,10 @@
             "builder": "MenuHub"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/TouchArea",
+            "builder": "MenuHub"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/MainMenuPanel/HubRoot/DailyPuzzleCard/TypeText",
             "builder": "MenuHub"
         },

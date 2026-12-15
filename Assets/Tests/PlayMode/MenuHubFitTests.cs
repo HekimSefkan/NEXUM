@@ -34,7 +34,9 @@ public class MenuHubFitTests
         "ModeRow/BoilingPointCard/Label",
         "ModeRow/EndlessLabCard/Label",
         "ModeRow/WeeklyExperimentCard/Label",
-        "DualRow/DailyPuzzleCard/Label",
+        // 3.3: günlük kart kendi satırında; Numune bilgisi iki satırlık kutu
+        // (yalnızca bilgi görünürken ölçülür, yükseklik kuralı yine geçerli)
+        "DailyPuzzleCard/NoticeText",
     };
 
     private string yedek;

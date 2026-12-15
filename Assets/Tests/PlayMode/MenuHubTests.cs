@@ -48,6 +48,11 @@ public class MenuHubTests
     {
         yedek = SaveService.ExportRaw();
 
+        // Kayıt ekranı açık olmasın: HandleRegistration geri tuşunu yutar (3.3)
+        SaveService.Data.playerName = "Test Kimyager";
+        SaveService.Data.avatarIndex = 0;
+        ProgressionService.MarkCelebrationShown();
+
         SceneManager.LoadScene("MainMenu");
         yield return null;
         yield return new WaitForSeconds(0.5f);
@@ -62,6 +67,7 @@ public class MenuHubTests
     [TearDown]
     public void GeriYukle()
     {
+        Reflect.SetField("DailyClock", "current", null);
         Reflect.Call("HubFeatures", "Varsayilana");
         SaveService.ImportRaw(yedek);
     }
@@ -111,6 +117,168 @@ public class MenuHubTests
         yield return null;
     }
 
+    // --------------------------------------------------- günlük bulmaca kartı (3.3)
+
+    /// <summary>Günlük alanlar boş, profil dolu temiz kayıt.</summary>
+    private static void ImportClean()
+    {
+        SaveService.ImportRaw("{\"saveVersion\":8,\"playerName\":\"Test Kimyager\",\"avatarIndex\":0}");
+    }
+
+    private static Nexum.Daily.DailyDate D(int y, int m, int d) { return new Nexum.Daily.DailyDate(y, m, d); }
+
+    private static long Utc(Nexum.Daily.DailyDate day) { return (long)day.UnixDays * 86400L + 43200L; }
+
+    private static void UseClock(Nexum.Daily.DailyDate local)
+    {
+        object saat = System.Activator.CreateInstance(Reflect.Type("FixedDailyClock"), local, Utc(local));
+        Reflect.SetField("DailyClock", "current", saat);
+    }
+
+    private TextMeshProUGUI HubText(string alan) { return Reflect.Get<TextMeshProUGUI>(hub, alan); }
+
+    private Button DailyButton(string ad)
+    {
+        Transform t = hub.transform.Find("DailyPuzzleCard/" + ad);
+        Assert.IsNotNull(t, ad + " yok");
+        return t.GetComponent<Button>();
+    }
+
+    /// <summary>Epoch'tan sonra, istenen türde bir bulmacası olan ilk gün.</summary>
+    private static Nexum.Daily.DailyDate GunBul(bool izgara)
+    {
+        for (int i = 0; i < 200; i++)
+        {
+            Nexum.Daily.DailyDate g = D(2027, 1, 1).AddDays(i);
+            var tur = Reflect.Call<Nexum.Daily.DailyPuzzle>("DailyLauncher", "PuzzleFor", g).Type;
+            bool grid = Reflect.Call<bool>("PuzzleMode", "IsGridType", tur);
+            if (grid == izgara) return g;
+        }
+        Assert.Fail("uygun gün bulunamadı");
+        return default(Nexum.Daily.DailyDate);
+    }
+
+    [UnityTest]
+    public IEnumerator GunlukKart_TurDurumVeSeri_GercekKayittan()
+    {
+        Nexum.Daily.DailyDate bugun = D(2027, 3, 10);
+        ImportClean();
+        UseClock(bugun);
+        Reflect.Call("HubFeatures", "Varsayilana");
+        Reflect.Call(hub, "Apply");
+        yield return null;
+
+        GameObject kart = Reflect.Get<GameObject>(hub, "dailyPuzzleCard");
+        Assert.IsTrue(kart.activeInHierarchy, "günlük kart görünmeli");
+
+        // tür: bugünün bulmacasının türü, PuzzleMode.TypeName ile aynı kaynak
+        object tur = Reflect.Call<Nexum.Daily.DailyPuzzle>("DailyLauncher", "PuzzleFor", bugun).Type;
+        Assert.AreEqual(Reflect.Call<string>("PuzzleMode", "TypeName", tur), HubText("dailyTypeText").text);
+
+        // çözülmedi, seri yok
+        Assert.AreEqual(Loc.Get(CodeStrings.MenuDailyPuzzleUndone), HubText("dailyStatusText").text);
+        Assert.AreEqual(Loc.Get(CodeStrings.DailyStreakNone), HubText("dailyStreakText").text);
+
+        // bugünü çöz -> çözüldü, 1 gün seri
+        Reflect.Call("DailyProgress", "RecordSolved", bugun);
+        Reflect.Call(hub, "Apply");
+        yield return null;
+        Assert.AreEqual(Loc.Get(CodeStrings.DailyStatusSolved), HubText("dailyStatusText").text);
+        Assert.AreEqual(Loc.Format(CodeStrings.DailyStreakDays, 1), HubText("dailyStreakText").text);
+
+        // ertesi gün de çözülürse 2
+        UseClock(bugun.AddDays(1));
+        Reflect.Call("DailyProgress", "RecordSolved", bugun.AddDays(1));
+        Reflect.Call(hub, "Apply");
+        yield return null;
+        Assert.AreEqual(Loc.Format(CodeStrings.DailyStreakDays, 2), HubText("dailyStreakText").text);
+
+        // ertesi gün çözülmemiş hâl: durum yeniden "çözülmedi", seri KORUNUR (2)
+        UseClock(bugun.AddDays(2));
+        Reflect.Call(hub, "Apply");
+        yield return null;
+        Assert.AreEqual(Loc.Get(CodeStrings.MenuDailyPuzzleUndone), HubText("dailyStatusText").text);
+        Assert.AreEqual(Loc.Format(CodeStrings.DailyStreakDays, 2), HubText("dailyStreakText").text);
+
+        Reflect.SetField("DailyClock", "current", null);
+    }
+
+    [UnityTest]
+    public IEnumerator GunlukKart_NumuneBilgisi_BirKezGosterilir()
+    {
+        ImportClean();
+        Nexum.Daily.DailyDate g = D(2027, 3, 10);
+        UseClock(g);
+        Reflect.Call("DailyProgress", "RecordSolved", g);
+
+        UseClock(g.AddDays(2));                     // bir gün atlandı
+        Reflect.Call(hub, "Apply");
+        yield return null;
+
+        Assert.IsTrue((bool)Reflect.Get(hub, "FreezeNoticeVisible"));
+        Assert.IsTrue(HubText("dailyNoticeText").gameObject.activeSelf, "bilgi görünmeli");
+        Assert.AreEqual(Loc.Get(CodeStrings.DailyFreezeNotice), HubText("dailyNoticeText").text);
+        Assert.IsFalse(HubText("dailyStatusText").gameObject.activeSelf, "bilgi tür/durum yerine gelir");
+        Assert.AreEqual(0, SaveService.Data.freezeNoticePending, "bekleyen bayrak tüketilmeli");
+        Assert.AreEqual(1, SaveService.Data.streakCurrent, "numune seriyi korudu");
+
+        // Hub kapanıp açılınca bilgi bir daha gösterilmez
+        hub.gameObject.SetActive(false);
+        hub.gameObject.SetActive(true);
+        yield return null;
+        Assert.IsFalse((bool)Reflect.Get(hub, "FreezeNoticeVisible"));
+        Assert.IsFalse(HubText("dailyNoticeText").gameObject.activeSelf);
+        Assert.IsTrue(HubText("dailyStatusText").gameObject.activeSelf);
+
+        Reflect.SetField("DailyClock", "current", null);
+    }
+
+    [UnityTest]
+    public IEnumerator GunlukKart_OynaVeTakvimDugmeleri_BagliVeCalisiyor()
+    {
+        ImportClean();
+        ProgressionService.MarkCelebrationShown();   // bekleyen rütbe kutlaması geri tuşunu yutmasın
+
+        // --- bağlar: OYNA -> MenuHub.PlayDaily, TAKVİM -> MainMenuManager.OpenCalendar
+        Button oyna = DailyButton("DailyPlayButton");
+        Button takvim = DailyButton("DailyCalendarButton");
+        Assert.AreEqual("PlayDaily", oyna.onClick.GetPersistentMethodName(0));
+        Assert.AreEqual(hub, oyna.onClick.GetPersistentTarget(0));
+        Assert.AreEqual("OpenCalendar", takvim.onClick.GetPersistentMethodName(0));
+        Assert.AreEqual("MainMenuManager", takvim.onClick.GetPersistentTarget(0).GetType().Name);
+
+        // --- OYNA: ızgarasız günde PuzzlePanel açılır, SAHNE YÜKLENMEZ
+        Nexum.Daily.DailyDate g = GunBul(false);
+        UseClock(g);
+        Reflect.Call(hub, "Apply");
+        yield return null;
+
+        var puzzlePanel = Object.FindObjectsOfType<MonoBehaviour>(true).First(m => m.GetType().Name == "PuzzlePanel");
+        Assert.IsFalse(puzzlePanel.gameObject.activeSelf);
+        oyna.onClick.Invoke();
+        yield return null;
+        Assert.IsTrue(puzzlePanel.gameObject.activeSelf, "OYNA bugünün bulmacasını açmalı");
+        Assert.AreEqual("MainMenu", SceneManager.GetActiveScene().name, "panel açmak sahne yüklemez");
+        Reflect.Call(puzzlePanel, "Close");
+        yield return new WaitForSeconds(0.8f);
+
+        // --- TAKVİM: panel açılır (sahne yüklenmez), geri tuşu hub'a döner
+        var menu = Object.FindObjectsOfType<MonoBehaviour>(true).First(m => m.GetType().Name == "MainMenuManager");
+        takvim.onClick.Invoke();
+        yield return new WaitForSeconds(0.8f);
+        Assert.IsTrue((bool)Reflect.Get(menu, "IsCalendarOpen"), "TAKVİM paneli açmalı");
+        Assert.AreEqual("MainMenu", SceneManager.GetActiveScene().name);
+
+        System.Type bt = System.AppDomain.CurrentDomain.GetAssemblies().SelectMany(a => a.GetTypes()).First(x => x.FullName == "Nexum.Core.BackButtonHandler");
+        bool switchingOnce = (bool)Reflect.Get(menu, "IsSwitching");
+        object cikis = bt.GetMethod("HandleBackPress").Invoke(null, null);
+        yield return new WaitForSeconds(1.0f);
+        Assert.IsTrue((bool)Reflect.Get(menu, "IsAtMainMenuRoot"),
+            $"geri tuşu hub'a dönmeli (basıştan önce IsSwitching={switchingOnce}, çıkış={cikis}, takvim açık={Reflect.Get(menu, "IsCalendarOpen")}, timeScale={Time.timeScale})");
+
+        Reflect.SetField("DailyClock", "current", null);
+    }
+
     // --------------------------------------------------------- görünürlük
 
     [UnityTest]
@@ -123,7 +291,6 @@ public class MenuHubTests
         var gizliOlmali = new Dictionary<string, string>
         {
             { "streakBadge", "gün serisi (Faz 3)" },
-            { "dailyPuzzleCard", "günlük bulmaca (Faz 3)" },
             { "boilingPointCard", "kaynama noktası (Faz 5)" },
             { "endlessLabCard", "sonsuz lab (Faz 5)" },
             { "weeklyExperimentCard", "haftanın deneyi (Faz 5)" },
@@ -141,8 +308,9 @@ public class MenuHubTests
 
         // Görünür kalması gerekenler. rankXpGroup 2.1'de (HubFeatures.RankAndXp),
         // heroStars 2.2'de (HubFeatures.Stars) UYGULANDI: artık gizli değil.
+        // dailyPuzzleCard 3.3'te (HubFeatures.DailyPuzzle) UYGULANDI.
         foreach (string alan in new[] { "levelSelectCard", "recipeBookCard",
-                                        "rankXpGroup", "heroStars" })
+                                        "rankXpGroup", "heroStars", "dailyPuzzleCard" })
         {
             GameObject go = Reflect.Get<GameObject>(hub, alan);
             Assert.IsNotNull(go, alan + " bağlanmamış");
