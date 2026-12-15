@@ -95,6 +95,9 @@ NEXUM stuff/         Ham kaynaklar, APK, PDF'ler (git'te ignore edilir, Unity d�
 | `UI/LevelPreviewCard` | Bölüm önizleme kartı: hedefler, gereken tepkimeler, yıldızlar, en iyi sonuç |
 | `UI/ScrollKeepsOwnPosition` | İşaret: bu ScrollRect kendi konumunu yönetir (panel açılışında sıfırlanmaz) |
 | `Editor/UIBuilder/LevelMapBuilder` | Bölüm haritasını kurar (fasıllar, satırlar, önizleme kartı) |
+| `Daily/*` (`Nexum.Daily` asmdef) | Günlük bulmaca çekirdeği, SAF C# (motor/oyun derlemesine bağlı değil): `DailyDate` takvim, `DailyHash` FNV-1a, `DailyRng` PCG32, `DailyCatalog` tarif/taş görünümü, `DailyBoard` kaydırma benzetimi, `DailySolver` BFS, `DailyGenerator`, `DailyVerifier`, `DailyTables` (tek tablo kaynağı), `DailyGolden`, `DailySourceGuard` |
+| `Core/DailyService` | Günlük bulmaca köprüsü: yerel günü OKUYAN tek yer (`Today`), `RecipeCatalog` → `DailyCatalog` |
+| `Editor/NexumDaily` | Altın dosya / örnek yazımı, 730 gün raporu, doğrulayıcı kapısı (`NexumValidation.CheckDailyPuzzles`) |
 
 ## Durum notu
 Projenin bugünkü hâli, tamamlananlar ve açık maddeler (teknik / kapsam dışı oyun mantığı / yayın) **`docs/STATUS.md`** içindedir. Yeni bir oturuma bu dosyayla başlanır; ara verilip dönüldüğünde önce orası okunur ve tur sonunda güncellenir.
@@ -547,6 +550,26 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
     Yükseltmeler geldiğinde kalibrasyonun bozulmaması
     `docs/ECONOMY_PROPOSAL.md` §3.1'de şart olarak duruyor.
   - Ölçüm: `StarTests`, `StarWiringTests`, `StarFitTests`.
+- **Günlük bulmaca (3.1, UYGULANDI; ekran YOK):** ayrıntı ve verilen
+  kararlar `docs/DAILY_PUZZLE.md`. Bağlayıcı kurallar:
+  1. **Bulmaca KAYDEDİLMEZ**, `Generate(DailyDate, DailyCatalog)` ile tarihten
+     üretilir; `Nexum.Daily` hiçbir oyun derlemesine bağlanamaz (kişisel
+     zorluk ayarı yok). **Zorluk yalnızca haftanın gününe bağlıdır.**
+  2. **Yasak:** `string.GetHashCode`, `System.Random`, `UnityEngine.Random`,
+     saat, kayan nokta üreteçte. Yerel günü YALNIZCA `DailyService.Today()`
+     okur. Kapı: `DailySourceGuard` (kaynak taraması) + derleme izolasyonu.
+  3. **Bir tablo, tarif ya da katalog değişirse bulmacalar değişir:** altın
+     dosya (`docs/daily_golden.txt`) düşer. Çözüm: `DailyTables.GeneratorVersion`
+     artırılır, eski sürümün davranışı/kataloğu dondurulur, altın dosya editör
+     menüsüyle yeniden yazılır (test dosyayı ASLA kendisi yazmaz).
+  4. **Bilgi türleri** (Formül bilmecesi, Kazayı bul) yalnızca `KnowledgeSafe`
+     tarifleri kullanır: kararsız tür (NH, C₂, Fe₂) YOK ve atom sayısı
+     KORUNUYOR. Katalogdaki 4 korunumsuz tarif dışlanır (oyun dokunulmadı).
+  5. **Benzetim = gerçek oyun:** `DailyBoard.Shift` `GridManager.Shift`'in
+     kopyasıdır; `GridManager.Shift` kuralı değişirse benzetim de değişir ve
+     `DailyParityTests` bunu yakalar (üreteç sürümü de artırılır).
+  6. RP kaynağı bayrağı (`ResearchSources.DailyPuzzle`) KAPALI; ekran, kayıt,
+     seri ve RP arzı sonraki adımda, harcama yerleriyle BİRLİKTE gelir.
 - **Referans bot (`sim_core_loop.REFERANS_BOT`):** bütün ölçüm araçları
   **aynı** botu kullanır — bugünkü kurallar (melez doğma, duvara kadar
   kayma, entropi cezası) + **katalizörün BEDAVA Joker hakkı**; ücretli

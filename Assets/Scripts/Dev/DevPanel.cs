@@ -1,5 +1,7 @@
 ﻿#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System.Collections.Generic;
+using System.Text;
+using Nexum.Daily;
 using UnityEngine;
 
 /// <summary>
@@ -332,6 +334,81 @@ public static class DevPanel
         Debug.Log($"{Tag}: kayıt sıfırlandı");
     }
 
+    // ============================================== GÜNLÜK BULMACA (3.1)
+    // Kayda YAZMAZ: yalnızca seçilen tarihin bulmacasını tarihten üretir ve
+    // yazıya döker. Arayüzden ayrı duruyor ki PlayMode testi çağırabilsin.
+
+    /// <summary>
+    /// "yyyy-aa-gg" tarihinin bulmacasını üretir, doğrulayıcıdan geçirir ve
+    /// okunur metne çevirir. Geçersiz tarihte false döner (üretim yapılmaz).
+    /// </summary>
+    public static bool GunlukBulmaca(string tarih, out string rapor)
+    {
+        DailyDate d;
+        if (!DailyDate.TryParse(tarih == null ? null : tarih.Trim(), out d))
+        {
+            rapor = "tarih geçersiz — yyyy-aa-gg bekleniyor";
+            return false;
+        }
+
+        System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+        DailyResult r = DailyService.Generate(d);
+        sw.Stop();
+
+        List<string> sorun = DailyVerifier.Verify(r.Puzzle, DailyService.Catalog());
+        rapor = GunlukBulmacaMetni(r, sw.ElapsedMilliseconds, sorun);
+        Debug.Log($"{Tag}: günlük bulmaca {r.Puzzle.Summary()} özet={r.Puzzle.Digest()} " +
+                  $"deneme={r.Attempts} süre={sw.ElapsedMilliseconds}ms sorun={sorun.Count}");
+        return true;
+    }
+
+    private static string GunlukBulmacaMetni(DailyResult r, long ms, List<string> sorun)
+    {
+        DailyPuzzle p = r.Puzzle;
+        DailyCatalog cat = DailyService.Catalog();
+        StringBuilder sb = new StringBuilder();
+
+        sb.AppendLine($"{p.Summary()}  (hafta günü {p.Weekday})");
+        sb.AppendLine($"özet {p.Digest()}  deneme {r.Attempts}  üretim {ms} ms  " +
+                      $"sürüm {p.GeneratorVersion}  katalog {cat.Fingerprint}");
+
+        for (int satir = 0; satir < 4; satir++)
+        {
+            for (int sutun = 0; sutun < 4; sutun++)
+            {
+                string ad = p.Board[satir * 4 + sutun];
+                string kisa = string.IsNullOrEmpty(ad) ? "." : ad.Replace("Tile_", "");
+                sb.Append(kisa.PadRight(5));
+            }
+            sb.AppendLine();
+        }
+
+        foreach (DailyGoalEntry g in p.Goals) sb.AppendLine($"hedef: {g.Tile.Replace("Tile_", "")} x{g.Amount}");
+
+        List<string> yonler = new List<string>();
+        foreach (int y in r.Solution) yonler.Add(DailyBoard.DirectionName(y));
+        sb.AppendLine("çözüm (yalnızca geliştirici): " + string.Join(" ", yonler));
+
+        if (!string.IsNullOrEmpty(p.HiddenRecipeKey)) sb.AppendLine("gizli tarif: " + p.HiddenRecipeKey);
+
+        if (p.Clue.Count > 0)
+        {
+            List<string> atom = new List<string>();
+            foreach (DailyClueAtom a in p.Clue) atom.Add(a.Element + a.Count);
+            sb.AppendLine("ipucu (atom sayımı): " + string.Join(" ", atom));
+        }
+
+        for (int i = 0; i < p.Log.Count; i++)
+        {
+            DailyLogLine l = p.Log[i];
+            sb.AppendLine($"kayıt {i + 1}: {l.A.Replace("Tile_", "")} + {l.B.Replace("Tile_", "")} -> " +
+                          $"{l.Product.Replace("Tile_", "")}{(i == p.AccidentIndex ? "   <- KAZA" : "")}");
+        }
+
+        sb.AppendLine(sorun.Count == 0 ? "doğrulayıcı: SAĞLIKLI" : "doğrulayıcı: " + string.Join(" | ", sorun));
+        return sb.ToString();
+    }
+
     // ================================================== AÇILIŞ HAREKETİ
     // Sayma mantığı Input'tan AYRI duruyor ki ölçülebilsin: testin dokunuş
     // taklidi etmesi gerekmiyor, sayaca zaman verip sonucu okuyor
@@ -382,6 +459,8 @@ public static class DevPanel
         private Vector2 kaydirma;
         private string xpKutusu = "";
         private string rpKutusu = "";
+        private string gunlukTarih = "";
+        private string gunlukRapor = "";
         private bool sifirlamaOnayi;
 
         private void Update()
@@ -435,6 +514,7 @@ public static class DevPanel
             YildizBolumu();
             RozetBolumu();
             LabBolumu();
+            GunlukBolumu();
             SifirlaBolumu();
 
             GUILayout.Space(12f);
@@ -633,6 +713,36 @@ public static class DevPanel
                 DevPanel.GorulduKaydiniSifirla();
 
             Cizgi();
+        }
+
+        private void GunlukBolumu()
+        {
+            GUILayout.Label("GÜNLÜK BULMACA (tarih seç → o günün bulmacasını üret; kayda YAZMAZ)");
+
+            if (string.IsNullOrEmpty(gunlukTarih)) gunlukTarih = DailyService.Today().ToString();
+
+            GUILayout.BeginHorizontal();
+            gunlukTarih = GUILayout.TextField(gunlukTarih, GUILayout.Width(150f));
+            if (GUILayout.Button("bugün", GUILayout.Width(70f))) gunlukTarih = DailyService.Today().ToString();
+            if (GUILayout.Button("-1", GUILayout.Width(50f))) gunlukTarih = GunBaska(gunlukTarih, -1);
+            if (GUILayout.Button("+1", GUILayout.Width(50f))) gunlukTarih = GunBaska(gunlukTarih, 1);
+            if (GUILayout.Button("ÜRET", GUILayout.Width(90f), GUILayout.Height(30f)))
+            {
+                string rapor;
+                DevPanel.GunlukBulmaca(gunlukTarih, out rapor);
+                gunlukRapor = rapor;
+            }
+            GUILayout.EndHorizontal();
+
+            if (gunlukRapor.Length > 0) GUILayout.TextArea(gunlukRapor);
+            Cizgi();
+        }
+
+        private static string GunBaska(string tarih, int gun)
+        {
+            DailyDate d;
+            if (!DailyDate.TryParse(tarih == null ? null : tarih.Trim(), out d)) d = DailyService.Today();
+            return d.AddDays(gun).ToString();
         }
 
         private void SifirlaBolumu()

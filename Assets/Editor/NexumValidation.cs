@@ -161,6 +161,7 @@ public static class NexumValidation
         CheckReleaseReadiness(warnings);
         CheckBuilderDrift(problems);
         CheckTestGates(problems);
+        CheckDailyPuzzles(problems);
 
         foreach (string problem in problems) Debug.Log($"{IssueTag}: {problem}");
         foreach (string warning in warnings) Debug.Log($"{WarnTag}: {warning}");
@@ -219,6 +220,27 @@ public static class NexumValidation
         Debug.Log($"{NexumTestGates.Tag}: sorun {sorunlar.Count}");
 
         foreach (string s in sorunlar) problems.Add("Test kapısı -> " + s);
+    }
+
+    /// <summary>
+    /// BULMACA ÜRETİMİ SAĞLIKLI (3.1): altın dosya tutarlı, önümüzdeki 60 gün
+    /// üretilir ve çözülür, üreteç kaynağında yasaklı API yok. Ayrıntı:
+    /// <see cref="NexumDaily.Denetle"/>.
+    /// </summary>
+    private static void CheckDailyPuzzles(List<string> problems)
+    {
+        List<string> dokum = new List<string>();
+        try
+        {
+            NexumDaily.Denetle(problems, dokum);
+        }
+        catch (System.Exception e)
+        {
+            problems.Add($"Günlük bulmaca denetimi çalıştırılamadı: {e.Message}");
+            return;
+        }
+
+        foreach (string satir in dokum) Debug.Log($"{NexumDaily.Tag}_SATIR: {satir}");
     }
 
     /// <summary>

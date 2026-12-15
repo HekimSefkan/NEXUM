@@ -8,7 +8,8 @@
         "Unity.TextMeshPro",
         "Nexum.Save",
         "Nexum.Localization",
-        "Nexum.Progression"
+        "Nexum.Progression",
+        "Nexum.Daily"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
