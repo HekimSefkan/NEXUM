@@ -59,6 +59,12 @@ public class LevelManager : MonoBehaviour
     {
         Instance = this;
         currentLevelIndex = SaveService.Data.selectedLevel; 
+
+        // Bulmaca modu (3.2): hedefler bulmacanın hedefleri olur (yalnızca bellekte).
+        if (PuzzleMode.Active)
+        {
+            PuzzleMode.InstallGoals(levels[currentLevelIndex], FindObjectOfType<GridManager>());
+        }
     }
 
     void Start()

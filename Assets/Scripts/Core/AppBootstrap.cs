@@ -25,6 +25,10 @@ public static class AppBootstrap
     private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         Time.timeScale = 1f;
+
+        // Bulmaca modu yalnızca Game sahnesinde yaşar (3.2): başka sahneye
+        // geçilince kapanır, eski bayrak normal bölümü bozamaz.
+        if (scene.name != "Game") PuzzleMode.End();
     }
 
     private sealed class AppLifecycle : MonoBehaviour

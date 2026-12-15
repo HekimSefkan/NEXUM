@@ -123,7 +123,7 @@ public class UIManager : MonoBehaviour
         int currentLevel = LevelManager.Instance.currentLevelIndex;
         int isTutorialRead = SaveService.IsTutorialRead(currentLevel) ? 1 : 0;
 
-        if (isTutorialRead == 0)
+        if (isTutorialRead == 0 && !PuzzleMode.Active)
         {
             ShowTutorialPanel(currentLevel);
         }
@@ -150,7 +150,7 @@ public class UIManager : MonoBehaviour
         // Serbest modda bölüm hedefi yok; beher paneli hiç gösterilmez.
         // Ayar doğrudan kayıttan okunur: GridManager.Start ile UIManager.Start
         // arasındaki sıra garanti değil.
-        bool freeMode = SaveService.Data.gameMode == 2;
+        bool freeMode = SaveService.Data.gameMode == 2 && !PuzzleMode.Active;
         goalsContainer.gameObject.SetActive(!freeMode);
         if (freeMode) return;
 

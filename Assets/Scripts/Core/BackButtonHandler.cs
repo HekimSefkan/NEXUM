@@ -93,6 +93,14 @@ namespace Nexum.Core
             UIManager ui = UIManager.Instance;
             if (ui == null) return false;
 
+            // 0) Bulmaca sonuç kartı (3.2): açıkken geri tuşu ana menüye döner
+            PuzzleResultPanel puzzleResult = PuzzleResultPanel.Instance;
+            if (puzzleResult != null && puzzleResult.IsOpen)
+            {
+                puzzleResult.Exit();
+                return true;
+            }
+
             // 1) Quiz: hak zaten tüketildi, geri basınca oyun sonu ekranına dönülür
             if (IsOpen(ui.quizPanel))
             {

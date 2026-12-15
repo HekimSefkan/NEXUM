@@ -335,6 +335,38 @@ public static class CodeStrings
     public const string BadgeDailyPuzzle10 = "badge.daily_puzzle_10";
 
     /// <summary>Sözlük tohumu: anahtar → Türkçe metin.</summary>
+    // --- Bulmaca oyun ekranları (Faz 3 / 3.2) ----------------------------
+    // Tür adları ve ekran metinleri. Bulmaca modu kayda HİÇBİR şey yazmaz;
+    // ödüller 3.4'te tasarlanacak.
+    public const string PuzzleTypeTarget = "puzzle.type.target";
+    public const string PuzzleTypeMissing = "puzzle.type.missing";
+    public const string PuzzleTypeFormula = "puzzle.type.formula";
+    public const string PuzzleTypeAccident = "puzzle.type.accident";
+    public const string PuzzleTypeChain = "puzzle.type.chain";
+
+    /// <summary>"No {0}  {1}" — bulmaca numarası ve tarih.</summary>
+    public const string PuzzleNumberDate = "puzzle.number_date";
+    public const string PuzzleMovesLabel = "puzzle.moves_label";
+
+    /// <summary>"Eksik tarif: {0}" — {0} tarif defterindeki "? + ? [ok] ?" kalıbı.</summary>
+    public const string PuzzleHiddenRecipe = "puzzle.hidden_recipe";
+
+    public const string PuzzleSolvedTitle = "puzzle.solved_title";
+    public const string PuzzleOutOfMovesTitle = "puzzle.out_of_moves_title";
+    public const string PuzzleStuckTitle = "puzzle.stuck_title";
+    public const string PuzzleRetry = "puzzle.retry";
+    public const string PuzzleClose = "puzzle.close";
+    public const string PuzzleAttemptsLabel = "puzzle.attempts_label";
+
+    // Izgarasız türler (Formül bilmecesi, Kazayı bul)
+    public const string PuzzleFormulaPrompt = "puzzle.formula_prompt";
+    public const string PuzzleFormulaClue = "puzzle.formula_clue";
+    public const string PuzzleAccidentPrompt = "puzzle.accident_prompt";
+    public const string PuzzleWrong = "puzzle.wrong";
+    public const string PuzzleFormulaAnswer = "puzzle.formula_answer";
+    public const string PuzzleAccidentAnswer = "puzzle.accident_answer";
+    public const string PuzzleAccidentMissing = "puzzle.accident_missing";
+
     public static readonly Dictionary<string, string> All = new Dictionary<string, string>
     {
         [HintExamMode] = "<color=red>SINAV MODU AKTİF!</color>\nSınav modunda laboratuvar asistanından yardım alamazsın. Kendi bilgine güvenmelisin Baş Kimyager!",
@@ -570,5 +602,27 @@ public static class CodeStrings
         [BadgeEncyclopedia] = "Ansiklopedi Kurdu",
         [BadgeThreeStars] = "Üç Yıldızlı Bölüm",
         [BadgeDailyPuzzle10] = "Günlük Bulmaca x10",
+
+        [PuzzleTypeTarget] = "Hedefli sentez",
+        [PuzzleTypeMissing] = "Eksik tarif",
+        [PuzzleTypeFormula] = "Formül bilmecesi",
+        [PuzzleTypeAccident] = "Kazayı bul",
+        [PuzzleTypeChain] = "Zincir",
+        [PuzzleNumberDate] = "No {0}  {1}",
+        [PuzzleMovesLabel] = "HAMLE",
+        [PuzzleHiddenRecipe] = "Eksik tarif: {0}",
+        [PuzzleSolvedTitle] = "ÇÖZÜLDÜ",
+        [PuzzleOutOfMovesTitle] = "HAMLE BİTTİ",
+        [PuzzleStuckTitle] = "TAHTA KİLİTLENDİ",
+        [PuzzleRetry] = "TEKRAR DENE",
+        [PuzzleClose] = "KAPAT",
+        [PuzzleAttemptsLabel] = "DENEME",
+        [PuzzleFormulaPrompt] = "Hangi bileşik?",
+        [PuzzleFormulaClue] = "Atom sayıları: {0}",
+        [PuzzleAccidentPrompt] = "Deney kaydındaki bir satır kimyasal olarak imkânsız. Hangisi?",
+        [PuzzleWrong] = "Olmadı, tekrar dene",
+        [PuzzleFormulaAnswer] = "Doğru: {0}",
+        [PuzzleAccidentAnswer] = "Doğrusu: {0}",
+        [PuzzleAccidentMissing] = "{0} elementi girdilerde yok; yoktan var olmaz.",
     };
 }
