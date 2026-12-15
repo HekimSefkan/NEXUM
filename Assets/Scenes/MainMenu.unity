@@ -61998,7 +61998,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1661484801}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: OpenProfile
+        m_MethodName: GoBack
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

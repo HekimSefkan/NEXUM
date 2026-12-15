@@ -357,9 +357,24 @@ public static class MyLabBuilder
             MainMenuManager menu = Object.FindObjectOfType<MainMenuManager>(true);
             Button backButton = back.GetComponent<Button>();
 
-            // Vitrine PROFILDEN giriliyor; geri tusu da profile doner.
-            // Ana menuye atmak oyuncuyu geldigi yerden koparirdi.
-            if (menu != null && backButton != null) Wire(backButton, menu, menu.OpenProfile);
+            // Vitrine HUB kartindan da PROFILDEN de giriliyor: geri tusu onu
+            // ACAN ekrana doner (MainMenuManager.GoBack, 3.3). Eskiden
+            // "OpenProfile" sabitti ve hub'dan girenleri Profil'e atiyordu.
+            // b.Apply uzerinden: kalici cagri listesi Button'in serilestirilmis
+            // halinin parcasi; dogrudan degistirmek "0 degisiklik" raporlar,
+            // End() sahneyi kaydetmez ve duzeltme diske inmez.
+            if (menu != null && backButton != null)
+            {
+                b.Apply(back, backButton, btn =>
+                {
+                    for (int i = btn.onClick.GetPersistentEventCount() - 1; i >= 0; i--)
+                    {
+                        if (btn.onClick.GetPersistentMethodName(i) != "OpenProfile") continue;
+                        UnityEventTools.RemovePersistentListener(btn.onClick, i);
+                    }
+                    Wire(btn, menu, menu.GoBack);
+                });
+            }
             BaglaPanel(menu, "myLabPanel", panel);
         }
 

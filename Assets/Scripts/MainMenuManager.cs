@@ -2,6 +2,7 @@ using UnityEngine;
 using DG.Tweening; 
 using UnityEngine.SceneManagement; 
 using System.Collections;
+using System.Collections.Generic;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -16,6 +17,13 @@ public class MainMenuManager : MonoBehaviour
     public GameObject myLabPanel;        // Laboratuvarım vitrini (UIBuilder bağlar)
 
     private GameObject currentPanel;
+
+    // Her panelin NEREDEN açıldığı (3.3). Geri tuşu ve panelin ekrandaki geri
+    // butonu bu kayda bakar: panel hangi ekrandan açıldıysa oraya döner.
+    // Eskiden vitrinin dönüşü "Profil" diye sabitti; vitrin hub kartından da
+    // açılınca oyuncu hiç gitmediği Profil paneline düşüyordu.
+    private readonly Dictionary<GameObject, GameObject> openedFrom =
+        new Dictionary<GameObject, GameObject>();
 
     // Panel geçişi (iki DOTween) sürerken true. Geri tuşu bu sırada yok sayılır;
     // ayrıca hızlı çift dokunuşta iki geçişin çakışıp paneli ölçek 0'da bırakması engellenir.
@@ -68,10 +76,14 @@ public class MainMenuManager : MonoBehaviour
         }
     }
 
-    private void SwitchPanel(GameObject targetPanel)
+    private void SwitchPanel(GameObject targetPanel, bool isBack = false)
     {
         if (currentPanel == targetPanel) return;
         if (IsSwitching) return;   // geçiş sürerken yeni geçiş başlatma (panel ölçek 0'da kalmasın)
+
+        // Geri dönüş kaynağı DEĞİŞTİRMEZ: vitrinden profile dönmek profili
+        // "vitrinden açılmış" yapmamalı, profil hâlâ hub'dan açılmıştır.
+        if (!isBack && targetPanel != mainMenuPanel) openedFrom[targetPanel] = currentPanel;
 
         IsSwitching = true;
 
@@ -138,6 +150,26 @@ public class MainMenuManager : MonoBehaviour
     public bool IsMyLabOpen { get { return myLabPanel != null && currentPanel == myLabPanel; } }
     
     public void BackToMainMenu() { SwitchPanel(mainMenuPanel); }
+
+    /// <summary>
+    /// Açık panelden, onu AÇAN ekrana döner (geri tuşu ve panellerin ekrandaki
+    /// geri butonları). Kaynak bilinmiyorsa ana menü. Birden fazla yerden
+    /// açılabilen her panelin geri butonu <c>BackToMainMenu</c> değil bunu
+    /// çağırır.
+    /// </summary>
+    public void GoBack()
+    {
+        GameObject hedef = mainMenuPanel;
+
+        GameObject kaynak;
+        if (currentPanel != null && openedFrom.TryGetValue(currentPanel, out kaynak)
+            && kaynak != null && kaynak != currentPanel)
+        {
+            hedef = kaynak;
+        }
+
+        SwitchPanel(hedef, true);
+    }
 
     public void LoadLevel(int levelIndex)
     {
