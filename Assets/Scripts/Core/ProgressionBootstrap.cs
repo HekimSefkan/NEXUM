@@ -64,6 +64,14 @@ public static class ProgressionBootstrap
         if (yeni.Count > 0) Debug.Log($"{Tag}: acilista {yeni.Count} rozet -> " +
                                       string.Join(", ", yeni));
 
+        // 3b) Gunluk bulmaca rozetleri (3.4): kayitli en uzun seri / cozulen gun.
+        //     Canli cozum yolu (DailyRewards) zaten degerlendiriyor; burasi
+        //     kayit disaridan degisen ya da eski surumden gelen oyuncu icin.
+        List<string> gunluk = Badges.EvaluateDaily(SaveService.Data.streakLongest,
+                                                   SaveService.Data.dailySolvedDays.Count);
+        if (gunluk.Count > 0) Debug.Log($"{Tag}: acilista {gunluk.Count} gunluk rozet -> " +
+                                        string.Join(", ", gunluk));
+
         // 4) Arastirma Puani (2.6): defterlerin TUMU yazildiktan SONRA. Bakiye
         //    kayitli defterlerden kurulur; yukaridaki canli yoldan yazilan RP
         //    mutlak degerle ezilir, yani iki kez sayilmaz.

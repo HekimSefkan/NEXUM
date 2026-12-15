@@ -19,9 +19,15 @@
 ///   | yeni tarif keşfi   | 8               | discoveredRecipes             |
 ///   | quiz ilk doğru     | 3               | quizXpPaid                    |
 ///   | yeni yıldız        | 3               | levelStars maskesi            |
-///   | rozet              | 20              | badges                        |
-///   | günlük bulmaca     | 10 (Faz 3, KAPALI) | —                          |
+///   | rozet              | 20 (günlük rozetler: aşağı) | badges                |
+///   | günlük bulmaca     | 3 (yalnız CANLI gün; 3.4) | dailyRewardLiveDays     |
+///   | seri 7/30/100 rozeti | 10 / 25 / 50 (genel 20'nin YERİNE) | badges        |
 ///   | ansiklopedi okuma  | 2 (Faz 4, KAPALI)  | —                          |
+///
+/// <b>Günlük kaynaklar SONLU arz tavanına GİRMEZ</b> (yenilenebilir kaynak);
+/// bkz. <see cref="SupplyCeiling"/>. Günlük bulmaca RP'sinin üst sınırı ve
+/// yükseltme listesine oranı <c>Tools/sim_daily.py</c> ile ölçüldü
+/// (<c>docs/daily_rewards_sim.md</c>).
 ///
 /// <b>Puan payı bölüm başına TAVANLIDIR.</b> XP'de tavan yok ve kazanılan
 /// puan bir bölümde sınırsız büyüyebiliyor (ölçüm: L6'da 810 puan, kazanan
@@ -66,8 +72,8 @@ public static class ResearchTable
 
     // --- Kapalı kaynaklar: tablo hazır, bayrak kapalı (ResearchSources) ---
 
-    /// <summary>Günlük bulmaca (Faz 3). Gün başına — tek YENİLENEBİLİR kaynak.</summary>
-    public const int DailyPuzzleRp = 10;
+    // Günlük bulmaca RP'si (3.4) ayrı tabloda: DailyRewardTable.LiveRp (gün
+    // başına 3, arşivde 0) ve seri kilometre taşları (7/30/100 gün -> 10/25/50).
 
     /// <summary>Ansiklopedi kartı okuma (Faz 4). Kart başına, bir kez.</summary>
     public const int EncyclopediaRp = 2;
@@ -104,6 +110,20 @@ public static class ResearchTable
         return LevelClearRp + pay;
     }
 
+    /// <summary>
+    /// Bir rozetin RP'si. Genel tutar <see cref="BadgeRp"/> (20); GÜNLÜK
+    /// bulmacaya bağlı rozetlerin (seri 7/30/100, x10) tutarı
+    /// <c>DailyRewardTable</c>'dan gelir ve genel 20'nin YERİNE geçer —
+    /// üstüne eklenmez. Defter hâlâ rozet listesidir (ikinci defter yok).
+    /// </summary>
+    public static int BadgeRpFor(string badgeKey)
+    {
+        int ms = DailyRewardTable.MilestoneRp(badgeKey);
+        if (ms >= 0) return ms;
+        if (badgeKey == Badges.DailyPuzzle10) return DailyRewardTable.SolvedBadgeRp;
+        return BadgeRp;
+    }
+
     /// <summary>Bölümün puan payı tavanı; tabloda olmayan bölümde 0.</summary>
     public static int ScoreCap(int levelIndex)
     {
@@ -115,6 +135,11 @@ public static class ResearchTable
     /// Bugünkü içeriğin ARZ TAVANI: her sonlu kaynaktan alınabilecek toplam.
     /// Yükseltme listesi bunun %90–%100'ü olmak zorundadır
     /// (<c>ResearchTests.ListeArzaSigiyor</c>).
+    ///
+    /// <b>Günlük bulmaca BU TAVANA GİRMEZ</b> (3.4): günlük RP YENİLENEBİLİR
+    /// bir kaynaktır (gün başına, sınırsız süre); tavan yalnızca SONLU
+    /// kaynakları sayar. <paramref name="availableBadgeCount"/> bu yüzden
+    /// <c>Badges.FiniteAvailableCount</c>'tur (günlük rozetler hariç).
     /// </summary>
     public static int SupplyCeiling(int levelCount, int recipeCount, int quizCount,
                                     int availableBadgeCount)
@@ -169,7 +194,7 @@ public static class ResearchSources
         QuizCorrect = true;
         Stars = true;
         Badges = true;
-        DailyPuzzle = false;       // Faz 3
+        DailyPuzzle = true;        // 3.4 UYGULANDI (DailyRewardTable)
         EncyclopediaRead = false;  // Faz 4
     }
 

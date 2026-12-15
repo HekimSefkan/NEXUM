@@ -311,6 +311,72 @@ public static class ProgressionService
         return verilen;
     }
 
+    // ================================================= KAYNAK: GÜNLÜK BULMACA
+
+    /// <summary>Bir günlük çözümün ödemesi. <c>Paid</c> false = hiçbir şey ödenmedi.</summary>
+    public struct DailyAward
+    {
+        public bool Paid;
+
+        /// <summary>true = bugünün bulmacası (XP + RP); false = arşiv (yarım XP, RP yok).</summary>
+        public bool Live;
+
+        public int Xp;
+        public int Rp;
+    }
+
+    /// <summary>
+    /// Bir günün bulmacası çözüldü (3.4). Kurallar <c>DailyRewardTable</c>'da:
+    ///
+    ///  - <b>Her tarih bir kez:</b> <c>dailyRewardDays</c> defterinde varsa 0.
+    ///    Tekrar dene, aynı günü yeniden çözmek ya da önce arşivden sonra
+    ///    "bugün" olarak çözmek ikinci ödeme DEĞİL.
+    ///  - <b>Saat geri alınmışsa ödenmez ve defter TÜKETİLMEZ</b>: saat
+    ///    düzelince aynı gün hâlâ ödenebilir (dürüst oyuncu cezalanmaz).
+    ///  - <b>Canlı</b> (bugün): haftanın gününe göre XP + RP. <b>Arşiv</b>:
+    ///    XP'nin yarısı, RP yok. RP'nin ikinci defteri YOK:
+    ///    <c>dailyRewardLiveDays</c> listesi RP'yi türetir.
+    ///
+    /// <paramref name="weekday"/> bulmacanın KENDİ gününün haftanın günüdür
+    /// (1 = Pzt … 7 = Paz), bugününki değil: arşivde zorluk o günün zorluğudur.
+    /// Geri alma sorusu (ProgressionService §2): bulmaca modunda geri alma
+    /// yok ve ödeme çözüm kesinleştiğinde yapılıyor, yani geri alınabilir bir
+    /// ana bağlı değil.
+    /// </summary>
+    public static DailyAward AwardDaily(string dayKey, int weekday, bool isToday, bool clockRolledBack)
+    {
+        DailyAward yok = new DailyAward();
+        if (!XpSources.DailyPuzzle) return yok;
+        if (string.IsNullOrEmpty(dayKey)) return yok;
+
+        if (clockRolledBack)
+        {
+            Debug.Log($"{Tag}: gunluk {dayKey} saat geri alinmis -> odul yok (defter tuketilmedi)");
+            return yok;
+        }
+
+        SaveData d = SaveService.Data;
+        if (d.dailyRewardDays == null) d.dailyRewardDays = new List<string>();
+        if (d.dailyRewardLiveDays == null) d.dailyRewardLiveDays = new List<string>();
+
+        if (d.dailyRewardDays.Contains(dayKey))
+        {
+            Debug.Log($"{Tag}: gunluk {dayKey} daha once odendi -> 0 (tek seferlik odul)");
+            return yok;
+        }
+
+        d.dailyRewardDays.Add(dayKey);
+        if (isToday) d.dailyRewardLiveDays.Add(dayKey);
+        SaveService.MarkDirty();
+
+        int xp = Add(DailyRewardTable.XpFor(weekday, isToday));
+        int rp = isToday ? ResearchService.AwardDailyLive(dayKey) : 0;
+
+        Debug.Log($"{Tag}: gunluk {dayKey} ({(isToday ? "canli" : "arsiv")}, gun {weekday}) " +
+                  $"-> +{xp} XP, +{rp} RP, toplam XP {Xp}");
+        return new DailyAward { Paid = true, Live = isToday, Xp = xp, Rp = rp };
+    }
+
     // ==================================================== KUTLAMA (BİR KEZ)
 
     /// <summary>

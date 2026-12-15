@@ -49,6 +49,7 @@ public static class DailyProgress
         l.Longest = d.streakLongest;
         l.MaxSeenUtc = d.latestUtcSeconds;
         l.FreezeNoticePending = d.freezeNoticePending == 1;
+        l.FreezeStock = Math.Max(0, Math.Min(d.freezeStock, DailyRewardTable.FreezeStockMax));
 
         DailyDate last;
         if (DailyDate.TryParse(d.streakLastDay, out last))
@@ -82,6 +83,7 @@ public static class DailyProgress
         degisti |= Set(ref d.streakLongest, l.Longest);
         degisti |= Set(ref d.latestUtcSeconds, l.MaxSeenUtc);
         degisti |= Set(ref d.freezeNoticePending, l.FreezeNoticePending ? 1 : 0);
+        degisti |= Set(ref d.freezeStock, l.FreezeStock);
 
         string son = l.HasLast ? l.Last.ToString() : "";
         if (d.streakLastDay != son) { d.streakLastDay = son; degisti = true; }
@@ -216,6 +218,64 @@ public static class DailyProgress
     public static int SolvedCount
     {
         get { return SaveService.Data.dailySolvedDays.Count; }
+    }
+
+    /// <summary>Satın alınmış, kullanılmamış Donmuş Numune sayısı (0..2).</summary>
+    public static int FreezeStock
+    {
+        get
+        {
+            return Math.Max(0, Math.Min(SaveService.Data.freezeStock, DailyRewardTable.FreezeStockMax));
+        }
+    }
+
+    // ------------------------------------------------------- ay tamamlama
+
+    private static string MonthMarkText(int year, int month)
+    {
+        return year.ToString("0000", CultureInfo.InvariantCulture) + "-" +
+               month.ToString("00", CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>Takvim ayının tüm günleri çözülmüş ve kayda "tamamlandı" yazılmış mı?</summary>
+    public static bool IsMonthCompleted(int year, int month)
+    {
+        return SaveService.Data.completedMonths.Contains(MonthMarkText(year, month));
+    }
+
+    /// <summary>
+    /// <paramref name="year"/>/<paramref name="month"/> ayının OYNANABİLİR günlerinin
+    /// (epoch'tan önceki günler oynanamaz, sayılmaz; gelecek günler çözülemez) hepsi
+    /// çözülmüş mü? Kayda yazmaz.
+    /// </summary>
+    public static bool AllDaysSolved(int year, int month)
+    {
+        int gun = DailyDate.DaysInMonth(year, month);
+        int say = 0;
+        for (int d = 1; d <= gun; d++)
+        {
+            DailyDate tarih = new DailyDate(year, month, d);
+            if (tarih.UnixDays < DailyCalendar.Epoch.UnixDays) continue;   // oynanamaz: sayılmaz
+            say++;
+            if (!IsSolved(tarih)) return false;
+        }
+        return say > 0;
+    }
+
+    /// <summary>
+    /// Çözülen günün ayı tamamlandıysa kayda "tamamlandı" yazar (bir kez);
+    /// YENİ tamamlandıysa true. Yalnızca işaret: XP/RP vermez (özel
+    /// ansiklopedi kartı Faz 4).
+    /// </summary>
+    public static bool MarkMonthIfComplete(DailyDate solvedDay)
+    {
+        if (IsMonthCompleted(solvedDay.Year, solvedDay.Month)) return false;
+        if (!AllDaysSolved(solvedDay.Year, solvedDay.Month)) return false;
+
+        SaveService.Data.completedMonths.Add(MonthMarkText(solvedDay.Year, solvedDay.Month));
+        SaveService.SaveNow();
+        RaiseChanged();
+        return true;
     }
 
     /// <summary>Bugünün ayındaki Donmuş Numune kullanılabilir mi?</summary>

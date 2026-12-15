@@ -35,10 +35,13 @@ public static class UpgradeService
         return tier < fiyat.Length ? fiyat[tier] : -1;
     }
 
-    /// <summary>Harcanan toplam: alınan basamakların fiyat toplamı. Defter değil, TÜREV.</summary>
+    /// <summary>
+    /// Harcanan toplam: alınan basamakların fiyat toplamı + satın alınan
+    /// Donmuş Numune (adet x fiyat). Defter değil, TÜREV.
+    /// </summary>
     public static int SpentTotal()
     {
-        int toplam = 0;
+        int toplam = Mathf.Max(0, SaveService.Data.freezePurchased) * DailyRewardTable.FreezePrice;
         for (int id = 0; id < UpgradeTable.Count; id++)
         {
             int[] fiyat = UpgradeTable.Prices(id);
@@ -122,11 +125,55 @@ public static class UpgradeService
         return PurchaseResult.Ok;
     }
 
+    // ================================================== DONMUŞ NUMUNE (3.4)
+
+    public enum FreezePurchaseResult { Ok, NotEnoughRp, StockFull }
+
+    /// <summary>Satın alınmış, kullanılmamış numune (0..tavan).</summary>
+    public static int FreezeStock
+    {
+        get
+        {
+            return Mathf.Clamp(SaveService.Data.freezeStock, 0, DailyRewardTable.FreezeStockMax);
+        }
+    }
+
+    /// <summary>Stok doluysa -1 (alınamaz), değilse fiyat.</summary>
+    public static int FreezeNextPrice()
+    {
+        return FreezeStock >= DailyRewardTable.FreezeStockMax ? -1 : DailyRewardTable.FreezePrice;
+    }
+
+    /// <summary>
+    /// Bir Donmuş Numune alır (30 RP, en fazla 2 stok). İADE YOK; onay
+    /// adımı arayüzdedir. Mevcut yükseltmelerle aynı kurallar: bedel
+    /// <c>ResearchService.Debit</c>'ten düşer, "harcanan" türevi
+    /// (<see cref="SpentTotal"/>) <c>freezePurchased</c>'tan hesaplanır, yani
+    /// <c>bakiye + harcanan == Derive</c> değişmezi korunur.
+    /// </summary>
+    public static FreezePurchaseResult TryBuyFreeze()
+    {
+        SaveData d = SaveService.Data;
+        if (FreezeStock >= DailyRewardTable.FreezeStockMax) return FreezePurchaseResult.StockFull;
+        if (ResearchService.Balance < DailyRewardTable.FreezePrice) return FreezePurchaseResult.NotEnoughRp;
+        if (!ResearchService.Debit(DailyRewardTable.FreezePrice)) return FreezePurchaseResult.NotEnoughRp;
+
+        d.freezeStock = FreezeStock + 1;
+        d.freezePurchased = Mathf.Max(0, d.freezePurchased) + 1;
+        SaveService.SaveNow();
+
+        Debug.Log($"{Tag}: numune alindi, stok {d.freezeStock}, -{DailyRewardTable.FreezePrice} RP, " +
+                  $"bakiye {ResearchService.Balance}");
+        return FreezePurchaseResult.Ok;
+    }
+
     /// <summary>GELİŞTİRİCİ: tüm basamakları sıfırlar; bakiye defterlerden yeniden kurulur.</summary>
     public static void ResetAll(int recipeCount)
     {
         List<int> list = SaveService.Data.upgradeTiers;
         if (list != null) for (int i = 0; i < list.Count; i++) list[i] = 0;
+        SaveService.Data.freezeStock = 0;       // numune de sifirlanir (3.4); iade = bakiye yeniden kurulur
+        SaveService.Data.freezePurchased = 0;
         ResearchService.Reconcile(recipeCount);
         SaveService.SaveNow();
     }

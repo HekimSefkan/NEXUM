@@ -132,6 +132,30 @@ public class SaveData
     [Tooltip("Numune serini korudu ve bilgi henüz gösterilmedi (1 = bekliyor).")]
     public int freezeNoticePending;
 
+    // --- Günlük ödüller ve numune stoğu (Faz 3 / 3.4) --------------------
+    // XP ve RP'nin İKİNCİ defteri YOK: ödenen XP zaten `xp`te; RP, bu
+    // listelerden TÜRETİLİR (ResearchService.Derive). Bulmaca modu kayda
+    // 3.4'ten itibaren yalnızca bu listelere + xp/researchPoints/badges'a
+    // yazar (PuzzleModeTests izolasyon maskesi).
+    [Tooltip("Ödülü ödenmiş bulmaca günleri (\"yyyy-MM-dd\"), canlı ya da arşiv. Her " +
+             "tarihin ödülü BİR KEZ verilir; tekrar dene ya da yeniden çözüm ödemez.")]
+    public List<string> dailyRewardDays = new List<string>();
+
+    [Tooltip("dailyRewardDays'in alt kümesi: o gün BUGÜNÜN bulmacası olarak çözülüp " +
+             "tam ödül (XP + RP) alanlar. RP buradan türetilir; arşivde RP yok.")]
+    public List<string> dailyRewardLiveDays = new List<string>();
+
+    [Tooltip("Tüm günleri çözülmüş takvim ayları (\"yyyy-MM\"). Yalnızca işaret: " +
+             "XP/RP yok (özel ansiklopedi kartı Faz 4).")]
+    public List<string> completedMonths = new List<string>();
+
+    [Tooltip("Satın alınmış, henüz kullanılmamış Donmuş Numune (0..2).")]
+    public int freezeStock;
+
+    [Tooltip("Ömür boyu satın alınan Donmuş Numune sayısı. HARCANAN RP buradan " +
+             "türetilir (fiyat x adet); iade yoktur.")]
+    public int freezePurchased;
+
     // --- İstatistik -------------------------------------------------------
     // totalScore 2.6'da KALDIRILDI: hiçbir ekranda gösterilmiyordu, hiçbir
     // şey harcamıyordu ve anlamı yanlıştı (KALAN skorların toplamı). Yerini
@@ -177,7 +201,7 @@ public class SaveData
 public static class SaveService
 {
     public const string SaveKey = "NEXUM_SAVE";
-    public const int CurrentVersion = 8;
+    public const int CurrentVersion = 9;
     private const string Tag = "NEXUM_SAVE";
 
     /// <summary>Ad listelerinde kabul edilen en fazla girdi (bozuk veri koruması).</summary>
@@ -195,6 +219,13 @@ public static class SaveService
 
     /// <summary>Donmuş Numune ay listesi sınırı: on yıl, ayda bir.</summary>
     private const int FreezeListMax = 120;
+
+    /// <summary>
+    /// Numune stoğu için akıl dışı değer sınırı (bozuk veri). Gerçek tavan
+    /// (2) <c>DailyRewardTable.FreezeStockMax</c>'ta; bu derleme onu
+    /// bilmez, servis okurken kırpar.
+    /// </summary>
+    private const int FreezeStockRepairMax = 99;
 
     /// <summary>
     /// <c>rankCelebrated</c> için akıl dışı değer sınırı. Gerçek sınır rütbe
@@ -365,6 +396,11 @@ public static class SaveService
         repaired += RepairIntList(ref d.upgradeTiers, "upgradeTiers");
         repaired += RepairNameList(ref d.dailySolvedDays, "dailySolvedDays", DailyListMax);
         repaired += RepairNameList(ref d.freezeUsedMonths, "freezeUsedMonths", FreezeListMax);
+        repaired += RepairNameList(ref d.dailyRewardDays, "dailyRewardDays", DailyListMax);
+        repaired += RepairNameList(ref d.dailyRewardLiveDays, "dailyRewardLiveDays", DailyListMax);
+        repaired += RepairNameList(ref d.completedMonths, "completedMonths", FreezeListMax);
+        repaired += ClampRange(ref d.freezeStock, 0, FreezeStockRepairMax, "freezeStock");
+        repaired += ClampMin(ref d.freezePurchased, 0, "freezePurchased");
         if (d.streakLastDay == null) { d.streakLastDay = ""; Log("streakLastDay"); repaired++; }
         repaired += ClampMin(ref d.streakCurrent, 0, "streakCurrent");
         repaired += ClampMin(ref d.streakLongest, 0, "streakLongest");
@@ -651,6 +687,22 @@ public static class SaveService
             if (d.freezeUsedMonths == null) d.freezeUsedMonths = new List<string>();
             if (d.streakLastDay == null) d.streakLastDay = "";
             d.saveVersion = 8;
+            steps++;
+        }
+
+        // Sürüm 9: günlük ödüller, ay tamamlama, numune stoğu (Faz 3 / 3.4).
+        // GERİYE DÖNÜK ÖDÜL YOK ve bu bilerek: sürüm 8'in çözülen günleri
+        // gerçek bir geçmiş değil (3.3 birleşmedi, günlük bulmaca yalnızca
+        // geliştirici paneliyle oynanıyordu); onlara ödül uydurmak, ödül
+        // defterini sahte günlerle doldururdu. Boş listeler "henüz ödül
+        // alınmadı" demektir. Kayıtlı günlerin AY TAMAMLAMASI da yazılmaz:
+        // işaret yalnızca bir çözümde değerlendirilir.
+        if (d.saveVersion < 9)
+        {
+            if (d.dailyRewardDays == null) d.dailyRewardDays = new List<string>();
+            if (d.dailyRewardLiveDays == null) d.dailyRewardLiveDays = new List<string>();
+            if (d.completedMonths == null) d.completedMonths = new List<string>();
+            d.saveVersion = 9;
             steps++;
         }
 
