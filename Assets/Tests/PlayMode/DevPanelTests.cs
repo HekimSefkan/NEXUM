@@ -439,4 +439,119 @@ public class DevPanelTests
         Cagir("RpYaz", -40);
         Assert.AreEqual(0, ResearchService.Balance, "negatif RP yazılabildi");
     }
+
+    // ------------------------------------------------ günlük bulmaca araçları (3.3)
+
+    private static void SaatiTemizle()
+    {
+        Cagir("SaatiGercegeDondur");
+        Reflect.SetField("DailyClock", "current", null);
+    }
+
+    private static Nexum.Daily.DailyDate Bugun()
+    {
+        return (Nexum.Daily.DailyDate)Reflect.Prop("DailyClock", "LocalToday");
+    }
+
+    /// <summary>Sahte saat: ±1 gün, ±1 ay ve gerçeğe dönüş. Kayda saat yazılmaz.</summary>
+    [Test]
+    public void SahteSaat_GunVeAyKaydirir_GercegeDoner()
+    {
+        try
+        {
+            SaatiTemizle();
+            Nexum.Daily.DailyDate gercek = Bugun();
+
+            Cagir("SaatiGunKaydir", 1);
+            Assert.AreEqual(gercek.AddDays(1), Bugun(), "+1 gün");
+            Cagir("SaatiGunKaydir", -1);
+            Cagir("SaatiGunKaydir", -1);
+            Assert.AreEqual(gercek.AddDays(-1), Bugun(), "-1 gün");
+
+            Cagir("SaatiGercegeDondur");
+            Assert.AreEqual(gercek, Bugun(), "gerçek saate dönmedi");
+            Assert.AreEqual(0, (int)Tip.GetProperty("SaatKaydirmaGunu").GetValue(null));
+
+            Cagir("SaatiAyKaydir", 1);
+            Nexum.Daily.DailyDate sonraki = Bugun();
+            int beklenenAy = gercek.Month % 12 + 1;
+            int beklenenYil = gercek.Month == 12 ? gercek.Year + 1 : gercek.Year;
+            Assert.AreEqual(beklenenYil, sonraki.Year, "+1 ay: yıl");
+            Assert.AreEqual(beklenenAy, sonraki.Month, "+1 ay: ay");
+            Assert.AreEqual(System.Math.Min(gercek.Day, Nexum.Daily.DailyDate.DaysInMonth(beklenenYil, beklenenAy)),
+                sonraki.Day, "+1 ay: gün ayın uzunluğuna kırpılır");
+
+            Cagir("SaatiAyKaydir", -1);
+            Assert.AreEqual(gercek.Month, Bugun().Month, "-1 ay geri getirir");
+        }
+        finally { SaatiTemizle(); }
+    }
+
+    /// <summary>
+    /// Sahte saat KORUMAYI DELMEZ: geri kaydırılan saat gerçek kuralla karşılaşır
+    /// (MaxSeenUtc), seri ilerlemez. Panel yalnızca saati değiştirir.
+    /// </summary>
+    [Test]
+    public void SahteSaat_GeriKaydirma_KorumayaTakilir()
+    {
+        try
+        {
+            SaatiTemizle();
+            Cagir("SaatiGunKaydir", 3);                       // ileri: yeni en yüksek UTC gözlenir
+            Reflect.Call("DailyProgress", "Refresh");
+
+            Cagir("SaatiGunKaydir", -2);                      // 2 gün geri
+            Assert.IsTrue((bool)Reflect.Prop("DailyProgress", "ClockRolledBack"),
+                "geri kaydırma saat geri alma korumasını tetiklemeli");
+
+            Reflect.Call("DailyProgress", "RecordSolved", Bugun());
+            Assert.AreEqual(0, (int)Reflect.Prop("DailyProgress", "CurrentStreak"),
+                "korumaya takılan gün seriyi ilerletemez");
+            Assert.IsTrue((bool)Reflect.Call("DailyProgress", "IsSolved", Bugun()),
+                "ama takvime yine işlenir");
+        }
+        finally { SaatiTemizle(); }
+    }
+
+    [Test]
+    public void SeriyiSifirla_OncekiCozumlerVeEnUzunKalir()
+    {
+        try
+        {
+            SaatiTemizle();
+            SaveService.Data.streakCurrent = 3;
+            SaveService.Data.streakLongest = 5;
+            SaveService.Data.streakLastDay = Bugun().ToString();
+            SaveService.Data.dailySolvedDays.Add(Bugun().ToString());
+
+            Cagir("SeriyiSifirla");
+
+            Assert.AreEqual(0, SaveService.Data.streakCurrent, "şu anki seri sıfırlanmalı");
+            Assert.AreEqual(5, SaveService.Data.streakLongest, "en uzun seri KALIR");
+            Assert.AreEqual(1, SaveService.Data.dailySolvedDays.Count, "çözülen günler KALIR");
+        }
+        finally { SaatiTemizle(); }
+    }
+
+    [Test]
+    public void NumuneyiYenile_BuAyinHakkiGeriGelir_DigerAylarDegismez()
+    {
+        try
+        {
+            SaatiTemizle();
+            Nexum.Daily.DailyDate bugun = Bugun();
+            string buAy = bugun.Year.ToString("D4") + "-" + bugun.Month.ToString("D2");
+            string baskaAy = (bugun.Year - 1).ToString("D4") + "-" + bugun.Month.ToString("D2");
+            SaveService.Data.freezeUsedMonths.Clear();
+            SaveService.Data.freezeUsedMonths.Add(buAy);
+            SaveService.Data.freezeUsedMonths.Add(baskaAy);
+            Assert.IsFalse((bool)Reflect.Prop("DailyProgress", "FreezeAvailableThisMonth"), "kullanılmış görünmeli");
+
+            Cagir("NumuneyiYenile");
+
+            Assert.IsTrue((bool)Reflect.Prop("DailyProgress", "FreezeAvailableThisMonth"), "bu ayın hakkı geri gelmeli");
+            CollectionAssert.Contains(SaveService.Data.freezeUsedMonths, baskaAy, "başka ayın kaydına dokunulmamalı");
+        }
+        finally { SaatiTemizle(); }
+    }
 }

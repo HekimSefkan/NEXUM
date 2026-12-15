@@ -367,6 +367,68 @@ public static class DevPanel
 
     // Izgarasız tür Game sahnesindeyken istenirse ana menü yüklenir ve panel
     // sahne gelince açılır (panel yalnızca MainMenu'de kurulu).
+    // ------------------------------------------------- SAHTE SAAT (3.3)
+
+    /// <summary>
+    /// Sahte saatin gerçek saate göre kaydırması, GÜN olarak. 0 = gerçek saat.
+    /// Yalnızca bu panel yazar; <see cref="DailyClock.Current"/> kaydırmalı bir
+    /// saate çevrilir, <b>kayda hiçbir şey yazılmaz</b> (seri/numune mantığı
+    /// gerçek kuralla çalışır: geri kaydırma <c>MaxSeenUtc</c> korumasına takılır).
+    /// </summary>
+    public static int SaatKaydirmaGunu { get; private set; }
+
+    /// <summary>Saati <paramref name="gun"/> gün kaydırır (göreli).</summary>
+    public static void SaatiGunKaydir(int gun)
+    {
+        SaatKaydirmaGunu += gun;
+        SaatiUygula();
+    }
+
+    /// <summary>Saati <paramref name="ay"/> ay kaydırır; gün ayın uzunluğuna kırpılır (31 Ocak + 1 ay = 28/29 Şubat).</summary>
+    public static void SaatiAyKaydir(int ay)
+    {
+        DailyDate bugun = DailyClock.LocalToday;
+        int toplam = bugun.Year * 12 + (bugun.Month - 1) + ay;
+        int yil = toplam / 12;
+        int ayNo = toplam % 12 + 1;
+        int gun = Mathf.Min(bugun.Day, DailyDate.DaysInMonth(yil, ayNo));
+
+        DailyDate hedef = new DailyDate(yil, ayNo, gun);
+        SaatKaydirmaGunu += hedef.UnixDays - bugun.UnixDays;
+        SaatiUygula();
+    }
+
+    /// <summary>Gerçek saate dön.</summary>
+    public static void SaatiGercegeDondur()
+    {
+        SaatKaydirmaGunu = 0;
+        SaatiUygula();
+    }
+
+    private static void SaatiUygula()
+    {
+        IDailyClock sistem = new SystemDailyClock();
+        DailyClock.Current = SaatKaydirmaGunu == 0 ? sistem : new ShiftedDailyClock(sistem, SaatKaydirmaGunu);
+
+        // Gün değişti: seri ve numune GERÇEK kuralla uzlaştırılır
+        DailyProgress.Refresh();
+        Debug.Log($"{Tag}: sahte saat bugün={DailyClock.LocalToday} kaydırma={SaatKaydirmaGunu} gün");
+    }
+
+    /// <summary>Seriyi sıfırlar (çözülen günler ve en uzun seri KALIR).</summary>
+    public static void SeriyiSifirla()
+    {
+        DailyProgress.DevResetStreak();
+        Debug.Log($"{Tag}: seri sıfırlandı");
+    }
+
+    /// <summary>Bugünün ayının Donmuş Numune hakkını yeniler.</summary>
+    public static void NumuneyiYenile()
+    {
+        DailyProgress.DevRenewFreeze();
+        Debug.Log($"{Tag}: numune hakkı yenilendi ({DailyClock.LocalToday})");
+    }
+
     private static DailyPuzzle bekleyenBulmaca;
 
     /// <summary>
@@ -781,6 +843,8 @@ public static class DevPanel
 
         private void GunlukBolumu()
         {
+            SaatBolumu();
+
             GUILayout.Label("GÜNLÜK BULMACA (tarih seç → o günün bulmacasını üret; kayda YAZMAZ)");
 
             if (string.IsNullOrEmpty(gunlukTarih)) gunlukTarih = DailyService.Today().ToString();
@@ -826,6 +890,30 @@ public static class DevPanel
             GUILayout.EndHorizontal();
 
             if (gunlukRapor.Length > 0) GUILayout.TextArea(gunlukRapor);
+            Cizgi();
+        }
+
+        private static void SaatBolumu()
+        {
+            GUILayout.Label($"SAHTE SAAT  bugün={DailyClock.LocalToday}  kaydırma={DevPanel.SaatKaydirmaGunu:+#;-#;0} gün");
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("-1 ay", GUILayout.Height(36f))) DevPanel.SaatiAyKaydir(-1);
+            if (GUILayout.Button("-1 gün", GUILayout.Height(36f))) DevPanel.SaatiGunKaydir(-1);
+            if (GUILayout.Button("gerçek", GUILayout.Height(36f))) DevPanel.SaatiGercegeDondur();
+            if (GUILayout.Button("+1 gün", GUILayout.Height(36f))) DevPanel.SaatiGunKaydir(1);
+            if (GUILayout.Button("+1 ay", GUILayout.Height(36f))) DevPanel.SaatiAyKaydir(1);
+            GUILayout.EndHorizontal();
+
+            GUILayout.Label($"seri={DailyProgress.CurrentStreak}  en uzun={DailyProgress.LongestStreak}  " +
+                            $"çözülen={DailyProgress.SolvedCount}  numune bu ay=" +
+                            (DailyProgress.FreezeAvailableThisMonth ? "hazır" : "kullanıldı") +
+                            (DailyProgress.ClockRolledBack ? "  [SAAT GERİ: seri ilerlemez]" : ""));
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("seriyi sıfırla", GUILayout.Height(36f))) DevPanel.SeriyiSifirla();
+            if (GUILayout.Button("numuneyi yenile", GUILayout.Height(36f))) DevPanel.NumuneyiYenile();
+            GUILayout.EndHorizontal();
             Cizgi();
         }
 
