@@ -139,9 +139,10 @@ public class PuzzleModeTests
     private static string SaveJson() { return Mask(JsonUtility.ToJson(SaveService.Data)); }
 
     /// <summary>
-    /// 3.3'ten itibaren bulmaca modu kayda YALNIZCA günlük alanları yazabilir
-    /// (çözülen günler, seri, numune, görülen en ileri UTC). Karşılaştırmadan
-    /// önce bu yedi alan sıfırlanır: geri kalan HER ŞEY birebir aynı olmalı.
+    /// 3.3'ten itibaren bulmaca modu kayda günlük alanları, 3.4'ten itibaren ayrıca
+    /// yalnızca günlük ödül alanlarını (XP, RP, rozet, ödenen günler, tamamlanan aylar,
+    /// numune stoğu) yazabilir. Karşılaştırmadan önce bu alanlar sıfırlanır: geri kalan
+    /// HER ŞEY (keşif, sentez, yıldız, bölüm verisi) birebir aynı olmalı.
     /// Alan listesi tek yerde (<c>DailyFields</c>); birisi bulmaca moduna başka
     /// bir kayıt yazdırırsa JSON farklı çıkar ve test düşer.
     /// </summary>
@@ -155,6 +156,15 @@ public class PuzzleModeTests
         d.freezeUsedMonths = new List<string>();
         d.latestUtcSeconds = 0;
         d.freezeNoticePending = 0;
+        // 3.4: ödül alanları (XP, RP, rozet, ödenen günler, tamamlanan aylar, numune stoğu).
+        // Keşif, toplam sentez, yıldız, bölüm verisi, quiz, ömür boyu sayaçlar MASKELENMEZ.
+        d.xp = 0;
+        d.researchPoints = 0;
+        d.badges = new List<string>();
+        d.dailyRewardDays = new List<string>();
+        d.dailyRewardLiveDays = new List<string>();
+        d.completedMonths = new List<string>();
+        d.freezeStock = 0;
         return JsonUtility.ToJson(d);
     }
 

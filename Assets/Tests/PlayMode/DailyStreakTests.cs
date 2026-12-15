@@ -26,7 +26,7 @@ public class DailyStreakTests
     public void Yedekle()
     {
         yedek = SaveService.ExportRaw();
-        SaveService.ImportRaw("{\"saveVersion\":8}");
+        SaveService.ImportRaw("{\"saveVersion\":9}");
     }
 
     [TearDown]
@@ -495,7 +495,7 @@ public class DailyStreakTests
     // ===================================================== kayıt sürüm 8
 
     [Test]
-    public void KayitGocu_Surum7_Surum8e_GeciyorVeEskiVeriKaliyor()
+    public void KayitGocu_Surum7_GuncelSurumeGeciyorVeEskiVeriKaliyor()
     {
         SaveService.ImportRaw(
             "{\"saveVersion\":7,\"playerName\":\"Marie\",\"totalSynthesis\":678," +
@@ -507,8 +507,8 @@ public class DailyStreakTests
         Debug.Log($"{Tag}: surum={d.saveVersion} ad=\"{d.playerName}\" xp={d.xp} " +
                   $"gun={d.dailySolvedDays.Count} seri={d.streakCurrent}");
 
-        Assert.AreEqual(8, SaveService.CurrentVersion);
-        Assert.AreEqual(8, d.saveVersion);
+        Assert.AreEqual(9, SaveService.CurrentVersion);
+        Assert.AreEqual(9, d.saveVersion);
         Assert.AreEqual("Marie", d.playerName);
         Assert.AreEqual(678, d.totalSynthesis);
         Assert.AreEqual(5, d.maxLevelUnlocked);

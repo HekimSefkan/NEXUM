@@ -86,6 +86,9 @@ public class LabEquipmentTests
         return sonuc;
     }
 
+    /// <summary>Donmuş Numune satırının kimliği (yükseltme kimliklerinin ardında).</summary>
+    private static int NumuneId { get { return UpgradeTable.Count; } }
+
     private static int Id(object satir) { return Reflect.Get<int>(satir, "id"); }
     private static Button Al(object satir) { return Reflect.Get<Button>(satir, "buyButton"); }
     private static TMP_Text Yazi(object satir, string ad) { return Reflect.Get<TMP_Text>(satir, ad); }
@@ -111,8 +114,10 @@ public class LabEquipmentTests
         yield return null;
 
         List<object> satirlar = Satirlar();
-        Assert.AreEqual(UpgradeTable.Count, satirlar.Count, "satır sayısı tabloyla aynı olmalı");
-        for (int id = 0; id < UpgradeTable.Count; id++)
+        // Yükseltme sayısı + Donmuş Numune satırı (3.4)
+        Assert.AreEqual(UpgradeTable.Count + 1, satirlar.Count, "satır sayısı tablo + numune olmalı");
+        Assert.AreEqual(NumuneId, Id(satirlar[satirlar.Count - 1]), "numune satırı yükseltmelerin ardında olmalı");
+        for (int id = 0; id <= UpgradeTable.Count; id++)
         {
             object r = satirlar[id];
             Assert.AreEqual(id, Id(r));
@@ -121,7 +126,8 @@ public class LabEquipmentTests
             Assert.IsNotNull(Al(r), "buton bağlı değil: " + id);
             Assert.IsNotNull(Yazi(r, "priceText"), "fiyat bağlı değil: " + id);
             Assert.IsNotNull(Yazi(r, "doneText"), "tamam etiketi bağlı değil: " + id);
-            Assert.AreEqual(Ad(id), Yazi(r, "nameText").text);
+            Assert.AreEqual(id == NumuneId ? Loc.Get(CodeStrings.EquipFreezeName) : Ad(id),
+                            Yazi(r, "nameText").text);
         }
         Assert.IsNotNull(KartKok, "onay kartı bağlı değil");
         Assert.IsFalse(KartKok.activeSelf, "onay kartı KAPALI başlamalı");
@@ -222,6 +228,7 @@ public class LabEquipmentTests
         SaveService.Data.researchPoints = 100000;
         for (int id = 0; id < UpgradeTable.Count; id++)
             while (UpgradeService.TryPurchase(id) == UpgradeService.PurchaseResult.Ok) { }
+        while (UpgradeService.TryBuyFreeze() == UpgradeService.FreezePurchaseResult.Ok) { }
 
         Yenile();
         yield return null;
@@ -437,6 +444,26 @@ public class LabEquipmentTests
                 foreach (object r in Satirlar())
                 {
                     int id = Id(r);
+
+                    if (id == NumuneId)
+                    {
+                        // Donmuş Numune (3.4): stok 0 / 1 / 2 ve DOLU hâli
+                        Olc(asanlar, tablo, ekran, "Name/numune", Yazi(r, "nameText"),
+                            Loc.Get(CodeStrings.EquipFreezeName), true);
+                        for (int stok = 0; stok <= DailyRewardTable.FreezeStockMax; stok++)
+                        {
+                            Olc(asanlar, tablo, ekran, "Effect/numune/s" + stok, Yazi(r, "effectText"),
+                                Loc.Format(CodeStrings.EquipFreezeEffect,
+                                           Loc.Format(CodeStrings.EquipFreezeStock, stok,
+                                                      DailyRewardTable.FreezeStockMax)), false);
+                        }
+                        Olc(asanlar, tablo, ekran, "Price/numune", Yazi(r, "priceText"),
+                            Loc.Format(CodeStrings.EquipPrice, DailyRewardTable.FreezePrice), true);
+                        Olc(asanlar, tablo, ekran, "Done/numune", Yazi(r, "doneText"),
+                            Loc.Get(CodeStrings.EquipFreezeFull), true);
+                        continue;
+                    }
+
                     int max = UpgradeTable.MaxTier(id);
                     Olc(asanlar, tablo, ekran, "Name/" + id, Yazi(r, "nameText"), Ad(id), true);
 
@@ -469,6 +496,12 @@ public class LabEquipmentTests
                 Olc(asanlar, tablo, ekran, "ConfirmBalance", Alan("confirmBalanceText"),
                     Loc.Format(CodeStrings.EquipConfirmBalance,
                         Reflect.Call<string>("ReactionText", "Equation", "99999", "99769")), true);
+
+                Olc(asanlar, tablo, ekran, "ConfirmName/numune", Alan("confirmNameText"),
+                    Loc.Get(CodeStrings.EquipFreezeName), true);
+                Olc(asanlar, tablo, ekran, "ConfirmEffect/numune", Alan("confirmEffectText"),
+                    Loc.Format(CodeStrings.EquipFreezeEffect,
+                        Reflect.Call<string>("ReactionText", "Equation", "1", "2")), false);
 
                 for (int id = 0; id < UpgradeTable.Count; id++)
                 {

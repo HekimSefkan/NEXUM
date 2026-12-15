@@ -291,6 +291,10 @@ public class ProfileFitTests
         yield return CodeStrings.BadgeHowAllReactions;
         yield return CodeStrings.BadgeHowFlawlessLevel;
         yield return CodeStrings.BadgeHowThreeStars;
+        yield return CodeStrings.BadgeHowStreak7;
+        yield return CodeStrings.BadgeHowStreak30;
+        yield return CodeStrings.BadgeHowStreak100;
+        yield return CodeStrings.BadgeHowDailyPuzzle10;
     }
 
     private TMP_Text HalkaMetni(string alan)
