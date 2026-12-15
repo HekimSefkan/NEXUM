@@ -865,6 +865,146 @@
             "builder": "Background"
         },
         {
+            "path": "MainMenu::Canvas/PuzzlePanel",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/CloseButton",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/CloseButton/Label",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/CloseButton/TouchArea",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/ClueText",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/FeedbackText",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/NumberText",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option1",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option1/Label",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option1/TouchArea",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option2",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option2/Label",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option2/TouchArea",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option3",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option3/Label",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option3/TouchArea",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option4",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option4/Label",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option4/TouchArea",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option5",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option5/Label",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/Option5/TouchArea",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/PromptText",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Card/TitleText",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/AnswerText",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/AttemptsLabel",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/AttemptsText",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/CloseButton",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/CloseButton/Label",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/CloseButton/TouchArea",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/TitleText",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/TypeText",
+            "builder": "PuzzlePanel"
+        },
+        {
             "path": "MainMenu::Canvas/RankUpPanel",
             "builder": "RankUpMenu"
         },

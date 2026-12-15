@@ -171,6 +171,14 @@ namespace Nexum.Core
             // Panel geçişi sürerken basışı yok say (tween yarıda kalmasın)
             if (menu.IsSwitching) return true;
 
+            // Izgarasız bulmaca paneli (3.2) HER ŞEYİN ÜSTÜNDE açılır: önce o kapanır
+            PuzzlePanel puzzlePanel = PuzzlePanel.Instance;
+            if (puzzlePanel != null && puzzlePanel.IsOpen)
+            {
+                puzzlePanel.Close();
+                return true;
+            }
+
             // İç içe paneller: önce en üstteki kapanır
             MentorPicker picker = Object.FindObjectOfType<MentorPicker>(true);
             if (picker != null && picker.IsOpen)
