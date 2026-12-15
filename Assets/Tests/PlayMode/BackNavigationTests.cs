@@ -251,6 +251,41 @@ public class BackNavigationTests
     }
 
     /// <summary>
+    /// Takvim (3.3) hub kartından açılır: geri tuşu da ekrandaki geri butonu da
+    /// hub'a döner. Genel tarama bunu kapsar; bu test taramanın takvimi
+    /// GERÇEKTEN bulduğunu adıyla sabitler (tarama zayıflarsa görünür kalsın).
+    /// </summary>
+    [UnityTest]
+    public IEnumerator Takvim_HubdanAcilinca_GeriTusuVeEkrandakiButonHubaDoner()
+    {
+        Dictionary<string, GameObject> panels = Panels();
+        GameObject root = panels["mainMenuPanel"];
+        Assert.IsTrue(panels.ContainsKey("calendarPanel"), "takvim paneli sahnede yok");
+        GameObject takvim = panels["calendarPanel"];
+
+        Assert.IsTrue(FindEntries(panels).Any(e => e.method == "OpenCalendar" && e.source == root),
+            "tarama hub'daki TAKVİM girişini bulamadı");
+
+        yield return ToRoot(root);
+        Reflect.Call(menu, "OpenCalendar");
+        yield return Settle();
+        Assert.AreSame(takvim, Current());
+
+        Assert.IsFalse(Back(), "geri tuşu çıkış istedi");
+        yield return Settle();
+        Assert.AreSame(root, Current(), "geri tuşu takvimden hub'a dönmedi");
+
+        Reflect.Call(menu, "OpenCalendar");
+        yield return Settle();
+        Button geri = takvim.GetComponentsInChildren<Button>(true)
+            .First(b => b.name == "BackButton");
+        Assert.Greater(MenuCalls(geri).Count, 0, "takvimin geri butonu menüye bağlı değil");
+        geri.onClick.Invoke();
+        yield return Settle();
+        Assert.AreSame(root, Current(), "ekrandaki geri butonu takvimden hub'a dönmedi");
+    }
+
+    /// <summary>
     /// Vitrin İKİ yerden açılır (hub kartı ve profil): ikisinin de dönüşü ayrı
     /// ölçülür. Genel tarama bunu zaten kapsıyor; bu test hatanın kendisini adıyla
     /// sabitler ki tarama yanlışlıkla zayıflarsa da hata görünür kalsın.
