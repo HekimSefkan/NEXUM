@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -271,8 +272,9 @@ public static class ProfileBuilder
 
         MentorPicker picker = MentorSecici(b, theme, mentorButton);
 
-        GameObject streak, streakEmpty;
-        SeriTakvimi(b, theme, out streak, out streakEmpty);
+        GameObject streak, streakEmpty, streakSummary;
+        Image[] streakDays;
+        SeriTakvimi(b, theme, out streak, out streakEmpty, out streakSummary, out streakDays);
 
         GameObject lab = Laboratuvarim(b, theme);
 
@@ -304,6 +306,9 @@ public static class ProfileBuilder
 
             v.streakSection = streak;
             v.streakEmptyState = streakEmpty;
+            v.streakSummaryText = Tmp(streakSummary);
+            v.streakDays = streakDays;
+            v.theme = theme;
             v.labSection = lab;
         });
 
@@ -836,8 +841,11 @@ public static class ProfileBuilder
     /// değil, ne olduğunu söyleyen bir bölüm oluyor.
     /// </summary>
     private static void SeriTakvimi(UIBuilder b, NexumTheme theme,
-                                    out GameObject bolum, out GameObject bosDurum)
+                                    out GameObject bolum, out GameObject bosDurum,
+                                    out GameObject ozet, out Image[] gunler)
     {
+        ozet = null;
+        gunler = new Image[0];
         // Boy: başlık altı (90) + boş durum satırı (48) + 20 boşluk +
         // ızgara (240) + 24 alt pay = 422.
         bosDurum = null;
@@ -861,10 +869,11 @@ public static class ProfileBuilder
             g.constraintCount = StreakCols;
         });
 
+        List<Image> gunListesi = new List<Image>();
         for (int i = 0; i < 30; i++)
         {
             GameObject gun = b.Ensure(yol + "/StreakGrid", "Day" + i);
-            b.EnsureComponent<Image>(gun, im =>
+            Image gunImage = b.EnsureComponent<Image>(gun, im =>
             {
                 im.sprite = LoadSprite(SectionFramePath);
                 im.type = Image.Type.Sliced;
@@ -872,7 +881,9 @@ public static class ProfileBuilder
                 im.color = new Color(1f, 1f, 1f, 0.25f);
                 im.raycastTarget = false;
             });
+            gunListesi.Add(gunImage);
         }
+        gunler = gunListesi.ToArray();
 
         bosDurum = b.Ensure(yol, "StreakEmptyText");
         b.SetFixed(bosDurum, new Vector2(0.5f, 1f), new Vector2(SectionW - 48f, 48f),
@@ -881,7 +892,15 @@ public static class ProfileBuilder
              TextAlignmentOptions.Center);
         Yerellestir(b, bosDurum, CodeStrings.ProfileStreakEmpty);
 
-        if (bolum.activeSelf != HubFeatures.Streak) bolum.SetActive(HubFeatures.Streak);
+        // Özet metni boş durumla AYNI yuvada (ikisi birlikte görünmez); metni
+        // kod yazar (sayılar), dil değişiminde ProfileView yeniden yazar.
+        ozet = b.Ensure(yol, "StreakSummaryText");
+        b.SetFixed(ozet, new Vector2(0.5f, 1f), new Vector2(SectionW - 48f, 48f),
+                   new Vector2(0f, -(HeaderBottom + 24f)));
+        Yazi(b, theme, ozet, theme.typography.label, theme.palette.textPrimary,
+             TextAlignmentOptions.Center);
+
+        Gorunur(b, bolum, HubFeatures.Streak);
     }
 
     /// <summary>
@@ -924,7 +943,7 @@ public static class ProfileBuilder
             b.Apply(button, btnLab, btn => Bagla(btn, menu, menu.OpenMyLab));
         }
 
-        if (bolum.activeSelf != HubFeatures.Lab) bolum.SetActive(HubFeatures.Lab);
+        Gorunur(b, bolum, HubFeatures.Lab);
         return bolum;
     }
 
@@ -975,6 +994,14 @@ public static class ProfileBuilder
         if (frame.transform.GetSiblingIndex() < hedef) return;
 
         frame.transform.SetSiblingIndex(hedef);
+    }
+
+    /// <summary>Açık/kapalı hâli bayrağa eşitler ve değişikliği SAYAR (sahne kaydedilsin).</summary>
+    private static void Gorunur(UIBuilder b, GameObject go, bool gorunur)
+    {
+        if (go == null || go.activeSelf == gorunur) return;
+        b.NoteUpdate(go.name + " :: aktif=" + gorunur);
+        if (!b.IsDryRun) go.SetActive(gorunur);
     }
 
     private static void Yazi(UIBuilder b, NexumTheme theme, GameObject go,

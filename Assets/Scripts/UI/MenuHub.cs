@@ -33,6 +33,9 @@ public class MenuHub : MonoBehaviour
     [Tooltip("Gün serisi rozeti (Faz 3): HubFeatures.Streak ile yönetilir.")]
     public GameObject streakBadge;
 
+    [Tooltip("Rozetin metni: şu anki seri (3.3).")]
+    public TextMeshProUGUI streakBadgeText;
+
     [Tooltip("Araştırma Puanı bakiye çipi (2.6). Bakiye ResearchService'ten.")]
     public TextMeshProUGUI researchPointsText;
 
@@ -301,7 +304,7 @@ public class MenuHub : MonoBehaviour
     /// </summary>
     private void ApplyDaily()
     {
-        if (!HubFeatures.DailyPuzzle) return;
+        if (!HubFeatures.DailyPuzzle && !HubFeatures.Streak) return;
 
         DailyProgress.Refresh();
         if (DailyProgress.ConsumeFreezeNotice()) FreezeNoticeVisible = true;
@@ -314,6 +317,13 @@ public class MenuHub : MonoBehaviour
             dailyStatusText.text = Loc.Get(DailyProgress.TodaySolved
                 ? CodeStrings.DailyStatusSolved
                 : CodeStrings.MenuDailyPuzzleUndone);
+        }
+
+        // Şerit rozeti: aynı kayıt, aynı kalıp (ikinci bir seri hesabı yok)
+        if (streakBadgeText != null)
+        {
+            int rozetSeri = DailyProgress.CurrentStreak;
+            streakBadgeText.text = Loc.Format(CodeStrings.HubStreakBadge, rozetSeri);
         }
 
         if (dailyStreakText != null)

@@ -74,7 +74,7 @@ public static class HubFeatures
         Stars = true;               // 2.2 UYGULANDI
         RankAndXp = true;           // 2.1 UYGULANDI
         DailyPuzzle = true;         // 3.3 UYGULANDI (kart: tür, durum, seri, OYNA, TAKVİM)
-        Streak = false;             // Faz 3
+        Streak = true;              // 3.3 UYGULANDI (hub rozeti + profil takvimi)
         Lab = true;                 // 2.4 UYGULANDI
         BoilingPoint = false;       // Faz 5
         EndlessLab = false;         // Faz 5

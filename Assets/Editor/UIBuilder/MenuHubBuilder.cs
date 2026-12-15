@@ -208,7 +208,7 @@ public static class MenuHubBuilder
 
         GameObject streak = b.Ensure(RootPath + "/ProfileStrip", "StreakBadge");
         b.SetFixed(streak, new Vector2(1f, 0.5f), new Vector2(200f, 72f), new Vector2(-116f, -36f));
-        Gizle(b, streak);
+        Gorunurluk(b, streak, HubFeatures.Streak);
         b.EnsureComponent<Image>(streak, i =>
         {
             i.sprite = LoadSprite(StripFramePath);
@@ -217,7 +217,7 @@ public static class MenuHubBuilder
             i.color = Color.white;
             i.raycastTarget = false;
         });
-        Metin(b, theme, streak, "StreakText", new Vector2(180f, 44f), Vector2.zero,
+        GameObject streakText = Metin(b, theme, streak, "StreakText", new Vector2(180f, 44f), Vector2.zero,
               theme.typography.label, theme.palette.warning, TextAlignmentOptions.Center);
 
         // --- 3) kahraman kart: mevcut OYNA eylemi
@@ -481,6 +481,7 @@ public static class MenuHubBuilder
             h.rankText = Tmp(rankText);
             h.xpFill = xpFill != null ? xpFill.GetComponent<Image>() : null;
             h.streakBadge = streak;
+            h.streakBadgeText = Tmp(streakText);
             h.researchPointsText = Tmp(researchChip);
             h.heroLabel = heroLabel != null ? heroLabel.GetComponent<LocalizedText>() : null;
             h.heroStatusText = Tmp(heroStatus);
@@ -867,7 +868,11 @@ public static class MenuHubBuilder
             if (rt != null && rt.sizeDelta != etkinOlcu) rt.sizeDelta = etkinOlcu;
         }
 
-        if (go.activeSelf != gorunur) go.SetActive(gorunur);
+        if (go.activeSelf != gorunur)
+        {
+            b.NoteUpdate(Yol(go) + " :: aktif=" + gorunur);
+            if (!b.IsDryRun) go.SetActive(gorunur);
+        }
     }
 
     private static void Cerceve(UIBuilder b, GameObject go, string path)

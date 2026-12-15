@@ -290,7 +290,6 @@ public class MenuHubTests
 
         var gizliOlmali = new Dictionary<string, string>
         {
-            { "streakBadge", "gün serisi (Faz 3)" },
             { "boilingPointCard", "kaynama noktası (Faz 5)" },
             { "endlessLabCard", "sonsuz lab (Faz 5)" },
             { "weeklyExperimentCard", "haftanın deneyi (Faz 5)" },
@@ -308,9 +307,9 @@ public class MenuHubTests
 
         // Görünür kalması gerekenler. rankXpGroup 2.1'de (HubFeatures.RankAndXp),
         // heroStars 2.2'de (HubFeatures.Stars) UYGULANDI: artık gizli değil.
-        // dailyPuzzleCard 3.3'te (HubFeatures.DailyPuzzle) UYGULANDI.
+        // dailyPuzzleCard ve streakBadge 3.3'te (HubFeatures.DailyPuzzle / Streak) UYGULANDI.
         foreach (string alan in new[] { "levelSelectCard", "recipeBookCard",
-                                        "rankXpGroup", "heroStars", "dailyPuzzleCard" })
+                                        "rankXpGroup", "heroStars", "dailyPuzzleCard", "streakBadge" })
         {
             GameObject go = Reflect.Get<GameObject>(hub, alan);
             Assert.IsNotNull(go, alan + " bağlanmamış");

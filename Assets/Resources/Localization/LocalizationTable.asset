@@ -398,6 +398,9 @@ MonoBehaviour:
   - key: hub.sound
     turkish: Ses
     english: Ses
+  - key: hub.streak_badge
+    turkish: Seri {0}
+    english: Streak {0}
   - key: hud.tip_button
     turkish: "\u0130PUCU"
     english: HINT
@@ -663,10 +666,13 @@ MonoBehaviour:
     english: '{0} / {1}'
   - key: profile.streak_empty
     turkish: "Seri hen\xFCz ba\u015Flamad\u0131"
-    english: "Seri hen\xFCz ba\u015Flamad\u0131"
+    english: No streak yet
+  - key: profile.streak_summary
+    turkish: "Seri: {0} g\xFCn, en uzun: {1} g\xFCn"
+    english: 'Current streak: {0}, longest: {1}'
   - key: profile.streak_title
     turkish: "SON 30 G\xDCN"
-    english: "SON 30 G\xDCN"
+    english: LAST 30 DAYS
   - key: profile.xp_progress
     turkish: '{0} / {1} XP'
     english: '{0} / {1} XP'

@@ -487,6 +487,10 @@
             "value": "Ses"
         },
         {
+            "key": "hub.streak_badge",
+            "value": "Seri {0}"
+        },
+        {
             "key": "hud.tip_button",
             "value": "İPUCU"
         },
@@ -829,6 +833,10 @@
         {
             "key": "profile.streak_empty",
             "value": "Seri henüz başlamadı"
+        },
+        {
+            "key": "profile.streak_summary",
+            "value": "Seri: {0} gün, en uzun: {1} gün"
         },
         {
             "key": "profile.streak_title",

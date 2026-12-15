@@ -139,11 +139,17 @@ public static class CodeStrings
     /// <summary>Mentor seçiciyi değiştirmeden kapatma.</summary>
     public const string ProfileMentorKeep = "profile.mentor_keep";
 
-    /// <summary>Seri takvimi başlığı (Faz 3; bugün gizli).</summary>
+    /// <summary>Seri takvimi başlığı (3.3'te AÇILDI).</summary>
     public const string ProfileStreakTitle = "profile.streak_title";
 
-    /// <summary>Seri takviminin BOŞ durumu (Faz 3; bugün gizli).</summary>
+    /// <summary>Seri takviminin BOŞ durumu (hiç bulmaca çözülmediyse).</summary>
     public const string ProfileStreakEmpty = "profile.streak_empty";
+
+    /// <summary>Hub şerit rozeti: kısa, {0} şu anki seri (3.3). Dar kutu: ana kalıp sığmıyor.</summary>
+    public const string HubStreakBadge = "hub.streak_badge";
+
+    /// <summary>Seri özeti: {0} şu anki, {1} en uzun seri (profil, 3.3).</summary>
+    public const string ProfileStreakSummary = "profile.streak_summary";
 
     /// <summary>Laboratuvarım girişi ve panel başlığı (2.4). TEK ANAHTAR:
     /// profildeki bölüm başlığı ile vitrinin başlığı aynı şeyi söylüyor.</summary>
@@ -512,6 +518,8 @@ public static class CodeStrings
         [ProfileMentorKeep] = "Vazgeç",
         [ProfileStreakTitle] = "SON 30 GÜN",
         [ProfileStreakEmpty] = "Seri henüz başlamadı",
+        [ProfileStreakSummary] = "Seri: {0} gün, en uzun: {1} gün",
+        [HubStreakBadge] = "Seri {0}",
         [ProfileLabTitle] = "LABORATUVARIM",
 
         [RegNoMentorChosen] = "<color=#ADB5BD>Mentor seçilmedi...</color>",

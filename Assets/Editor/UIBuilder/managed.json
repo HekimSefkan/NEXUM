@@ -4061,6 +4061,10 @@
             "builder": "Profile"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/StreakSection/StreakSummaryText",
+            "builder": "Profile"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/RecipeBookPanel",
             "builder": "RecipeBook"
         },

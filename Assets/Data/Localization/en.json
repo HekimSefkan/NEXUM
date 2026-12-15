@@ -487,6 +487,10 @@
             "value": "Ses"
         },
         {
+            "key": "hub.streak_badge",
+            "value": "Streak {0}"
+        },
+        {
             "key": "hud.tip_button",
             "value": "HINT"
         },
@@ -828,11 +832,15 @@
         },
         {
             "key": "profile.streak_empty",
-            "value": "Seri henüz başlamadı"
+            "value": "No streak yet"
+        },
+        {
+            "key": "profile.streak_summary",
+            "value": "Current streak: {0}, longest: {1}"
         },
         {
             "key": "profile.streak_title",
-            "value": "SON 30 GÜN"
+            "value": "LAST 30 DAYS"
         },
         {
             "key": "profile.xp_progress",
@@ -1389,8 +1397,6 @@
         "profile.mentor_title",
         "profile.no_email",
         "profile.ratio",
-        "profile.streak_empty",
-        "profile.streak_title",
         "profile.xp_progress",
         "puzzle.accident_answer",
         "puzzle.accident_missing",

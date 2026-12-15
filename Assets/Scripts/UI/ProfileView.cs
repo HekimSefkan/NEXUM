@@ -152,8 +152,17 @@ public class ProfileView : MonoBehaviour
     [Tooltip("Seri takvimi (Faz 3): HubFeatures.Streak.")]
     public GameObject streakSection;
 
-    [Tooltip("Takvimin boş durumu; seri verisi gelene kadar tek gösterim.")]
+    [Tooltip("Takvimin boş durumu: hiç bulmaca çözülmediyse tek gösterim.")]
     public GameObject streakEmptyState;
+
+    [Tooltip("Seri özeti (şu anki / en uzun); boş durumla AYNI yuvada, ikisi birlikte görünmez.")]
+    public TextMeshProUGUI streakSummaryText;
+
+    [Tooltip("Son 30 gün, soldan sağa eskiden bugüne; son hücre bugün (3.3).")]
+    public Image[] streakDays;
+
+    [Tooltip("Renkler palet rollerinden (UIBuilder bağlar).")]
+    public NexumTheme theme;
 
     [Tooltip("Laboratuvarım girişi (2.4): HubFeatures.Lab.")]
     public GameObject labSection;
@@ -162,7 +171,15 @@ public class ProfileView : MonoBehaviour
 
     private void OnEnable()
     {
+        Loc.LanguageChanged += Apply;
+        DailyProgress.Changed += Apply;
         Apply();
+    }
+
+    private void OnDisable()
+    {
+        Loc.LanguageChanged -= Apply;
+        DailyProgress.Changed -= Apply;
     }
 
     /// <summary>Paneldeki her şeyi kayıttan tazeler.</summary>
@@ -414,23 +431,59 @@ public class ProfileView : MonoBehaviour
         Ayarla(streakSection, HubFeatures.Streak);
         Ayarla(labSection, HubFeatures.Lab);
 
-        // Takvimin BOŞ durumu: seri verisi henüz yok, yani bölüm açıksa
-        // (bayrak açıksa) gösterilecek tek şey bu. Faz 3 gerçek günleri
-        // doldurduğunda boş durum kendiliğinden kapanır.
-        if (streakEmptyState != null)
+        // Seri verisi KAYITTAN gelir (DailyProgress; ikinci bir kayıt yok).
+        // Bölüm açıksa ya özet ya boş durum görünür, ikisi aynı yuvada.
+        if (!HubFeatures.Streak) return;
+
+        DailyProgress.Refresh();
+        bool var = StreakVarMi();
+
+        if (streakEmptyState != null && streakEmptyState.activeSelf == var)
+            streakEmptyState.SetActive(!var);
+
+        if (streakSummaryText != null)
         {
-            bool bos = !StreakVarMi();
-            if (streakEmptyState.activeSelf != bos) streakEmptyState.SetActive(bos);
+            if (streakSummaryText.gameObject.activeSelf != var)
+                streakSummaryText.gameObject.SetActive(var);
+
+            streakSummaryText.text = Loc.Format(CodeStrings.ProfileStreakSummary,
+                DailyProgress.CurrentStreak, DailyProgress.LongestStreak);
         }
+
+        DrawStreakDays();
+    }
+
+    /// <summary>Hiç bulmaca çözülmüş mü? (Boş durumun tek ölçütü.)</summary>
+    private static bool StreakVarMi()
+    {
+        return DailyProgress.SolvedCount > 0 || DailyProgress.LongestStreak > 0;
     }
 
     /// <summary>
-    /// Seri verisi var mı? Faz 3'e kadar HAYIR ve bu bir varsayım değil:
-    /// kayıtta gün serisi alanı yok. Alan geldiğinde burası onu okur.
+    /// Son 30 gün, soldan sağa eskiden bugüne; son hücre HER ZAMAN bugün.
+    /// Çözülmüş gün başarı rengi, bugün altın (çözülmemişse yarı saydam),
+    /// geri kalanı sönük. Renkler palet rollerinden.
     /// </summary>
-    private static bool StreakVarMi()
+    private void DrawStreakDays()
     {
-        return false;
+        if (streakDays == null || theme == null) return;
+
+        Nexum.Daily.DailyDate today = DailyClock.LocalToday;
+        Color none = theme.palette.textPrimary; none.a = 0.25f;
+        Color todayOpen = theme.palette.warning; todayOpen.a = 0.6f;
+
+        for (int i = 0; i < streakDays.Length; i++)
+        {
+            Image cell = streakDays[i];
+            if (cell == null) continue;
+
+            Nexum.Daily.DailyDate day = today.AddDays(i - (streakDays.Length - 1));
+            bool solved = DailyProgress.IsSolved(day);
+            bool isToday = i == streakDays.Length - 1;
+
+            if (solved) cell.color = isToday ? theme.palette.warning : theme.palette.success;
+            else cell.color = isToday ? todayOpen : none;
+        }
     }
 
     private static void Ayarla(GameObject go, bool gorunur)
