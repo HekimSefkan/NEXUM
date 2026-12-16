@@ -89,12 +89,23 @@ Select-String -Path "C:\Projects\NEXUM\Logs\build.log" -Pattern "NEXUM_BUILD" | 
 ```
 Bu paketler **Play'e yüklenmez**; yalnızca ölçüm içindir.
 
+- **İmzalı pakette izin denetimi (3.5):** imzalı APK Editor'de alındıktan sonra *NEXUM → APK Manifest
+  İzinlerini Denetle* (ya da `aapt2 dump permissions <apk>`) çalıştırılır; beklenen küme tam olarak
+  `VIBRATE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED` (+ `<appId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
+  Başka bir izin varsa yayın DURUR. Batch modda imzalı paket alınamadığı için bu denetim 3.5'te yalnızca
+  Gradle'ın birleşmiş manifestinde yapıldı (`docs/manifest_3_5.md`).
+
 ### 1.7 Cihazda duman testi
 - Uygulama açılıyor, açılış logosu görünüyor.
 - Launcher ikonu doğru (adaptive maske düzgün kırpıyor).
 - Bir bölüm baştan sona oynanıyor; kazanma ve oyun sonu ekranları çalışıyor.
 - Ses açma/kapama, ilerleme sıfırlama çalışıyor.
 - Profil ekranındaki sayaçlar güncelleniyor.
+- **Günlük hatırlatma (3.5):** Android 13+ cihazda ikinci oturumda gerekçe kartı çıkıyor, İZİN VER sistem iznini
+  istiyor, reddedilince kendiliğinden bir daha sorulmuyor; Ayarlar → HATIRLATMA anahtarı açılınca yeniden soruyor.
+  Bildirim seçilen saatte (birkaç dakika kayabilir) geliyor, günde en fazla 1; bulmaca çözülünce o günün
+  bildirimi gelmiyor; cihaz yeniden başlatılınca plan korunuyor; durum çubuğundaki küçük ikon (beyaz erlenmeyer) doğru.
+- **Bulmaca PAYLAŞ (3.5):** paylaşım menüsü açılıyor, metin panoya da kopyalanıyor ("Kopyalandı"), metinde cevap yok.
 - **Bölüm sonu PAYLAŞ butonu HEDEF API SEVİYESİNDE gerçek cihazda test
   edilecek** — paylaşım menüsü açılıyor mu, görsel doğru mu, hedef
   uygulamaya gidiyor mu? Menü açılmazsa oyun çökmemeli, kart açık kalıp
@@ -118,6 +129,8 @@ Bu paketler **Play'e yüklenmez**; yalnızca ölçüm içindir.
 - [ ] Kısa açıklama (en çok 80 karakter) ve tam açıklama.
 - [ ] **Gizlilik politikası URL'si:** `https://hekimsefkan.github.io/NEXUM/privacy-policy.html`
 - [ ] **Data safety** formu: veri toplanmıyor, paylaşılmıyor (uygulamanın internet izni yok).
+  Bildirimler **yerel** (cihazda planlanır, hiçbir veri çıkmaz); izinler yalnızca `VIBRATE`,
+  `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED` (3.5; kesin alarm izni YOK).
 - [ ] İçerik derecelendirme anketi.
 - [ ] Hedef kitle ve içerik beyanı.
 - [ ] Reklam beyanı: uygulama reklam içermiyor.
