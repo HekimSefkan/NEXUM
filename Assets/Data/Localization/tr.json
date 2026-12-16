@@ -1255,6 +1255,70 @@
             "value": "<color=#ADB5BD>Mentor seçilmedi...</color>"
         },
         {
+            "key": "reminder.body_neutral",
+            "value": "Bugünün deneyi seni bekliyor."
+        },
+        {
+            "key": "reminder.body_streak",
+            "value": "Serin {0} gün — bugünün deneyi seni bekliyor."
+        },
+        {
+            "key": "reminder.channel_desc",
+            "value": "Günlük bulmacayı hatırlatan, günde en fazla bir bildirim."
+        },
+        {
+            "key": "reminder.channel_name",
+            "value": "Günlük hatırlatma"
+        },
+        {
+            "key": "reminder.denied_hint",
+            "value": "Bildirim izni verilmedi. Sistem ayarlarından açabilirsin."
+        },
+        {
+            "key": "reminder.entry_label",
+            "value": "HATIRLATMA"
+        },
+        {
+            "key": "reminder.note",
+            "value": "Günde en fazla bir bildirim. Bildirimler cihazında planlanır."
+        },
+        {
+            "key": "reminder.panel_title",
+            "value": "HATIRLATMA"
+        },
+        {
+            "key": "reminder.prompt_allow",
+            "value": "İZİN VER"
+        },
+        {
+            "key": "reminder.prompt_body",
+            "value": "Günde en fazla bir bildirim gelir. Bildirimler cihazında planlanır; hiçbir veri cihazından çıkmaz."
+        },
+        {
+            "key": "reminder.prompt_later",
+            "value": "ŞİMDİ DEĞİL"
+        },
+        {
+            "key": "reminder.prompt_title",
+            "value": "Günlük hatırlatma ister misin?"
+        },
+        {
+            "key": "reminder.state_off",
+            "value": "Kapalı"
+        },
+        {
+            "key": "reminder.time_label",
+            "value": "Saat"
+        },
+        {
+            "key": "reminder.title",
+            "value": "NEXUM · Günlük deney"
+        },
+        {
+            "key": "reminder.toggle_label",
+            "value": "Günlük hatırlatma"
+        },
+        {
             "key": "result.goal_amount",
             "value": "x{0}"
         },
@@ -1325,6 +1389,18 @@
         {
             "key": "result.xp_value",
             "value": "+{0} XP"
+        },
+        {
+            "key": "share.copied",
+            "value": "Kopyalandı"
+        },
+        {
+            "key": "share.daily_moves",
+            "value": "hamle"
+        },
+        {
+            "key": "share.daily_streak",
+            "value": "Seri"
         },
         {
             "key": "share.failed",
