@@ -61,15 +61,18 @@ public static class PuzzlePanelBuilder
     // Sonuç kartı (yarı yükseklik 350)
     // 3.4: ödül bloğu (140 birim, üç satır) deneme sayısı ile cevap arasına girdi;
     // kart 700 -> 860, üstteki parçalar +80, alttakiler -80 kaydı.
-    private static readonly Vector2 ResultCardSize = new Vector2(760f, 860f);
+    // 860 -> 1040 (3.5): PAYLAŞ düğmesi için bir satır; kart simetrik büyüdü, satırlar +90 yukarı.
+    private static readonly Vector2 ResultCardSize = new Vector2(760f, 1040f);
     private static readonly Vector2 RewardSize = new Vector2(680f, 140f);
-    private const float RTitleY = 335f;
-    private const float RTypeY = 250f;
-    private const float RAttemptLabelY = 190f;
-    private const float RAttemptValueY = 120f;
-    private const float RRewardY = -8f;
-    private const float RAnswerY = -165f;
-    private const float RButtonY = -330f;
+    private const float RTitleY = 425f;
+    private const float RTypeY = 340f;
+    private const float RAttemptLabelY = 280f;
+    private const float RAttemptValueY = 210f;
+    private const float RRewardY = 82f;
+    private const float RAnswerY = -75f;
+    private const float RShareY = -235f;
+    private const float RButtonY = -395f;
+    private const float RToastY = -570f;     // kartın hemen altı, perdenin üstünde
 
     private const float ScrimAlpha = 0.72f;
 
@@ -167,6 +170,10 @@ public static class PuzzlePanelBuilder
                                    theme.typography.label, theme.palette.success);
         GameObject rAnswer = Metin(b, ResultCardPath, "AnswerText", new Vector2(680f, 150f), RAnswerY,
                                    theme.typography.label, theme.palette.textPrimary);
+        GameObject rShare = Buton(b, theme, ResultCardPath, "ShareButton", new Vector2(0f, RShareY),
+                                  CodeStrings.ResultShare, MenuRoleBuilder.SecondaryPath);
+        GameObject rToast = Metin(b, ResultPath, "ShareToast", new Vector2(680f, 60f), RToastY,
+                                  theme.typography.label, theme.palette.textPrimary);
         GameObject rClose = Buton(b, theme, ResultCardPath, "CloseButton", new Vector2(0f, RButtonY),
                                   CodeStrings.PuzzleClose, MenuRoleBuilder.PrimaryPath);
 
@@ -188,6 +195,8 @@ public static class PuzzlePanelBuilder
             c.resultAttemptsText = Tmp(rAttempts);
             c.resultAnswerText = Tmp(rAnswer);
             c.resultRewardText = Tmp(rReward);
+            c.resultShareButton = rShare;
+            c.resultShareToast = Tmp(rToast);
             c.appearDuration = theme.motion.durationMedium;
         });
 
@@ -196,6 +205,7 @@ public static class PuzzlePanelBuilder
             for (int i = 0; i < optionButtons.Count; i++) WireInt(optionButtons[i], ctl, i);
             if (close != null) WireClose(close.GetComponent<Button>(), ctl);
             if (rClose != null) WireClose(rClose.GetComponent<Button>(), ctl);
+            if (rShare != null) WireShare(rShare.GetComponent<Button>(), ctl);
 
             // KAPALI başlar: yalnızca PuzzlePanel.Open açar.
             if (result != null && result.activeSelf) result.SetActive(false);
@@ -308,6 +318,19 @@ public static class PuzzlePanelBuilder
         }
         UnityEditor.Events.UnityEventTools.AddIntPersistentListener(
             button.onClick, new UnityEngine.Events.UnityAction<int>(target.Choose), index);
+        EditorUtility.SetDirty(button);
+    }
+
+    private static void WireShare(Button button, PuzzlePanel target)
+    {
+        if (button == null) return;
+        for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+        {
+            if (button.onClick.GetPersistentTarget(i) == target &&
+                button.onClick.GetPersistentMethodName(i) == "Share") return;
+        }
+        UnityEditor.Events.UnityEventTools.AddPersistentListener(
+            button.onClick, new UnityEngine.Events.UnityAction(target.Share));
         EditorUtility.SetDirty(button);
     }
 

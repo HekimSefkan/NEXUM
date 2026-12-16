@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Nexum.Daily;
+using Nexum.Notify;
 using UnityEngine;
 
 /// <summary>
@@ -429,6 +430,56 @@ public static class DevPanel
         Debug.Log($"{Tag}: numune hakkı yenilendi ({DailyClock.LocalToday})");
     }
 
+    /// <summary>Son hatırlatma testinin sonucu (panel gösterir).</summary>
+    public static string HatirlatmaRaporu = "";
+
+    /// <summary>
+    /// Cihazda deneme (3.5): bir dakika sonra TEK bir test bildirimi planlar. İzin
+    /// gerekiyorsa ve verilmemişse önce sistem iznini ister (geliştirici bunu kendisi
+    /// başlattı). Gerçek planı DEĞİŞTİRMEZ: bir sonraki yeniden planlama (uygulamaya
+    /// dönünce) normal planı yeniden kurar, test bildirimi yine de zaten planlıdır.
+    /// </summary>
+    public static void TestBildirimiPlanla()
+    {
+        INotifier n = ReminderService.Notifier;
+        if (n == null) { HatirlatmaRaporu = "bildirimci yok"; return; }
+
+        if (n.PermissionRequired && n.Permission != PermissionState.Granted)
+        {
+            HatirlatmaRaporu = "izin isteniyor...";
+            n.RequestPermission(sonuc =>
+            {
+                if (sonuc == PermissionState.Granted) TestBildirimiKoy(n);
+                else HatirlatmaRaporu = "izin verilmedi: test bildirimi planlanmadı";
+            });
+            return;
+        }
+        TestBildirimiKoy(n);
+    }
+
+    private static void TestBildirimiKoy(INotifier n)
+    {
+        System.DateTime t = System.DateTime.Now.AddMinutes(1);
+        n.Schedule(ReminderTable.IdBase + 90, new DailyDate(t.Year, t.Month, t.Day), t.Hour * 60 + t.Minute,
+                   Loc.Get(CodeStrings.ReminderTitle), Loc.Get(CodeStrings.ReminderBodyNeutral));
+        HatirlatmaRaporu = $"test bildirimi {t.Hour:00}:{t.Minute:00} için planlandı";
+        Debug.Log($"{Tag}: {HatirlatmaRaporu}");
+    }
+
+    /// <summary>Gerekçe kartını yeniden denemek için: oturum 2, kart "gösterilmedi", izin sorulmadı.</summary>
+    public static void GerekceKartiniSifirla()
+    {
+        SaveData d = SaveService.Data;
+        d.sessionCount = ReminderTable.PromptFromSession;
+        d.reminderPromptShown = 0;
+        d.reminderEnabled = 0;
+        d.notifPermission = 0;
+        SaveService.SaveNow();
+        ReminderBootstrap.Replan();
+        HatirlatmaRaporu = "gerekçe kartı sıfırlandı (ana menüye dönünce çıkar)";
+        Debug.Log($"{Tag}: {HatirlatmaRaporu}");
+    }
+
     private static DailyPuzzle bekleyenBulmaca;
 
     /// <summary>
@@ -844,6 +895,7 @@ public static class DevPanel
         private void GunlukBolumu()
         {
             SaatBolumu();
+            HatirlatmaBolumu();
 
             GUILayout.Label("GÜNLÜK BULMACA (tarih seç → o günün bulmacasını üret; kayda YAZMAZ)");
 
@@ -914,6 +966,17 @@ public static class DevPanel
             if (GUILayout.Button("seriyi sıfırla", GUILayout.Height(36f))) DevPanel.SeriyiSifirla();
             if (GUILayout.Button("numuneyi yenile", GUILayout.Height(36f))) DevPanel.NumuneyiYenile();
             GUILayout.EndHorizontal();
+            Cizgi();
+        }
+
+        private static void HatirlatmaBolumu()
+        {
+            GUILayout.Label($"HATIRLATMA  açık={ReminderService.Enabled}  saat={ReminderService.TimeText}  " +
+                            $"izin={ReminderService.PermissionGranted}  planlı={ReminderService.LastScheduledCount}  " +
+                            $"oturum={SaveService.Data.sessionCount}");
+            if (GUILayout.Button("1 dakika sonra test bildirimi", GUILayout.Height(44f))) DevPanel.TestBildirimiPlanla();
+            if (GUILayout.Button("gerekçe kartını sıfırla (oturum 2)", GUILayout.Height(36f))) DevPanel.GerekceKartiniSifirla();
+            if (DevPanel.HatirlatmaRaporu.Length > 0) GUILayout.Label(DevPanel.HatirlatmaRaporu);
             Cizgi();
         }
 

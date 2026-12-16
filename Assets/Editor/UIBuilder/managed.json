@@ -301,11 +301,27 @@
             "builder": "PuzzleHud"
         },
         {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/ShareButton",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/ShareButton/Label",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/Card/ShareButton/TouchArea",
+            "builder": "PuzzleHud"
+        },
+        {
             "path": "Game::Canvas/PuzzleResultPanel/Card/TitleText",
             "builder": "PuzzleHud"
         },
         {
             "path": "Game::Canvas/PuzzleResultPanel/Card/TypeText",
+            "builder": "PuzzleHud"
+        },
+        {
+            "path": "Game::Canvas/PuzzleResultPanel/ShareToast",
             "builder": "PuzzleHud"
         },
         {
@@ -1005,11 +1021,27 @@
             "builder": "PuzzlePanel"
         },
         {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/ShareButton",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/ShareButton/Label",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/ShareButton/TouchArea",
+            "builder": "PuzzlePanel"
+        },
+        {
             "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/TitleText",
             "builder": "PuzzlePanel"
         },
         {
             "path": "MainMenu::Canvas/PuzzlePanel/Result/Card/TypeText",
+            "builder": "PuzzlePanel"
+        },
+        {
+            "path": "MainMenu::Canvas/PuzzlePanel/Result/ShareToast",
             "builder": "PuzzlePanel"
         },
         {
@@ -1043,6 +1075,38 @@
         {
             "path": "MainMenu::Canvas/RankUpPanel/Card/XpText",
             "builder": "RankUpMenu"
+        },
+        {
+            "path": "MainMenu::Canvas/ReminderPrompt",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/ReminderPrompt/Card",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/ReminderPrompt/Card/AllowButton",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/ReminderPrompt/Card/AllowButton/Label",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/ReminderPrompt/Card/BodyText",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/ReminderPrompt/Card/LaterButton",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/ReminderPrompt/Card/LaterButton/Label",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/ReminderPrompt/Card/TitleText",
+            "builder": "Reminder"
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/BackgroundTreatment",
@@ -4505,7 +4569,115 @@
             "builder": "Background"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/BackButton",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/BackButton/TouchArea",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Backdrop",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Backdrop/BackgroundTreatment",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Backdrop/BackgroundTreatment/Darken",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Backdrop/BackgroundTreatment/Grid",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Backdrop/BackgroundTreatment/PanelStrip",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Backdrop/BackgroundTreatment/Vignette",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/EarlierButton",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/EarlierButton/TouchArea",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/HintText",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/LaterButton",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/LaterButton/TouchArea",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/NoteText",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/TimeLabel",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/TimeText",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/ToggleButton",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/ToggleButton/TouchArea",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/Card/ToggleLabel",
+            "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/TitleText",
+            "builder": "Reminder"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/SettingsPanel/GlassBackground/CardContent",
+            "builder": "SettingsCard"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/SettingsPanel/GlassBackground/CardContent/ReminderRow",
+            "builder": "SettingsCard"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/SettingsPanel/GlassBackground/CardContent/ReminderRow/Arrow",
+            "builder": "SettingsCard"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/SettingsPanel/GlassBackground/CardContent/ReminderRow/Label",
+            "builder": "SettingsCard"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/SettingsPanel/GlassBackground/CardContent/ReminderRow/TouchArea",
+            "builder": "SettingsCard"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/SettingsPanel/GlassBackground/CardContent/ReminderRow/ValueText",
             "builder": "SettingsCard"
         }
     ]
