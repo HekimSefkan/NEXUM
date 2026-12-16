@@ -41,6 +41,13 @@ public class PuzzleResultPanel : MonoBehaviour
     [Tooltip("Ödül satırı (3.4): \"+20 XP · +3 RP\", yeni rozet, tamamlanan ay. Ödül yoksa ya da başarısızlıkta gizli.")]
     public TextMeshProUGUI rewardText;
 
+    [Header("Paylaşım (3.5)")]
+    [Tooltip("PAYLAŞ düğmesi: YALNIZCA çözüldüyse görünür (başarısızlıkta paylaşılacak sonuç yok).")]
+    public GameObject shareButton;
+
+    [Tooltip("\"Kopyalandı\" yazısı: paylaşım anında kısa süre görünür.")]
+    public TextMeshProUGUI shareToast;
+
     [Header("Süre (temadan)")]
     public float appearDuration = 0.3f;
 
@@ -73,6 +80,10 @@ public class PuzzleResultPanel : MonoBehaviour
             rewardText.text = odul;
         }
 
+        // PAYLAŞ yalnızca çözümde (3.5); önceki denemeden kalan "Kopyalandı" kapanır
+        DailyShareActions.HideToast(shareToast);
+        if (shareButton != null) shareButton.SetActive(solved);
+
         gameObject.SetActive(true);
 
         if (AudioManager.Instance != null)
@@ -94,6 +105,18 @@ public class PuzzleResultPanel : MonoBehaviour
     {
         PlaySound();
         PuzzleMode.Retry();
+    }
+
+    /// <summary>
+    /// PAYLAŞ (3.5): sonuç metni (bulmaca içeriği YOK) panoya kopyalanır ve Android'in
+    /// paylaşım menüsü açılır. Izgaralı türlerde satır 2 kullanılan hamlelerdir.
+    /// </summary>
+    public void Share()
+    {
+        PlaySound();
+        if (PuzzleMode.Current != PuzzleMode.State.Solved) return;
+        string metin = DailyShareActions.BuildText(PuzzleMode.Puzzle, PuzzleMode.MovesUsed, 0);
+        DailyShareActions.Share(metin, shareToast);
     }
 
     /// <summary>ANA MENÜ.</summary>
