@@ -163,6 +163,7 @@ public static class NexumValidation
         CheckBuilderDrift(problems);
         CheckTestGates(problems);
         CheckDailyPuzzles(problems);
+        CheckManifestPermissions(problems);
 
         foreach (string problem in problems) Debug.Log($"{IssueTag}: {problem}");
         foreach (string warning in warnings) Debug.Log($"{WarnTag}: {warning}");
@@ -229,6 +230,27 @@ public static class NexumValidation
     /// üretilir ve çözülür, üreteç kaynağında yasaklı API yok. Ayrıntı:
     /// <see cref="NexumDaily.Denetle"/>.
     /// </summary>
+    /// <summary>
+    /// ANDROID MANİFEST İZİN KAPISI (3.5): manifest izinleri bir beyaz listeyle
+    /// karşılaştırılır; listede olmayan her izin FAIL. Ayrıntı:
+    /// <see cref="NexumManifestGate"/>.
+    /// </summary>
+    private static void CheckManifestPermissions(List<string> problems)
+    {
+        List<string> dokum = new List<string>();
+        try
+        {
+            NexumManifestGate.Denetle(problems, dokum);
+        }
+        catch (System.Exception e)
+        {
+            problems.Add($"Manifest izin denetimi çalıştırılamadı: {e.Message}");
+            return;
+        }
+
+        foreach (string satir in dokum) Debug.Log($"{NexumManifestGate.Tag}_SATIR: {satir}");
+    }
+
     private static void CheckDailyPuzzles(List<string> problems)
     {
         List<string> dokum = new List<string>();

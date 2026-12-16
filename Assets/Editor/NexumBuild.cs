@@ -87,8 +87,63 @@ public static class NexumBuild
         long bytes = File.Exists(path) ? new FileInfo(path).Length : (long)summary.totalSize;
         Debug.Log(string.Format("{0}_PACKAGE: {1} {2:F2} MiB ({3} bayt)", Tag, fileName, bytes / 1048576f, bytes));
 
-        if (!appBundle) ReportAssets(report);   // asset dökümü bir kez yeter
+        if (!appBundle)
+        {
+            ReportAssets(report);   // asset dökümü bir kez yeter
+            if (!CheckPermissions(path)) return false;
+        }
         return true;
+    }
+
+    // Faz 3 / 3.5: ÜRETİLEN paketin birleşmiş manifesti. Kaynak taraması (NexumManifestGate.Denetle)
+    // yalnızca bizim ve paketlerin manifestlerini görür; Gradle birleştirmesinden sonra kalan
+    // gerçek izin listesini yalnızca burası görür. Çıktı rapora AYNEN yazılır.
+    private static bool CheckPermissions(string apkPath)
+    {
+        string aapt2 = FindAapt2();
+        if (aapt2 == null)
+        {
+            Debug.Log(Tag + "_IZIN: aapt2 bulunamadı; birleşmiş manifest denetlenemedi");
+            return false;
+        }
+
+        System.Diagnostics.ProcessStartInfo psi = new System.Diagnostics.ProcessStartInfo(aapt2,
+            "dump permissions \"" + Path.GetFullPath(apkPath) + "\"")
+        {
+            RedirectStandardOutput = true,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        };
+        string dump;
+        using (System.Diagnostics.Process proc = System.Diagnostics.Process.Start(psi))
+        {
+            dump = proc.StandardOutput.ReadToEnd();
+            proc.WaitForExit();
+        }
+
+        foreach (string line in dump.Split('\n'))
+        {
+            if (line.Trim().Length > 0) Debug.Log(Tag + "_IZIN: " + line.TrimEnd());
+        }
+
+        List<string> problems = new List<string>();
+        NexumManifestGate.DenetleOutput(dump, PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android), problems);
+        foreach (string pr in problems) Debug.Log(Tag + "_IZIN_FAIL: " + pr);
+        Debug.Log(Tag + "_IZIN: " + (problems.Count == 0 ? "OK" : "FAIL"));
+        return problems.Count == 0;
+    }
+
+    private static string FindAapt2()
+    {
+        string root = Path.Combine(EditorApplication.applicationContentsPath,
+            "PlaybackEngines/AndroidPlayer/SDK/build-tools");
+        if (!Directory.Exists(root)) return null;
+        foreach (string dir in Directory.GetDirectories(root).OrderByDescending(d => d))
+        {
+            string exe = Path.Combine(dir, "aapt2.exe");
+            if (File.Exists(exe)) return exe;
+        }
+        return null;
     }
 
     private static void ReportAssets(BuildReport report)
