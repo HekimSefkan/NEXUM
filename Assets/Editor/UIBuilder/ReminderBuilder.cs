@@ -70,8 +70,8 @@ public static class ReminderBuilder
 
     // ---- gerekçe kartı
     private const float PromptWidth = 900f;
-    private const float PromptTitleH = 130f;
-    private const float PromptBodyH = 230f;
+    private const float PromptTitleH = 110f;
+    private const float PromptBodyH = 150f;
     private static readonly Vector2 PromptButtonSize = new Vector2(340f, 150f);
 
     [MenuItem("NEXUM/Hatırlatma Ekranlarını Kur")]

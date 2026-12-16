@@ -718,7 +718,7 @@ public static class CodeStrings
         [ReminderBodyStreak] = "Serin {0} gün — bugünün deneyi seni bekliyor.",
         [ReminderChannelName] = "Günlük hatırlatma",
         [ReminderChannelDesc] = "Günlük bulmacayı hatırlatan, günde en fazla bir bildirim.",
-        [ReminderEntryLabel] = "HATIRLATMA",
+        [ReminderEntryLabel] = "Hatırlatma",
         [ReminderPanelTitle] = "HATIRLATMA",
         [ReminderToggleLabel] = "Günlük hatırlatma",
         [ReminderTimeLabel] = "Saat",

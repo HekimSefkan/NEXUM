@@ -1113,7 +1113,7 @@ MonoBehaviour:
       settings.
   - key: reminder.entry_label
     turkish: HATIRLATMA
-    english: REMINDER
+    english: Reminder
   - key: reminder.note
     turkish: "G\xFCnde en fazla bir bildirim. Bildirimler cihaz\u0131nda planlan\u0131r."
     english: At most one notification a day. Notifications are scheduled on your
