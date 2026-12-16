@@ -1,6 +1,21 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 15 Aralık 2026 · **Dal:** `daily-rewards` (Faz 3 / 3.4)
+**Tarih:** 16 Aralık 2026 · **Dal:** `daily-reminder-share` (Faz 3 / 3.5)
+
+> **FAZ 3 / 3.5 — GÜNLÜK HATIRLATMA VE PAYLAŞIM (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
+> Günlük hatırlatma bildirimi (yerel, günde en fazla 1, ufuk 7 gün, varsayılan KAPALI, 07:00–23:00 / 30 dk,
+> varsayılan 20:00) ve bulmaca sonuç kartında PAYLAŞ (saf metin: 🟦/⬜ + hamle ya da ❌ + ✅, tarih, seri ≥ 2'de
+> "⚗️ Seri N"; cevap/element/formül ASLA yok). Paket `com.unity.mobile.notifications` 2.4.3; kesin alarm YOK;
+> manifest izinleri yalnızca `VIBRATE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED` — beyaz liste kapısı
+> `NexumValidation`'da (FAIL) + APK `aapt2` denetimi. İzin akışı: ilk oturumda kart yok, ikinci oturumda bir kez
+> (ŞİMDİ DEĞİL / İZİN VER), reddedilince kendiliğinden bir daha sorulmaz. **Kayıt v10.** Ayarlar'a "HATIRLATMA ›" satırı +
+> ayrı Hatırlatma paneli (yalnız MainMenu); sonuç kartları 760×1040. Gizlilik politikası güncellendi (ayrı commit).
+> **Ölçüm:** tam PlayMode (grafikli) 493/493 (29 yeni test); doğrulayıcı OK 0 uyarı; kurucu taraması 0 sapma, ikinci
+> koşu boş diff; negatif kontroller 4/4 düştü (çözümde iptal ×2 yol, paylaşım metnine ürün adı, beyaz liste dışı izin).
+> **Manifest kanıtı:** `docs/manifest_3_5.md` (Gradle birleşmiş manifesti birebir; taban APK yalnız `VIBRATE`).
+> Ayrıntı ve verilen kararlar: `docs/DAILY_PUZZLE.md` §15. **Açık:** imzalı APK'da `aapt2` denetimi Editor'de bir kez
+> koşturulmalı (batch'te imzalı paket alınamaz); ana menü sonuç kartında "Kopyalandı" bandı hub ikonuna kısa süre biner
+> (kozmetik); İngilizce hatırlatma bildirim metinleri el yazısı (Faz 6'da gözden geçirilir). **Sonraki:** Faz 4.
 
 > **FAZ 3 / 3.4 — GÜNLÜK BULMACA ÖDÜLLERİ VE RP HARCAMASI (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
 > Günlük bulmaca artık XP + RP veriyor (`DailyRewardTable`, `DailyRewards`): bugünün bulmacası
