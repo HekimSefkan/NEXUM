@@ -41,6 +41,9 @@ public class CalendarPanel : MonoBehaviour
     public NexumTheme theme;
 
     public TextMeshProUGUI monthText;
+
+    [Tooltip("Ay başlığı işareti (3.4): gösterilen ayın tüm günleri çözülmüşse görünür.")]
+    public TextMeshProUGUI monthDoneText;
     public TextMeshProUGUI[] weekdayTexts;
     public Cell[] cells;
 
@@ -181,6 +184,15 @@ public class CalendarPanel : MonoBehaviour
             }
         }
 
+        // Ay tamamlama işareti (3.4): kayda yazılmış "tamamlandı" bilgisinden, ay başına.
+        // Renk tek başına anlatmaz: işaret bir METİN ("TAMAMLANDI").
+        if (monthDoneText != null)
+        {
+            bool tamam = DailyProgress.IsMonthCompleted(ViewYear, ViewMonth);
+            monthDoneText.gameObject.SetActive(tamam);
+            monthDoneText.text = Loc.Get(CodeStrings.CalendarMonthDone);
+        }
+
         for (int i = 0; i < cells.Length; i++) DrawCell(i);
 
         if (prevButton != null) prevButton.interactable = CalendarModel.CanGoPrevious(viewKey, today, DailyCalendar.Epoch);
@@ -278,9 +290,14 @@ public class CalendarPanel : MonoBehaviour
 
         if (freezeText != null)
         {
-            freezeText.text = Loc.Get(DailyProgress.FreezeAvailableThisMonth
+            string metin = Loc.Get(DailyProgress.FreezeAvailableThisMonth
                 ? CodeStrings.CalendarFreezeReady
                 : CodeStrings.CalendarFreezeUsed);
+
+            // Satın alınmış yedek numune (3.4): ayın bedava hakkından SONRA kullanılır.
+            int stok = DailyProgress.FreezeStock;
+            if (stok > 0) metin += " · " + Loc.Format(CodeStrings.CalendarFreezeStock, stok);
+            freezeText.text = metin;
         }
     }
 

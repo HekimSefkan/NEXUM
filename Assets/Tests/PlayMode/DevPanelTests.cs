@@ -282,9 +282,9 @@ public class DevPanelTests
         LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex(
             "verisi olmayan rozet reddedildi"));
 
-        Cagir("RozetAyarla", Badges.Streak7, true);
-        Assert.IsFalse(Badges.IsEarned(Badges.Streak7),
-            "Faz 3 rozeti panelden kazanılamaz: oyunun üretemeyeceği bir " +
+        Cagir("RozetAyarla", Badges.Encyclopedia, true);
+        Assert.IsFalse(Badges.IsEarned(Badges.Encyclopedia),
+            "Faz 4 rozeti panelden kazanılamaz: oyunun üretemeyeceği bir " +
             "kayıt doğardı");
     }
 

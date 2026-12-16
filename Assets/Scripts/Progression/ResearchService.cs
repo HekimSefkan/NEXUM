@@ -99,7 +99,18 @@ public static class ResearchService
     {
         if (!ResearchSources.Badges) return 0;
         if (!Badges.IsAvailable(badgeKey)) return 0;
-        return Credit(ResearchTable.BadgeRp, $"rozet {badgeKey}");
+        // Günlük rozetlerin tutarı genel 20 değil, DailyRewardTable'dan (3.4).
+        return Credit(ResearchTable.BadgeRpFor(badgeKey), $"rozet {badgeKey}");
+    }
+
+    /// <summary>
+    /// Bugünün bulmacası (CANLI) ilk kez ödendi: gün başına <c>DailyRewardTable.LiveRp</c>.
+    /// Arşiv çözümü RP vermez (<c>ArchiveRp</c> = 0); bu yüzden yalnızca canlı yol çağırır.
+    /// </summary>
+    public static int AwardDailyLive(string dayKey)
+    {
+        if (!ResearchSources.DailyPuzzle) return 0;
+        return Credit(DailyRewardTable.LiveRp, $"gunluk {dayKey}");
     }
 
     // ================================================== DEFTERLERDEN TÜRETME
@@ -139,8 +150,12 @@ public static class ResearchService
         if (ResearchSources.Badges && d.badges != null)
         {
             for (int i = 0; i < d.badges.Count; i++)
-                if (Badges.IsAvailable(d.badges[i])) toplam += ResearchTable.BadgeRp;
+                if (Badges.IsAvailable(d.badges[i])) toplam += ResearchTable.BadgeRpFor(d.badges[i]);
         }
+
+        // Günlük bulmaca (3.4): CANLI ödenen gün sayısı. Arşiv RP vermez.
+        if (ResearchSources.DailyPuzzle && d.dailyRewardLiveDays != null)
+            toplam += d.dailyRewardLiveDays.Count * DailyRewardTable.LiveRp;
 
         return toplam;
     }

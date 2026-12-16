@@ -40,8 +40,8 @@ public static class ProgressionTable
     /// <summary>Bölüm yıldızı (2.2). Yıldız başına.</summary>
     public const int StarXp = 20;
 
-    /// <summary>Günlük bulmaca (Faz 3). Gün başına.</summary>
-    public const int DailyPuzzleXp = 40;
+    // Günlük bulmaca XP'si (3.4) haftanın gününe bağlı ve ayrı tabloda:
+    // DailyRewardTable.LiveXpByWeekday. Tek bir "gün başına" sabiti yok.
 
     /// <summary>Ansiklopedi kartı okuma (Faz 4). Kart başına, bir kez.</summary>
     public const int EncyclopediaXp = 10;
@@ -181,7 +181,7 @@ public static class XpSources
         RecipeDiscovery = true;     // 2.1
         QuizCorrect = true;         // 2.1
         Stars = true;               // 2.2 UYGULANDI
-        DailyPuzzle = false;        // Faz 3
+        DailyPuzzle = true;         // 3.4 UYGULANDI (DailyRewardTable)
         EncyclopediaRead = false;   // Faz 4
     }
 

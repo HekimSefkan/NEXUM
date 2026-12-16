@@ -40,7 +40,9 @@ public class BadgeTests
         Assert.AreEqual(9, Badges.All.Length, "plandaki dokuz rozet");
         // 2.1'de üç, 2.2'de dört: "Üç Yıldızlı Bölüm" yıldız sistemiyle
         // kazanılabilir oldu.
-        Assert.AreEqual(4, Badges.AvailableCount, "bugün kazanılabilir rozet sayısı");
+        // 3.4: günlük bulmaca rozetleri (7/30/100 gün seri, x10) açıldı.
+        Assert.AreEqual(8, Badges.AvailableCount, "bugün kazanılabilir rozet sayısı");
+        Assert.AreEqual(4, Badges.FiniteAvailableCount, "sonlu kaynaklı rozet sayısı");
 
         HashSet<string> anahtarlar = new HashSet<string>();
         foreach (Badges.Badge b in Badges.All)
@@ -116,7 +118,7 @@ public class BadgeTests
     public void VerisiOlmayanRozetler_Kazanilamiyor()
     {
         string[] kapali = Badges.All.Where(b => !b.available).Select(b => b.key).ToArray();
-        Assert.AreEqual(5, kapali.Length, "kapalı rozet sayısı beklenenden farklı");
+        Assert.AreEqual(1, kapali.Length, "kapalı rozet sayısı beklenenden farklı (ansiklopedi, Faz 4)");
 
         foreach (string key in kapali)
         {

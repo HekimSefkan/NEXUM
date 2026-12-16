@@ -60,15 +60,19 @@ public static class PuzzleHudBuilder
     private static readonly Vector2 HiddenRecipeSize = new Vector2(960f, 100f);
     private const float HiddenRecipeY = -540f;
 
-    // Sonuç kartı (kart yarı yüksekliği 380).
-    private static readonly Vector2 CardSize = new Vector2(760f, 760f);
+    // Sonuç kartı (kart yarı yüksekliği 430). 3.4: ödül bloğu (140 birim, üç satır)
+    // hamle değeri ile butonlar arasına girdi; kart 760 -> 860, üstteki parçalar
+    // +50, butonlar -50 kaydı.
+    private static readonly Vector2 CardSize = new Vector2(760f, 860f);
     private static readonly Vector2 ButtonSize = new Vector2(420f, 120f);
-    private const float TitleY = 290f;
-    private const float TypeY = 200f;
-    private const float MovesLabelY = 125f;
-    private const float MovesValueY = 65f;
-    private const float RetryY = -110f;
-    private const float MenuY = -270f;
+    private static readonly Vector2 RewardSize = new Vector2(680f, 140f);
+    private const float TitleY = 340f;
+    private const float TypeY = 250f;
+    private const float MovesLabelY = 175f;
+    private const float MovesValueY = 115f;
+    private const float RewardY = -15f;
+    private const float RetryY = -160f;
+    private const float MenuY = -320f;
 
     private const float ScrimAlpha = 0.72f;
 
@@ -149,6 +153,9 @@ public static class PuzzleHudBuilder
         GameObject rMoves = Metin(b, CardPath, "MovesText", new Vector2(680f, 92f), new Vector2(0f, MovesValueY),
                                   theme.typography.value, theme.palette.warning, TextAlignmentOptions.Center);
 
+        GameObject rReward = Metin(b, CardPath, "RewardText", RewardSize, new Vector2(0f, RewardY),
+                                   theme.typography.label, theme.palette.success, TextAlignmentOptions.Center);
+
         GameObject retry = Buton(b, theme, "RetryButton", new Vector2(0f, RetryY),
                                  CodeStrings.PuzzleRetry, MenuRoleBuilder.PrimaryPath);
         GameObject menu = Buton(b, theme, "MenuButton", new Vector2(0f, MenuY),
@@ -160,6 +167,7 @@ public static class PuzzleHudBuilder
             rc.titleText = Tmp(title);
             rc.typeText = Tmp(rType);
             rc.movesText = Tmp(rMoves);
+            rc.rewardText = Tmp(rReward);
             rc.appearDuration = theme.motion.durationMedium;
         });
 

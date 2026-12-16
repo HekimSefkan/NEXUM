@@ -55,6 +55,7 @@ public static class CalendarBuilder
     private const float BackY = -100f;
     private const float TitleY = -100f;
     private const float MonthY = -270f;
+    private const float MonthDoneY = -333f;     // ay başlığı ile hafta günleri arasındaki boşluk
     private const float MonthButtonX = 330f;
     private const float WeekdayY = -385f;
     private const float GridTop = -420f;
@@ -132,6 +133,13 @@ public static class CalendarBuilder
         b.EnsureComponent<TextMeshProUGUI>(month, tmp => ApplyText(tmp, theme.typography.subtitle,
             theme.palette.textPrimary, TextAlignmentOptions.Center));
 
+        // --- ay tamamlama işareti (3.4): ay başlığının hemen altı, ay tamamlanmışsa görünür
+        GameObject monthDone = b.Ensure(PanelPath, "MonthDoneText");
+        b.SetFixed(monthDone, new Vector2(0.5f, 1f), new Vector2(480f, 44f), new Vector2(0f, MonthDoneY));
+        b.EnsureComponent<TextMeshProUGUI>(monthDone, tmp => ApplyText(tmp, theme.typography.label,
+            theme.palette.success, TextAlignmentOptions.Center));
+        EnsureLocalizedKey(b, monthDone, CodeStrings.CalendarMonthDone);
+
         // --- hafta günleri
         GameObject weekdays = b.Ensure(PanelPath, "Weekdays");
         b.SetFixed(weekdays, new Vector2(0.5f, 1f), new Vector2(Cell * CalendarModel.Columns, 60f),
@@ -172,6 +180,7 @@ public static class CalendarBuilder
         {
             c.theme = theme;
             c.monthText = Tmp(month);
+            c.monthDoneText = Tmp(monthDone);
             c.weekdayTexts = weekdayTexts.ToArray();
             c.cells = cells.ToArray();
             c.prevButton = prev != null ? prev.GetComponent<Button>() : null;
@@ -336,6 +345,12 @@ public static class CalendarBuilder
         tmp.color = color;
         tmp.raycastTarget = false;
         tmp.spriteAsset = Resources.Load<TMP_SpriteAsset>(ReactionText.SpriteAssetResource);
+    }
+
+    private static void EnsureLocalizedKey(UIBuilder b, GameObject go, string key)
+    {
+        if (go == null) return;
+        b.EnsureComponent<LocalizedText>(go, loc => loc.key = key);
     }
 
     private static TextMeshProUGUI Tmp(GameObject go)

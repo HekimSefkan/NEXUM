@@ -11,7 +11,8 @@ namespace Nexum.Daily
     ///  1. Seriyi YALNIZCA o günün bulmacasını o gün çözmek artırır. Arşivden
     ///     geçmiş gün çözmek takvimi doldurur, seriyi etkilemez.
     ///  2. Tek gün atlanırsa ve ATLANAN günün ayındaki Donmuş Numune
-    ///     kullanılmamışsa numune OTOMATİK kullanılır, seri korunur. İki veya
+    ///     kullanılmamışsa numune OTOMATİK kullanılır, seri korunur; ay hakkı
+    ///     kullanılmışsa SATIN ALINMIŞ stok varsa o harcanır (3.4). İki veya
     ///     daha fazla gün atlanırsa ya da numune yoksa seri 0 olur; en uzun
     ///     seri korunur.
     ///  3. Donmuş Numune: her takvim ayı 1 hak, birikmez. Hakkın ayı, ATLANAN
@@ -45,6 +46,15 @@ namespace Nexum.Daily
 
         /// <summary>Numunenin kullanıldığı aylar (<see cref="DailyStreak.MonthKey"/>).</summary>
         public readonly HashSet<int> FreezeMonths = new HashSet<int>();
+
+        /// <summary>
+        /// SATIN ALINMIŞ, kullanılmamış numune sayısı (3.4). Ayın bedava hakkı
+        /// (<see cref="FreezeMonths"/>) bundan ÖNCE kullanılır.
+        /// </summary>
+        public int FreezeStock;
+
+        /// <summary>Son uzlaştırmada numune STOKTAN mı harcandı? (arayüz bilgisi)</summary>
+        public bool LastFreezeFromStock;
     }
 
     /// <summary>Bir işlemin seri üzerindeki etkisi.</summary>
@@ -127,10 +137,23 @@ namespace Nexum.Daily
             {
                 DailyDate missed = l.Last.AddDays(1);
                 int key = MonthKey(missed);
+
+                // Kullanım sırası (3.4): ÖNCE ayın bedava hakkı, SONRA satın alınan.
+                // Satın alınan, bedava hak varken harcanmaz.
                 if (!l.FreezeMonths.Contains(key))
                 {
                     l.FreezeMonths.Add(key);
+                    l.LastFreezeFromStock = false;
                     l.Last = missed;                // numune o günü kapattı
+                    l.FreezeNoticePending = true;
+                    return StreakChange.FreezeUsed;
+                }
+
+                if (l.FreezeStock > 0)
+                {
+                    l.FreezeStock--;
+                    l.LastFreezeFromStock = true;
+                    l.Last = missed;
                     l.FreezeNoticePending = true;
                     return StreakChange.FreezeUsed;
                 }

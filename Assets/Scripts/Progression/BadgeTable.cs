@@ -80,10 +80,12 @@ public static class Badges
         new Badge(AllReactions, CodeStrings.BadgeAllReactions, true, "reaction", "2.1"),
         new Badge(FlawlessLevel, CodeStrings.BadgeFlawlessLevel, true, "shield", "2.1"),
         new Badge(ThreeStars, CodeStrings.BadgeThreeStars, true, "star_full", "2.2"),
-        new Badge(Streak7, CodeStrings.BadgeStreak7, false, "flame", "Faz 3"),
-        new Badge(Streak30, CodeStrings.BadgeStreak30, false, "flame", "Faz 3"),
-        new Badge(Streak100, CodeStrings.BadgeStreak100, false, "flame", "Faz 3"),
-        new Badge(DailyPuzzle10, CodeStrings.BadgeDailyPuzzle10, false, "calendar", "Faz 3"),
+        // Günlük bulmaca (3.4): veri artık kayıtta (en uzun seri, çözülen gün) ve
+        // koşul EvaluateDaily'de. RP'leri genel 20 değil, DailyRewardTable'dan.
+        new Badge(Streak7, CodeStrings.BadgeStreak7, true, "flame", "3.4"),
+        new Badge(Streak30, CodeStrings.BadgeStreak30, true, "flame", "3.4"),
+        new Badge(Streak100, CodeStrings.BadgeStreak100, true, "flame", "3.4"),
+        new Badge(DailyPuzzle10, CodeStrings.BadgeDailyPuzzle10, true, "calendar", "3.4"),
         new Badge(Encyclopedia, CodeStrings.BadgeEncyclopedia, false, "book", "Faz 4"),
     };
 
@@ -121,6 +123,24 @@ public static class Badges
         {
             int n = 0;
             for (int i = 0; i < All.Length; i++) if (All[i].available) n++;
+            return n;
+        }
+    }
+
+    /// <summary>
+    /// Bugün kazanılabilir rozetlerden SONLU kaynağa ait olanların sayısı
+    /// (günlük rozetler hariç): RP arz tavanı (<c>ResearchTable.SupplyCeiling</c>)
+    /// yalnızca bunları sayar, çünkü günlük bulmaca yenilenebilir bir kaynaktır.
+    /// </summary>
+    public static int FiniteAvailableCount
+    {
+        get
+        {
+            int n = 0;
+            for (int i = 0; i < All.Length; i++)
+            {
+                if (All[i].available && !DailyRewardTable.IsDailyBadge(All[i].key)) n++;
+            }
             return n;
         }
     }
@@ -202,6 +222,35 @@ public static class Badges
         // defteri aynı derlemede ve kesinleşmiş veridir. Parametre
         // olsaydı her çağıranın doğru değeri geçirmesi gerekirdi.
         if (StarService.HasAnyThreeStarLevel && TryEarn(ThreeStars)) yeni.Add(ThreeStars);
+
+        return yeni;
+    }
+
+    /// <summary>
+    /// Günlük bulmaca rozetlerini değerlendirir (3.4); YENİ kazanılanları döndürür.
+    ///
+    ///  - <b>7 / 30 / 100 Gün Seri:</b> ulaşılan EN UZUN seri eşiğe vardıysa.
+    ///    Mevcut seri değil, en uzun: seri kopsa da kazanılmış rozet
+    ///    zaten kalıcıdır, ama dev panelinde "seriyi sıfırla" sonrası
+    ///    açılışta kaybolmuş gibi yeniden değerlendirilmez.
+    ///  - <b>Günlük Bulmaca x10:</b> çözülen gün sayısı (arşiv dahil) 10'a vardıysa.
+    ///
+    /// Koşullar PARAMETREDİR (bu derleme takvimi bilmez); çağıran kayıttaki
+    /// kesinleşmiş değerleri verir (<c>DailyRewards.Claim</c>).
+    /// </summary>
+    public static List<string> EvaluateDaily(int longestStreak, int solvedDayCount)
+    {
+        List<string> yeni = new List<string>();
+        string[] anahtar = { Streak7, Streak30, Streak100 };
+
+        for (int i = 0; i < anahtar.Length; i++)
+        {
+            if (longestStreak >= DailyRewardTable.StreakMilestoneDays[i] && TryEarn(anahtar[i]))
+                yeni.Add(anahtar[i]);
+        }
+
+        if (solvedDayCount >= DailyRewardTable.SolvedBadgeTarget && TryEarn(DailyPuzzle10))
+            yeni.Add(DailyPuzzle10);
 
         return yeni;
     }

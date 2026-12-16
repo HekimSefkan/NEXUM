@@ -127,15 +127,16 @@ public class ResearchTests
     }
 
     /// <summary>
-    /// Günlük bulmaca ve ansiklopedi kaynakları tabloda TANIMLI ama bayrak
-    /// kapalı: bugünkü yayında hiçbir yoldan RP gelmiyor (Faz 3/4).
+    /// Günlük bulmaca 3.4'te AÇILDI (XP ve RP bayrağı ikisi birlikte); ansiklopedi
+    /// kaynağı tabloda TANIMLI ama bayrak kapalı (Faz 4).
     /// </summary>
     [Test]
-    public void KapaliKaynaklar_DailyVeEncyclopedia_BugunKapali()
+    public void Kaynaklar_DailyAcik_EncyclopediaKapali()
     {
-        Assert.IsFalse(ResearchSources.DailyPuzzle);
+        Assert.IsTrue(ResearchSources.DailyPuzzle, "günlük RP bayrağı kapalı");
+        Assert.IsTrue(XpSources.DailyPuzzle, "günlük XP bayrağı kapalı: RP XP'siz açık kalamaz");
         Assert.IsFalse(ResearchSources.EncyclopediaRead);
-        Assert.Greater(ResearchTable.DailyPuzzleRp, 0);
+        Assert.Greater(DailyRewardTable.LiveRp, 0);
         Assert.Greater(ResearchTable.EncyclopediaRp, 0);
     }
 
@@ -299,7 +300,8 @@ public class ResearchTests
         int bolum = Reflect.Call<int>("ProgressionBootstrap", "LevelCount");
         int tarif = Reflect.Call<int>("ProgressionBootstrap", "RecipeCount");
         int quiz = Reflect.Call<int>("ProgressionBootstrap", "QuizCount");
-        int rozet = Badges.AvailableCount;
+        // Günlük rozetler SONLU arzın dışında (yenilenebilir kaynak, 3.4).
+        int rozet = Badges.FiniteAvailableCount;
 
         int tavan = ResearchTable.SupplyCeiling(bolum, tarif, quiz, rozet);
         int liste = UpgradeTable.ListTotal();

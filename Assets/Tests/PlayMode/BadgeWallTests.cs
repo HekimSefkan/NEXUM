@@ -80,11 +80,12 @@ public class BadgeWallTests
     // ------------------------------------------------------- 1. görünürlük
 
     /// <summary>
-    /// HİÇ ROZETİ OLMAYAN OYUNCU (boş durum). Dört rozet siluet, beşi
-    /// tamamen gizli, sayaç "0 / 4".
+    /// HİÇ ROZETİ OLMAYAN OYUNCU (boş durum). Kazanılabilir sekiz rozet siluet
+    /// (3.4'te dört günlük rozet açıldı), kalan (ansiklopedi) tamamen gizli,
+    /// sayaç "0 / 8". Sayılar tablodan okunur, elle yazılmaz.
     /// </summary>
     [UnityTest]
-    public IEnumerator YeniOyuncu_DortSiluetBesGizli()
+    public IEnumerator YeniOyuncu_KazanilabilirlerSiluet_DigeriGizli()
     {
         SaveService.Data.badges = new List<string>();
         Reflect.Call(view, "Apply");

@@ -1,6 +1,24 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 15 Aralık 2026 · **Dal:** `daily-calendar` (Faz 3 / 3.3)
+**Tarih:** 15 Aralık 2026 · **Dal:** `daily-rewards` (Faz 3 / 3.4)
+
+> **FAZ 3 / 3.4 — GÜNLÜK BULMACA ÖDÜLLERİ VE RP HARCAMASI (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
+> Günlük bulmaca artık XP + RP veriyor (`DailyRewardTable`, `DailyRewards`): bugünün bulmacası
+> haftanın gününe göre 15/15/20/20/25/25/30 XP + 3 RP, arşiv yarım XP + 0 RP; her tarih BİR kez;
+> saati geri alınmış oturumda ödül/rozet/ay işareti yok. 7/30/100 gün seri rozetleri (10/25/50 RP)
+> ve "Günlük Bulmaca ×10" rozeti (0 RP) açıldı; ay tamamlama kayda yazılır ve takvim başlığında
+> "TAMAMLANDI" işareti çıkar. Sonuç kartlarında "+20 XP · +3 RP" (+ yeni rozet + ay satırları;
+> ödül yoksa satır yok). **Yeni harcama:** Donmuş Numune, Laboratuvarım'da 30 RP, en fazla 2 stok,
+> onay kartı, iade yok; kullanım sırası önce ayın hakkı sonra stok. **Kayıt v9.** RP'nin ikinci defteri
+> yine YOK (`bakiye + harcanan = türeyen`). Bulmaca modu izolasyonu: yalnız günlük + ödül alanları
+> yazılabilir (keşif/sentez/yıldız/bölüm verisi dokunulmaz). **Benzetim (`Tools/sim_daily.py`):** her gün
+> oynayanın 30 günlük günlük RP'si 125 (liste %22; hedef ≤ %25), yalnız bulmaca XP'si 90 günde en çok
+> 1920 (Nobel Adayı 4000), hafta sonu oyuncusu 35. günde numune alabilir — değer ayarı gerekmedi.
+> **Ölçüm:** tam PlayMode süiti (grafikli) 464/464 (19 yeni test dâhil), 0 atlanan; doğrulayıcı OK 0 uyarı; kurucu taraması 0 sapma, ikinci koşu boş diff; negatif kontroller
+> 3/3 düştü (tek seferlik koruma, arşiv RP=0, stok tavanı). Ayrıntı ve verilen kararlar:
+> `docs/DAILY_PUZZLE.md` §14. **Açık:** İngilizce `daily.reward_xp*`/`equip.freeze.stock` kalıp metinleri dil-bağımsız;
+> RP, liste (560) bitince yalnız numuneye harcanır → **Faz 4 yeni harcama yerleri getirmeli**; ay tamamlama
+> için özel ansiklopedi kartı Faz 4. **Sonraki:** Faz 4.
 
 > **FAZ 3 / 3.3 — SERİ, TAKVİM, DONMUŞ NUMUNE, HUB KARTI (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
 > Hub'a Günlük Bulmaca kartı AÇILDI (OYNA + TAKVİM, kendi tam genişlik satırı); üst şeritte

@@ -353,3 +353,83 @@ saat geri alma kontrolünü kaldırmak 5; geri tuşu düzeltmesini geri almak 3;
 (U+2603) hem doğrulayıcıyı (FAIL) hem `AtlasCoversAllDisplayedTextTests`'i düşürdü.
 Render'lar: `docs/device-shots/takvim-*`, `ana-menu-gunluk-*`, `ana-menu-numune-*`,
 `profil-seri-*` (tr + en, dört canvas boyutu).
+
+## 14. Ödüller, RP harcaması, Donmuş Numune alımı (Faz 3 / 3.4)
+
+**Tek kaynak:** `Progression/DailyRewardTable` (XP, RP, kilometre taşı, numune fiyatı/tavanı);
+`Core/DailyRewards` çözüm yollarını (`PuzzleMode.Evaluate`, `PuzzlePanel.Choose`) takvim +
+ödül + rozet + ay işaretine tek çağrıda bağlar. **Çağrı sırası zorunlu:** önce
+`DailyProgress.RecordSolved`, sonra `Claim` (`DailyRewards.Solved` ikisini sırayla yapar).
+
+| | canlı (bugünün bulmacası) | arşiv (geçmiş gün) |
+|---|---|---|
+| XP | Pzt–Sal 15 · Çar–Per 20 · Cum–Cmt 25 · Paz 30 | canlının yarısı |
+| RP | +3 | 0 |
+
+Haftanın günü bulmacanın KENDİ gününün haftanın günüdür (arşivde de o günün zorluğu).
+**Her tarih bir kez ödenir** (`dailyRewardDays`); tekrar dene / yeniden çözüm / önce arşiv sonra
+"bugün" ikinci ödeme değildir. **Saati geri alınmış oturumda ödül, rozet ve ay işareti YOK ve
+defter tüketilmez** (saat düzelince aynı gün hâlâ ödenebilir; dürüst oyuncu cezalanmaz). Gelecek
+gün ödenmez.
+
+**RP'nin ikinci defteri yok.** Canlı ödenen günler `dailyRewardLiveDays` listesidir; RP
+`liste × 3` olarak TÜRETİLİR (`ResearchService.Derive`). Değişmez aynen geçerli:
+`bakiye + harcanan = türeyen` (`DailyRewardTests.RpDegismezi_…`); harcanan artık numune alımını da içerir
+(`freezePurchased × 30`).
+
+**Rozetler.** 7 / 30 / 100 gün seri rozetleri açıldı; RP'leri genel 20 değil **10 / 25 / 50**
+(`ResearchTable.BadgeRpFor`). "Günlük Bulmaca ×10" rozeti (çözülen gün sayısı ≥ 10, arşiv dâhil)
+**0 RP** verir. Rozet XP vermez. Koşul `Badges.EvaluateDaily(enUzunSeri, çözülenGün)` — kayıttaki
+kesinleşmiş değerler parametre olarak gelir; açılışta (`ProgressionBootstrap`) da çalışır.
+**Günlük rozetler SONLU arz tavanına (576 RP) sayılmaz** (`Badges.FiniteAvailableCount`): onlar
+günlük oynamaya bağlı akıştır; liste 560 RP / tavan 576 RP (%97,2) aynen geçerli.
+
+**Ay tamamlama.** Bir takvim ayının oynanabilir (epoch ≥ 2027-01-01) bütün günleri çözülünce
+(arşiv dâhil) `completedMonths`'a "yyyy-MM" yazılır, takvim ay başlığında "TAMAMLANDI" işareti
+görünür; XP/RP vermez (özel ansiklopedi kartı Faz 4).
+
+**Donmuş Numune alımı.** Laboratuvarım → Laboratuvar Donanımı'nda yükseltmelerle aynı kurallarla
+satır: 30 RP, en fazla 2 stok (dolu = "DOLU", RP harcanmaz), onay kartından geçer, İADE YOK.
+Kullanım sırası: **önce ayın bedava hakkı, sonra stok** (`DailyStreak.Reconcile`). Numune
+`UpgradeTable`'ın DIŞINDADIR (tüketim malzemesi; basamak/ölçüm tablosuna girmez) — liste hesabı
+(560 RP) değişmedi. Takvim özetinde stok >0 ise "Yedek: N".
+
+**Kayıt v9.** `dailyRewardDays`, `dailyRewardLiveDays`, `completedMonths`, `freezeStock`,
+`freezePurchased`. Geriye dönük doldurma YOK (v8 oyuncularının eski çözümleri ödenmez; ödül
+bugünden itibaren). Bulmaca modu izolasyonu: modun kayda yazabildiği ALANLAR artık günlük alanlar
+(3.3) + yalnızca ödül alanları (XP, RP, rozet, ödenen günler, tamamlanan aylar, numune stoğu);
+keşif, `totalSynthesis`, yıldız, bölüm verisi, quiz, ömür boyu sayaçlar AYNEN dokunulmaz
+(`PuzzleModeTests.Izolasyon_…` maskeyi buna göre günceller).
+
+**Benzetim (`Tools/sim_daily.py`, 300 tohum; tam tablo `docs/daily_rewards_sim.md`).** Dört oyuncu,
+30 ve 90 gün. Hedefler:
+- **H1** her gün oynayanın 30 günlük günlük RP'si ≤ listenin %25'i (140): **125 → TUTTU** (×10 rozeti 0 RP
+  olduğu için; 5 RP verseydi 145 çıkıp tutmayacaktı);
+- **H2** yalnız bulmacayla 90 günde Nobel Adayı (4000 XP) mümkün değil: üst sınır **1920 → TUTTU**;
+- **H3** hafta sonu oyuncusu numune alabilir: yalnız günlük RP'si **35. günde 30'a ulaşır → TUTTU**
+  (bölüm RP'si dâhil 6. gün).
+Değer ayarı gerekmedi. **Gözlem:** her gün oynayan 30. günde 560 RP'lik listeyi tamamlıyor (günlük + bölüm);
+sonrasında günlük RP'nin tek harcama yeri numune (≤ 2 stok) — **RP sessizleşir; Faz 4 yeni harcama
+yerleri getirmek zorunda.**
+
+### Verilen kararlar (3.4)
+- Seri rozet RP'si genel 20'nin ÜSTÜNE eklenmez, onun YERİNE geçer (10/25/50).
+- ×10 rozeti 0 RP (H1 için; aksi hâlde 145 RP).
+- Saati geri alınmış oturumda ödül yok ve defter tüketilmez; rozet ve ay işareti de bu oturumda
+  değerlendirilmez (takvim yine dolar).
+- Ay tamamlama işareti bir METİN etiketi ("TAMAMLANDI", palet rolü `success`), yeni sprite değil
+  (görsel yalnız kit üretecinden gelir).
+- Numune `UpgradeTable` dışı ayrı satır; `upgradeTiers` listesine dokunulmaz.
+- Epoch öncesi günler ay tamamlamaya sayılmaz.
+- Ödül metni sonuç kartında TEK blok (ödül satırı + yeni rozet + ay), yoksa satır gizli.
+- Saat ileri alınırsa (çevrimdışı) tespit edilemez — seri kuralıyla aynı sınır.
+
+### Kapılar (3.4)
+`DailyRewardTests` (bir kez ödeme, arşiv yarım XP + 0 RP, geri alınmış saat, 7/30/100 + ×10, ay
+tamamlama, numune alımı / tavan / kullanım sırası, RP değişmezi, v8→v9 göçü); izolasyon testi;
+`ResearchTests`/`BadgeTests`/`LabEquipmentTests` güncellemeleri. Negatif kontroller (temiz ağaçta,
+her biri geri alındı): tek seferlik koruması kaldırılınca 3 test, arşiv RP=0 kuralı kaldırılınca
+6 test, stok tavanı kaldırılınca 1 test düştü.
+Render'lar: `docs/device-shots/bulmaca-cozuldu-*`, `bulmaca-cozuldu-ay-rozet-*`,
+`bulmaca-formul-cozuldu-*`, `bulmaca-kaza-cozuldu-*`, `takvim-ay-tamam-*`, `donanim-*`,
+`donanim-numune-*`, `profil-rozetler-*` (tr + en, dört canvas boyutu).

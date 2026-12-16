@@ -23,7 +23,8 @@ using UnityEngine.UI;
 /// <b>Yanlış cevap:</b> sınırsız tekrar, ceza yok, KAYDA yazılmaz. Doğru cevap
 /// ölçülü bir sonuç kartı açar (parlama yok, tek seferlik ölçek tween'i).
 /// <b>Bu panel kayda YALNIZCA günlük alanları yazar</b> (3.3: çözülen gün + seri,
-/// <c>DailyProgress</c>); XP, RP, rozet yok, ödüller 3.4.
+/// <c>DailyProgress</c>; 3.4: günlük ödül defterleri, XP, RP, günlük rozetler —
+/// <c>DailyRewards</c>).
 ///
 /// <b>Panel erişimi (CLAUDE.md):</b> yalnızca MainMenu'ye kurulu; oraya hub kartının
 /// OYNA düğmesinden, takvim gününden (<c>DailyLauncher</c>) ve geliştirici panelinden
@@ -63,6 +64,9 @@ public class PuzzlePanel : MonoBehaviour
     public TextMeshProUGUI resultTypeText;
     public TextMeshProUGUI resultAttemptsText;
     public TextMeshProUGUI resultAnswerText;
+
+    [Tooltip("Ödül satırı (3.4): \"+20 XP · +3 RP\", yeni rozet, tamamlanan ay. Ödül yoksa gizli.")]
+    public TextMeshProUGUI resultRewardText;
 
     [Header("Süre (temadan)")]
     public float appearDuration = 0.3f;
@@ -178,7 +182,7 @@ public class PuzzlePanel : MonoBehaviour
         if (index == CorrectIndex)
         {
             Solved = true;
-            DailyProgress.RecordSolved(Puzzle.Date);   // yalnızca günlük alanlar (3.3)
+            DailyRewards.Solved(Puzzle.Date);   // yalnızca günlük alanlar + ödül defterleri (3.3/3.4)
             ShowResult();
             return;
         }
@@ -195,12 +199,23 @@ public class PuzzlePanel : MonoBehaviour
         if (resultTypeText != null) resultTypeText.text = PuzzleMode.TypeName(Puzzle.Type);
         if (resultAttemptsText != null) resultAttemptsText.text = Attempts.ToString();
         if (resultAnswerText != null) resultAnswerText.text = AnswerLine();
+        ShowReward();
         if (feedbackText != null) feedbackText.text = "";
 
         // Ana kart kapanır: iki kartın dokunma alanları aynı anda ekranda durmaz.
         if (card != null) { card.transform.DOKill(true); card.SetActive(false); }
         if (resultRoot != null) resultRoot.SetActive(true);
         Appear(resultCard);
+    }
+
+    /// <summary>Ödül satırı: ödül yoksa nesne gizlenir ("ödül yoksa satır çıkmaz").</summary>
+    private void ShowReward()
+    {
+        if (resultRewardText == null) return;
+
+        string metin = DailyRewards.RewardText(DailyRewards.Last);
+        resultRewardText.gameObject.SetActive(metin.Length > 0);
+        resultRewardText.text = metin;
     }
 
     /// <summary>Cevabın açıklaması: yalnızca katalogdan okunan bilgi.</summary>
