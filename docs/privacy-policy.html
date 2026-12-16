@@ -41,7 +41,7 @@
 
   <h1>NEXUM</h1>
   <p class="sub">Gizlilik Politikası · Privacy Policy</p>
-  <p class="updated">Son güncelleme / Last updated: 27 Eylül 2026</p>
+  <p class="updated">Son güncelleme / Last updated: 16 Aralık 2026</p>
 
   <section>
     <h2>Türkçe</h2>
@@ -64,6 +64,7 @@
       <li><strong>Seçtiğiniz mentor (avatar) ve uygulama içi kimlik numarası</strong> – kimlik kartı görünümü için.</li>
       <li><strong>Oyun ilerlemesi</strong> – açılan bölüm, toplam sentez sayısı, quiz denemesi ve doğru sayısı, laboratuvar kazası sayısı, deney föyünün okunup okunmadığı.</li>
       <li><strong>Ayarlar</strong> – müzik ve ses efekti tercihi, oyun modu ve yardımcı seçenekler.</li>
+      <li><strong>Günlük hatırlatma tercihi</strong> – hatırlatmanın açık olup olmadığı, seçtiğiniz saat ve bildirim izninin durumu.</li>
     </ul>
 
     <h3>Toplanmayan bilgiler</h3>
@@ -75,9 +76,32 @@
 
     <h3>İzinler</h3>
     <p>
-      Uygulama tek bir izin ister: <code>VIBRATE</code> (titreşim). Bu izin yalnızca oyun içi
-      geri bildirim için kullanılır. <strong>İnternet izni (<code>INTERNET</code>) istenmez</strong>;
-      bu nedenle uygulama teknik olarak veri gönderemez.
+      Uygulama üç izin ister:
+    </p>
+    <ul>
+      <li><code>VIBRATE</code> (titreşim) – yalnızca oyun içi geri bildirim için.</li>
+      <li><code>POST_NOTIFICATIONS</code> (bildirim gönderme) – yalnızca <em>günlük hatırlatma</em> açıksa kullanılır; Android 13 ve üstünde izin siz onaylayınca verilir, reddederseniz uygulama tekrar kendiliğinden sormaz.</li>
+      <li><code>RECEIVE_BOOT_COMPLETED</code> (açılışta çalışma) – cihaz yeniden başladığında yerel hatırlatmanın yeniden planlanması için.</li>
+    </ul>
+    <p>
+      <strong>İnternet izni (<code>INTERNET</code>) istenmez</strong>; bu nedenle uygulama teknik
+      olarak veri gönderemez. Tam zamanlı alarm izinleri de (<code>SCHEDULE_EXACT_ALARM</code>,
+      <code>USE_EXACT_ALARM</code>) istenmez; hatırlatma seçtiğiniz saate yakın bir zamanda gelir.
+    </p>
+
+    <h3>Bildirimler ve paylaşım</h3>
+    <p>
+      Günlük hatırlatma <strong>cihazınızın içinde</strong> planlanır; bildirim bir sunucudan
+      gelmez ve bu amaçla hiçbir veri cihazınızdan çıkmaz. Günde en fazla bir bildirim gelir;
+      Ayarlar'dan kapatabilir ya da saatini değiştirebilirsiniz. Bildirim metni günlük bulmacanın
+      içeriğini (element, formül, cevap) hiçbir zaman söylemez.
+    </p>
+    <p>
+      Sonuç kartındaki <em>PAYLAŞ</em> düğmesine siz dokunduğunuzda kısa bir sonuç metni
+      (bulmaca numarası, türü, hamle sayısı, tarih ve serinizin uzunluğu) panoya kopyalanır ve
+      Android'in paylaşım menüsü açılır. Metin yalnızca sizin seçtiğiniz uygulamaya gider;
+      NEXUM bunu kendisi hiçbir yere göndermez. Metinde adınız, e-postanız ya da bulmacanın
+      cevabı yer almaz.
     </p>
 
     <h3>Verilerinizi silme</h3>
@@ -128,6 +152,7 @@
       <li><strong>Chosen mentor (avatar) and in-app ID number</strong> – for the profile card.</li>
       <li><strong>Game progress</strong> – unlocked level, total syntheses, quiz attempts and correct answers, laboratory accident count, whether the tutorial has been read.</li>
       <li><strong>Settings</strong> – music and sound-effect preferences, game mode and assist options.</li>
+      <li><strong>Daily reminder preference</strong> – whether the reminder is on, the time you chose, and the state of the notification permission.</li>
     </ul>
 
     <h3>What is not collected</h3>
@@ -139,9 +164,32 @@
 
     <h3>Permissions</h3>
     <p>
-      The app requests a single permission: <code>VIBRATE</code>, used only for in-game feedback.
+      The app requests three permissions:
+    </p>
+    <ul>
+      <li><code>VIBRATE</code> – used only for in-game feedback.</li>
+      <li><code>POST_NOTIFICATIONS</code> – used only when the <em>daily reminder</em> is on. On Android 13 and later it is granted only when you approve it; if you decline, the app does not ask again on its own.</li>
+      <li><code>RECEIVE_BOOT_COMPLETED</code> – lets the local reminder be rescheduled after the device restarts.</li>
+    </ul>
+    <p>
       <strong>The <code>INTERNET</code> permission is not requested</strong>, so the app is
-      technically unable to send data anywhere.
+      technically unable to send data anywhere. Exact-alarm permissions
+      (<code>SCHEDULE_EXACT_ALARM</code>, <code>USE_EXACT_ALARM</code>) are not requested either;
+      the reminder arrives at a time close to the one you chose.
+    </p>
+
+    <h3>Notifications and sharing</h3>
+    <p>
+      The daily reminder is scheduled <strong>on your device</strong>; the notification does not
+      come from a server and no data leaves your device for it. At most one notification is
+      shown per day; you can turn it off or change its time in Settings. The notification text
+      never reveals the daily puzzle's content (element, formula, answer).
+    </p>
+    <p>
+      When you tap <em>SHARE</em> on the result card, a short result text (puzzle number, type,
+      move count, date and streak length) is copied to the clipboard and Android's share sheet
+      opens. The text goes only to the app you choose; NEXUM itself sends it nowhere. The text
+      contains neither your name, your e-mail, nor the puzzle's answer.
     </p>
 
     <h3>Deleting your data</h3>
