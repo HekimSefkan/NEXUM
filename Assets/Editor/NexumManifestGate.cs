@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
@@ -182,6 +183,51 @@ public static class NexumManifestGate
         return list;
     }
 
+    /// <summary>
+    /// Üretilmiş bir APK'nın <c>aapt2 dump permissions</c> çıktısı (AYNEN döner) ve beyaz liste
+    /// denetimi (<paramref name="problems"/>'e yazılır). AAB'yi aapt2 okumaz; imzalı AAB'den APK
+    /// çıkarılarak ya da APK build'iyle denetlenir.
+    /// </summary>
+    public static string DumpPermissions(string apkPath, List<string> problems)
+    {
+        string aapt2 = FindAapt2();
+        if (aapt2 == null)
+        {
+            problems.Add("aapt2 bulunamadı; birleşmiş manifest denetlenemedi");
+            return string.Empty;
+        }
+
+        System.Diagnostics.ProcessStartInfo psi = new System.Diagnostics.ProcessStartInfo(aapt2,
+            "dump permissions \"" + Path.GetFullPath(apkPath) + "\"")
+        {
+            RedirectStandardOutput = true,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        };
+        string dump;
+        using (System.Diagnostics.Process proc = System.Diagnostics.Process.Start(psi))
+        {
+            dump = proc.StandardOutput.ReadToEnd();
+            proc.WaitForExit();
+        }
+
+        DenetleOutput(dump, PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android), problems);
+        return dump;
+    }
+
+    private static string FindAapt2()
+    {
+        string root = Path.Combine(EditorApplication.applicationContentsPath,
+            "PlaybackEngines/AndroidPlayer/SDK/build-tools");
+        if (!Directory.Exists(root)) return null;
+        foreach (string dir in Directory.GetDirectories(root).OrderByDescending(d => d))
+        {
+            string exe = Path.Combine(dir, "aapt2.exe");
+            if (File.Exists(exe)) return exe;
+        }
+        return null;
+    }
+
     private static string Rel(string path, string root)
     {
         string full = Path.GetFullPath(path);
@@ -189,6 +235,20 @@ public static class NexumManifestGate
     }
 
     // ---------------------------------------------------------------- menü / batch
+
+    /// <summary>İmzalı yayın APK'sını Editor'de seçip denetler (yayın listesi 1.6'daki adım).</summary>
+    [MenuItem("NEXUM/APK Manifest İzinlerini Denetle")]
+    public static void CheckApkFromMenu()
+    {
+        string apk = EditorUtility.OpenFilePanel("Denetlenecek APK", "Builds", "apk");
+        if (string.IsNullOrEmpty(apk)) return;
+
+        List<string> problems = new List<string>();
+        string dump = DumpPermissions(apk, problems);
+        foreach (string s in dump.Split('\n')) if (s.Trim().Length > 0) Debug.Log($"{Tag}_APK: {s.TrimEnd()}");
+        foreach (string p in problems) Debug.LogError($"{Tag}_FAIL: {p}");
+        Debug.Log($"{Tag}: APK {(problems.Count == 0 ? "OK" : "FAIL")} ({problems.Count} sorun)");
+    }
 
     [MenuItem("NEXUM/Manifest İzinlerini Denetle")]
     public static void RunFromMenu()

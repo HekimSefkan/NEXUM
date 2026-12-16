@@ -31,6 +31,45 @@ public static class NexumBuild
         if (!(okApk && okAab)) EditorApplication.Exit(1);
     }
 
+    // Faz 3 / 3.5: İMZASIZ Gradle projesi dışa aktarımı. Batch modda imzalı paket alınamaz
+    // (keystore şifreleri depoda yok, CLAUDE.md "İmzalama"); bu yol hem Android'e özgü kodun
+    // (#if UNITY_ANDROID) derlendiğini hem de Gradle'ın BİRLEŞTİRDİĞİ manifestin okunmasını sağlar:
+    //   Unity.exe -batchmode -nographics -quit -projectPath <proje> -executeMethod NexumBuild.ExportAndroidProject
+    // Çıktı Builds/AndroidExport (Builds/ git'te yok sayılır; klasör varsa Unity üzerine yazar, kod silmez).
+    // Ayarlara dokunmaz.
+    public static void ExportAndroidProject()
+    {
+        LogSettings();
+        string path = "Builds/AndroidExport";
+
+        bool eskiExport = EditorUserBuildSettings.exportAsGoogleAndroidProject;
+        bool eskiAab = EditorUserBuildSettings.buildAppBundle;
+        EditorUserBuildSettings.exportAsGoogleAndroidProject = true;
+        EditorUserBuildSettings.buildAppBundle = false;
+        try
+        {
+            BuildPlayerOptions options = new BuildPlayerOptions
+            {
+                scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
+                locationPathName = path,
+                target = BuildTarget.Android,
+                targetGroup = BuildTargetGroup.Android,
+                options = BuildOptions.None,
+            };
+            BuildReport report = BuildPipeline.BuildPlayer(options);
+            Debug.Log(string.Format("{0}: export sonuc={1} sure={2:F1} sn hata={3} uyari={4}", Tag,
+                report.summary.result, report.summary.totalTime.TotalSeconds,
+                report.summary.totalErrors, report.summary.totalWarnings));
+            Debug.Log(Tag + "_EXPORT: " + (report.summary.result == BuildResult.Succeeded ? "OK" : "FAIL"));
+            if (report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
+        }
+        finally
+        {
+            EditorUserBuildSettings.exportAsGoogleAndroidProject = eskiExport;
+            EditorUserBuildSettings.buildAppBundle = eskiAab;
+        }
+    }
+
     private static void LogSettings()
     {
         // Enum değerleri sayı olarak da yazılır; ProjectSettings'teki ham değerle karşılaştırılabilsin
@@ -100,50 +139,15 @@ public static class NexumBuild
     // gerçek izin listesini yalnızca burası görür. Çıktı rapora AYNEN yazılır.
     private static bool CheckPermissions(string apkPath)
     {
-        string aapt2 = FindAapt2();
-        if (aapt2 == null)
-        {
-            Debug.Log(Tag + "_IZIN: aapt2 bulunamadı; birleşmiş manifest denetlenemedi");
-            return false;
-        }
-
-        System.Diagnostics.ProcessStartInfo psi = new System.Diagnostics.ProcessStartInfo(aapt2,
-            "dump permissions \"" + Path.GetFullPath(apkPath) + "\"")
-        {
-            RedirectStandardOutput = true,
-            UseShellExecute = false,
-            CreateNoWindow = true,
-        };
-        string dump;
-        using (System.Diagnostics.Process proc = System.Diagnostics.Process.Start(psi))
-        {
-            dump = proc.StandardOutput.ReadToEnd();
-            proc.WaitForExit();
-        }
-
+        List<string> problems = new List<string>();
+        string dump = NexumManifestGate.DumpPermissions(apkPath, problems);
         foreach (string line in dump.Split('\n'))
         {
             if (line.Trim().Length > 0) Debug.Log(Tag + "_IZIN: " + line.TrimEnd());
         }
-
-        List<string> problems = new List<string>();
-        NexumManifestGate.DenetleOutput(dump, PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android), problems);
         foreach (string pr in problems) Debug.Log(Tag + "_IZIN_FAIL: " + pr);
         Debug.Log(Tag + "_IZIN: " + (problems.Count == 0 ? "OK" : "FAIL"));
         return problems.Count == 0;
-    }
-
-    private static string FindAapt2()
-    {
-        string root = Path.Combine(EditorApplication.applicationContentsPath,
-            "PlaybackEngines/AndroidPlayer/SDK/build-tools");
-        if (!Directory.Exists(root)) return null;
-        foreach (string dir in Directory.GetDirectories(root).OrderByDescending(d => d))
-        {
-            string exe = Path.Combine(dir, "aapt2.exe");
-            if (File.Exists(exe)) return exe;
-        }
-        return null;
     }
 
     private static void ReportAssets(BuildReport report)
