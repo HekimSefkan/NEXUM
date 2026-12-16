@@ -9,7 +9,8 @@
         "Nexum.Save",
         "Nexum.Localization",
         "Nexum.Progression",
-        "Nexum.Daily"
+        "Nexum.Daily",
+        "Nexum.Notify"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

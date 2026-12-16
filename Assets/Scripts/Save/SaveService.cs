@@ -156,6 +156,29 @@ public class SaveData
              "türetilir (fiyat x adet); iade yoktur.")]
     public int freezePurchased;
 
+    // --- Günlük hatırlatma (Faz 3 / 3.5) ----------------------------------
+    // Bildirimler yalnızca CİHAZDA planlanır (yerel); hiçbir veri dışarı çıkmaz.
+    // Hatırlatma KAPALI başlar: oyuncu gerekçe kartında "İZİN VER" der ya da
+    // Ayarlar'dan açar. Bulmaca modu bu alanlara yazmaz (ayar, bulmaca verisi değil).
+    [Tooltip("Uygulama açılış sayısı (süreç başına bir). Gerekçe kartı ilk oturumda " +
+             "GÖSTERİLMEZ, ikinci ve sonraki oturumlarda gösterilir.")]
+    public int sessionCount;
+
+    [Tooltip("Günlük hatırlatma açık mı (0 = kapalı, VARSAYILAN; 1 = açık).")]
+    public int reminderEnabled;
+
+    [Tooltip("Hatırlatma saati, gece yarısından itibaren dakika. 07:00-23:00 arası, " +
+             "30 dakika adımlı; varsayılan 20:00 = 1200.")]
+    public int reminderMinutes = 1200;
+
+    [Tooltip("Sistem bildirim izninin SON BİLİNEN sonucu: 0 = hiç sorulmadı, " +
+             "1 = verildi, 2 = reddedildi. Reddedilince izin kendiliğinden bir daha sorulmaz.")]
+    public int notifPermission;
+
+    [Tooltip("Gerekçe kartı gösterildi mi (1 = evet; ŞİMDİ DEĞİL de sayılır, kart " +
+             "bir daha kendiliğinden çıkmaz).")]
+    public int reminderPromptShown;
+
     // --- İstatistik -------------------------------------------------------
     // totalScore 2.6'da KALDIRILDI: hiçbir ekranda gösterilmiyordu, hiçbir
     // şey harcamıyordu ve anlamı yanlıştı (KALAN skorların toplamı). Yerini
@@ -201,7 +224,7 @@ public class SaveData
 public static class SaveService
 {
     public const string SaveKey = "NEXUM_SAVE";
-    public const int CurrentVersion = 9;
+    public const int CurrentVersion = 10;
     private const string Tag = "NEXUM_SAVE";
 
     /// <summary>Ad listelerinde kabul edilen en fazla girdi (bozuk veri koruması).</summary>
@@ -216,6 +239,15 @@ public static class SaveService
     /// 256'lık sınırı burada işe yaramaz.
     /// </summary>
     private const int DailyListMax = 3700;
+
+    /// <summary>
+    /// Hatırlatma saati sınırları (gece yarısından dakika): 07:00-23:00, 30 dk adım.
+    /// Asıl tablo <c>ReminderTable</c>'da; kayıt onarımı için burada yinelenir
+    /// (bu derleme ona bağlanamaz) ve bir test ikisinin aynı olduğunu ölçer.
+    /// </summary>
+    public const int ReminderMinMinutes = 420;
+    public const int ReminderMaxMinutes = 1380;
+    public const int ReminderStepMinutes = 30;
 
     /// <summary>Donmuş Numune ay listesi sınırı: on yıl, ayda bir.</summary>
     private const int FreezeListMax = 120;
@@ -405,6 +437,17 @@ public static class SaveService
         repaired += ClampMin(ref d.streakCurrent, 0, "streakCurrent");
         repaired += ClampMin(ref d.streakLongest, 0, "streakLongest");
         repaired += ClampRange(ref d.freezeNoticePending, 0, 1, "freezeNoticePending");
+        repaired += ClampMin(ref d.sessionCount, 0, "sessionCount");
+        repaired += ClampRange(ref d.reminderEnabled, 0, 1, "reminderEnabled");
+        repaired += ClampRange(ref d.notifPermission, 0, 2, "notifPermission");
+        repaired += ClampRange(ref d.reminderPromptShown, 0, 1, "reminderPromptShown");
+        repaired += ClampRange(ref d.reminderMinutes, ReminderMinMinutes, ReminderMaxMinutes, "reminderMinutes");
+        if (d.reminderMinutes % ReminderStepMinutes != 0)
+        {
+            Log("reminderMinutes adımı = " + d.reminderMinutes);
+            d.reminderMinutes -= d.reminderMinutes % ReminderStepMinutes;
+            repaired++;
+        }
         if (d.latestUtcSeconds < 0) { Log("latestUtcSeconds = " + d.latestUtcSeconds); d.latestUtcSeconds = 0; repaired++; }
         if (d.streakLongest < d.streakCurrent)
         {
@@ -703,6 +746,20 @@ public static class SaveService
             if (d.dailyRewardLiveDays == null) d.dailyRewardLiveDays = new List<string>();
             if (d.completedMonths == null) d.completedMonths = new List<string>();
             d.saveVersion = 9;
+            steps++;
+        }
+
+        // 9 -> 10 (3.5): hatırlatma alanları. Geriye dönük doldurulacak bir şey
+        // YOK: hatırlatma kapalı, oturum sayacı 0'dan başlar (güncellemeden sonraki
+        // ilk açılış "ilk oturum" sayılır ve gerekçe kartı göstermez), izin hiç
+        // sorulmadı. JsonUtility eski kayıtta eksik int alanlara 0 yazar, ama
+        // reminderMinutes'in varsayılanı 1200: sınır dışı 0 gelirse onarım 420'ye
+        // çeker, o yüzden burada açıkça varsayılana alınır.
+        if (d.saveVersion < 10)
+        {
+            if (d.reminderMinutes < ReminderMinMinutes || d.reminderMinutes > ReminderMaxMinutes)
+                d.reminderMinutes = 1200;
+            d.saveVersion = 10;
             steps++;
         }
 

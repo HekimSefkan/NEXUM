@@ -106,6 +106,9 @@ public class SettingsManager : MonoBehaviour
     {
         SaveService.ResetAll();
         Start();
+
+        // Kayıt sıfırlandı: hatırlatma da kapandı, planlanmış bildirimler iptal edilir (3.5)
+        ReminderBootstrap.Replan();
         
         // YENİ: Sıfırlamadan sonra seslerin durumunu da fabrika ayarlarına çek
         if (AudioManager.Instance != null)
