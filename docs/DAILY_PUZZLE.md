@@ -433,3 +433,56 @@ her biri geri alındı): tek seferlik koruması kaldırılınca 3 test, arşiv R
 Render'lar: `docs/device-shots/bulmaca-cozuldu-*`, `bulmaca-cozuldu-ay-rozet-*`,
 `bulmaca-formul-cozuldu-*`, `bulmaca-kaza-cozuldu-*`, `takvim-ay-tamam-*`, `donanim-*`,
 `donanim-numune-*`, `profil-rozetler-*` (tr + en, dört canvas boyutu).
+
+## 15. Hatırlatma ve paylaşım (Faz 3 / 3.5)
+
+**Çekirdek (`Nexum.Notify` asmdef, motor tipi YOK):** `INotifier` (gerçek: `AndroidNotifier` = paket
+`com.unity.mobile.notifications` **2.4.3** — 2.5.0 Unity 6 ister; test: sahte), `ReminderTable`
+(07:00–23:00, 30 dk, varsayılan 20:00, ufuk 7 gün), `ReminderPlanner` (SAF), `ReminderService`
+(açık/kapalı, izin, oturum sayacı, gerekçe kartı kuralı, `Replan`). `ReminderBootstrap` açılışta, odak
+dönüşünde, çözüm olayında ve saat/gün/dilim değişince `Replan` çağırır: ÖNCE hepsini iptal eder, sonra planlar.
+
+**Kurallar:** günde en fazla 1 bildirim; bugün çözüldüyse ya da bugünün saati geçtiyse bugünkü yok; kapalıyken ve
+izin yokken 0; reddedilmişte 0 ve kendiliğinden yeniden SORULMAZ (yalnız Ayarlar'da anahtar açılınca). İzin
+gerekçe kartı ilk oturumda YOK, ikinci oturumda bir kez (açılırken "gösterildi" işaretlenir; ŞİMDİ DEĞİL ve geri
+tuşu = bir daha kendiliğinden çıkmaz). Android 13 altında izin istenmez. Kesin alarm YOK
+(`exact_scheduling = 0`, `SCHEDULE_EXACT_ALARM`/`USE_EXACT_ALARM` yok); bildirim hassas olmayan zamanlamayla gelir.
+`RECEIVE_BOOT_COMPLETED` korundu (yeniden başlatmada paket planı geri yükler).
+
+**Metin:** başlık "NEXUM · Günlük deney" / "NEXUM · Daily experiment"; gövde seri 0'da nötr ("Bugünün deneyi seni
+bekliyor."), seri canlıyken ve yalnızca ilk girişte "Serin {0} gün — …"; bulmacanın içeriği (element, formül,
+cevap) ASLA; ateş emojisi yok.
+
+**Paylaşım (`Daily/DailyShare.Compose`, SAF):** satır 1 `NEXUM #N · <tür adı>` (N = epoch'tan beri gün + 1);
+satır 2 ızgara türlerinde 🟦 kullanılan / ⬜ kullanılmayan + "✅ 4/6 hamle", ızgarasız türlerde ❌ yanlış denemeler
+sonra ✅; satır 3 tarih (ISO), seri ≥ 2 ise "⚗️ Seri N". Element/formül/ürün/tarif adı ASLA yazılmaz; mağaza
+bağlantısı yok (Faz 7). Emoji YALNIZCA bu sınıfta (oyun içinde gösterilmez). Eylem (`DailyShareActions`): panoya kopyala +
+Android paylaşım menüsü (mevcut NativeShare eklentisi) + "Kopyalandı" bildirimi. PAYLAŞ yalnızca çözülünce görünür;
+arşiv bulmacaları da paylaşılabilir.
+
+**Kayıt v10:** `sessionCount`, `reminderEnabled` (0), `reminderMinutes` (1200), `notifPermission` (0/1/2),
+`reminderPromptShown`; geriye dönük doldurma yok. Bulmaca izolasyon maskesi bu alanları kapsamaz (bulmaca modu yazmaz).
+
+**Ekranlar:** Ayarlar'a tek satır "HATIRLATMA ›" (değer yazısı Kapalı / 20:00); aç/kapa + ‹ saat › ayrı
+`ReminderPanel`'de (Ayarlar kartına ikinci satır sığmadığı için; kart içerik yüksekliği 1706); gerekçe kartı
+`ReminderPrompt` modal. **Panel erişimi:** yalnızca MainMenu (`ReminderBuilder.Scenes`), oyun içinden açma yolu yok;
+geri tuşu/butonu Ayarlar'a döner (`GoBack`). Sonuç kartları 760×1040'a büyüdü; PAYLAŞ, TEKRAR DENE/ANA MENÜ'nün
+üstünde, "Kopyalandı" bandı kartın dışında (altında).
+
+**Manifest kapısı (iki katman):** (1) `NexumValidation` içinde kaynak taraması — proje, paket önbelleği,
+`.aar` manifestleri, bildirim paketi ayarlarından türeyen izinler, `forceInternetPermission`; beyaz liste dışı izin
+FAIL; (2) `NexumBuild` APK üretince `aapt2 dump permissions` karşılaştırması. Kanıt: `docs/manifest_3_5.md`
+(Gradle birleşmiş manifesti, birebir). Unity'nin eklediği `VIBRATE` hiçbir tarama kaynağında yok; yalnız APK/birleşmiş
+manifest katmanı görür.
+
+**Ölçüm:** tam PlayMode (grafikli) 493/493 (29 yeni: `ReminderTests`, `DailyShareTests`); doğrulayıcı OK 0 uyarı;
+kurucu taraması 0 sapma; dört kurucu ikinci koşuda boş diff. **Negatif kontroller (temiz ağaç, her biri geri alındı):**
+(a) planlayıcıda "bugün çözüldü" koşulu çıkarıldı → 5 test düştü; çözüm olayı kancası boşaltıldı → 1 düştü;
+(b) paylaşım metnine ürün adı eklendi → 4 düştü (sızıntı testi dâhil); (c) `POST_NOTIFICATIONS` beyaz listeden
+çıkarıldı → `NEXUM_VALIDATION: FAIL Manifest izni beyaz listede değil`. (c)'nin dürüst notu: "dosya ekleyip izin
+sızdırma" yerine beyaz listeden çıkarma kullanıldı (dosya silmek yasak; eklenen dosyayı geri almak silmedir) —
+aynı FAIL yolunu çalıştırır. **Android derlemesi:** imzalı paket batch modda alınamadı (keystore şifreleri depoda yok,
+beklenen); imzasız Gradle dışa aktarımı IL2CPP ile başarılı (0 hata) ve birleşmiş manifest okundu.
+
+**Cihazda bakılacaklar** — bkz. `docs/RELEASE_CHECKLIST.md` 1.7. Bilinen kozmetik: ana menüdeki sonuç kartında
+"Kopyalandı" bandı kısa süre hub ikonunun üstüne biner (geçici, dokunma alanı değil).

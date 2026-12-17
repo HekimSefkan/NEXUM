@@ -51,7 +51,9 @@ public static class SettingsCardBuilder
     // 1505 -> 1560: anahtarların 144'lük dokunma alanları 117 birimlik satır
     // hatvesinde 27 birim kesişiyordu. Hatve 146'ya çıkınca içerik sığmadı;
     // grafikleri küçültmek yerine kart büyütüldü (1664 < 1920, her ekranda sığar).
-    private const float ContentH = 1560f;
+    // 1560 -> 1706 (3.5): "HATIRLATMA ›" satırı eklendi (hatve 146, dokunma alanları
+    // kesişmez) ve sıfırlama butonu bir satır aşağı kaydı. Kart 1706 + 2 × iç pay.
+    private const float ContentH = 1706f;
 
     private const float TitleH = 75f;        // bölüm başlığı
     private const float RowW = 604f;         // anahtar satırı genişliği
@@ -98,7 +100,8 @@ public static class SettingsCardBuilder
         new Band("LearningTitle",       1056f, TitleH),
         new Band("FlashcardsRow",       1155f, RowH, RowW),
         new Band("HintsRow",            1301f, RowH, RowW),
-        new Band("ResetProgressButton", 1472f,  52f, 560f),
+        new Band("ReminderRow",         1447f, RowH, RowW),
+        new Band("ResetProgressButton", 1618f,  52f, 560f),
     };
 
     private static readonly string[] ModeButtons = { "NormalModeBtn", "ExamModeBtn", "FreeModeBtn" };
@@ -122,6 +125,7 @@ public static class SettingsCardBuilder
     private static void Build(bool dryRun)
     {
         UIBuilder b = UIBuilder.Begin("SettingsCard", ScenePath, dryRun);
+        NexumTheme theme = UITokens.Theme;
 
         GameObject glass = b.FindObject(GlassPath);
         if (glass == null)
@@ -166,6 +170,8 @@ public static class SettingsCardBuilder
         b.SetRect(content, UITokens.Zero, UITokens.One, UITokens.Center,
                   new Vector2(inset, inset), new Vector2(-inset, -inset));
 
+        KurHatirlatmaSatiri(b, theme);
+
         foreach (Band band in Layout)
         {
             GameObject child = b.FindObject(GlassPath + "/" + band.name)
@@ -199,6 +205,95 @@ public static class SettingsCardBuilder
         }
 
         b.End();
+    }
+
+    private const string ForwardIconPath = "Assets/Art/Icons/UI/icon_forward_normal.png";
+    private const string EntryPath = GlassPath + "/" + ContentName + "/ReminderRow";
+
+    /// <summary>
+    /// "HATIRLATMA ›" satırı (Faz 3 / 3.5): etiket solda, değer ("Kapalı" / "20:00")
+    /// ve ok sağda; satırın kendisi bir buton ve <c>MainMenuManager.OpenReminder</c>'ı
+    /// açar. Ayarlar kartına iki satır daha sığmadığı için aç/kapa ve saat ayrı bir
+    /// panelde (<c>ReminderBuilder</c>). Grafik BÜYÜTÜLMEZ; 604×101 satırın altına
+    /// 604×144'lük saydam TouchArea konur (hatve 146 → kesişmez).
+    /// </summary>
+    private static void KurHatirlatmaSatiri(UIBuilder b, NexumTheme theme)
+    {
+        GameObject row = b.Ensure(GlassPath + "/" + ContentName, "ReminderRow");
+        if (row == null) return;
+
+        // Satır grafiği yok: yalnızca tüm satırı kaplayan görünmez raycast yüzeyi (düğmenin hedefi)
+        b.EnsureComponent<Image>(row, image =>
+        {
+            image.sprite = null;
+            image.color = new Color(1f, 1f, 1f, 0f);
+            image.raycastTarget = true;
+        });
+        Button button = b.EnsureComponent<Button>(row, btn => btn.transition = Selectable.Transition.None);
+
+        GameObject label = b.Ensure(EntryPath, "Label");
+        b.SetFixed(label, UITokens.Center, new Vector2(340f, 65f), new Vector2(-RowW * 0.5f + 170f + 10f, 0f));
+        b.EnsureComponent<TextMeshProUGUI>(label, tmp => Yazi(tmp, theme.typography.body,
+            theme.palette.textPrimary, TextAlignmentOptions.Left));
+        b.EnsureComponent<LocalizedText>(label, loc => loc.key = CodeStrings.ReminderEntryLabel);
+
+        GameObject value = b.Ensure(EntryPath, "ValueText");
+        b.SetFixed(value, UITokens.Center, new Vector2(170f, 65f), new Vector2(RowW * 0.5f - 60f - 10f - 85f - 10f, 0f));
+        TextMeshProUGUI valueTmp = b.EnsureComponent<TextMeshProUGUI>(value, tmp => Yazi(tmp,
+            theme.typography.body, theme.palette.primaryBright, TextAlignmentOptions.Right));
+
+        GameObject arrow = b.Ensure(EntryPath, "Arrow");
+        b.SetFixed(arrow, UITokens.Center, new Vector2(60f, 60f), new Vector2(RowW * 0.5f - 30f - 10f, 0f));
+        b.EnsureComponent<Image>(arrow, image =>
+        {
+            image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ForwardIconPath);
+            image.type = Image.Type.Simple;
+            image.color = NexumIconBinder.SimgeTinti;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+        });
+
+        GameObject touch = b.Ensure(EntryPath, "TouchArea");
+        b.SetFixed(touch, UITokens.Center, new Vector2(RowW, UITokens.TouchMin), Vector2.zero);
+        b.EnsureComponent<Image>(touch, image =>
+        {
+            image.sprite = null;
+            image.color = new Color(1f, 1f, 1f, 0f);
+            image.raycastTarget = true;
+        });
+        if (touch != null && touch.transform.GetSiblingIndex() != 0) touch.transform.SetSiblingIndex(0);
+
+        ReminderEntryRow entry = b.EnsureComponent<ReminderEntryRow>(row, e => e.valueText = valueTmp);
+
+        if (!b.IsDryRun && button != null)
+        {
+            MainMenuManager menu = Object.FindObjectOfType<MainMenuManager>(true);
+            if (menu != null) b.Apply(row, button, btn => BaglaTikla(btn, menu));
+        }
+    }
+
+    private static void BaglaTikla(Button button, MainMenuManager menu)
+    {
+        for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+        {
+            if (button.onClick.GetPersistentTarget(i) == menu &&
+                button.onClick.GetPersistentMethodName(i) == "OpenReminder") return;
+        }
+        UnityEditor.Events.UnityEventTools.AddPersistentListener(button.onClick, menu.OpenReminder);
+        EditorUtility.SetDirty(button);
+    }
+
+    private static void Yazi(TextMeshProUGUI tmp, NexumTheme.TypeStyle style, Color color,
+                             TextAlignmentOptions align)
+    {
+        tmp.font = style.font;
+        tmp.fontSize = style.size;
+        tmp.enableAutoSizing = false;
+        tmp.enableWordWrapping = false;
+        tmp.overflowMode = TextOverflowModes.Overflow;
+        tmp.alignment = align;
+        tmp.color = color;
+        tmp.raycastTarget = false;
     }
 
     /// <summary>Band'i içerik kutusunun ÜST-SOL köşesine göre birimle yerleştirir.</summary>

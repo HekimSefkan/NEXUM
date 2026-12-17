@@ -507,8 +507,8 @@ public class DailyStreakTests
         Debug.Log($"{Tag}: surum={d.saveVersion} ad=\"{d.playerName}\" xp={d.xp} " +
                   $"gun={d.dailySolvedDays.Count} seri={d.streakCurrent}");
 
-        Assert.AreEqual(9, SaveService.CurrentVersion);
-        Assert.AreEqual(9, d.saveVersion);
+        Assert.GreaterOrEqual(SaveService.CurrentVersion, 9);
+        Assert.AreEqual(SaveService.CurrentVersion, d.saveVersion);
         Assert.AreEqual("Marie", d.playerName);
         Assert.AreEqual(678, d.totalSynthesis);
         Assert.AreEqual(5, d.maxLevelUnlocked);

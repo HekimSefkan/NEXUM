@@ -1255,6 +1255,70 @@
             "value": "<color=#ADB5BD>Mentor seçilmedi...</color>"
         },
         {
+            "key": "reminder.body_neutral",
+            "value": "Today's experiment is waiting for you."
+        },
+        {
+            "key": "reminder.body_streak",
+            "value": "Your streak is {0} days — today's experiment is waiting for you."
+        },
+        {
+            "key": "reminder.channel_desc",
+            "value": "Reminds you of the daily puzzle, at most one notification a day."
+        },
+        {
+            "key": "reminder.channel_name",
+            "value": "Daily reminder"
+        },
+        {
+            "key": "reminder.denied_hint",
+            "value": "Notification permission was not granted. You can enable it in system settings."
+        },
+        {
+            "key": "reminder.entry_label",
+            "value": "Reminder"
+        },
+        {
+            "key": "reminder.note",
+            "value": "At most one notification a day. Notifications are scheduled on your device."
+        },
+        {
+            "key": "reminder.panel_title",
+            "value": "REMINDER"
+        },
+        {
+            "key": "reminder.prompt_allow",
+            "value": "ALLOW"
+        },
+        {
+            "key": "reminder.prompt_body",
+            "value": "You get at most one notification a day. Notifications are scheduled on your device; no data leaves it."
+        },
+        {
+            "key": "reminder.prompt_later",
+            "value": "NOT NOW"
+        },
+        {
+            "key": "reminder.prompt_title",
+            "value": "Want a daily reminder?"
+        },
+        {
+            "key": "reminder.state_off",
+            "value": "Off"
+        },
+        {
+            "key": "reminder.time_label",
+            "value": "Time"
+        },
+        {
+            "key": "reminder.title",
+            "value": "NEXUM · Daily experiment"
+        },
+        {
+            "key": "reminder.toggle_label",
+            "value": "Daily reminder"
+        },
+        {
             "key": "result.goal_amount",
             "value": "x{0}"
         },
@@ -1325,6 +1389,18 @@
         {
             "key": "result.xp_value",
             "value": "+{0} XP"
+        },
+        {
+            "key": "share.copied",
+            "value": "Copied"
+        },
+        {
+            "key": "share.daily_moves",
+            "value": "moves"
+        },
+        {
+            "key": "share.daily_streak",
+            "value": "Streak"
         },
         {
             "key": "share.failed",

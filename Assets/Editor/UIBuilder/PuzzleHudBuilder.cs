@@ -63,16 +63,20 @@ public static class PuzzleHudBuilder
     // Sonuç kartı (kart yarı yüksekliği 430). 3.4: ödül bloğu (140 birim, üç satır)
     // hamle değeri ile butonlar arasına girdi; kart 760 -> 860, üstteki parçalar
     // +50, butonlar -50 kaydı.
-    private static readonly Vector2 CardSize = new Vector2(760f, 860f);
+    // 860 -> 1040 (3.5): PAYLAŞ düğmesi için bir satır eklendi; kart simetrik büyüdü ve
+    // bütün satırlar +80 yukarı alındı (üst/alt iç pay korunur).
+    private static readonly Vector2 CardSize = new Vector2(760f, 1040f);
     private static readonly Vector2 ButtonSize = new Vector2(420f, 120f);
     private static readonly Vector2 RewardSize = new Vector2(680f, 140f);
-    private const float TitleY = 340f;
-    private const float TypeY = 250f;
-    private const float MovesLabelY = 175f;
-    private const float MovesValueY = 115f;
-    private const float RewardY = -15f;
-    private const float RetryY = -160f;
-    private const float MenuY = -320f;
+    private const float TitleY = 420f;
+    private const float TypeY = 330f;
+    private const float MovesLabelY = 255f;
+    private const float MovesValueY = 195f;
+    private const float RewardY = 65f;
+    private const float ShareY = -80f;
+    private const float RetryY = -240f;
+    private const float MenuY = -400f;
+    private const float ToastY = -570f;      // kartın hemen altı, perdenin üstünde
 
     private const float ScrimAlpha = 0.72f;
 
@@ -156,6 +160,11 @@ public static class PuzzleHudBuilder
         GameObject rReward = Metin(b, CardPath, "RewardText", RewardSize, new Vector2(0f, RewardY),
                                    theme.typography.label, theme.palette.success, TextAlignmentOptions.Center);
 
+        // PAYLAŞ yalnızca çözülünce görünür (PuzzleResultPanel.Show); toast kartın dışında.
+        GameObject share = Buton(b, theme, "ShareButton", new Vector2(0f, ShareY),
+                                 CodeStrings.ResultShare, MenuRoleBuilder.SecondaryPath);
+        GameObject toast = Metin(b, ResultPath, "ShareToast", new Vector2(680f, 60f), new Vector2(0f, ToastY),
+                                 theme.typography.label, theme.palette.textPrimary, TextAlignmentOptions.Center);
         GameObject retry = Buton(b, theme, "RetryButton", new Vector2(0f, RetryY),
                                  CodeStrings.PuzzleRetry, MenuRoleBuilder.PrimaryPath);
         GameObject menu = Buton(b, theme, "MenuButton", new Vector2(0f, MenuY),
@@ -168,6 +177,8 @@ public static class PuzzleHudBuilder
             rc.typeText = Tmp(rType);
             rc.movesText = Tmp(rMoves);
             rc.rewardText = Tmp(rReward);
+            rc.shareButton = share;
+            rc.shareToast = Tmp(toast);
             rc.appearDuration = theme.motion.durationMedium;
         });
 
@@ -188,6 +199,7 @@ public static class PuzzleHudBuilder
         {
             if (retry != null && resultCtl != null) Wire(retry.GetComponent<Button>(), resultCtl, resultCtl.Retry);
             if (menu != null && resultCtl != null) Wire(menu.GetComponent<Button>(), resultCtl, resultCtl.Exit);
+            if (share != null && resultCtl != null) Wire(share.GetComponent<Button>(), resultCtl, resultCtl.Share);
 
             // Normalde HER ŞEY kapalı: bulmaca modu açılınca Start açar.
             if (bar != null && bar.activeSelf) bar.SetActive(false);

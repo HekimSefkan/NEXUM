@@ -137,6 +137,13 @@ public static class NexumDeviceShot
         // 3.4: çözüm ekranlarında (bulmacaDurum 1) EN KÖTÜ ödül metni: ay bu çözümle
         // tamamlanır, ×10 rozeti de kazanılır -> ödül satırı + rozet + ay (üç satır).
         public bool odulAyDolu;
+
+        // 3.5: günlük hatırlatma. 0 yok · 1 panel, AÇIK 20:00 · 2 panel, KAPALI · 3 panel, izin REDDEDİLDİ
+        //      4 ana menüde izin gerekçe kartı · 5 Ayarlar, satır "20:00" · 6 Ayarlar, satır "Kapalı"
+        public int hatirlatma;
+
+        // 3.5: sonuç kartında "Kopyalandı" bildirimi görünür.
+        public bool kopyalandi;
     }
 
     public static readonly Ekran[] Ekranlar =
@@ -161,7 +168,8 @@ public static class NexumDeviceShot
                     ac = new[] { "SafeAreaRoot/SettingsPanel" },
                     kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/HowToPlayPanel",
                                    "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
-                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" } },
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    hatirlatma = 6 },
 
         new Ekran { ad = "nasil-oynanir", scene = "Assets/Scenes/MainMenu.unity",
                     ac = new[] { "SafeAreaRoot/HowToPlayPanel" },
@@ -591,6 +599,58 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
                                    "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
                     hub = 1, bulmaca = 5, bulmacaDurum = 1 },
+
+        // --- 3.5 günlük hatırlatma ve paylaşım
+        new Ekran { ad = "hatirlatma-acik", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ReminderPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel",
+                                   "SafeAreaRoot/CalendarPanel" },
+                    hatirlatma = 1 },
+        new Ekran { ad = "hatirlatma-kapali", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ReminderPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel",
+                                   "SafeAreaRoot/CalendarPanel" },
+                    hatirlatma = 2 },
+        new Ekran { ad = "hatirlatma-reddedildi", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ReminderPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel",
+                                   "SafeAreaRoot/CalendarPanel" },
+                    hatirlatma = 3 },
+        new Ekran { ad = "hatirlatma-gerekce", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel", "ReminderPrompt" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    hub = 1, hatirlatma = 4 },
+        new Ekran { ad = "ayarlar-hatirlatma-acik", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/SettingsPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    hatirlatma = 5 },
+        new Ekran { ad = "bulmaca-cozuldu-kopyalandi", scene = "Assets/Scenes/Game.unity",
+                    ac = new string[0],
+                    kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
+                                   "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
+                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 3, bulmacaDurum = 1,
+                    kopyalandi = true },
+        new Ekran { ad = "bulmaca-formul-cozuldu-kopyalandi", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/MainMenuPanel" },
+                    kapa = new[] { "SafeAreaRoot/SettingsPanel", "SafeAreaRoot/HowToPlayPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
+                    hub = 1, bulmaca = 4, bulmacaDurum = 1, kopyalandi = true },
     };
 
     [MenuItem("NEXUM/Gerçek Ekran Görüntüsü Al")]
@@ -647,6 +707,8 @@ public static class NexumDeviceShot
                 if (e.donanim > 0) DonanimiDoldur(e);
                 if (e.kutlama) KutlamayiDoldur();
                 if (e.bulmaca > 0) BulmacaDoldur(scene, canvasGo.transform, e);
+                if (e.hatirlatma > 0) HatirlatmayiDoldur(canvasGo.transform, e);
+                if (e.kopyalandi) KopyalandiyiGoster();
                 BilgiKartiniAyarla(canvasGo.transform, e.bilgiKartlariKapali);
 
                 string dilEki = dilSoneki ? (dil == Loc.Language.English ? "-en" : "-tr") : "";
@@ -675,6 +737,7 @@ public static class NexumDeviceShot
         }
 
         Loc.SetLanguage(eskiDil);
+        Nexum.Notify.ReminderService.Notifier = null;
         SaveService.ImportRaw(kayitYedegi);
         DailyClock.Current = new SystemDailyClock();
 
@@ -1558,6 +1621,52 @@ public static class NexumDeviceShot
     /// yerleşim cihazdakinin ta kendisi. Tahta ve hedefler bulmacanın kendi
     /// tahtası/hedefleri.
     /// </summary>
+    /// <summary>
+    /// Hatırlatma ekranları (3.5): durum GERÇEK kayıt alanlarından okunur (ReminderService),
+    /// edit mode'da OnEnable çalışmadığı için Refresh elle çağrılır. Kayıt Run sonunda geri yüklenir.
+    /// </summary>
+    public static void HatirlatmayiDoldur(Transform canvas, Ekran e)
+    {
+        bool acik = e.hatirlatma == 1 || e.hatirlatma == 5;
+        SaveService.Data.reminderEnabled = acik ? 1 : 0;
+        SaveService.Data.reminderMinutes = Nexum.Notify.ReminderTable.DefaultMinutes;
+        SaveService.Data.notifPermission = e.hatirlatma == 3 ? 2 : (acik ? 1 : 0);
+
+        // Edit mode'da gerçek bildirici yok: izin durumunu okuyan ince bir yer tutucu (hiçbir şey planlamaz).
+        Nexum.Notify.ReminderService.Notifier = new ShotNotifier
+        {
+            state = e.hatirlatma == 3 ? Nexum.Notify.PermissionState.Denied
+                  : acik ? Nexum.Notify.PermissionState.Granted : Nexum.Notify.PermissionState.Unknown,
+        };
+
+        foreach (ReminderPanel p in canvas.GetComponentsInChildren<ReminderPanel>(true)) p.Refresh();
+        foreach (ReminderEntryRow r in canvas.GetComponentsInChildren<ReminderEntryRow>(true)) r.Refresh();
+    }
+
+    private sealed class ShotNotifier : Nexum.Notify.INotifier
+    {
+        public Nexum.Notify.PermissionState state;
+        public bool PermissionRequired { get { return true; } }
+        public Nexum.Notify.PermissionState Permission { get { return state; } }
+        public void RequestPermission(System.Action<Nexum.Notify.PermissionState> done) { if (done != null) done(state); }
+        public void CancelAll() { }
+        public void Schedule(int id, Nexum.Daily.DailyDate day, int minuteOfDay, string title, string body) { }
+    }
+
+    /// <summary>"Kopyalandı" bildirimi (3.5): DailyShareActions.ShowCopied'ın zamanlayıcısı edit mode'da çalışmaz.</summary>
+    public static void KopyalandiyiGoster()
+    {
+        PuzzleResultPanel game = Object.FindObjectOfType<PuzzleResultPanel>(true);
+        PuzzlePanel menu = Object.FindObjectOfType<PuzzlePanel>(true);
+        foreach (TMPro.TextMeshProUGUI t in new[] { game != null ? game.shareToast : null,
+                                                   menu != null ? menu.resultShareToast : null })
+        {
+            if (t == null) continue;
+            t.text = Loc.Get(CodeStrings.ShareCopied);
+            t.gameObject.SetActive(true);
+        }
+    }
+
     public static void BulmacaDoldur(Scene scene, Transform canvas, Ekran e)
     {
         DailyPuzzleType tur = e.bulmaca == 1 ? DailyPuzzleType.TargetSynthesis

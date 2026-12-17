@@ -16,6 +16,7 @@ public class MainMenuManager : MonoBehaviour
     public GameObject recipeBookPanel;   // tarif defteri (UIBuilder bağlar)
     public GameObject myLabPanel;        // Laboratuvarım vitrini (UIBuilder bağlar)
     public GameObject calendarPanel;     // Günlük bulmaca takvimi (UIBuilder bağlar, 3.3)
+    public GameObject reminderPanel;     // Günlük hatırlatma ayarı (UIBuilder bağlar, 3.5)
 
     private GameObject currentPanel;
 
@@ -47,6 +48,7 @@ public class MainMenuManager : MonoBehaviour
         if (recipeBookPanel != null) recipeBookPanel.SetActive(false);
         if (myLabPanel != null) myLabPanel.SetActive(false);
         if (calendarPanel != null) calendarPanel.SetActive(false);
+        if (reminderPanel != null) reminderPanel.SetActive(false);
         howToPlayPanel.SetActive(false);
         profilePanel.SetActive(false);
         if(settingsPanel != null) settingsPanel.SetActive(false); 
@@ -56,6 +58,9 @@ public class MainMenuManager : MonoBehaviour
 
         // Oyun başladığında avatarı güncelle
         UpdateProfileAvatar();
+
+        // İzin gerekçe kartı (3.5): ilk oturumda ASLA, ikinci ve sonrakinde bir kez
+        StartCoroutine(ShowReminderPromptWhenIdle());
 
         // Duraklat menüsünden "Tarif Defteri" ile gelindiyse paneli aç
         if (OpenRecipeBookOnLoad)
@@ -153,6 +158,26 @@ public class MainMenuManager : MonoBehaviour
     /// SAHNE YÜKLENMEZ, panel değişir. Geri tuşu açan ekrana (hub) döner.
     /// </summary>
     public void OpenCalendar() { SwitchPanel(calendarPanel); }
+
+    public void OpenReminder() { SwitchPanel(reminderPanel); }
+
+    /// <summary>
+    /// Gerekçe kartını ana menü SAKİNKEN gösterir: profil yoksa (kayıt akışı), bir
+    /// panel açıkken ya da rütbe kutlaması üstteyken değil. Kısa bir bekleme, açılışta
+    /// başka katmanların (kutlama, geriye dönük hesap) önce oturması için.
+    /// </summary>
+    private IEnumerator ShowReminderPromptWhenIdle()
+    {
+        yield return new WaitForSecondsRealtime(0.8f);
+
+        if (!SaveService.HasProfile) yield break;
+        if (currentPanel != mainMenuPanel || IsSwitching) yield break;
+
+        RankUpPanel rank = RankUpPanel.Instance;
+        if (rank != null && rank.IsOpen) yield break;
+
+        ReminderPrompt.TryShow();
+    }
 
     /// <summary>Takvimde miyiz? (geri tuşu testleri için)</summary>
     public bool IsCalendarOpen { get { return calendarPanel != null && currentPanel == calendarPanel; } }

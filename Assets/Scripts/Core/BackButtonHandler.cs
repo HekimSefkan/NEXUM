@@ -171,6 +171,15 @@ namespace Nexum.Core
             // Panel geçişi sürerken basışı yok say (tween yarıda kalmasın)
             if (menu.IsSwitching) return true;
 
+            // İzin gerekçe kartı (3.5) ana menünün üstünde modal: geri tuşu ŞİMDİ DEĞİL'dir
+            // (izin istenmez, kart bir daha kendiliğinden çıkmaz).
+            ReminderPrompt reminderPrompt = ReminderPrompt.Instance;
+            if (reminderPrompt != null && reminderPrompt.IsOpen)
+            {
+                reminderPrompt.Later();
+                return true;
+            }
+
             // Izgarasız bulmaca paneli (3.2) HER ŞEYİN ÜSTÜNDE açılır: önce o kapanır
             PuzzlePanel puzzlePanel = PuzzlePanel.Instance;
             if (puzzlePanel != null && puzzlePanel.IsOpen)

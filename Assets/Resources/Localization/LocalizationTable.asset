@@ -1094,6 +1094,59 @@ MonoBehaviour:
   - key: registration.no_mentor_chosen
     turkish: "<color=#ADB5BD>Mentor se\xE7ilmedi...</color>"
     english: "<color=#ADB5BD>Mentor se\xE7ilmedi...</color>"
+  - key: reminder.body_neutral
+    turkish: "Bug\xFCn\xFCn deneyi seni bekliyor."
+    english: Today's experiment is waiting for you.
+  - key: reminder.body_streak
+    turkish: "Serin {0} g\xFCn \u2014 bug\xFCn\xFCn deneyi seni bekliyor."
+    english: "Your streak is {0} days \u2014 today's experiment is waiting for you."
+  - key: reminder.channel_desc
+    turkish: "G\xFCnl\xFCk bulmacay\u0131 hat\u0131rlatan, g\xFCnde en fazla bir
+      bildirim."
+    english: Reminds you of the daily puzzle, at most one notification a day.
+  - key: reminder.channel_name
+    turkish: "G\xFCnl\xFCk hat\u0131rlatma"
+    english: Daily reminder
+  - key: reminder.denied_hint
+    turkish: "Bildirim izni verilmedi. Sistem ayarlar\u0131ndan a\xE7abilirsin."
+    english: Notification permission was not granted. You can enable it in system
+      settings.
+  - key: reminder.entry_label
+    turkish: HATIRLATMA
+    english: Reminder
+  - key: reminder.note
+    turkish: "G\xFCnde en fazla bir bildirim. Bildirimler cihaz\u0131nda planlan\u0131r."
+    english: At most one notification a day. Notifications are scheduled on your
+      device.
+  - key: reminder.panel_title
+    turkish: HATIRLATMA
+    english: REMINDER
+  - key: reminder.prompt_allow
+    turkish: "\u0130Z\u0130N VER"
+    english: ALLOW
+  - key: reminder.prompt_body
+    turkish: "G\xFCnde en fazla bir bildirim gelir. Bildirimler cihaz\u0131nda planlan\u0131r;
+      hi\xE7bir veri cihaz\u0131ndan \xE7\u0131kmaz."
+    english: You get at most one notification a day. Notifications are scheduled
+      on your device; no data leaves it.
+  - key: reminder.prompt_later
+    turkish: "\u015E\u0130MD\u0130 DE\u011E\u0130L"
+    english: NOT NOW
+  - key: reminder.prompt_title
+    turkish: "G\xFCnl\xFCk hat\u0131rlatma ister misin?"
+    english: Want a daily reminder?
+  - key: reminder.state_off
+    turkish: "Kapal\u0131"
+    english: Off
+  - key: reminder.time_label
+    turkish: Saat
+    english: Time
+  - key: reminder.title
+    turkish: "NEXUM \xB7 G\xFCnl\xFCk deney"
+    english: "NEXUM \xB7 Daily experiment"
+  - key: reminder.toggle_label
+    turkish: "G\xFCnl\xFCk hat\u0131rlatma"
+    english: Daily reminder
   - key: result.goal_amount
     turkish: x{0}
     english: x{0}
@@ -1148,6 +1201,15 @@ MonoBehaviour:
   - key: result.xp_value
     turkish: +{0} XP
     english: +{0} XP
+  - key: share.copied
+    turkish: "Kopyaland\u0131"
+    english: Copied
+  - key: share.daily_moves
+    turkish: hamle
+    english: moves
+  - key: share.daily_streak
+    turkish: Seri
+    english: Streak
   - key: share.failed
     turkish: "Payla\u015F\u0131m a\xE7\u0131lamad\u0131. Daha sonra tekrar dene."
     english: "Payla\u015F\u0131m a\xE7\u0131lamad\u0131. Daha sonra tekrar dene."

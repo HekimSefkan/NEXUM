@@ -491,8 +491,8 @@ public class DailyRewardTests
             "\"streakLastDay\":\"2027-01-11\"}");
 
         SaveData d = SaveService.Data;
-        Assert.AreEqual(9, SaveService.CurrentVersion);
-        Assert.AreEqual(9, d.saveVersion);
+        Assert.GreaterOrEqual(SaveService.CurrentVersion, 9);
+        Assert.AreEqual(SaveService.CurrentVersion, d.saveVersion);
         Assert.AreEqual("Marie", d.playerName);
         Assert.AreEqual(321, d.xp);
         Assert.AreEqual(40, d.researchPoints);

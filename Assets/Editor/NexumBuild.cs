@@ -31,6 +31,45 @@ public static class NexumBuild
         if (!(okApk && okAab)) EditorApplication.Exit(1);
     }
 
+    // Faz 3 / 3.5: İMZASIZ Gradle projesi dışa aktarımı. Batch modda imzalı paket alınamaz
+    // (keystore şifreleri depoda yok, CLAUDE.md "İmzalama"); bu yol hem Android'e özgü kodun
+    // (#if UNITY_ANDROID) derlendiğini hem de Gradle'ın BİRLEŞTİRDİĞİ manifestin okunmasını sağlar:
+    //   Unity.exe -batchmode -nographics -quit -projectPath <proje> -executeMethod NexumBuild.ExportAndroidProject
+    // Çıktı Builds/AndroidExport (Builds/ git'te yok sayılır; klasör varsa Unity üzerine yazar, kod silmez).
+    // Ayarlara dokunmaz.
+    public static void ExportAndroidProject()
+    {
+        LogSettings();
+        string path = "Builds/AndroidExport";
+
+        bool eskiExport = EditorUserBuildSettings.exportAsGoogleAndroidProject;
+        bool eskiAab = EditorUserBuildSettings.buildAppBundle;
+        EditorUserBuildSettings.exportAsGoogleAndroidProject = true;
+        EditorUserBuildSettings.buildAppBundle = false;
+        try
+        {
+            BuildPlayerOptions options = new BuildPlayerOptions
+            {
+                scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
+                locationPathName = path,
+                target = BuildTarget.Android,
+                targetGroup = BuildTargetGroup.Android,
+                options = BuildOptions.None,
+            };
+            BuildReport report = BuildPipeline.BuildPlayer(options);
+            Debug.Log(string.Format("{0}: export sonuc={1} sure={2:F1} sn hata={3} uyari={4}", Tag,
+                report.summary.result, report.summary.totalTime.TotalSeconds,
+                report.summary.totalErrors, report.summary.totalWarnings));
+            Debug.Log(Tag + "_EXPORT: " + (report.summary.result == BuildResult.Succeeded ? "OK" : "FAIL"));
+            if (report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
+        }
+        finally
+        {
+            EditorUserBuildSettings.exportAsGoogleAndroidProject = eskiExport;
+            EditorUserBuildSettings.buildAppBundle = eskiAab;
+        }
+    }
+
     private static void LogSettings()
     {
         // Enum değerleri sayı olarak da yazılır; ProjectSettings'teki ham değerle karşılaştırılabilsin
@@ -87,8 +126,28 @@ public static class NexumBuild
         long bytes = File.Exists(path) ? new FileInfo(path).Length : (long)summary.totalSize;
         Debug.Log(string.Format("{0}_PACKAGE: {1} {2:F2} MiB ({3} bayt)", Tag, fileName, bytes / 1048576f, bytes));
 
-        if (!appBundle) ReportAssets(report);   // asset dökümü bir kez yeter
+        if (!appBundle)
+        {
+            ReportAssets(report);   // asset dökümü bir kez yeter
+            if (!CheckPermissions(path)) return false;
+        }
         return true;
+    }
+
+    // Faz 3 / 3.5: ÜRETİLEN paketin birleşmiş manifesti. Kaynak taraması (NexumManifestGate.Denetle)
+    // yalnızca bizim ve paketlerin manifestlerini görür; Gradle birleştirmesinden sonra kalan
+    // gerçek izin listesini yalnızca burası görür. Çıktı rapora AYNEN yazılır.
+    private static bool CheckPermissions(string apkPath)
+    {
+        List<string> problems = new List<string>();
+        string dump = NexumManifestGate.DumpPermissions(apkPath, problems);
+        foreach (string line in dump.Split('\n'))
+        {
+            if (line.Trim().Length > 0) Debug.Log(Tag + "_IZIN: " + line.TrimEnd());
+        }
+        foreach (string pr in problems) Debug.Log(Tag + "_IZIN_FAIL: " + pr);
+        Debug.Log(Tag + "_IZIN: " + (problems.Count == 0 ? "OK" : "FAIL"));
+        return problems.Count == 0;
     }
 
     private static void ReportAssets(BuildReport report)

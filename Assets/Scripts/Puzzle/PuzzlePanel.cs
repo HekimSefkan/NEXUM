@@ -68,6 +68,13 @@ public class PuzzlePanel : MonoBehaviour
     [Tooltip("Ödül satırı (3.4): \"+20 XP · +3 RP\", yeni rozet, tamamlanan ay. Ödül yoksa gizli.")]
     public TextMeshProUGUI resultRewardText;
 
+    [Header("Paylaşım (3.5)")]
+    [Tooltip("PAYLAŞ düğmesi: sonuç kartı yalnızca çözümde açıldığı için her zaman görünür.")]
+    public GameObject resultShareButton;
+
+    [Tooltip("\"Kopyalandı\" yazısı.")]
+    public TextMeshProUGUI resultShareToast;
+
     [Header("Süre (temadan)")]
     public float appearDuration = 0.3f;
 
@@ -200,12 +207,26 @@ public class PuzzlePanel : MonoBehaviour
         if (resultAttemptsText != null) resultAttemptsText.text = Attempts.ToString();
         if (resultAnswerText != null) resultAnswerText.text = AnswerLine();
         ShowReward();
+        DailyShareActions.HideToast(resultShareToast);
+        if (resultShareButton != null) resultShareButton.SetActive(true);
         if (feedbackText != null) feedbackText.text = "";
 
         // Ana kart kapanır: iki kartın dokunma alanları aynı anda ekranda durmaz.
         if (card != null) { card.transform.DOKill(true); card.SetActive(false); }
         if (resultRoot != null) resultRoot.SetActive(true);
         Appear(resultCard);
+    }
+
+    /// <summary>
+    /// PAYLAŞ (3.5): ızgarasız türlerde satır 2 yanlış denemeler (❌) ve son deneme (✅);
+    /// metin bulmaca içeriğini (cevap, formül, tarif) taşımaz.
+    /// </summary>
+    public void Share()
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonSound();
+        if (Puzzle == null || !Solved) return;
+        string metin = DailyShareActions.BuildText(Puzzle, 0, Attempts - 1);
+        DailyShareActions.Share(metin, resultShareToast);
     }
 
     /// <summary>Ödül satırı: ödül yoksa nesne gizlenir ("ödül yoksa satır çıkmaz").</summary>

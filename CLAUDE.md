@@ -112,6 +112,13 @@ NEXUM stuff/         Ham kaynaklar, APK, PDF'ler (git'te ignore edilir, Unity d�
 | `Editor/UIBuilder/CalendarBuilder` | Takvim panelini kurar (yalnızca MainMenu; `Scenes` parametre) |
 | `Progression/DailyRewardTable` | Günlük ödül tabloları, TEK kaynak: XP (haftanın gününe göre), RP, kilometre taşı, ×10 rozeti, numune fiyatı/tavanı |
 | `Core/DailyRewards` | Günlük çözüm köprüsü: `Solved` = takvim (`RecordSolved`) + ödül (`ProgressionService.AwardDaily`) + rozet + ay işareti; sonuç kartı metni (`RewardText`) |
+| `Notify/*` (`Nexum.Notify` asmdef) | Günlük hatırlatma çekirdeği, motor tipi YOK: `INotifier` (gerçek: paket; test: sahte), `ReminderTable` (07:00–23:00, 30 dk, varsayılan 20:00, 7 gün ufku), `ReminderPlanner` (SAF: hangi gün/saat/metin), `ReminderService` (statik durum: açık/kapalı, izin, oturum sayacı, gerekçe kartı kuralı, yeniden planlama) |
+| `Core/AndroidNotifier` · `Core/ReminderBootstrap` | `AndroidNotifier` paketi (`com.unity.mobile.notifications` 2.4.3) saran TEK sınıf (`#if UNITY_ANDROID && !UNITY_EDITOR`; başka yerde `LogNotifier`); `ReminderBootstrap` gizli kalıcı obje: açılışta, odak dönüşünde, çözüm olayında ve saat/gün/dilim değişince `Replan` |
+| `UI/ReminderPanel` · `UI/ReminderEntryRow` · `UI/ReminderPrompt` | Hatırlatma paneli (aç/kapa + ‹ saat ›), Ayarlar'daki "HATIRLATMA ›" satırının değer yazısı, ikinci oturumdaki izin gerekçe kartı (yalnız MainMenu) |
+| `Editor/UIBuilder/ReminderBuilder` | Hatırlatma panelini ve gerekçe kartını kurar (yalnızca MainMenu; `Scenes` parametre) |
+| `Daily/DailyShare` · `Core/DailyShareActions` | Paylaşım metni SAF fonksiyon (`Compose`); eylem: panoya kopyala + Android paylaşım menüsü + "Kopyalandı" bildirimi |
+| `Editor/NexumManifestGate` · `Editor/NexumNotificationSetup` | Manifest izin beyaz listesi (kaynak taraması + üretilen APK'da `aapt2`); bildirim paketi ayarlarını (küçük ikon, yeniden planlama, kesin alarm KAPALI) idempotent yazar |
+| `Tools/generate_notification_icon.py` | Bildirim küçük ikonu (beyaz, tek renk, erlenmeyer siluet) üreteci |
 | `Tools/sim_daily.py` | Günlük ödül benzetimi (30/90 gün, dört oyuncu); tabloları C# kaynağından okur, çıktı `docs/daily_rewards_sim.md` |
 
 ## Durum notu
@@ -648,6 +655,32 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
   9. **Bilinen sınır:** liste (560 RP) bitince RP yalnız numuneye harcanır; Faz 4 yeni harcama yerleri getirmek zorunda.
   Ölçüm: `DailyRewardTests`, `PuzzleModeTests` (izolasyon), `ResearchTests`, `BadgeTests`, `LabEquipmentTests`;
   benzetim `python Tools/sim_daily.py [tohum]`.
+- **Günlük hatırlatma ve paylaşım (3.5, UYGULANDI):** ayrıntı `docs/DAILY_PUZZLE.md` §15. Bağlayıcı kurallar:
+  1. **Kayıt v10** (`saveVersion` 10): `sessionCount`, `reminderEnabled` (varsayılan 0), `reminderMinutes` (1200),
+     `notifPermission` (0 bilinmiyor / 1 verildi / 2 reddedildi), `reminderPromptShown`. Geriye dönük doldurma YOK.
+  2. **Günde en fazla 1 bildirim, ufuk 7 gün:** her açılışta, odak dönüşünde, çözüm olayında ve saat/gün/dilim
+     değişince `ReminderService.Replan` ÖNCE hepsini iptal eder, sonra planlar (yarım plan kalmaz). Bugünün
+     bulmacası çözüldüyse bugünkü bildirim planlanmaz; bugünün saati geçtiyse de planlanmaz. Kapalıyken ya da
+     izin yokken HİÇBİR ŞEY planlanmaz.
+  3. **İzin akışı:** ilk oturumda gerekçe kartı YOK; ikinci oturumda BİR kez (`PromptFromSession = 2`, açılırken
+     "gösterildi" işaretlenir, geri tuşu = ŞİMDİ DEĞİL). Sistem izni yalnızca oyuncunun eyleminde (İZİN VER ya da
+     Ayarlar'da anahtarı açmak) istenir; reddedilirse bir daha KENDİLİĞİNDEN sorulmaz. Android 13 altında izin
+     istenmez. Varsayılan KAPALI.
+  4. **Metin:** bulmacanın içeriğini (element, formül, cevap) ASLA söylemez; seri metni yalnızca ilk girişte ve seri
+     hâlâ canlıyken; seri 0 ise nötr; ateş emojisi yok.
+  5. **Kesin alarm YOK:** `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` istenmez; bildirim hassas olmayan zamanlamayla gelir.
+  6. **Manifest beyaz listesi (`NexumManifestGate`):** yalnızca `VIBRATE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`
+     (+ paketin kendi `<appId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`'ı). Listede olmayan izin `NexumValidation` FAIL;
+     `NexumBuild` üretilen APK'nın `aapt2 dump permissions` çıktısını da denetler. **Yeni izin eklenirse önce
+     `docs/privacy-policy.html` güncellenir, sonra liste.**
+  7. **Paylaşım metni SAF fonksiyon** (`DailyShare.Compose`) ve emoji YALNIZCA orada (oyun içinde gösterilmez).
+     Bulmacanın element/formül/ürün/tarif adı ASLA yazılmaz (kapı: `DailyShareTests` sızıntı testi, 5 tür × 60 altın
+     tarih × tr/en); mağaza bağlantısı yok (Faz 7). PAYLAŞ yalnızca çözülünce görünür.
+  8. **Panel erişimi:** hatırlatma paneli ve gerekçe kartı YALNIZCA MainMenu (`ReminderBuilder.Scenes`); oyun içinden
+     açma yolu yok. Panel "Ayarlar → HATIRLATMA ›" ile açılır, geri tuşu/butonu Ayarlar'a döner (`GoBack`).
+     Ayarlar kartına iki satır sığmadığı için aç/kapa ve saat ayrı panelde.
+  9. **Gizlilik:** bildirimler cihazda planlanır, hiçbir veri çıkmaz; `docs/privacy-policy.html` güncellendi.
+  Ölçüm: `ReminderTests`, `DailyShareTests`, `NexumValidation` (manifest kapısı).
 - **Referans bot (`sim_core_loop.REFERANS_BOT`):** bütün ölçüm araçları
   **aynı** botu kullanır — bugünkü kurallar (melez doğma, duvara kadar
   kayma, entropi cezası) + **katalizörün BEDAVA Joker hakkı**; ücretli
