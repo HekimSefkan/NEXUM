@@ -664,7 +664,7 @@
         },
         {
             "key": "mainmenu.levelselectionpanel.text_tmp",
-            "value": "<size=120%><b>ATOMİK YOLCULUK</b></size>\\n<size=80%>Hedef: Temel bileşik sentezlerini öğren</size>"
+            "value": "<size=120%><b>ATOMİK YOLCULUK</b></size>\n<size=80%>Hedef: Temel bileşik sentezlerini öğren</size>"
         },
         {
             "key": "mainmenu.musicrow.musictext",
@@ -676,7 +676,7 @@
         },
         {
             "key": "mainmenu.registrationpanel.text_tmp",
-            "value": "<size=120%>Kimya Akademisi</size>\\n<size=50%>Laboratuvar kimliğini oluştur.</size>"
+            "value": "<size=120%>Kimya Akademisi</size>\n<size=50%>Laboratuvar kimliğini oluştur.</size>"
         },
         {
             "key": "mainmenu.resetprogressbutton.text_tmp",

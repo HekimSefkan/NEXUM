@@ -535,9 +535,9 @@ MonoBehaviour:
     english: "\"Maddelerin gizli d\xFCnyas\u0131n\u0131 ke\u015Ffet, elementleri
       birle\u015Ftir ve kendi kimyasal yolculu\u011Funu olu\u015Ftur.\""
   - key: mainmenu.levelselectionpanel.text_tmp
-    turkish: "<size=120%><b>ATOM\u0130K YOLCULUK</b></size>\\n<size=80%>Hedef: Temel
+    turkish: "<size=120%><b>ATOM\u0130K YOLCULUK</b></size>\n<size=80%>Hedef: Temel
       bile\u015Fik sentezlerini \xF6\u011Fren</size>"
-    english: "<size=120%><b>ATOM\u0130K YOLCULUK</b></size>\\n<size=80%>Hedef: Temel
+    english: "<size=120%><b>ATOM\u0130K YOLCULUK</b></size>\n<size=80%>Hedef: Temel
       bile\u015Fik sentezlerini \xF6\u011Fren</size>"
   - key: mainmenu.musicrow.musictext
     turkish: "M\xFCzik"
@@ -546,9 +546,9 @@ MonoBehaviour:
     turkish: NORMAL MOD
     english: NORMAL MOD
   - key: mainmenu.registrationpanel.text_tmp
-    turkish: "<size=120%>Kimya Akademisi</size>\\n<size=50%>Laboratuvar kimli\u011Fini
+    turkish: "<size=120%>Kimya Akademisi</size>\n<size=50%>Laboratuvar kimli\u011Fini
       olu\u015Ftur.</size>"
-    english: "<size=120%>Kimya Akademisi</size>\\n<size=50%>Laboratuvar kimli\u011Fini
+    english: "<size=120%>Kimya Akademisi</size>\n<size=50%>Laboratuvar kimli\u011Fini
       olu\u015Ftur.</size>"
   - key: mainmenu.resetprogressbutton.text_tmp
     turkish: "\u0130LERLEMEY\u0130 SIFIRLA"
