@@ -65,18 +65,19 @@ public static class PuzzleHudBuilder
     // +50, butonlar -50 kaydı.
     // 860 -> 1040 (3.5): PAYLAŞ düğmesi için bir satır eklendi; kart simetrik büyüdü ve
     // bütün satırlar +80 yukarı alındı (üst/alt iç pay korunur).
-    private static readonly Vector2 CardSize = new Vector2(760f, 1040f);
+    // 1040 -> 1140 (3.6): "Kopyalandı" yazısı kartın İÇİNDE (ana menü sonuç kartıyla aynı yuva); satırlar +50 yukarı.
+    private static readonly Vector2 CardSize = new Vector2(760f, 1140f);
     private static readonly Vector2 ButtonSize = new Vector2(420f, 120f);
     private static readonly Vector2 RewardSize = new Vector2(680f, 140f);
-    private const float TitleY = 420f;
-    private const float TypeY = 330f;
-    private const float MovesLabelY = 255f;
-    private const float MovesValueY = 195f;
-    private const float RewardY = 65f;
-    private const float ShareY = -80f;
-    private const float RetryY = -240f;
-    private const float MenuY = -400f;
-    private const float ToastY = -570f;      // kartın hemen altı, perdenin üstünde
+    private const float TitleY = 470f;
+    private const float TypeY = 380f;
+    private const float MovesLabelY = 305f;
+    private const float MovesValueY = 245f;
+    private const float RewardY = 115f;
+    private const float ShareY = -30f;
+    private const float RetryY = -190f;
+    private const float MenuY = -350f;
+    private const float ToastY = -462f;      // kartın İÇİ: ana menü kartıyla aynı yuva (3.6)
 
     private const float ScrimAlpha = 0.72f;
 
