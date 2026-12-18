@@ -1,6 +1,26 @@
 # NEXUM – Durum Notu
 
-**Tarih:** 16 Aralık 2026 · **Dal:** `daily-reminder-share` (Faz 3 / 3.5)
+**Tarih:** 18 Aralık 2026 · **Dal:** `ui-consistency-3-6` (Faz 3 / 3.6 — Faz 3 kapanışı)
+
+> **FAZ 3 / 3.6 — FAZ 3 KAPANIŞI: GERİ DÜĞMESİ VE PANEL TUTARLILIĞI (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
+> Cihazda her panelin geri düğmesi farklı boyut/konumdaydı; kök neden `HowToPlayPanel`/`ProfilePanel` kökündeki
+> `AspectRatioFitter` (Envelope paneli ekrandan büyütüp düğmeyi dışarı itiyor). Tek standart: `PanelStandard` +
+> `StandardBackButton` + `BackButtonBuilder` (120 / sol 50 · üst 40 / TouchArea 144), üç panel sınıfı, arka plan
+> `Backdrop` çocuğunda. Düzeltmeler: Deney Föyü (literal `\n\n`, metin–görsel çakışması, palet dışı panel, tek satır düğme),
+> Profil ("Ekle" kit stili, alt kart kesilmesi, kaydırma çubukları), iki eski başlıkta literal `\n`, Game'de
+> `AssistantPanel` SafeArea içine, Ayarlar "Hatırlatma" harf düzeni, "Kopyalandı" bandı sonuç kartlarının İÇİNE (kart 1140).
+> **Dört yeni `NexumValidation` kapısı (FAIL, `NexumUiGate`):** geri/panel standardı, güvenli alan, taşma (glif sınırlarıyla
+> görsel çakışması dâhil), literal `\n`; dokuz negatif kontrol düştü. **Test yalıtımı:** tüm fixture'lar `NexumTestBase`'ten
+> türer (temiz geçici kayıt + gerçek editör kaydı yedek/geri yazma); Unity PlayMode koşucusu `ITestAction`'ı ÇAĞIRMIYOR
+> (ölçüldü), bu yüzden taban sınıf. Taban, gerçek kayıttan sızan iki test varsayımını açığa çıkardı (düzeltildi).
+> Gizlilik politikası "cihazda saklananlar" listesi Faz 3 verileriyle güncellendi (AYRI commit).
+> **Ölçüm:** tam PlayMode süiti (grafikli, `-nographics` YOK) 502/502, 0 atlanan (yeni: `TestSaveIsolationTests`, `BackButtonStandardTests`, `TutorialFitTests`); doğrulayıcı (`RunAsRelease`) OK 0 uyarı (kurucu taraması 0 sapma + UI kapısı dâhil);
+> render'lar tr+en, 4 canvas boyutu, 74 ekran = 592 görüntü incelendi; kanıt `docs/device-shots/tutarlilik/`
+> (`once/` 108, `karsilastirma/` 108 yan yana, `sonra/` en kötü iki boyut). Ayrıntı ve verilen kararlar:
+> `docs/UI_CONSISTENCY.md`, `docs/DESIGN_TOKENS.md` 17. **Açık:** Kayıt ekranında "LABORATUVARA GİR" iki satıra
+> kırılıyor ve "Mentor seçilmedi… / Ayrıntıları Gör >" sıkışık (kapsam dışı, eski ekran), iki eski kayıt anahtarının
+> İngilizcesi Türkçe; yerel "Development Build" işareti açıkken ham `NexumValidation.Run` FAIL verir (`RunAsRelease` kullanılır);
+> imzalı APK'da `aapt2` denetimi hâlâ Editor'de elle. **Sonraki:** Faz 4.
 
 > **FAZ 3 / 3.5 — GÜNLÜK HATIRLATMA VE PAYLAŞIM (PR açık, MERGE EDİLMEDİ — cihaz testi bekliyor).**
 > Günlük hatırlatma bildirimi (yerel, günde en fazla 1, ufuk 7 gün, varsayılan KAPALI, 07:00–23:00 / 30 dk,

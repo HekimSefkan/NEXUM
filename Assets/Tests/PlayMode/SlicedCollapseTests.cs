@@ -26,7 +26,7 @@ using UnityEngine.UI;
 /// (genişlik veya yükseklik, kenarlık toplamını aşmıyorsa) çizim zaten
 /// bozuktur — köşeler üst üste biner, dolgu kaybolur.
 /// </summary>
-public class SlicedCollapseTests
+public class SlicedCollapseTests : NexumTestBase
 {
     private const string Tag = "NEXUM_COKME";
 

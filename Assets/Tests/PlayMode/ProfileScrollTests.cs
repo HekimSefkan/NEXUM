@@ -29,7 +29,7 @@ using UnityEngine.UI;
 ///     sayı bütçenin çok altındaysa havuzlama ÖLÜ KARMAŞIKLIK olur.
 ///     Bütçe aşılırsa bu test düşer ve havuzlama o turun işi olur.
 /// </summary>
-public class ProfileScrollTests
+public class ProfileScrollTests : NexumTestBase
 {
     private const string Tag = "NEXUM_PROFIL_KAYDIRMA";
 

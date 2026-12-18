@@ -25,7 +25,7 @@ using UnityEngine.UI;
 /// durur; liste <c>NexumValidation.AllowedNullFields</c> ile aynı mantıkta
 /// sahneye özel anahtar kabul eder.
 /// </summary>
-public class WiredButtonTests
+public class WiredButtonTests : NexumTestBase
 {
     private const string Tag = "NEXUM_BUTONBAG";
 

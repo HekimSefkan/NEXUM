@@ -62,17 +62,20 @@ public static class PuzzlePanelBuilder
     // 3.4: ödül bloğu (140 birim, üç satır) deneme sayısı ile cevap arasına girdi;
     // kart 700 -> 860, üstteki parçalar +80, alttakiler -80 kaydı.
     // 860 -> 1040 (3.5): PAYLAŞ düğmesi için bir satır; kart simetrik büyüdü, satırlar +90 yukarı.
-    private static readonly Vector2 ResultCardSize = new Vector2(760f, 1040f);
+    private static readonly Vector2 ResultCardSize = new Vector2(760f, 1140f);
     private static readonly Vector2 RewardSize = new Vector2(680f, 140f);
-    private const float RTitleY = 425f;
-    private const float RTypeY = 340f;
-    private const float RAttemptLabelY = 280f;
-    private const float RAttemptValueY = 210f;
-    private const float RRewardY = 82f;
-    private const float RAnswerY = -75f;
-    private const float RShareY = -235f;
-    private const float RButtonY = -395f;
-    private const float RToastY = -570f;     // kartın hemen altı, perdenin üstünde
+    // 1040 -> 1140 (3.6): "Kopyalandı" yazısı KARTIN İÇİNDE, düğmelerin altında kendi yuvasında. Eskiden kartın
+    // hemen altında (-570) yüzüyordu: kart perdesiz alanda hub'ın ikon şeridinin (Nasıl Oynanır) üstüne biniyordu.
+    // Kart simetrik büyüdü, satırlar +50 yukarı kaydı.
+    private const float RTitleY = 475f;
+    private const float RTypeY = 390f;
+    private const float RAttemptLabelY = 330f;
+    private const float RAttemptValueY = 260f;
+    private const float RRewardY = 132f;
+    private const float RAnswerY = -25f;
+    private const float RShareY = -185f;
+    private const float RButtonY = -345f;
+    private const float RToastY = -462f;     // kartın İÇİ: kapat düğmesinin altı (-405) ile iç kenar (-518) arası
 
     private const float ScrimAlpha = 0.72f;
 

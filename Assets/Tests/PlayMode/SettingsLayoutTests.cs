@@ -28,7 +28,7 @@ using UnityEngine.UI;
 ///
 /// Çökme iddiası burada değil, <see cref="TouchTargetTests"/> içinde.
 /// </summary>
-public class SettingsLayoutTests
+public class SettingsLayoutTests : NexumTestBase
 {
     private const string Tag = "NEXUM_SETTINGS";
     private const string CardPath = "SafeAreaRoot/SettingsPanel/GlassBackground";

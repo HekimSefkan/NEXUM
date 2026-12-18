@@ -84,6 +84,27 @@ public static class NexumValidation
 
     public static void Run()
     {
+        if (!Execute()) EditorApplication.Exit(1);
+    }
+
+    /// <summary>
+    /// Yayın gözüyle doğrulama: yerel "Development Build" işareti (cihazda geliştirici paneli için
+    /// açık tutulur, Library'de durur, git'te yok) test kapısını FAIL ettirir. Bu giriş işareti
+    /// yalnızca koşu boyunca kapatır, sonra eski değerine döndürür — kapı gevşetilmez, yalnızca
+    /// geliştiricinin yerel işareti ölçümü bozmaz. Batch: -executeMethod NexumValidation.RunAsRelease
+    /// </summary>
+    public static void RunAsRelease()
+    {
+        bool onceki = EditorUserBuildSettings.development;
+        EditorUserBuildSettings.development = false;
+        bool ok;
+        try { ok = Execute(); }
+        finally { EditorUserBuildSettings.development = onceki; }
+        if (!ok) EditorApplication.Exit(1);
+    }
+
+    private static bool Execute()
+    {
         var problems = new List<string>();
         var warnings = new List<string>();
         int sceneCount = 0, objectCount = 0, rectCount = 0, prefabCount = 0, eventCallCount = 0;
@@ -160,6 +181,7 @@ public static class NexumValidation
         CheckTextureRules(warnings);
         CheckAndroidIcons(warnings);
         CheckReleaseReadiness(warnings);
+        CheckUiGate(problems);
         CheckBuilderDrift(problems);
         CheckTestGates(problems);
         CheckDailyPuzzles(problems);
@@ -173,12 +195,11 @@ public static class NexumValidation
         if (problems.Count == 0)
         {
             Debug.Log($"{ResultTag}: OK");
+            return true;
         }
-        else
-        {
-            Debug.Log($"{ResultTag}: FAIL {string.Join(" | ", problems)}");
-            EditorApplication.Exit(1);
-        }
+
+        Debug.Log($"{ResultTag}: FAIL {string.Join(" | ", problems)}");
+        return false;
     }
 
     /// <summary>
@@ -249,6 +270,27 @@ public static class NexumValidation
         }
 
         foreach (string satir in dokum) Debug.Log($"{NexumManifestGate.Tag}_SATIR: {satir}");
+    }
+
+    /// <summary>
+    /// ARAYÜZ TUTARLILIK KAPILARI (3.6): standart geri düğmesi / panel sınıfı, güvenli alan,
+    /// metin taşması, harfi harfine "\n". Ayrıntı: <see cref="NexumUiGate"/>. Kurucu kapısından
+    /// ÖNCE (kurucular sahne açıp kapatıyor).
+    /// </summary>
+    private static void CheckUiGate(List<string> problems)
+    {
+        List<string> dokum = new List<string>();
+        try
+        {
+            NexumUiGate.Denetle(problems, dokum);
+        }
+        catch (System.Exception e)
+        {
+            problems.Add($"UI kapısı çalıştırılamadı: {e.Message}");
+            return;
+        }
+
+        foreach (string satir in dokum) Debug.Log($"{NexumUiGate.Tag}_SATIR: {satir}");
     }
 
     private static void CheckDailyPuzzles(List<string> problems)

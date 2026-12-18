@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 // Tepkime denklemi gösterimi: metin, yaşam süresi, havuza dönüş ve çakışma.
-public class ReactionEquationTests
+public class ReactionEquationTests : NexumTestBase
 {
     private const string Tag = "NEXUM_REACTION";
 

@@ -24,7 +24,7 @@ using UnityEngine.TestTools;
 /// Kalıcı veriye ham erişim <c>SaveService.ExportRaw/ImportRaw</c> kapısından
 /// (PlayerPrefs'e doğrudan dokunulmaz).
 /// </summary>
-public class QuizPoolTests
+public class QuizPoolTests : NexumTestBase
 {
     private const string Tag = "NEXUM_QUIZPOOL";
 

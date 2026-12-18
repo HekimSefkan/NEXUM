@@ -22,7 +22,7 @@ using UnityEngine.TestTools;
 /// yüzey de aynı oranda kararır, oranları değişmez. Bu yüzden her panel
 /// KENDİ ekranında, yalnızca kendi metinleriyle ölçülür.
 /// </summary>
-public class ContrastTests
+public class ContrastTests : NexumTestBase
 {
     private const string Tag = "NEXUM_KONTRAST";
     private static readonly Vector2Int Boyut = new Vector2Int(1080, 1920);

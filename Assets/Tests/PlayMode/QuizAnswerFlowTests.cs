@@ -17,7 +17,7 @@ using UnityEngine.TestTools;
 /// Bu testin yakaladığı hata, gözle fark edilmesi en zor olanı: süre
 /// sınırının geri gelmesi. Kimse 30 saniye bekleyip panele bakmaz.
 /// </summary>
-public class QuizAnswerFlowTests
+public class QuizAnswerFlowTests : NexumTestBase
 {
     private const string Tag = "NEXUM_QUIZFLOW";
 

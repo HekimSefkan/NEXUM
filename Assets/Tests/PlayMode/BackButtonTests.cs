@@ -8,7 +8,7 @@ using UnityEngine.TestTools;
 
 // Geri tuşu davranışını tuşa basmadan doğrular: BackButtonHandler.HandleBackPress()
 // karar mantığının tamamını içerdiği için test onu çağırır.
-public class BackButtonTests
+public class BackButtonTests : NexumTestBase
 {
     private const string Tag = "NEXUM_BACK_TEST";
 
@@ -67,11 +67,6 @@ public class BackButtonTests
         // önkoşul belirli yapılıyor. Kutlamanın kendi ölçümü
         // ProgressionWiringTests içinde.
         ProgressionService.MarkCelebrationShown();
-        // 3.5: ikinci oturumda ana menü SAKİNKEN hatırlatma gerekçe kartı kendiliğinden açılır ve geri tuşu
-        // ÖNCE onu kapatır (doğru davranış). Düzenleyicideki kalıcı kayıt oturum sayısını biriktirdiği için bu
-        // testler kartın açılıp açılmamasına BAĞLI kalmamalı; önkoşul belirli yapılır. Kartın kendi ölçümü
-        // ReminderTests içinde.
-        SaveService.Data.reminderPromptShown = 1;
 
         System.Type type = System.AppDomain.CurrentDomain.GetAssemblies()
             .SelectMany(a => a.GetTypes())

@@ -10,7 +10,7 @@ using UnityEngine.TestTools;
 //  1) Sözlük yüklendi ve koddan istenen anahtarların hepsi var
 //  2) Dil değişince sahnedeki metin ANINDA güncelleniyor
 //  3) Eksik anahtar çökmüyor, anahtar adı görünür şekilde dönüyor
-public class LocalizationTests
+public class LocalizationTests : NexumTestBase
 {
     private const string Tag = "NEXUM_LOC_TEST";
 

@@ -20,7 +20,7 @@ using UnityEngine.UI;
 /// nesne listesi elle yazılmaz, bölümün satırları ve kartın metinleri
 /// canlı nesnelerden gezilir.
 /// </summary>
-public class LabEquipmentTests
+public class LabEquipmentTests : NexumTestBase
 {
     private const string Tag = "NEXUM_EQUIP_TEST";
 

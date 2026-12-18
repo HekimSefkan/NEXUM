@@ -35,7 +35,7 @@ using UnityEngine.UI;
 ///
 /// Ölçüm dört canvas boyutunda, GERÇEK (layout sonrası) rect üzerinde.
 /// </summary>
-public class TouchTargetTests
+public class TouchTargetTests : NexumTestBase
 {
     private const string Tag = "NEXUM_DOKUNMA";
     private const float Min = 144f;

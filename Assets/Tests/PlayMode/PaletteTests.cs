@@ -14,7 +14,7 @@ using UnityEngine.TestTools;
 ///
 /// Oyun kodu Assembly-CSharp'ta olduğu için erişim <see cref="Reflect"/> ile.
 /// </summary>
-public class PaletteTests
+public class PaletteTests : NexumTestBase
 {
     private const string Tag = "NEXUM_PALETTE";
 

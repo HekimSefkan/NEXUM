@@ -17,7 +17,7 @@ using UnityEngine.TestTools;
 // (Faz 6); bugün tam dolan bir kutu o zaman taşar.
 //
 // Test derlemesi Assembly-CSharp'ı referans alamadığı için yansıma kullanılır.
-public class HintFitTests
+public class HintFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_HINT_FIT";
 

@@ -21,7 +21,7 @@ using UnityEngine;
 ///
 /// Gerçek takvime ya da gerçek bildirim sistemine bağlı test yok.
 /// </summary>
-public class ReminderTests
+public class ReminderTests : NexumTestBase
 {
     private const string Tag = "NEXUM_REMINDER_TEST";
 

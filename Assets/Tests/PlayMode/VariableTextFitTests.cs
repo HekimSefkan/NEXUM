@@ -19,7 +19,7 @@ using UnityEngine.TestTools;
 /// Kural: her varyant kutusunun %85'ini aşmaz (CLAUDE.md metin uzunluğu kuralı),
 /// hiçbir varyant kırpılmaz. Ölçüm iki dilde yapılır.
 /// </summary>
-public class VariableTextFitTests
+public class VariableTextFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_VARTEXT";
 

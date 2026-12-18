@@ -11,7 +11,7 @@ using UnityEngine.TestTools;
 // Oyun scriptleri Assembly-CSharp'ta olduğu için erişim reflection ile yapılır.
 // Çalıştırma:
 //   Unity.exe -batchmode -runTests -projectPath <proje> -testPlatform PlayMode -testResults <xml> -logFile <log>
-public class InputLockTests
+public class InputLockTests : NexumTestBase
 {
     private const string Tag = "NEXUM_INPUT_TEST";
 

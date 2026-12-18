@@ -10,7 +10,7 @@ using UnityEngine;
 /// noktaları (ipucu, Joker, kazanma ekranı, serbest mod)
 /// <c>StarWiringTests</c> içinde ölçülüyor.
 /// </summary>
-public class StarTests
+public class StarTests : NexumTestBase
 {
     private const string Tag = "NEXUM_YILDIZ_TEST";
     private const int LevelCount = 7;

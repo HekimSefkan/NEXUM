@@ -21,7 +21,7 @@ using UnityEngine.TestTools;
 //
 // Test derlemesi Assembly-CSharp'i referans alamadigi icin her seye
 // yansimayla erisilir.
-public class SpawnPoolTests
+public class SpawnPoolTests : NexumTestBase
 {
     private MonoBehaviour grid;
     private MonoBehaviour levelManager;

@@ -16,7 +16,7 @@ using UnityEngine.UI;
 /// asmdef'lerinde olduğu için doğrudan kullanılır. Kalıcı depolamaya TEK
 /// KAPIDAN dokunulur: <c>SaveService.ExportRaw / ImportRaw</c>.
 /// </summary>
-public class RecipeBookTests
+public class RecipeBookTests : NexumTestBase
 {
     private const string Tag = "NEXUM_RECIPEBOOK_TEST";
     private const string Book = "RecipeBook";

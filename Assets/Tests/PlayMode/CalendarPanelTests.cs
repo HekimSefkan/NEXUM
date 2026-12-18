@@ -24,7 +24,7 @@ using UnityEngine.UI;
 ///     panel açmak sahne yüklemez.
 ///  4. <b>Çözülmüş gün kayıttan</b> gelir (ikinci kayıt yok).
 /// </summary>
-public class CalendarPanelTests
+public class CalendarPanelTests : NexumTestBase
 {
     private string yedek;
     private MonoBehaviour menu;

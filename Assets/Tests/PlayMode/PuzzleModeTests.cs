@@ -22,7 +22,7 @@ using UnityEngine.UI;
 ///     doğma, HUD).
 ///  5. Izgarasız türlerin seçenekleri deterministik ve katalogdan.
 /// </summary>
-public class PuzzleModeTests
+public class PuzzleModeTests : NexumTestBase
 {
     private const string Tag = "NEXUM_PUZZLE_TEST";
 
@@ -37,6 +37,9 @@ public class PuzzleModeTests
         saveBackup = SaveService.ExportRaw();
         SaveService.Data.selectedLevel = 0;
         SaveService.SetTutorialRead(0);
+        // Ön koşul diske de yazılsın: izolasyon testi "diskteki kayıt" ile "bellekteki kayıt"ı ayrı ayrı karşılaştırır;
+        // yazılmazsa bulmacanın ilk Flush'ı bu ön koşulu diske geçirir ve bulmaca değişikliği gibi görünür.
+        SaveService.Flush();
         cat = Reflect.Call<DailyCatalog>("DailyService", "Catalog");
         Reflect.Call("PuzzleMode", "End");
         yield return null;

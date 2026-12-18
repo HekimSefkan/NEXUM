@@ -15,7 +15,7 @@ using UnityEngine;
 /// Sayılar teste SABİT YAZILMAZ: hepsi <c>ProgressionTable</c>'dan okunur,
 /// yani bir sabit değişince test ölçümü yeniden yapar ve log'a yazar.
 /// </summary>
-public class RankTableTests
+public class RankTableTests : NexumTestBase
 {
     private const string Tag = "NEXUM_RUTBE";
 

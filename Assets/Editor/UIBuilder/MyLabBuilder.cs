@@ -296,39 +296,8 @@ public static class MyLabBuilder
         }
 
         // --- geri
-        GameObject back = b.Ensure(PanelPath, "BackButton");
-        b.SetFixed(back, new Vector2(0.12f, 0.955f), new Vector2(120f, 120f));
-        b.EnsureComponent<Image>(back, image =>
-        {
-            image.sprite = NexumIconBinder.SimgeYuva("BackButton");
-            image.type = Image.Type.Simple;
-            image.color = NexumIconBinder.SimgeTinti;
-            image.preserveAspect = true;
-        });
-
-        // DOKUNMA ALANI: simge 120 birim ve GRAFIK BUYUTULMEZ; altina
-        // saydam bir TouchArea cocugu konur (defterin geri tusuyla ayni).
-        // Alan BURADA kuruluyor, NexumTouchTargets'a BIRAKILMIYOR: o arac
-        // butun sahneyi tariyor ve edit mode'da layout kosmadigi icin
-        // calisma zamaninda zaten yeterli olan baska panellerin
-        // butonlarina da (MentorGrid) gereksiz alan ekliyor. Olculer
-        // aracin uretecegiyle BIREBIR ayni (UITokens.TouchMin, merkez
-        // anchor, saydam raycast), yani arac kosarsa "zaten yeterli"
-        // der ve sahne ileri geri gitmez.
-        GameObject touch = b.Ensure(PanelPath + "/BackButton", "TouchArea");
-        b.SetFixed(touch, UITokens.Center,
-                   new Vector2(UITokens.TouchMin, UITokens.TouchMin), Vector2.zero);
-        b.EnsureComponent<Image>(touch, image =>
-        {
-            image.sprite = null;
-            image.color = new Color(1f, 1f, 1f, 0f);
-            image.raycastTarget = true;
-        });
-        if (touch != null && touch.transform.GetSiblingIndex() != 0)
-        {
-            touch.transform.SetSiblingIndex(0);     // grafigin ALTINDA kalsin
-        }
-        b.EnsureComponent<Button>(back, button => button.transition = Selectable.Transition.ColorTint);
+        // Geri düğmesi TEK standarttan gelir (BackButtonBuilder / PanelStandard, 3.6)
+        GameObject back = BackButtonBuilder.Ensure(b, PanelPath);
 
         // --- denetleyici
         b.EnsureComponent<MyLabPanel>(panel, p =>

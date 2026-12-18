@@ -10,7 +10,7 @@ using UnityEngine.TestTools;
 // Çekirdek döngü düzeltmelerinin regresyon testleri.
 // Test derlemesi Assembly-CSharp'ı referans alamadığı için her şeye yansıma
 // (reflection) ile erişilir.
-public class CoreLoopTests
+public class CoreLoopTests : NexumTestBase
 {
     // Doğuş animasyon penceresi + pay (GridManager.SpawnDelay = 0,3 sn)
     private const float SpawnBekleme = 0.4f;

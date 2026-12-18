@@ -25,7 +25,7 @@ using UnityEngine.UI;
 /// Elle yazılmış obje listesi yok: alt ağaç gezilir, logo sprite'ını
 /// gösteren her Image ölçülür. Sprite ölçüsü teste sabit yazılmaz.
 /// </summary>
-public class LogoAlignmentTests
+public class LogoAlignmentTests : NexumTestBase
 {
     private const string Tag = "NEXUM_LOGO";
 

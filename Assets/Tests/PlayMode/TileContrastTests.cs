@@ -24,7 +24,7 @@ using UnityEngine.TestTools;
 /// ölç"): tahta dolu olarak çizilir, formüller kapatılır, her hücrenin dış
 /// %10'luk şeridi ve merkezi örneklenir.
 /// </summary>
-public class TileContrastTests
+public class TileContrastTests : NexumTestBase
 {
     private const string Tag = "NEXUM_TASKONTRAST";
     private const float BandRatio = 0.10f;

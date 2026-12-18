@@ -18,7 +18,7 @@ using UnityEngine.TestTools;
 /// normal hâlleri, ikinci karede <c>newborn</c> hâlleri ölçülür.
 /// Kabul: <b>her seviyede newborn parlaklığı normalden yüksek.</b>
 /// </summary>
-public class TileStateTests
+public class TileStateTests : NexumTestBase
 {
     private const string Tag = "NEXUM_TASDURUM";
     private static readonly Vector2Int Boyut = new Vector2Int(1080, 1920);

@@ -23,7 +23,7 @@ using UnityEngine.TestTools;
 /// Metin kaynakları ve atlas üretimi AYNI listeyi kullanır
 /// (<c>NexumTextSources</c>), yoksa test yanlış güven verir.
 /// </summary>
-public class AtlasCoversAllDisplayedTextTests
+public class AtlasCoversAllDisplayedTextTests : NexumTestBase
 {
     private const string Tag = "NEXUM_ATLASCOVER";
 

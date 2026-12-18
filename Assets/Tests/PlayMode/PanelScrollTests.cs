@@ -12,7 +12,7 @@ using UnityEngine.UI;
 // içerik boyutunun ve kart sayısının değişmediğini, kaydırmanın en üstten başladığını doğrular.
 // Çalıştırma:
 //   Unity.exe -batchmode -runTests -projectPath <proje> -testPlatform PlayMode -testResults <xml> -logFile <log>
-public class PanelScrollTests
+public class PanelScrollTests : NexumTestBase
 {
     private const string Tag = "NEXUM_PANEL_TEST";
     private const int Cycles = 5;

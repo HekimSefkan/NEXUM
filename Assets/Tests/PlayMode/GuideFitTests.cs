@@ -12,7 +12,7 @@ using UnityEngine.TestTools;
 //
 // GÜVENLİK PAYI: metin kutunun %85'ini aşarsa test düşer — sığıyor olsa bile
 // (Faz 6'da İngilizce çeviri ve büyük yazı boyutu metni uzatacak).
-public class GuideFitTests
+public class GuideFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_GUIDE_FIT";
     private const float MaxFillRatio = 0.85f;

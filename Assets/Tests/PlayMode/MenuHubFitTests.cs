@@ -17,7 +17,7 @@ using UnityEngine.TestTools;
 /// Çakışma ölçümü satır içi kartlar arasında: aynı satırdaki iki kart
 /// üst üste binerse dokunma da yanlış kartta olur.
 /// </summary>
-public class MenuHubFitTests
+public class MenuHubFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_HUB_FIT";
 

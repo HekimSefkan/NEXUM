@@ -36,7 +36,7 @@ using UnityEngine.TestTools;
 /// Ölçüm en dar canvas'ta (1080) yapılır: hub kökü 1080 - 2x40 = 1000 birim
 /// ve 1440 genişlikte kartlar yalnızca GENİŞLER.
 /// </summary>
-public class HubInfoRowTests
+public class HubInfoRowTests : NexumTestBase
 {
     private const string Tag = "NEXUM_HUB_INFO";
 

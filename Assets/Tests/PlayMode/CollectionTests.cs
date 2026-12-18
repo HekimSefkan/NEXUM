@@ -24,7 +24,7 @@ using UnityEngine;
 /// Hiçbir yerde taş listesi testin içine yazılmıyor (kararsız üçlü hariç:
 /// o bir KARARdır, ölçüm onu korur).
 /// </summary>
-public class CollectionTests
+public class CollectionTests : NexumTestBase
 {
     private const string Tag = "NEXUM_KOLEKSIYON";
 

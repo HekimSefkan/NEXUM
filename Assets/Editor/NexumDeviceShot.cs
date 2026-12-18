@@ -30,7 +30,16 @@ using UnityEngine.UI;
 public static class NexumDeviceShot
 {
     private const string Tag = "NEXUM_DEVICESHOT";
-    private const string OutDir = "docs/device-shots";
+    // 3.6: NEXUM_SHOT_DIR ile çıktı klasörü değiştirilir (önce/sonra karşılaştırması
+    // aynı ekranları ayrı klasörlere yazar); varsayılan docs/device-shots.
+    private static string OutDir
+    {
+        get
+        {
+            string d = System.Environment.GetEnvironmentVariable("NEXUM_SHOT_DIR");
+            return string.IsNullOrEmpty(d) ? "docs/device-shots" : d;
+        }
+    }
 
     private static readonly Vector2Int[] Boyutlar =
     {
@@ -144,6 +153,9 @@ public static class NexumDeviceShot
 
         // 3.5: sonuç kartında "Kopyalandı" bildirimi görünür.
         public bool kopyalandi;
+
+        // 3.6: Deney Föyü (öğretici) paneli. 0 yok, N = N. bölümün föyü (1..7).
+        public int foy;
     }
 
     public static readonly Ekran[] Ekranlar =
@@ -187,14 +199,14 @@ public static class NexumDeviceShot
                     ac = new string[0],
                     kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel" },
+                                   "SafeAreaRoot/AssistantPanel" },
                     tahtayiDoldur = true },
 
         new Ekran { ad = "gecersiz-birlestirme", scene = "Assets/Scenes/Game.unity",
                     ac = new string[0],
                     kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel" },
+                                   "SafeAreaRoot/AssistantPanel" },
                     tahtayiDoldur = true, geriBildirim = true },
 
         new Ekran { ad = "ansiklopedi", scene = "Assets/Scenes/MainMenu.unity",
@@ -218,21 +230,21 @@ public static class NexumDeviceShot
                     ac = new[] { "QuizPanel" },
                     kapa = new[] { "PausePanel", "GameOverPanel", "LevelCompletePanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel" },
+                                   "SafeAreaRoot/AssistantPanel" },
                     tahtayiDoldur = true, quiz = 1 },
 
         new Ekran { ad = "quiz-aciklama", scene = "Assets/Scenes/Game.unity",
                     ac = new[] { "QuizPanel" },
                     kapa = new[] { "PausePanel", "GameOverPanel", "LevelCompletePanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel" },
+                                   "SafeAreaRoot/AssistantPanel" },
                     tahtayiDoldur = true, quiz = 2 },
 
         new Ekran { ad = "duraklat", scene = "Assets/Scenes/Game.unity",
                     ac = new[] { "PausePanel" },
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel" },
+                                   "SafeAreaRoot/AssistantPanel" },
                     tahtayiDoldur = true },
 
         // 1.6a: kurucu sapması düzeltilirken "görünür sonuç değişmedi"
@@ -244,7 +256,7 @@ public static class NexumDeviceShot
                     ac = new[] { "SafeAreaRoot/RecipeBookPanel" },
                     kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/ElementDetailPanel" },
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true },
 
         new Ekran { ad = "ansiklopedi-detay", scene = "Assets/Scenes/MainMenu.unity",
@@ -259,14 +271,14 @@ public static class NexumDeviceShot
                     ac = new[] { "SafeAreaRoot/ElementDetailPanel" },
                     kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel" },
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel" },
                     tahtayiDoldur = true },
 
         new Ekran { ad = "sonuc-karti", scene = "Assets/Scenes/Game.unity",
                     ac = new[] { "LevelCompletePanel" },
                     kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, sonucKarti = 1 },
 
@@ -274,7 +286,7 @@ public static class NexumDeviceShot
                     ac = new[] { "LevelCompletePanel" },
                     kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, sonucKarti = 2 },
 
@@ -285,7 +297,7 @@ public static class NexumDeviceShot
                     ac = new[] { "LevelCompletePanel" },
                     kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, sonucKarti = 1, yildiz = 1 },
 
@@ -293,7 +305,7 @@ public static class NexumDeviceShot
                     ac = new[] { "LevelCompletePanel" },
                     kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, sonucKarti = 1, yildiz = 2 },
 
@@ -343,7 +355,7 @@ public static class NexumDeviceShot
                     ac = new[] { "LevelCompletePanel", "RankUpPanel" },
                     kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, sonucKarti = 1, kutlama = true },
 
@@ -363,6 +375,16 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
                                    "SafeAreaRoot/MentorPickerPanel" },
                     profil = 2 },
+
+        // 3.6: profilin EN ALTI. Kaydırma sonunda son bölüm tam görünmeli (cihaz bulgusu:
+        // "LABORATUVAR İSTATİSTİKLERİ kartı ekranın altında kesiliyor").
+        new Ekran { ad = "profil-dip", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ProfilePanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel" },
+                    profil = 2, profilKaydirma = 1f },
 
         new Ekran { ad = "profil-rozetler", scene = "Assets/Scenes/MainMenu.unity",
                     ac = new[] { "SafeAreaRoot/ProfilePanel" },
@@ -459,6 +481,14 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/MentorPickerPanel", "SafeAreaRoot/MyLabPanel" },
                     hub = 1, hubGunluk = 3 },
 
+        // --- 3.6: kayıt ekranı (logo ↔ başlık bindirmesi ölçümü; kayıtsız oyuncunun ilk ekranı)
+        new Ekran { ad = "kayit", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/RegistrationPanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/ProfilePanel" } },
+
         new Ekran { ad = "mentor-secici", scene = "Assets/Scenes/MainMenu.unity",
                     ac = new[] { "SafeAreaRoot/ProfilePanel", "SafeAreaRoot/MentorPickerPanel" },
                     kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
@@ -528,7 +558,7 @@ public static class NexumDeviceShot
                     ac = new[] { "PausePanel" },
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel" },
+                                   "SafeAreaRoot/AssistantPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true },
 
         // --- 3.2 bulmaca ekranları: beş tür + çözüldü + başarısız (+ ızgarasız yanlış cevap)
@@ -536,35 +566,35 @@ public static class NexumDeviceShot
                     ac = new string[0],
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 1 },
         new Ekran { ad = "bulmaca-eksik-tarif", scene = "Assets/Scenes/Game.unity",
                     ac = new string[0],
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 2 },
         new Ekran { ad = "bulmaca-zincir", scene = "Assets/Scenes/Game.unity",
                     ac = new string[0],
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 3 },
         new Ekran { ad = "bulmaca-cozuldu", scene = "Assets/Scenes/Game.unity",
                     ac = new string[0],
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 3, bulmacaDurum = 1 },
         new Ekran { ad = "bulmaca-cozuldu-ay-rozet", scene = "Assets/Scenes/Game.unity",
                     ac = new string[0],
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 3, bulmacaDurum = 1,
                     odulAyDolu = true },
@@ -572,7 +602,7 @@ public static class NexumDeviceShot
                     ac = new string[0],
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 1, bulmacaDurum = 2 },
         new Ekran { ad = "bulmaca-formul", scene = "Assets/Scenes/MainMenu.unity",
@@ -641,7 +671,7 @@ public static class NexumDeviceShot
                     ac = new string[0],
                     kapa = new[] { "QuizPanel", "GameOverPanel", "LevelCompletePanel", "PausePanel", "RankUpPanel",
                                    "TutorialPanel", "HypothesisPanel", "UndoPanel", "FocusPanel",
-                                   "AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/AssistantPanel", "SafeAreaRoot/RecipeBookPanel",
                                    "SafeAreaRoot/ElementDetailPanel" },
                     tahtayiDoldur = true, bilgiKartlariKapali = true, bulmaca = 3, bulmacaDurum = 1,
                     kopyalandi = true },
@@ -651,7 +681,63 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
                                    "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
                     hub = 1, bulmaca = 4, bulmacaDurum = 1, kopyalandi = true },
+        new Ekran { ad = "foy-1", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "SafeAreaRoot/AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 1 },
+        new Ekran { ad = "foy-2", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "SafeAreaRoot/AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 2 },
+        new Ekran { ad = "foy-3", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "SafeAreaRoot/AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 3 },
+        new Ekran { ad = "foy-4", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "SafeAreaRoot/AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 4 },
+        new Ekran { ad = "foy-5", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "SafeAreaRoot/AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 5 },
+        new Ekran { ad = "foy-6", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "SafeAreaRoot/AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 6 },
+        new Ekran { ad = "foy-7", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "SafeAreaRoot/AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 7 },
     };
+
+    /// <summary>Süzgeç virgülle ayrılmış parçalar olabilir; ad herhangi birini içerirse eşleşir.
+    /// Başında '=' olan parça TAM ad ister ("=ayarlar" yalnızca "ayarlar").</summary>
+    private static bool SuzgeceUyar(string ad, string suzgec)
+    {
+        foreach (string parca in suzgec.Split(','))
+        {
+            string p = parca.Trim();
+            if (p.Length == 0) continue;
+            if (p[0] == '=') { if (ad == p.Substring(1)) return true; }
+            else if (ad.Contains(p)) return true;
+        }
+        return false;
+    }
 
     [MenuItem("NEXUM/Gerçek Ekran Görüntüsü Al")]
     public static void Run()
@@ -679,7 +765,7 @@ public static class NexumDeviceShot
 
         foreach (Ekran e in Ekranlar)
         {
-            if (!string.IsNullOrEmpty(suzgec) && !e.ad.Contains(suzgec)) continue;
+            if (!string.IsNullOrEmpty(suzgec) && !SuzgeceUyar(e.ad, suzgec)) continue;
 
             foreach (Loc.Language dil in diller)
             foreach (Vector2Int boy in boyutlar)
@@ -698,6 +784,7 @@ public static class NexumDeviceShot
                 if (e.ansiklopediyiDoldur) AnsiklopediyiDoldur(canvasGo.transform);
                 if (e.geriBildirim) GeriBildirimiDoldur(canvasGo.transform);
                 if (e.quiz > 0) QuiziDoldur(canvasGo.transform, e.quiz == 2);
+                if (e.foy > 0) FoyuDoldur(e.foy - 1);
                 if (e.sonucKarti > 0) SonucKartiniDoldur(e.sonucKarti == 1, e.yildiz);
                 if (e.harita > 0) HaritayiDoldur(e);
                 if (e.hub > 0) HubuDoldur(e.hub == 2, e.hubGunluk);
@@ -885,6 +972,44 @@ public static class NexumDeviceShot
     ///    (UIManager.ProvideFeedbackRoutine ile aynı düzen, metin
     ///     UIManager.BuildCorrectFeedback ile aynı kaynak)
     /// </summary>
+    /// <summary>
+    /// 3.6: Deney Föyü paneli. <c>UIManager.ShowTutorialPanel</c> özeldir ve
+    /// GridManager'a bağlıdır; ekrana giren alanlar (başlık, içerik, iki
+    /// büyük görsel) burada AYNI kurallarla doldurulur — içerik olduğu gibi
+    /// (kaçış karakterlerine dokunmadan) yazılır, yani föyde \n\n harfi
+    /// harfine varsa görüntüde de görünür.
+    /// </summary>
+    public static void FoyuDoldur(int seviye)
+    {
+        UIManager ui = Object.FindObjectOfType<UIManager>(true);
+        LevelManager lm = Object.FindObjectOfType<LevelManager>(true);
+        if (ui == null || lm == null || seviye < 0 || seviye >= lm.levels.Count)
+        {
+            Debug.LogError($"{Tag}: föy kurulamadı (UIManager/LevelManager/bölüm {seviye})");
+            return;
+        }
+
+        LevelData d = lm.levels[seviye];
+        if (!string.IsNullOrEmpty(d.tutorialTitle)) ui.tutorialTitleText.text = d.tutorialTitle;
+        if (!string.IsNullOrEmpty(d.tutorialContent)) ui.tutorialContentText.text = d.tutorialContent;
+
+        if (d.tutorialLargeSprite1 != null)
+        {
+            ui.largeImage1.sprite = d.tutorialLargeSprite1;
+            ui.largeImage1.color = Color.white;
+            ui.largeImage1.gameObject.SetActive(true);
+        }
+        else ui.largeImage1.gameObject.SetActive(false);
+
+        if (d.tutorialLargeSprite2 != null)
+        {
+            ui.largeImage2.sprite = d.tutorialLargeSprite2;
+            ui.largeImage2.color = Color.white;
+            ui.largeImage2.gameObject.SetActive(true);
+        }
+        else ui.largeImage2.gameObject.SetActive(false);
+    }
+
     public static void QuiziDoldur(Transform canvas, bool cevapli)
     {
         UIManager ui = Object.FindObjectOfType<UIManager>(true);
