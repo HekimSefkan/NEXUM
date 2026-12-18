@@ -39,7 +39,7 @@ public static class TutorialPanelBuilder
     // --- ölçüler (kartın İÇ bantları, 1080 tabanı) ---
     public const float CardWidth = 900f;
     private const float TitleH = 130f;
-    public const float BodyH = 480f;
+    public const float BodyH = 560f;
     public const float ImageSize = 300f;
     private const float Gap = 16f;
     private const float ButtonGap = 24f;
