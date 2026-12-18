@@ -1112,7 +1112,7 @@ MonoBehaviour:
     english: Notification permission was not granted. You can enable it in system
       settings.
   - key: reminder.entry_label
-    turkish: HATIRLATMA
+    turkish: "Hat\u0131rlatma"
     english: Reminder
   - key: reminder.note
     turkish: "G\xFCnde en fazla bir bildirim. Bildirimler cihaz\u0131nda planlan\u0131r."
