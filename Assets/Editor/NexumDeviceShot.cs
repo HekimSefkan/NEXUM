@@ -376,6 +376,16 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/MentorPickerPanel" },
                     profil = 2 },
 
+        // 3.6: profilin EN ALTI. Kaydırma sonunda son bölüm tam görünmeli (cihaz bulgusu:
+        // "LABORATUVAR İSTATİSTİKLERİ kartı ekranın altında kesiliyor").
+        new Ekran { ad = "profil-dip", scene = "Assets/Scenes/MainMenu.unity",
+                    ac = new[] { "SafeAreaRoot/ProfilePanel" },
+                    kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",
+                                   "SafeAreaRoot/HowToPlayPanel", "SafeAreaRoot/RecipeBookPanel",
+                                   "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel",
+                                   "SafeAreaRoot/MentorPickerPanel" },
+                    profil = 2, profilKaydirma = 1f },
+
         new Ekran { ad = "profil-rozetler", scene = "Assets/Scenes/MainMenu.unity",
                     ac = new[] { "SafeAreaRoot/ProfilePanel" },
                     kapa = new[] { "SafeAreaRoot/MainMenuPanel", "SafeAreaRoot/SettingsPanel",

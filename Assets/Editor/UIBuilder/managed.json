@@ -3909,6 +3909,26 @@
             "builder": "Background"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View",
+            "builder": "ProfilePolish"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Scrollbar Horizontal",
+            "builder": "ProfilePolish"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Scrollbar Vertical",
+            "builder": "ProfilePolish"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport",
+            "builder": "ProfilePolish"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content",
+            "builder": "ProfilePolish"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection",
             "builder": "Profile"
         },
@@ -4071,6 +4091,18 @@
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/BadgesSection/SectionFrame",
             "builder": "Profile"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/ProfileEmailText/AddEmailButton",
+            "builder": "ProfilePolish"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/ProfileEmailText/AddEmailButton/Text (TMP)",
+            "builder": "ProfilePolish"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/ProfileEmailText/AddEmailButton/TouchArea",
+            "builder": "ProfilePolish"
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Scroll View/Viewport/Content/HeroCard/ProfileMentorText",
