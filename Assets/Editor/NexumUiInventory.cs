@@ -85,6 +85,41 @@ public static class NexumUiInventory
         Debug.Log($"{Tag}: Logs/ui_inventory.md yazıldı");
     }
 
+    /// <summary>
+    /// Bir alt ağacın ayrıntılı dökümü (yerleşim sorunu ölçmek için).
+    /// NEXUM_DUMP="Game|Canvas/TutorialPanel" -executeMethod NexumUiInventory.Dump
+    /// </summary>
+    public static void Dump()
+    {
+        System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        string[] parts = (Environment.GetEnvironmentVariable("NEXUM_DUMP") ?? "").Split('|');
+        if (parts.Length != 2) { Debug.LogError($"{Tag}: NEXUM_DUMP=\"Sahne|Yol\""); return; }
+        var scene = EditorSceneManager.OpenScene($"Assets/Scenes/{parts[0]}.unity", OpenSceneMode.Single);
+        Transform root = null;
+        foreach (GameObject g in scene.GetRootGameObjects())
+        {
+            root = g.transform.name == parts[1].Split('/')[0] ? g.transform : null;
+            if (root == null) continue;
+            foreach (string seg in parts[1].Split('/').Skip(1)) { root = root != null ? root.Find(seg) : null; }
+            if (root != null) break;
+        }
+        if (root == null) { Debug.LogError($"{Tag}: bulunamadı {parts[1]}"); return; }
+        var sb = new StringBuilder();
+        foreach (RectTransform rt in root.GetComponentsInChildren<RectTransform>(true))
+        {
+            string comps = string.Join(",", rt.GetComponents<Component>().Where(c => c != null && !(c is Transform)).Select(c => c.GetType().Name));
+            Image im = rt.GetComponent<Image>();
+            TMPro.TMP_Text tx = rt.GetComponent<TMPro.TMP_Text>();
+            Rect r = Resolve(rt);
+            string extra = "";
+            if (im != null) extra += $" img[{(im.sprite != null ? im.sprite.name : "-")} #{ColorUtility.ToHtmlStringRGBA(im.color)} {im.type}]";
+            if (tx != null) extra += $" txt[{tx.font?.name} {tx.fontSize} auto={tx.enableAutoSizing} wrap={tx.enableWordWrapping} ovf={tx.overflowMode} #{ColorUtility.ToHtmlStringRGBA(tx.color)} '{(tx.text.Length > 40 ? tx.text.Substring(0, 40) : tx.text).Replace("\n", "\\n")}']";
+            sb.AppendLine($"{new string(' ', (Depth(rt) - Depth(root)) * 2)}{rt.name}{(rt.gameObject.activeSelf ? "" : " (kapalı)")} {Fmt(r.size)} a{Anchor(rt)} pos{Fmt(rt.anchoredPosition)} [{comps}]{extra}");
+        }
+        Directory.CreateDirectory("Logs");
+        File.WriteAllText("Logs/ui_dump.txt", sb.ToString());
+    }
+
     // ------------------------------------------------------------ sınıflama
 
     private static bool IsPanel(RectTransform rt)

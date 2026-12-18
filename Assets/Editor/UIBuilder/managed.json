@@ -849,6 +849,42 @@
             "builder": "GameHud"
         },
         {
+            "path": "Game::Canvas/TutorialPanel",
+            "builder": "TutorialPanel"
+        },
+        {
+            "path": "Game::Canvas/TutorialPanel/ReportFrame",
+            "builder": "TutorialPanel"
+        },
+        {
+            "path": "Game::Canvas/TutorialPanel/ReportFrame/StartExperimentButton",
+            "builder": "TutorialPanel"
+        },
+        {
+            "path": "Game::Canvas/TutorialPanel/ReportFrame/StartExperimentButton/Text (TMP)",
+            "builder": "TutorialPanel"
+        },
+        {
+            "path": "Game::Canvas/TutorialPanel/ReportFrame/StartExperimentButton/TouchArea",
+            "builder": "TutorialPanel"
+        },
+        {
+            "path": "Game::Canvas/TutorialPanel/ReportFrame/TutorialContentText",
+            "builder": "TutorialPanel"
+        },
+        {
+            "path": "Game::Canvas/TutorialPanel/ReportFrame/TutorialLargeImage1",
+            "builder": "TutorialPanel"
+        },
+        {
+            "path": "Game::Canvas/TutorialPanel/ReportFrame/TutorialLargeImage2",
+            "builder": "TutorialPanel"
+        },
+        {
+            "path": "Game::Canvas/TutorialPanel/ReportFrame/TutorialTitleText",
+            "builder": "TutorialPanel"
+        },
+        {
             "path": "MainMenu::Canvas/Background/BackgroundTreatment",
             "builder": "Background"
         },
