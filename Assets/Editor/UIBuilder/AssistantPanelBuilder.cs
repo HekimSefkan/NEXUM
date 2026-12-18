@@ -42,6 +42,13 @@ public static class AssistantPanelBuilder
         }
 
         GameObject panel = b.Ensure(SafeRoot, PanelName, adopt: true);
+        // Zemin: palet "scrim" rolü (eski literal #000000 yerine), alfa 200/255 aynen
+        b.EnsureComponent<UnityEngine.UI.Image>(panel, image =>
+        {
+            Color scrim = UITokens.Theme.palette.scrim;
+            scrim.a = 200f / 255f;
+            image.color = scrim;
+        });
         if (panel != null && !dryRun && panel.transform.GetSiblingIndex() != panel.transform.parent.childCount - 1)
             panel.transform.SetAsLastSibling();               // HUD'un üstünde
 
