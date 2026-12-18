@@ -248,7 +248,8 @@ iki testten kaldırıldı.
   Library'de, geliştirici panelini cihazda görmek için açık tutuluyor) test kapısını (`DEVELOPMENT_BUILD`) düşürüyordu.
   Kapı bilerek gevşetilmedi; `RunAsRelease` bayrağı koşu boyunca kapatıp geri yazar. Yayın kapısı değişmedi.
 - **K7 – Görsel kanıt boyutu:** "önce" (27 ekran × 4 boyut, 152 MB) tam çözünürlük; "sonra" yalnız en kötü iki
-  boyutta (1080×2300 ve 1440×1920) tam çözünürlük + dört boyutun hepsi için yan yana karşılaştırma (yarım ölçek).
+  boyutta (1080×2300 ve 1440×1920) tam çözünürlük + dört boyutun hepsi için yan yana karşılaştırma (yarım ölçek). "Sonra" ve karşılaştırma
+  görselleri yalnız KANIT olduğu için 256 renge indirildi (boyut yarıya düştü; `.git` zaten 900 MB'ın üstünde).
   Her boyut ve iki dil (tr + en) yerelde tek tek incelendi; depoya şişkinlik yüklememek için hepsi eklenmedi.
 - **K8 – "Kopyalandı":** her iki sonuç kartında (ana menü `PuzzlePanelBuilder`, oyun `PuzzleHudBuilder`) yazı kartın İÇİNDE,
   kapat düğmesinin altındaki yuvada; kart 1040 → 1140, satırlar +50 yukarı. Oyundaki kartta yazı kartın dışında tahta karoları
