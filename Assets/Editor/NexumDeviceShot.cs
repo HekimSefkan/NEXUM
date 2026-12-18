@@ -30,7 +30,16 @@ using UnityEngine.UI;
 public static class NexumDeviceShot
 {
     private const string Tag = "NEXUM_DEVICESHOT";
-    private const string OutDir = "docs/device-shots";
+    // 3.6: NEXUM_SHOT_DIR ile çıktı klasörü değiştirilir (önce/sonra karşılaştırması
+    // aynı ekranları ayrı klasörlere yazar); varsayılan docs/device-shots.
+    private static string OutDir
+    {
+        get
+        {
+            string d = System.Environment.GetEnvironmentVariable("NEXUM_SHOT_DIR");
+            return string.IsNullOrEmpty(d) ? "docs/device-shots" : d;
+        }
+    }
 
     private static readonly Vector2Int[] Boyutlar =
     {
@@ -144,6 +153,9 @@ public static class NexumDeviceShot
 
         // 3.5: sonuç kartında "Kopyalandı" bildirimi görünür.
         public bool kopyalandi;
+
+        // 3.6: Deney Föyü (öğretici) paneli. 0 yok, N = N. bölümün föyü (1..7).
+        public int foy;
     }
 
     public static readonly Ekran[] Ekranlar =
@@ -651,7 +663,63 @@ public static class NexumDeviceShot
                                    "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ProfilePanel",
                                    "SafeAreaRoot/EncyclopediaPanel", "SafeAreaRoot/LevelSelectionPanel" },
                     hub = 1, bulmaca = 4, bulmacaDurum = 1, kopyalandi = true },
+        new Ekran { ad = "foy-1", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 1 },
+        new Ekran { ad = "foy-2", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 2 },
+        new Ekran { ad = "foy-3", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 3 },
+        new Ekran { ad = "foy-4", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 4 },
+        new Ekran { ad = "foy-5", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 5 },
+        new Ekran { ad = "foy-6", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 6 },
+        new Ekran { ad = "foy-7", scene = "Assets/Scenes/Game.unity",
+                    ac = new[] { "TutorialPanel" },
+                    kapa = new[] { "PausePanel", "QuizPanel", "GameOverPanel", "LevelCompletePanel",
+                                   "HypothesisPanel", "UndoPanel", "FocusPanel", "AssistantPanel",
+                                   "SafeAreaRoot/RecipeBookPanel", "SafeAreaRoot/ElementDetailPanel" },
+                    tahtayiDoldur = true, foy = 7 },
     };
+
+    /// <summary>Süzgeç virgülle ayrılmış parçalar olabilir; ad herhangi birini içerirse eşleşir.
+    /// Başında '=' olan parça TAM ad ister ("=ayarlar" yalnızca "ayarlar").</summary>
+    private static bool SuzgeceUyar(string ad, string suzgec)
+    {
+        foreach (string parca in suzgec.Split(','))
+        {
+            string p = parca.Trim();
+            if (p.Length == 0) continue;
+            if (p[0] == '=') { if (ad == p.Substring(1)) return true; }
+            else if (ad.Contains(p)) return true;
+        }
+        return false;
+    }
 
     [MenuItem("NEXUM/Gerçek Ekran Görüntüsü Al")]
     public static void Run()
@@ -679,7 +747,7 @@ public static class NexumDeviceShot
 
         foreach (Ekran e in Ekranlar)
         {
-            if (!string.IsNullOrEmpty(suzgec) && !e.ad.Contains(suzgec)) continue;
+            if (!string.IsNullOrEmpty(suzgec) && !SuzgeceUyar(e.ad, suzgec)) continue;
 
             foreach (Loc.Language dil in diller)
             foreach (Vector2Int boy in boyutlar)
@@ -698,6 +766,7 @@ public static class NexumDeviceShot
                 if (e.ansiklopediyiDoldur) AnsiklopediyiDoldur(canvasGo.transform);
                 if (e.geriBildirim) GeriBildirimiDoldur(canvasGo.transform);
                 if (e.quiz > 0) QuiziDoldur(canvasGo.transform, e.quiz == 2);
+                if (e.foy > 0) FoyuDoldur(e.foy - 1);
                 if (e.sonucKarti > 0) SonucKartiniDoldur(e.sonucKarti == 1, e.yildiz);
                 if (e.harita > 0) HaritayiDoldur(e);
                 if (e.hub > 0) HubuDoldur(e.hub == 2, e.hubGunluk);
@@ -885,6 +954,44 @@ public static class NexumDeviceShot
     ///    (UIManager.ProvideFeedbackRoutine ile aynı düzen, metin
     ///     UIManager.BuildCorrectFeedback ile aynı kaynak)
     /// </summary>
+    /// <summary>
+    /// 3.6: Deney Föyü paneli. <c>UIManager.ShowTutorialPanel</c> özeldir ve
+    /// GridManager'a bağlıdır; ekrana giren alanlar (başlık, içerik, iki
+    /// büyük görsel) burada AYNI kurallarla doldurulur — içerik olduğu gibi
+    /// (kaçış karakterlerine dokunmadan) yazılır, yani föyde \n\n harfi
+    /// harfine varsa görüntüde de görünür.
+    /// </summary>
+    public static void FoyuDoldur(int seviye)
+    {
+        UIManager ui = Object.FindObjectOfType<UIManager>(true);
+        LevelManager lm = Object.FindObjectOfType<LevelManager>(true);
+        if (ui == null || lm == null || seviye < 0 || seviye >= lm.levels.Count)
+        {
+            Debug.LogError($"{Tag}: föy kurulamadı (UIManager/LevelManager/bölüm {seviye})");
+            return;
+        }
+
+        LevelData d = lm.levels[seviye];
+        if (!string.IsNullOrEmpty(d.tutorialTitle)) ui.tutorialTitleText.text = d.tutorialTitle;
+        if (!string.IsNullOrEmpty(d.tutorialContent)) ui.tutorialContentText.text = d.tutorialContent;
+
+        if (d.tutorialLargeSprite1 != null)
+        {
+            ui.largeImage1.sprite = d.tutorialLargeSprite1;
+            ui.largeImage1.color = Color.white;
+            ui.largeImage1.gameObject.SetActive(true);
+        }
+        else ui.largeImage1.gameObject.SetActive(false);
+
+        if (d.tutorialLargeSprite2 != null)
+        {
+            ui.largeImage2.sprite = d.tutorialLargeSprite2;
+            ui.largeImage2.color = Color.white;
+            ui.largeImage2.gameObject.SetActive(true);
+        }
+        else ui.largeImage2.gameObject.SetActive(false);
+    }
+
     public static void QuiziDoldur(Transform canvas, bool cevapli)
     {
         UIManager ui = Object.FindObjectOfType<UIManager>(true);
