@@ -376,6 +376,9 @@ public class MenuHubTests : NexumTestBase
     {
         SaveService.Data.unlockedLevel = 3;
         SaveService.Data.maxLevelUnlocked = 4;
+        // Kahraman kart "açık ama bitirilmemiş ilk bölümü" yazar (LevelProgress.NextLevelIndex): ilk üç bölüm bitmiş olmalı.
+        // (Eskiden bu bilgi, testten teste SIZAN gerçek editör kaydından geliyordu; temiz tabanda görünür oldu.)
+        SaveService.Data.levelStars = new System.Collections.Generic.List<int> { 1, 1, 1 };
         SaveService.Data.discoveredRecipes.Clear();
         SaveService.Data.discoveredRecipes.AddRange(new[] { "a", "b", "c" });
         SaveService.Data.playerName = "Marie";
