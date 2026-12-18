@@ -38,7 +38,7 @@ public static class NexumTextFit
         new Duzeltme
         {
             scene = "Assets/Scenes/Game.unity",
-            path  = "Canvas/AssistantPanel/HintMessageText",
+            path  = "Canvas/SafeAreaRoot/AssistantPanel/HintMessageText",
             eski  = 35f, yeni = 32f,
             gerekce = "Oxanium geçişinde 21 ipucundan 6'sı 2 satırdan 3 satıra " +
                       "düştü (319/350 = %91, sınır %85/298). 32 puntoda tekrar 2 satır.",

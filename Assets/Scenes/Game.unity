@@ -8000,7 +8000,7 @@ RectTransform:
   - {fileID: 472419367}
   - {fileID: 1053080660}
   - {fileID: 239509049}
-  m_Father: {fileID: 650402495}
+  m_Father: {fileID: 666539227}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
@@ -10474,7 +10474,6 @@ RectTransform:
   - {fileID: 1434843275}
   - {fileID: 666539227}
   - {fileID: 1661926771}
-  - {fileID: 507705350}
   - {fileID: 560538553}
   - {fileID: 241357791}
   - {fileID: 1981636068}
@@ -10669,6 +10668,7 @@ RectTransform:
   - {fileID: 1080737930}
   - {fileID: 2018212125}
   - {fileID: 2073304335}
+  - {fileID: 507705350}
   m_Father: {fileID: 650402495}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

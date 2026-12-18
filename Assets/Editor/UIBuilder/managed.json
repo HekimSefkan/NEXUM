@@ -1,6 +1,10 @@
 {
     "managed": [
         {
+            "path": "Game::Canvas/AssistantPanel",
+            "builder": "AssistantPanel"
+        },
+        {
             "path": "Game::Canvas/Background/BackgroundTreatment",
             "builder": "Background"
         },
@@ -355,6 +359,10 @@
         {
             "path": "Game::Canvas/RankUpPanel/Card/XpText",
             "builder": "RankUpGame"
+        },
+        {
+            "path": "Game::Canvas/SafeAreaRoot/AssistantPanel",
+            "builder": "AssistantPanel"
         },
         {
             "path": "Game::Canvas/SafeAreaRoot/ElementDetailPanel",
