@@ -120,6 +120,11 @@ NEXUM stuff/         Ham kaynaklar, APK, PDF'ler (git'te ignore edilir, Unity d�
 | `Editor/NexumManifestGate` · `Editor/NexumNotificationSetup` | Manifest izin beyaz listesi (kaynak taraması + üretilen APK'da `aapt2`); bildirim paketi ayarlarını (küçük ikon, yeniden planlama, kesin alarm KAPALI) idempotent yazar |
 | `Tools/generate_notification_icon.py` | Bildirim küçük ikonu (beyaz, tek renk, erlenmeyer siluet) üreteci |
 | `Tools/sim_daily.py` | Günlük ödül benzetimi (30/90 gün, dört oyuncu); tabloları C# kaynağından okur, çıktı `docs/daily_rewards_sim.md` |
+| `UI/PanelStandard` · `UI/StandardBackButton` | Panel standardı (3.6), TEK kaynak: geri düğmesi 120 / sol 50 · üst 40 / TouchArea 144, üç panel sınıfı (tam ekran, alt sayfa, modal kart), güvenli alan bandı (üst 160, alt 100); `StandardBackButton` düğmenin standarda bağlı olduğunu işaretler ve geometri kontrolü sunar |
+| `Editor/UIBuilder/BackButtonBuilder` · `PanelBackdropBuilder` | Geri düğmesini standart değerlerle yazar; panelin tam ekran arka planını kökten `Backdrop` çocuğuna taşır (kökte `AspectRatioFitter` yok) |
+| `Editor/UIBuilder/TutorialPanelBuilder` · `ProfilePolishBuilder` · `AssistantPanelBuilder` | Deney Föyü yerleşimi (kit çerçeve, tek imleçli bantlar), Profil cilası ("Ekle" düğmesi, kaydırma çubukları, alt dolgu), Game'de `AssistantPanel`'i `SafeAreaRoot` altına alır |
+| `Editor/NexumUiGate` · `Editor/NexumUiInventory` | `NexumValidation` UI kapıları (4 FAIL: geri/panel, güvenli alan, taşma, literal `\n`) ve salt okunur envanter (`docs/UI_CONSISTENCY.md`) |
+| `Tests/PlayMode/TestSaveIsolation` (`NexumTestBase`) | Her fixture'ın türediği taban: her testten önce geçici temiz kayıt, süit sonunda gerçek editör kaydı geri yazılır |
 
 ## Durum notu
 Projenin bugünkü hâli, tamamlananlar ve açık maddeler (teknik / kapsam dışı oyun mantığı / yayın) **`docs/STATUS.md`** içindedir. Yeni bir oturuma bu dosyayla başlanır; ara verilip dönüldüğünde önce orası okunur ve tur sonunda güncellenir.
@@ -681,6 +686,20 @@ Bunlar istisna değil, **varsayılan**. Bir maddeden sapmak gerekiyorsa gerekçe
      Ayarlar kartına iki satır sığmadığı için aç/kapa ve saat ayrı panelde.
   9. **Gizlilik:** bildirimler cihazda planlanır, hiçbir veri çıkmaz; `docs/privacy-policy.html` güncellendi.
   Ölçüm: `ReminderTests`, `DailyShareTests`, `NexumValidation` (manifest kapısı).
+- **Panel standardı ve UI kapıları (3.6, UYGULANDI):** ayrıntı `docs/UI_CONSISTENCY.md`, `docs/DESIGN_TOKENS.md` 17. Kesin kurallar:
+  1. **Geri düğmesi TEK standart:** `PanelStandard` değerleri (120 / sol 50 · üst 40 / TouchArea 144) ve `StandardBackButton` bileşeni;
+     yalnız tam ekran ve alt sayfa panellerinde. Modal kartlardaki KAPAT/İPTAL ve tarih/saat adım düğmeleri geri DEĞİL.
+     Yeni panel eklenince geri düğmesi `BackButtonBuilder.Ensure` ile kurulur, elle boyutlandırılmaz.
+  2. **Panel kökünde `AspectRatioFitter` YASAK:** Envelope paneli ekrandan büyütür, düğme dışarı çıkar (cihaz bulgusu).
+     Arka plan `Backdrop` çocuğunda; ARF yalnız `Background/Backdrop/BG/MapBG/GlassBackground/BackgroundTreatment` adlarında.
+  3. **Dört UI kapısı `NexumValidation.Run` içinde, hepsi FAIL** (`NexumUiGate`): geri/panel standardı, güvenli alan bandı,
+     metin taşması (+ glif sınırlarıyla görsel çakışması), literal `\n`. Her biri negatif kontrolle doğrulandı.
+  4. **PlayMode yalıtımı:** her fixture `NexumTestBase`'ten türer (`[UnitySetUp]` temiz kayıt). Unity PlayMode koşucusu NUnit
+     `ITestAction`'ı ÇAĞIRMIYOR (ölçüldü): kanca ya da öznitelik denenmez. Yeni fixture tabansız olursa
+     `TestSaveIsolationTests.HerFixture_OrtakTabandanTuruyor` düşer. Süit gerçek editör kaydına dokunmaz (yedek + geri yazma testi var).
+  5. **Yerel "Development Build" işareti** (`EditorUserBuildSettings.development`) test kapısını düşürür; kapı gevşetilmedi,
+     doğrulayıcı batch'te `NexumValidation.RunAsRelease` kullanılır (bayrağı koşu boyunca kapatıp geri yazar).
+  6. **`GetComponentInParent<T>()` pasif nesneleri atlar** — kapı/ölçüm kodunda `(true)` verilir.
 - **Referans bot (`sim_core_loop.REFERANS_BOT`):** bütün ölçüm araçları
   **aynı** botu kullanır — bugünkü kurallar (melez doğma, duvara kadar
   kayma, entropi cezası) + **katalizörün BEDAVA Joker hakkı**; ücretli

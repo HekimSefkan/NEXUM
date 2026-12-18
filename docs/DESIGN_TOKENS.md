@@ -2015,3 +2015,38 @@ beklenen renk teste sabit yazılmaz. Negatif kontrol (düzeltmeden önce):
 > Üç hatanın üçünü de **cihaz render'ı** buldu (16.18 · 16.19 · 16.20);
 > 2.5'in sayısal ölçümleri üçüne de yeşil diyordu. Görsel etkisi olan
 > adımda render'ın PR'a eklenmesi kuralının bedeli burada ödendi.
+
+---
+
+## 17. Panel standardı (3.6)
+
+Cihazda hemen hemen her panelin geri düğmesinin boyutu ve konumu farklı çıktı (ayrıntı ve envanter:
+`docs/UI_CONSISTENCY.md`). Kural: **panel biçimi ve geri düğmesi tek standarda bağlıdır; tek tek
+yama yapılmaz.** Sayılar `PanelStandard` içinde tek kaynak.
+
+### 17.1 Geri düğmesi
+
+- Görsel boyut 120 birim (1080 tabanı); sol üst köşe, SafeArea'ya göre sol 50 · üst 40.
+- Dokunma alanı 144×144, saydam `TouchArea` çocuğu (grafik büyütülmez); hiçbir iki `TouchArea` kesişmez.
+- Sprite kit simgesi (ok + metal düğme); renk palet rolünden, düğme çerçevesi kit görselidir.
+- Bileşen `StandardBackButton`; yazan `BackButtonBuilder.Ensure`. Boyut/konum yalnız `PanelStandard`'da değişir.
+
+### 17.2 Üç panel sınıfı
+
+- **Tam ekran:** ebeveyni tamamen kaplar (stretch, ofset 0). Arka plan görseli kökte DEĞİL, `Backdrop` çocuğunda
+  (kök `AspectRatioFitter` taşıyamaz; yanlış ekran oranında paneli ekrandan büyütür ve düğmeyi dışarı iterdi).
+- **Alt sayfa:** tam genişlik, yüksekliği ekranın bir kısmı.
+- **Modal kart:** ortada sabit boyut, genişlik en çok 960 (kenardan en az 60).
+- Geri düğmesi yalnız tam ekran ve alt sayfada; modal kartlarda KAPAT/İPTAL eylemdir ve standardın dışındadır.
+  Tarih/saat adım düğmeleri (önceki/sonraki) geri sayılmaz.
+
+### 17.3 Güvenli alan bandı
+
+SafeArea dışındaki düğme ve metin, dört canvas boyutunda (1080×1920, 1080×2114, 1080×2300, 1440×1920)
+üstten 160 ve alttan 100 birimlik sistem hareket bandına girmez. Tam ekran arka planlar muaf.
+
+### 17.4 Kapılar
+
+`NexumValidation` içinde dört FAIL kapısı (`UI kapısı/…`): geri/panel standardı, güvenli alan, metin taşması
+(TMP tercih yüksekliği + gerçek glif sınırlarıyla görsel çakışması), literal `\n`. PlayMode tarafında
+`BackButtonStandardTests` (çalışma zamanı, dört boyut) ve `TutorialFitTests`.
