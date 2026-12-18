@@ -128,7 +128,7 @@ public static class NexumUiGate
                 // panel kökünü AspectRatioFitter sürmez
                 AspectRatioFitter arf = rt.parent != null ? rt.parent.GetComponent<AspectRatioFitter>() : null;
                 if (arf != null && arf.enabled && arf.aspectMode != AspectRatioFitter.AspectMode.None)
-                    problems.Add($"UI kapısı/panel -> {Path_(rt.parent)}: panel kökünü AspectRatioFitter sürüyor (geri düğmesi ekran dışına taşar); arka planı 'Backdrop' çocuğuna taşı");
+                    problems.Add($"UI kapısı/panel -> {sn}:{Path_(rt.parent)}: panel kökünü AspectRatioFitter sürüyor (geri düğmesi ekran dışına taşar); arka planı 'Backdrop' çocuğuna taşı");
             }
 
             if (IsPanel(rt) && !PanelExempt.ContainsKey(rt.name) && rt.parent is RectTransform par)
@@ -253,10 +253,19 @@ public static class NexumUiGate
 
             // gerçek çizilen alan (glif sınırları): kutu ile görsel kutusu yan yana dururken bile
             // kutuların örtüşmesi yanlış alarm olurdu; çizilen metnin kendisi görsele biniyorsa alarm
-            tx.ForceMeshUpdate();
-            Bounds tb = tx.textBounds;
+            // (GetTextInfo: kapalı objelerde de çalışır; ForceMeshUpdate kapalı objede boş sınır verir)
+            TMP_TextInfo info = tx.GetTextInfo(tx.text);
+            float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
+            for (int ci = 0; ci < info.characterCount; ci++)
+            {
+                TMP_CharacterInfo c = info.characterInfo[ci];
+                if (!c.isVisible) continue;
+                minX = Mathf.Min(minX, c.bottomLeft.x); maxX = Mathf.Max(maxX, c.topRight.x);
+                minY = Mathf.Min(minY, c.bottomLeft.y); maxY = Mathf.Max(maxY, c.topRight.y);
+            }
+            if (minX > maxX) continue;
             Vector2 pivotWorld = tr.min + Vector2.Scale(rt.pivot, tr.size);
-            Rect metinAlani = new Rect(pivotWorld.x + tb.min.x, pivotWorld.y + tb.min.y, tb.size.x, tb.size.y);
+            Rect metinAlani = new Rect(pivotWorld.x + minX, pivotWorld.y + minY, maxX - minX, maxY - minY);
 
             foreach (Image im in panel.GetComponentsInChildren<Image>(true))
             {
