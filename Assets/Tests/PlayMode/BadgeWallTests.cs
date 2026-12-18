@@ -27,7 +27,7 @@ using UnityEngine.UI;
 ///
 /// Ölçüm sahneden geziliyor, elle yazılmış nesne listesinden değil.
 /// </summary>
-public class BadgeWallTests
+public class BadgeWallTests : NexumTestBase
 {
     private const string Tag = "NEXUM_ROZET_DUVARI";
 

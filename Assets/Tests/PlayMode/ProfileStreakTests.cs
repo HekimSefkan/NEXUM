@@ -19,7 +19,7 @@ using UnityEngine.UI;
 ///  4. <b>Dolu durum:</b> çözülen günler başarı renginde, bugün altın;
 ///     son hücre HER ZAMAN bugündür.
 /// </summary>
-public class ProfileStreakTests
+public class ProfileStreakTests : NexumTestBase
 {
     private string yedek;
     private MonoBehaviour view;

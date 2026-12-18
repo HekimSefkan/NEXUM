@@ -23,7 +23,7 @@ using UnityEngine.TestTools;
 ///  5. <b>Onay adımı:</b> fiyat butonu SATIN ALMAZ, kart açar; vazgeçmek ve
 ///     geri tuşu hiçbir şey harcamaz.
 /// </summary>
-public class UpgradeTests
+public class UpgradeTests : NexumTestBase
 {
     private const string Tag = "NEXUM_UPG_TEST";
 

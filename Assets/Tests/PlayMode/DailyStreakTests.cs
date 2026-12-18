@@ -16,7 +16,7 @@ using UnityEngine;
 /// aynı ayda ikinci atlama, iki gün atlama, arşiv çözümü, geri alınmış saat,
 /// saat dilimi değişimi.
 /// </summary>
-public class DailyStreakTests
+public class DailyStreakTests : NexumTestBase
 {
     private const string Tag = "NEXUM_STREAK_TEST";
 

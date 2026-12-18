@@ -40,7 +40,7 @@ using UnityEngine;
 /// çöker, bu yüzden yazıcı sayısı ölçülüyor
 /// (<see cref="VarsayilanAd_HicbirZaman_KaydaYazilmiyor"/>).
 /// </summary>
-public class ProfileNameTests
+public class ProfileNameTests : NexumTestBase
 {
     private const string Tag = "NEXUM_PROFIL_AD";
 

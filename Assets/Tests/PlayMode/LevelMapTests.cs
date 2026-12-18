@@ -34,7 +34,7 @@ using UnityEngine.UI;
 /// (<c>DevPanel.HaritaDurumu</c>) — cihaz render'ları da aynı kapıyı
 /// kullanıyor, yani testin kurduğu durum elle bakılabilen durumla aynı.
 /// </summary>
-public class LevelMapTests
+public class LevelMapTests : NexumTestBase
 {
     private const string Tag = "NEXUM_MAP_TEST";
 

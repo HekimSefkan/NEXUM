@@ -27,7 +27,7 @@ using UnityEngine.TestTools;
 /// Formül alt simgeleri TMP <c>&lt;sub&gt;</c> etiketiyle; ölçüm işlenmiş
 /// metinle yapılır (ham etiketi ölçmek yanıltır).
 /// </summary>
-public class LabFitTests
+public class LabFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_LAB_FIT";
 

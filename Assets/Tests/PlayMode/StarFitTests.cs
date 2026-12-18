@@ -22,7 +22,7 @@ using UnityEngine.TestTools;
 /// Ayrıca kartın YENİ dikey ritmi ölçülür: üst blok 2.2'de yukarı
 /// alındı, bantlar çakışmamalı.
 /// </summary>
-public class StarFitTests
+public class StarFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_YILDIZ_FIT";
 

@@ -11,7 +11,7 @@ using UnityEngine.TestTools;
 //
 // Test, gerçek PlayerPrefs üzerinde çalıştığı için önce mevcut kaydı yedekler,
 // sonunda geri yazar.
-public class SaveServiceTests
+public class SaveServiceTests : NexumTestBase
 {
     private const string Tag = "NEXUM_SAVE_TEST";
 

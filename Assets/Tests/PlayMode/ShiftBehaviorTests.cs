@@ -12,7 +12,7 @@ using UnityEngine.TestTools;
 // sonrası bu imza birebir aynı kalmalıdır.
 //
 // Rastgelelik Random.InitState ile sabitlenir (spawn ve seviye havuzu).
-public class ShiftBehaviorTests
+public class ShiftBehaviorTests : NexumTestBase
 {
     private const string Tag = "NEXUM_SHIFT";
     private const int Seed = 20260929;

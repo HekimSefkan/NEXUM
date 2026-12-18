@@ -23,7 +23,7 @@ using UnityEngine.TestTools;
 /// boyutundan bağımsız. Test bunu VARSAYMAZ, ölçer: dört canvas boyutunda
 /// kutu ölçülerinin değişmediğini doğrular.
 /// </summary>
-public class ResultCardFitTests
+public class ResultCardFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_SONUCKARTI_FIT";
 

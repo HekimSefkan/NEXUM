@@ -21,7 +21,7 @@ using UnityEngine.TestTools;
 ///    Ana Menü ve Tarif Defteri butonları her hâlde etkin.
 ///  - Alan sahneye BAĞLI: boş bir dizi testi sessizce geçirmemeli.
 /// </summary>
-public class FlashcardSettingTests
+public class FlashcardSettingTests : NexumTestBase
 {
     private const string Tag = "NEXUM_FLASHCARD_TEST";
     private const string CardPath = "PausePanel/ContainerBox";

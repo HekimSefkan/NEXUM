@@ -14,7 +14,7 @@ using UnityEngine.UI;
 // TMP metinleri ve layout grupları yüzünden yanıltabildiği için ölçüm şart.
 //
 // Çıktı satırları: NEXUM_LAYOUT: <ekran> | <yol> | x0..x1 y0..y1 (gen x yuk) [ek bilgi]
-public class LayoutProbeTests
+public class LayoutProbeTests : NexumTestBase
 {
     private const string Tag = "NEXUM_LAYOUT";
 

@@ -25,7 +25,7 @@ using Debug = UnityEngine.Debug;
 ///  6. Her kapı <b>negatif kontrolle</b> sınanır: kapıyı kapatan bir hata
 ///     elle üretilir ve yakalandığı gösterilir.
 /// </summary>
-public class DailyTests
+public class DailyTests : NexumTestBase
 {
     private const string Tag = "NEXUM_DAILY";
     private const int ReportDays = 730;

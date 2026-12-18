@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 ///
 /// Ölçüm kodu burada değil, ortak yardımcıda: <see cref="LayoutCheck"/>.
 /// </summary>
-public class RecipeBookLayoutTests
+public class RecipeBookLayoutTests : NexumTestBase
 {
     private const string Tag = "NEXUM_RECIPEBOOK_LAYOUT";
 

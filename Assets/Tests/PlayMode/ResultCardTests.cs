@@ -23,7 +23,7 @@ using UnityEngine.TestTools;
 ///  4. <b>Son bölümde "Sonraki bölüm" yok</b> ve kalan buton ortaya alınır.
 ///  5. Kart sahneye bağlı: alanları boş bir kart testi sessizce geçmemeli.
 /// </summary>
-public class ResultCardTests
+public class ResultCardTests : NexumTestBase
 {
     private const string Tag = "NEXUM_SONUCKARTI";
 

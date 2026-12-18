@@ -17,7 +17,7 @@ using UnityEngine.TestTools;
 /// geri dönünce duraklat menüsü açık. Android geri tuşu da aynı zincirden
 /// geçiyor (<c>BackButtonHandler.HandleBackPress</c>).
 /// </summary>
-public class PauseRecipeBookTests
+public class PauseRecipeBookTests : NexumTestBase
 {
     private const string Tag = "NEXUM_DEFTERAKIS";
 

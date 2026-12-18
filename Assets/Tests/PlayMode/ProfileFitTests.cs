@@ -30,7 +30,7 @@ using UnityEngine.UI;
 /// rozet sayısına göre büyüyor), yani bir yanlış hesap sessizce üst üste
 /// binme üretir.
 /// </summary>
-public class ProfileFitTests
+public class ProfileFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_PROFIL_FIT";
 

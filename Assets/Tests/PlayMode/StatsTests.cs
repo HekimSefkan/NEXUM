@@ -22,7 +22,7 @@ using UnityEngine.TestTools;
 /// Ayrıca <b>geri al istismarı</b>: birleştir → geri al döngüsü ömür boyu
 /// sayaçları şişiremez (CLAUDE.md "Ömür boyu istatistikler" kuralı).
 /// </summary>
-public class StatsTests
+public class StatsTests : NexumTestBase
 {
     private const string Tag = "NEXUM_STATS_TEST";
 

@@ -22,7 +22,7 @@ using UnityEngine.TestTools;
 ///  4. <b>Canvas eski hâline dönüyor.</b> Çizim bittikten sonra render
 ///     modu değişmiş kalırsa oyun ekranı bozulur.
 /// </summary>
-public class ResultShareTests
+public class ResultShareTests : NexumTestBase
 {
     private const string Tag = "NEXUM_PAYLASIM_TEST";
 

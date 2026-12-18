@@ -23,7 +23,7 @@ using UnityEngine.UI;
 /// Ayrıca: kartlar canvas'ın içinde, hiçbir iki dokunma alanı kesişmiyor ve
 /// her buton ≥ 144 birimlik alana sahip.
 /// </summary>
-public class PuzzleFitTests
+public class PuzzleFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_PUZZLE_FIT";
 

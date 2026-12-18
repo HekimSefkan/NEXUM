@@ -12,7 +12,7 @@ using UnityEngine;
 ///  - kutlama bir kez gösteriliyor,
 ///  - bozuk veri onarılıyor.
 /// </summary>
-public class ProgressionMigrationTests
+public class ProgressionMigrationTests : NexumTestBase
 {
     private const string Tag = "NEXUM_XP_GOC";
 

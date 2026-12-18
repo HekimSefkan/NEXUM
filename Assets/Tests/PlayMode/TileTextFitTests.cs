@@ -18,7 +18,7 @@ using UnityEngine.UI;
 /// <sub> normal rakam glifini küçültüp alçalttığı için ek glif gerektirmez.
 /// Bu test o kararın bozulmadığını da doğrular.
 /// </summary>
-public class TileTextFitTests
+public class TileTextFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_TILETEXT";
 

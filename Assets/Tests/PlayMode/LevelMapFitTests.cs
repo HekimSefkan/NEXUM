@@ -32,7 +32,7 @@ using UnityEngine.UI;
 /// kapılarından geliyor (<c>TouchTargetTests</c>, <c>ContrastTests</c>)
 /// ve ikisi de panelleri kendiliğinden tarıyor; burada tekrarlanmıyor.
 /// </summary>
-public class LevelMapFitTests
+public class LevelMapFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_MAP_FIT";
 

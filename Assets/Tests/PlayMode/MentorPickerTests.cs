@@ -22,7 +22,7 @@ using UnityEngine.UI;
 ///  3. <b>Panel kapalı başlıyor</b> ve geri tuşu önce onu kapatıyor
 ///     (iç içe panel zinciri).
 /// </summary>
-public class MentorPickerTests
+public class MentorPickerTests : NexumTestBase
 {
     private const string Tag = "NEXUM_MENTOR_SECICI_TEST";
 

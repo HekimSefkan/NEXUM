@@ -14,7 +14,7 @@ using UnityEngine.TestTools;
 /// yüzden testlerin yarısı türetimi, yarısı da ESKİ KURALLA AYNI SONUCU
 /// verdiğini ölçer.
 /// </summary>
-public class TileLevelTests
+public class TileLevelTests : NexumTestBase
 {
     private const string Tag = "NEXUM_TILELEVEL_TEST";
     private const string Levels = "TileLevels";

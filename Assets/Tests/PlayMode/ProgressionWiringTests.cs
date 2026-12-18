@@ -18,7 +18,7 @@ using UnityEngine.TestTools;
 ///  - kutlama paneli modal listede ve geri tuşu zincirinde,
 ///  - kutlama sonuç kartından SONRA açılıyor.
 /// </summary>
-public class ProgressionWiringTests
+public class ProgressionWiringTests : NexumTestBase
 {
     private const string Tag = "NEXUM_XP_BAGLANTI";
 

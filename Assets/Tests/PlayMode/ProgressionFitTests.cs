@@ -21,7 +21,7 @@ using UnityEngine.TestTools;
 /// kapsamıyordu. Bu yüzden planlanan İngilizce adlar da ÖLÇÜLEN küme
 /// içinde: sığmayan bir çeviri bugünden düşer.
 /// </summary>
-public class ProgressionFitTests
+public class ProgressionFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_XP_FIT";
 

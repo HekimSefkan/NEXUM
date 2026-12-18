@@ -16,7 +16,7 @@ using UnityEngine;
 ///    HİÇBİRİ metinde geçmez — beş türün hepsinde, 60 altın tarihte, iki dilde,
 ///  - emoji yalnızca paylaşılan metinde (oyun içi sözlükte yok).
 /// </summary>
-public class DailyShareTests
+public class DailyShareTests : NexumTestBase
 {
     private const string Tag = "NEXUM_SHARE_TEST";
 

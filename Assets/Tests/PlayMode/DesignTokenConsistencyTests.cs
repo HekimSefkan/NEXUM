@@ -22,7 +22,7 @@ using UnityEngine;
 /// Satırdaki her hex, ikinci sütundaki role eşlenmiş sayılır. Birden fazla
 /// rol yazılmışsa (`primary` / `secondary`) herhangi biri kabul edilir.
 /// </summary>
-public class DesignTokenConsistencyTests
+public class DesignTokenConsistencyTests : NexumTestBase
 {
     private const string Tag = "NEXUM_TOKENBELGE";
     private const string DocPath = "docs/DESIGN_TOKENS.md";

@@ -22,7 +22,7 @@ using UnityEngine.UI;
 ///     doğma, HUD).
 ///  5. Izgarasız türlerin seçenekleri deterministik ve katalogdan.
 /// </summary>
-public class PuzzleModeTests
+public class PuzzleModeTests : NexumTestBase
 {
     private const string Tag = "NEXUM_PUZZLE_TEST";
 

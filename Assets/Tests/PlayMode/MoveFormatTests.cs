@@ -31,7 +31,7 @@ using UnityEngine.TestTools;
 /// ölçer, eskisini kemikleştirmez. Ölçülen şey "hepsi AYNI kaynaktan
 /// geliyor mu".
 /// </summary>
-public class MoveFormatTests
+public class MoveFormatTests : NexumTestBase
 {
     private const string Tag = "NEXUM_MOVE_FORMAT";
 

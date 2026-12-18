@@ -11,7 +11,7 @@ using UnityEngine.TestTools;
 //
 // Eski HUD öğeleri arasındaki çakışmalar (varsa) yalnızca loglanır: bunlar bu
 // adımın getirdiği bir sorun değil, mevcut durumun ölçümü.
-public class GameHudLayoutTests
+public class GameHudLayoutTests : NexumTestBase
 {
     private const string Tag = "NEXUM_HUD";
     private const string YeniObje = "ReactionEquations";

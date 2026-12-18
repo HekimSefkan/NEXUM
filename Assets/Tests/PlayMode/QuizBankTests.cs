@@ -22,7 +22,7 @@ using UnityEngine.TestTools;
 /// Banka listesi ELLE YAZILMAZ: sahnedeki <c>UIManager.allQuizzes</c> okunur,
 /// yani kurucunun sahneye gerçekten bağladığı liste ölçülür.
 /// </summary>
-public class QuizBankTests
+public class QuizBankTests : NexumTestBase
 {
     private const string Tag = "NEXUM_QUIZBANK_TEST";
 

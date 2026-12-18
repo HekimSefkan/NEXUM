@@ -24,7 +24,7 @@ using UnityEngine.TestTools;
 ///     gerçek oyundan AYRIŞIR — yani karşılaştırma gerçekten bir şey ölçüyor.
 /// Rastgelelik yalnızca TEST tarafında (sabit tohum); üreteçte yok.
 /// </summary>
-public class DailyParityTests
+public class DailyParityTests : NexumTestBase
 {
     private const string Tag = "NEXUM_DAILY_PARITY";
 

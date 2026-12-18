@@ -25,7 +25,7 @@ using UnityEngine.UI;
 ///
 /// Yuva listesi testin içinde yazılmaz, <c>Collection</c>'dan gezilir.
 /// </summary>
-public class MyLabPanelTests
+public class MyLabPanelTests : NexumTestBase
 {
     private const string Tag = "NEXUM_LAB_PANEL";
 

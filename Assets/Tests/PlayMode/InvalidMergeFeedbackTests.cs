@@ -22,7 +22,7 @@ using UnityEngine.UI;
 /// açık) ve bandın katalizör göstergesi, katalizör etiketi ve sistem
 /// bildirimiyle çakışmaması.
 /// </summary>
-public class InvalidMergeFeedbackTests
+public class InvalidMergeFeedbackTests : NexumTestBase
 {
     private const string Tag = "NEXUM_GECERSIZ";
 

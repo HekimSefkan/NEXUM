@@ -19,7 +19,7 @@ using UnityEngine.TestTools;
 ///  - kazanma ekranı yıldızı değerlendirip kaydediyor ve karta yazıyor,
 ///  - serbest modda kazanma ekranı hiç gelmiyor (yıldız imkânsız).
 /// </summary>
-public class StarWiringTests
+public class StarWiringTests : NexumTestBase
 {
     private const string Tag = "NEXUM_YILDIZ_BAGLANTI";
 

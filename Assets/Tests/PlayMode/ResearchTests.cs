@@ -17,7 +17,7 @@ using UnityEngine.TestTools;
 /// türetilen toplama her zaman eşit. Bu eşitlik her kaynakta ayrı ayrı ve
 /// karışık bir oyun akışında ölçülür.
 /// </summary>
-public class ResearchTests
+public class ResearchTests : NexumTestBase
 {
     private const string Tag = "NEXUM_RP_TEST";
 

@@ -22,7 +22,7 @@ using UnityEngine.TestTools;
 ///     %3'ünden fazla sapmaz
 /// Ölçüm dört canvas boyutunda ve iki dilde tekrarlanır.
 /// </summary>
-public class ArrowCalibrationTests
+public class ArrowCalibrationTests : NexumTestBase
 {
     private const string Tag = "NEXUM_ARROW";
     private const string TextType = "ReactionText";

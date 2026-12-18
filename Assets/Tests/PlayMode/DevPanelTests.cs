@@ -21,7 +21,7 @@ using UnityEngine.TestTools;
 /// geçmez), çünkü PlayMode testi Editor'de koşar ve orada tip VARDIR.
 /// Yayında olmadığı ayrıca <c>NexumTestGates</c> ile ölçülüyor.
 /// </summary>
-public class DevPanelTests
+public class DevPanelTests : NexumTestBase
 {
     private const string Tag = "NEXUM_DEVPANELTEST";
 

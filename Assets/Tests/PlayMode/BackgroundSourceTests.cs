@@ -21,7 +21,7 @@ using UnityEngine.UI;
 /// Ayrıca ölçülür: zemin görselinin çözünürlüğü, Envelope Parent oranı ve
 /// ekranın ortalama parlaklığı (gerçek render'dan, token tablosundan değil).
 /// </summary>
-public class BackgroundSourceTests
+public class BackgroundSourceTests : NexumTestBase
 {
     private const string Tag = "NEXUM_ZEMIN";
 

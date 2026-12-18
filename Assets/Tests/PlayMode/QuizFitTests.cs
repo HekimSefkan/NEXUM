@@ -29,7 +29,7 @@ using UnityEngine.TestTools;
 /// ÖLÇER: dört boyutta kutu ölçüsünün değişmediğini doğrular ve dolulukları
 /// her boyutta yeniden hesaplar.
 /// </summary>
-public class QuizFitTests
+public class QuizFitTests : NexumTestBase
 {
     private const string Tag = "NEXUM_QUIZ_FIT";
 

@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 ///     kapalı" sözü, yalnızca bayrağa bakarak değil TryEarn'ü çağırarak
 ///     ölçülür.)
 /// </summary>
-public class BadgeTests
+public class BadgeTests : NexumTestBase
 {
     private const string Tag = "NEXUM_ROZET";
     private const int TarifToplam = 21;

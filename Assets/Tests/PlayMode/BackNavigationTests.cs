@@ -23,7 +23,7 @@ using UnityEngine.UI;
 /// ekrandaki geri butonu → kaynak ekran" ölçülür. Yeni bir panel ya da yeni bir
 /// giriş eklenirse listeye elle yazılmaz, tarama onu kendisi bulur.
 /// </summary>
-public class BackNavigationTests
+public class BackNavigationTests : NexumTestBase
 {
     private const string Tag = "NEXUM_BACKNAV";
 
@@ -38,11 +38,6 @@ public class BackNavigationTests
         SaveService.Data.playerName = "Test Kimyager";
         SaveService.Data.avatarIndex = 0;
         ProgressionService.MarkCelebrationShown();
-        // 3.5: ikinci oturumda ana menü SAKİNKEN hatırlatma gerekçe kartı kendiliğinden açılır ve geri tuşu
-        // ÖNCE onu kapatır (doğru davranış). Düzenleyicideki kalıcı kayıt oturum sayısını biriktirdiği için bu
-        // testler kartın açılıp açılmamasına BAĞLI kalmamalı; önkoşul belirli yapılır. Kartın kendi ölçümü
-        // ReminderTests içinde.
-        SaveService.Data.reminderPromptShown = 1;
 
         System.Type type = System.AppDomain.CurrentDomain.GetAssemblies()
             .SelectMany(a => a.GetTypes())

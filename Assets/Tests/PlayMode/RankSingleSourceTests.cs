@@ -30,7 +30,7 @@ using UnityEngine.UI;
 /// Ölçüm kaynak TARAMASIYLA yapılıyor çünkü soru çalışma zamanı değeri
 /// değil, kodun ŞEKLİ: "bir yerde mi yazılı".
 /// </summary>
-public class RankSingleSourceTests
+public class RankSingleSourceTests : NexumTestBase
 {
     private const string Tag = "NEXUM_RUTBE_TEKKAYNAK";
 

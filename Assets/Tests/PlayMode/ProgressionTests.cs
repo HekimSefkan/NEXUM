@@ -12,7 +12,7 @@ using UnityEngine.TestTools;
 /// ölçer, oyun kurulumuna bağlı kalmaz. Oyun içindeki bağlanma noktaları
 /// (birleşme, quiz, kazanma ekranı) <c>ProgressionWiringTests</c> içinde.
 /// </summary>
-public class ProgressionTests
+public class ProgressionTests : NexumTestBase
 {
     private const string Tag = "NEXUM_XP_TEST";
 

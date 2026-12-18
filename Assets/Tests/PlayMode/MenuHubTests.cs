@@ -22,7 +22,7 @@ using UnityEngine.TestTools;
 ///  5. <b>Ses tek kaynak.</b> Hub'daki hızlı sessize alma, Ayarlar'ın
 ///     okuduğu alanları yazar; ikinci bir "sessiz" kaydı yok.
 /// </summary>
-public class MenuHubTests
+public class MenuHubTests : NexumTestBase
 {
     private const string Tag = "NEXUM_HUB";
 

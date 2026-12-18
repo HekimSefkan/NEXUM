@@ -18,7 +18,7 @@ using UnityEngine;
 ///
 /// Gerçek takvime bağlı test yok: her senaryo sahte saatle oynanır.
 /// </summary>
-public class DailyRewardTests
+public class DailyRewardTests : NexumTestBase
 {
     private const string Tag = "NEXUM_DAILY_REWARD_TEST";
 
