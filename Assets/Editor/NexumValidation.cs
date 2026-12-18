@@ -160,6 +160,7 @@ public static class NexumValidation
         CheckTextureRules(warnings);
         CheckAndroidIcons(warnings);
         CheckReleaseReadiness(warnings);
+        CheckUiGate(problems);
         CheckBuilderDrift(problems);
         CheckTestGates(problems);
         CheckDailyPuzzles(problems);
@@ -249,6 +250,27 @@ public static class NexumValidation
         }
 
         foreach (string satir in dokum) Debug.Log($"{NexumManifestGate.Tag}_SATIR: {satir}");
+    }
+
+    /// <summary>
+    /// ARAYÜZ TUTARLILIK KAPILARI (3.6): standart geri düğmesi / panel sınıfı, güvenli alan,
+    /// metin taşması, harfi harfine "\n". Ayrıntı: <see cref="NexumUiGate"/>. Kurucu kapısından
+    /// ÖNCE (kurucular sahne açıp kapatıyor).
+    /// </summary>
+    private static void CheckUiGate(List<string> problems)
+    {
+        List<string> dokum = new List<string>();
+        try
+        {
+            NexumUiGate.Denetle(problems, dokum);
+        }
+        catch (System.Exception e)
+        {
+            problems.Add($"UI kapısı çalıştırılamadı: {e.Message}");
+            return;
+        }
+
+        foreach (string satir in dokum) Debug.Log($"{NexumUiGate.Tag}_SATIR: {satir}");
     }
 
     private static void CheckDailyPuzzles(List<string> problems)

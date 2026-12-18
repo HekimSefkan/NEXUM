@@ -43,6 +43,17 @@ public static class PanelStandard
     /// </summary>
     public static readonly string[] Steppers = { "PrevButton", "NextButton", "EarlierButton", "LaterButton" };
 
+    // ------------------------------------------------------------------ SafeArea dışı paneller
+
+    /// <summary>
+    /// SafeArea'nın DIŞINDA kalan modal/karartma panellerinde (Canvas'ın doğrudan çocukları) etkileşimli
+    /// ya da metin objesi, ekranın üstünden bu kadar uzakta bitmeli (tipik çentik / durum çubuğu bandı).
+    /// </summary>
+    public const float OutsideSafeTop = 160f;
+
+    /// <summary>Alt kenardan bu kadar içeride başlamalı (tipik hareket çubuğu bandı).</summary>
+    public const float OutsideSafeBottom = 100f;
+
     // ------------------------------------------------------------------ panel sınıfları
 
     /// <summary>Panelin üç sınıfı. Bunların dışında panel biçimi YOK.</summary>
