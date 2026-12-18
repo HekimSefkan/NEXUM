@@ -137,17 +137,8 @@ public static class ReminderBuilder
         Localized(b, title, CodeStrings.ReminderPanelTitle);
 
         // --- geri (açan ekrana döner: MainMenuManager.GoBack)
-        GameObject back = b.Ensure(PanelPath, "BackButton");
-        b.SetFixed(back, new Vector2(0f, 1f), IconSize, new Vector2(110f, BackY));
-        b.EnsureComponent<Image>(back, image =>
-        {
-            image.sprite = NexumIconBinder.SimgeYuva("BackButton");
-            image.type = Image.Type.Simple;
-            image.color = NexumIconBinder.SimgeTinti;
-            image.preserveAspect = true;
-        });
-        TouchArea(b, PanelPath + "/BackButton", IconSize);
-        b.EnsureComponent<Button>(back, button => button.transition = Selectable.Transition.ColorTint);
+        // Geri düğmesi TEK standarttan gelir (BackButtonBuilder / PanelStandard, 3.6)
+        GameObject back = BackButtonBuilder.Ensure(b, PanelPath);
 
         // --- kart: yükseklik elle yazılmaz, içerik imleçle dizilir
         Sprite cerceve = LoadSprite(CardFramePath);

@@ -6342,6 +6342,7 @@ GameObject:
   - component: {fileID: 385398516}
   - component: {fileID: 385398515}
   - component: {fileID: 385398514}
+  - component: {fileID: 385398517}
   m_Layer: 0
   m_Name: BackButton
   m_TagString: Untagged
@@ -6364,9 +6365,9 @@ RectTransform:
   - {fileID: 839646957}
   m_Father: {fileID: 1921627795}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.12, y: 0.955}
-  m_AnchorMax: {x: 0.12, y: 0.955}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 110, y: -100}
   m_SizeDelta: {x: 120, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &385398514
@@ -6463,6 +6464,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 385398512}
   m_CullTransparentMesh: 1
+--- !u!114 &385398517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 385398512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30a6a28968e204d4c95e4421bd70eee4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &387406270
 GameObject:
   m_ObjectHideFlags: 0

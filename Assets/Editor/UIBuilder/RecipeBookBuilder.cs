@@ -313,16 +313,8 @@ public static class RecipeBookBuilder
         if (!dryRun && signature != null && signature.activeSelf) signature.SetActive(false);
 
         // --- geri
-        GameObject back = b.Ensure(PanelPath, "BackButton");
-        b.SetFixed(back, new Vector2(0.12f, 0.955f), new Vector2(120f, 120f));
-        b.EnsureComponent<Image>(back, image =>
-        {
-            image.sprite = NexumIconBinder.SimgeYuva("BackButton");
-            image.type = Image.Type.Simple;
-            image.color = NexumIconBinder.SimgeTinti;
-            image.preserveAspect = true;
-        });
-        b.EnsureComponent<Button>(back, button => button.transition = Selectable.Transition.ColorTint);
+        // Geri düğmesi TEK standarttan gelir (BackButtonBuilder / PanelStandard, 3.6)
+        GameObject back = BackButtonBuilder.Ensure(b, PanelPath);
 
         // --- denetleyici
         RecipeBookPanel controller = b.EnsureComponent<RecipeBookPanel>(panel, panelScript =>

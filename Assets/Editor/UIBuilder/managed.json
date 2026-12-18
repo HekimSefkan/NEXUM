@@ -481,6 +481,10 @@
             "builder": "RecipeBookGame"
         },
         {
+            "path": "Game::Canvas/SafeAreaRoot/RecipeBookPanel/BackButton/TouchArea",
+            "builder": "RecipeBookGame"
+        },
+        {
             "path": "Game::Canvas/SafeAreaRoot/RecipeBookPanel/Backdrop",
             "builder": "RecipeBookGame"
         },
@@ -2109,6 +2113,14 @@
             "builder": "Background"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/EncyclopediaPanel/BackButton",
+            "builder": "BackButton"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/EncyclopediaPanel/BackButton/TouchArea",
+            "builder": "BackButton"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/EncyclopediaPanel/BackgroundTreatment",
             "builder": "Background"
         },
@@ -2126,6 +2138,42 @@
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/EncyclopediaPanel/BackgroundTreatment/Vignette",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel",
+            "builder": "PanelBackdrop"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel/BackButton",
+            "builder": "BackButton"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel/BackButton/TouchArea",
+            "builder": "BackButton"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel/Backdrop",
+            "builder": "PanelBackdrop"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel/Backdrop/BackgroundTreatment",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel/Backdrop/BackgroundTreatment/Darken",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel/Backdrop/BackgroundTreatment/Grid",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel/Backdrop/BackgroundTreatment/PanelStrip",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel/Backdrop/BackgroundTreatment/Vignette",
             "builder": "Background"
         },
         {
@@ -2147,6 +2195,14 @@
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/HowToPlayPanel/BackgroundTreatment/Vignette",
             "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/BackButton",
+            "builder": "BackButton"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/BackButton/TouchArea",
+            "builder": "BackButton"
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/LevelSelectionPanel/LevelMap",
@@ -3761,6 +3817,42 @@
             "builder": "LabEquipment"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel",
+            "builder": "PanelBackdrop"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/BackButton",
+            "builder": "BackButton"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/BackButton/TouchArea",
+            "builder": "BackButton"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Backdrop",
+            "builder": "PanelBackdrop"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Backdrop/BackgroundTreatment",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Backdrop/BackgroundTreatment/Darken",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Backdrop/BackgroundTreatment/Grid",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Backdrop/BackgroundTreatment/PanelStrip",
+            "builder": "Background"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/Backdrop/BackgroundTreatment/Vignette",
+            "builder": "Background"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/ProfilePanel/BackgroundTreatment",
             "builder": "Background"
         },
@@ -4193,6 +4285,10 @@
             "builder": "RecipeBook"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/RecipeBookPanel/BackButton/TouchArea",
+            "builder": "RecipeBook"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/RecipeBookPanel/Backdrop",
             "builder": "RecipeBook"
         },
@@ -4569,6 +4665,14 @@
             "builder": "Background"
         },
         {
+            "path": "MainMenu::Canvas/SafeAreaRoot/RegistrationPanel/MentorDetailPanel/BackButton",
+            "builder": "BackButton"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/RegistrationPanel/MentorDetailPanel/BackButton/TouchArea",
+            "builder": "BackButton"
+        },
+        {
             "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel",
             "builder": "Reminder"
         },
@@ -4655,6 +4759,14 @@
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/ReminderPanel/TitleText",
             "builder": "Reminder"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/SettingsPanel/BackButton",
+            "builder": "BackButton"
+        },
+        {
+            "path": "MainMenu::Canvas/SafeAreaRoot/SettingsPanel/BackButton/TouchArea",
+            "builder": "BackButton"
         },
         {
             "path": "MainMenu::Canvas/SafeAreaRoot/SettingsPanel/GlassBackground/CardContent",
